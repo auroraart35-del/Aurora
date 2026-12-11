@@ -9,6 +9,9 @@ const gazetaLines = [
   'sem sede · sem autor: há turno',
   'nove critérios de editoria · n=9',
   'assinatura: substack · leitura: neste sítio',
+  'o futuro é tarefa em andamento, não sentença',
+  'passado e futuro: um só sistema',
+  'o sol é protocolo: volta todo dia',
 ];
 const base = import.meta.env.BASE_URL;
 const nav = [
@@ -167,6 +170,46 @@ const { title, desc } = Astro.props;
         note.textContent = 'informe um e-mail válido — o endereço é o que chega ao canal (amostra).';
       }, true);
     }
+
+    // countdown: próxima publicação — sexta 08:00 UTC = 05:00 BRT
+    const cd = document.getElementById('cd');
+    if (cd) {
+      const nextEdition = () => {
+        const now = new Date();
+        const t = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 8, 0, 0));
+        t.setUTCDate(t.getUTCDate() + (5 - t.getUTCDay() + 7) % 7);
+        if (t <= now) t.setUTCDate(t.getUTCDate() + 7);
+        return t;
+      };
+      const pad = (n) => String(n).padStart(2, '0');
+      const render = () => {
+        const s = Math.max(0, Math.floor((nextEdition() - Date.now()) / 1000));
+        const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600),
+              m = Math.floor((s % 3600) / 60), c = s % 60;
+        cd.textContent = `próxima edição em ${d}d ${pad(h)}:${pad(m)}${reduce ? '' : ':' + pad(c)}`;
+      };
+      render();
+      setInterval(render, reduce ? 60000 : 1000);
+    }
+
+    // séries tabs: roving selection + arrow keys
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const selectTab = (sel) => tabs.forEach(t => {
+      const on = t === sel;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => selectTab(t));
+      t.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        next.focus();
+        selectTab(next);
+      });
+    });
+
   </script>
 </body>
 </html>

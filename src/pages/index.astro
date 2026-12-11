@@ -17,26 +17,41 @@ const mortos = [
   { name: 'Emil Cioran', years: '1911–1995', line: 'índice de decomposição: registrar o que cai enquanto cai.', url: 'https://pt.wikipedia.org/wiki/Emil_Cioran', img: imgCioran.src },
   { name: 'Glauco Mattoso', years: 'n. 1941', line: 'marginalia: mimeógrafo, fax, noite. Publicação como guerrilha de baixo custo.', url: 'https://pt.wikipedia.org/wiki/Glauco_Mattoso', img: imgMattoso.src },
 ];
-const destaques = [
-  { n: '007', tag: 'nota', title: 'A forma energética do mundo: notas de fechamento', date: '04 dez 2026' },
-  { n: '006', tag: 'série', title: 'Cartas dos navegadores — leitura anotada', date: '27 nov 2026' },
-  { n: '005', tag: 'leitura', title: 'O véu: progresso, face e arquivo', date: '20 nov 2026' },
-  { n: '004', tag: 'registro', title: 'Turno 03:00 — diário de fechamento', date: '13 nov 2026' },
-  { n: '003', tag: 'editoria', title: 'Nove critérios: nota de método', date: '06 nov 2026' },
-  { n: '002', tag: 'ata', title: 'Ata pública: entrada da comunidade', date: '30 out 2026' },
-  { n: '001', tag: 'ata', title: 'Ata nº 1: os três horizontes', date: '27 jul 2026' },
+const edicoes = [
+  { n: '007', tema: 'A forma energética do mundo' },
+  { n: '006', tema: 'Cartas dos navegadores' },
+];
+const feed = [
+  { lead: true, tag: 'nota', n: '007', dest: true, title: 'A forma energética do mundo: notas de fechamento', sum: 'Notas do fechamento de 03:00: como a energia do mundo vira pauta antes do sol.', meta: 'turno 03:00 · 04.12.', kws: ['energia', 'fechamento'] },
+  { tag: 'série', n: '006', dest: true, title: 'Cartas dos navegadores — leitura anotada', sum: 'Leitura anotada das cartas dos navegadores lusos, uma por semana.', meta: 'turno 04:00 · 27.11.', kws: ['navegadores', 'leitura'] },
+  { tag: 'leitura', n: '005', title: 'O véu: progresso, face e arquivo', sum: 'O véu do progresso: o que a face revelada pede ao arquivo.', meta: 'turno 03:00 · 20.11.', kws: ['progresso', 'arquivo'] },
+  { tag: 'registro', n: '004', title: 'Turno 03:00 — diário de fechamento', sum: 'Diário do turno das 03:00: o que entra e o que cai da edição.', meta: 'turno 03:00 · 13.11.', kws: ['turno', 'diário'] },
+  { tag: 'editoria', n: '003', title: 'Nove critérios: nota de método', sum: 'Os nove critérios que decidem o que a Aurora publica.', meta: 'turno 04:00 · 06.11.', kws: ['método', 'critérios'] },
+  { tag: 'ata', n: '002', title: 'Ata pública: entrada da comunidade', sum: 'Registro público da entrada da comunidade de pauta.', meta: 'turno 03:00 · 30.10.', kws: ['ata', 'comunidade'] },
+  { tag: 'ata', n: '001', title: 'Ata nº 1: os três horizontes', sum: 'Os três horizontes da Aurora, registrados em ata.', meta: 'turno 03:00 · 27.07.', kws: ['ata', 'horizontes'] },
+];
+const series = [
+  { t: 'conversa\ndas 03:00', d: 'conversa curta de fechamento: quem está no turno diz o que ficou de fora da edição.' },
+  { t: 'não\nsem', d: 'o objeto sem o qual o turno não fecha: meu teclado, meu fone, meu relógio.' },
+];
+const picks = [
+  { tipo: 'álbum', shape: 'r-sq', t: 'Título do álbum', a: 'Artista' },
+  { tipo: 'filme', shape: 'r-po', t: 'Título do filme', a: 'Direção' },
+  { tipo: 'série', shape: 'r-po', t: 'Título da série', a: 'Criação' },
+  { tipo: 'livro', shape: 'r-po', t: 'Título do livro', a: 'Autoria' },
 ];
 ---
 <Gazeta title="Aurora Coletivo — revista digital anônima" desc="Coletivo anônimo e revista digital. Publicação semanal às 05:00. Arquivo aberto, consulta livre.">
   <div class="dateline">
     <span>aurora · nº 007 · {hoje}</span>
     <span>fechamento 03:00 · publicação 05:00</span>
+    <span class="cd" id="cd">próxima edição em —</span>
   </div>
 
   <div class="sun-row">
     <button class="sun" id="sun" aria-label="emblema: clique para girar" title="clique: uma volta">
       <svg width="68" height="68" viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="32" cy="32" r="13" fill="none" stroke="#200069" stroke-width="2.5"/>
+        <circle cx="32" cy="32" r="13" fill="#ffb703" stroke="#200069" stroke-width="2.5"/>
         <circle cx="29.5" cy="29.5" r="3.4" fill="#200069"/>
         <g stroke="#200069" stroke-width="2.5" stroke-linecap="round">
           <line x1="32" y1="6" x2="32" y2="14"/><line x1="32" y1="50" x2="32" y2="58"/>
@@ -111,27 +126,67 @@ const destaques = [
     </div>
   </section>
 
-  <div class="band"><span>três horizontes</span><span class="n">ata nº 1 · 27 jul 2026</span></div>
-  <div class="grid2">
-    <div class="cell cellpad rise"><span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--hot)">curto</span>
-      <p style="font-weight:400;margin-top:8px">publicação digital semanal · 05:00 · arquivo aberto.</p></div>
-    <div class="cell cellpad rise"><span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--hot)">médio</span>
-      <p style="font-weight:400;margin-top:8px">comunidade de pauta: ata pública, entrada livre, turno igual.</p></div>
-    <div class="cell cellpad rise"><span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--hot)">longo</span>
-      <p style="font-weight:400;margin-top:8px">novo espectro: cobertura, não antologia. n = série aberta.</p></div>
+  <div class="band"><span>edições</span><span class="n">[amostra] um tema por edição</span></div>
+  <div class="issues">
+    {edicoes.map(e => (
+      <div class="cell cellpad issue">
+        <span class="issue-n">#{e.n}</span>
+        <h3 class="issue-t">«{e.tema}»</h3>
+        <div class="issue-links">
+          <a href={`${base}publicacoes/`}>ler editorial →</a>
+          <a href={`${base}publicacoes/`}>todos os textos →</a>
+          <a href={`${base}publicacoes/`}>baixar a edição em PDF →</a>
+        </div>
+      </div>
+    ))}
   </div>
 
   <div class="band"><span>publicações em destaque</span><span class="n">[amostra] títulos sintéticos</span></div>
-  <nav class="ledger rise" aria-label="publicações em destaque">
-    {destaques.map(p => (
-      <a class="row" href={`${base}publicacoes/`}>
-        <span class="num">nº {p.n}</span>
-        <span class="tag">{p.tag}</span>
-        <span class="title">{p.title}</span>
-        <span class="date">{p.date}</span>
+  <nav class="ledger feed rise" aria-label="publicações em destaque">
+    {feed.map(f => (
+      <a class={`row card${f.lead ? ' lead' : ''}`} href={`${base}publicacoes/`}>
+        {f.lead && <span class="lead-fig"><img src={imgDawn.src} alt="" /></span>}
+        <span class="ck">
+          <span class="tag">{f.tag}</span>
+          <span class="num">nº {f.n}</span>
+          {f.dest && <span class="chip dest">destaque</span>}
+        </span>
+        <span class="title">{f.title}</span>
+        <span class="sum">{f.sum}</span>
+        <span class="meta">{f.meta}</span>
+        <span class="kws">{f.kws.map(k => <span class="kw">{k}</span>)}</span>
       </a>
     ))}
   </nav>
+
+  <div class="band"><span>séries</span><span class="n">[amostra] formatos fixos</span></div>
+  <div class="tabs" role="tablist" aria-label="séries">
+    <button role="tab" id="t-series" aria-selected="true" aria-controls="tab-series">formatos</button>
+    <button role="tab" id="t-ind" aria-selected="false" aria-controls="tab-ind" tabindex="-1">indicações da semana</button>
+  </div>
+  <div role="tabpanel" id="tab-series" aria-labelledby="t-series">
+    <div class="grid2">
+      {series.map(s => (
+        <a class="cell cellpad serie" href={`${base}publicacoes/`} style="text-decoration:none">
+          <span class="stamp">{s.t.split('\n').map((l, i) => <span key={i} style="display:block">{l}</span>)}</span>
+          <span style="display:block;font-weight:400;margin-top:10px">{s.d}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+  <div role="tabpanel" id="tab-ind" aria-labelledby="t-ind" class="picks" hidden>
+    <p class="picks-head">semana nº 007 · 04.12. · [amostra] capas e links a preencher</p>
+    <div class="picks-grid">
+      {picks.map(p => (
+        <a class="pick" href={`${base}publicacoes/`} target="_blank" rel="noopener noreferrer">
+          <span class={`cover ${p.shape}`}><span class="ph">{p.tipo}</span></span>
+          <span class="tag">{p.tipo} ↗</span>
+          <span class="pt">{p.t}</span>
+          <span class="pa">{p.a}</span>
+        </a>
+      ))}
+    </div>
+  </div>
 
   <section class="subscribe rise">
     <h2>Assine</h2>

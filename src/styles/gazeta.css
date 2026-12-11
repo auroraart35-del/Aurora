@@ -41,6 +41,8 @@
   --hot: #200069;           /* borders, labels, flash */
   --band: #200069;          /* fills, hover inversion, section bands */
   --band-deep: #150048;
+  --sol: #ffb703;           /* sun amber — highlight fills only (destaque, selected tab, cd dot) */
+  --folha: #ffb703;
   --dither-mid: #200069;
   --focus: #200069;
   --crest-turn: 0deg;
@@ -282,4 +284,100 @@ img { display: block; max-width: 100%; }
   .foot .fine { text-align: left; }
   .plate { aspect-ratio: 4 / 3.2; }
   .plate .scrim h2 { font-size: 17px; }
+}
+
+/* ---------- countdown (próxima edição) ---------- */
+.dateline .cd { font-variant-numeric: tabular-nums; }
+.dateline .cd:before {
+  content: ""; background: var(--folha); vertical-align: middle; border-radius: 50%;
+  width: 7px; height: 7px; margin-right: 8px; display: inline-block;
+}
+
+/* ---------- edições (issues) ---------- */
+.issues { grid-template-columns: 1fr 1fr; display: grid; }
+.issues .cell { margin-top: 0; }
+.issues .cell + .cell { margin-left: -1px; }
+.issue-n {
+  letter-spacing: .02em; font-family: "Archivo Black", Arimo, sans-serif;
+  font-size: 44px; font-weight: 400; line-height: 1; display: block;
+}
+.issue-t { margin: 8px 0 14px; font-size: 16px; }
+.issue-links a { width: fit-content; margin-top: 4px; display: block; }
+
+/* ---------- ledger feed (card layout, home) ---------- */
+.ledger.feed { grid-template-columns: 1fr 1fr; display: grid; }
+.ledger.feed a.row {
+  flex-direction: column; align-items: flex-start; gap: 6px;
+  padding: 16px 18px 18px; display: flex;
+}
+.ledger.feed a.row:hover { padding-left: 18px; }
+.ledger.feed .card:nth-child(odd):not(:first-child) { border-left: 1px solid var(--hot); }
+.ledger.feed .lead { grid-column: 1 / -1; }
+.ledger.feed .tag { display: inline; }
+.ck { flex-wrap: wrap; align-items: center; gap: 10px; display: flex; }
+.ledger.feed .title { font-size: 15px; line-height: 1.3; }
+.ledger.feed .lead .title { font-size: 21px; }
+.ledger.feed .sum { max-width: 60ch; font-weight: 400; }
+.ledger.feed .meta { letter-spacing: .08em; color: var(--ink-dim); font-size: 10px; font-weight: 400; }
+.lead-fig {
+  aspect-ratio: 16 / 7; border: 1px solid var(--hot); background: var(--band-deep);
+  width: 100%; margin-bottom: 8px; display: block; position: relative; overflow: hidden;
+}
+.lead-fig img {
+  object-fit: cover; filter: saturate(0) brightness(1.05) contrast(1.35) url(#dither-3);
+  mix-blend-mode: screen; opacity: .9; width: 100%; height: 100%; position: absolute; inset: 0;
+}
+.ledger a.row:hover .kw, .ledger a.row:hover .lead-fig { border-color: var(--paper); }
+.kws { display: flex; gap: 6px; flex-wrap: wrap; }
+.kw {
+  border: 1px solid var(--hot); border-radius: 999px; padding: 1px 10px;
+  font-size: 10px; letter-spacing: .1em; text-transform: uppercase; font-weight: 400;
+}
+.chip {
+  border: 1px solid var(--hot); letter-spacing: .1em; text-transform: uppercase;
+  border-radius: 999px; margin-left: 8px; padding: 0 8px; font-size: 10px; display: inline-block;
+}
+.chip.dest { background: var(--sol); color: var(--ink); }
+.ledger a.row:hover .chip.dest { color: var(--ink); border-color: var(--ink); }
+
+/* ---------- séries (tabs + indicações) ---------- */
+.serie .stamp { text-align: left; display: block; }
+.tabs { border: 1px solid var(--hot); border-top: 0; display: flex; }
+.tabs button {
+  border: 0; border-right: 1px solid var(--hot); cursor: pointer; text-transform: uppercase;
+  letter-spacing: .12em; background: 0 0; flex: 1; padding: 10px 14px; font-size: 11px;
+  font-family: inherit; font-weight: 700; color: var(--ink);
+}
+.tabs button:last-child { border-right: 0; }
+.tabs button[aria-selected="true"] { background: var(--sol); }
+.tabs button:not([aria-selected="true"]):hover { background: var(--band); color: var(--paper); }
+.picks { border: 1px solid var(--hot); border-top: 0; padding: 16px 18px 20px; }
+.picks-head { letter-spacing: .08em; color: var(--ink-dim); margin-bottom: 14px; font-size: 10px; font-weight: 400; }
+.picks-grid { grid-template-columns: repeat(4, 1fr); align-items: start; gap: 16px 14px; display: grid; }
+.pick { flex-direction: column; gap: 4px; margin: -6px; padding: 6px; text-decoration: none; display: flex; }
+.pick:hover { background: var(--sol); color: var(--ink); }
+.cover {
+  border: 1px solid var(--hot); background: var(--band); width: 100%; margin-bottom: 6px;
+  display: block; position: relative; overflow: hidden;
+}
+.cover.r-sq { aspect-ratio: 1; }
+.cover.r-po { aspect-ratio: 2 / 3; }
+.cover img { object-fit: cover; width: 100%; height: 100%; position: absolute; inset: 0; }
+.cover .ph {
+  color: var(--paper); letter-spacing: .04em; text-transform: uppercase; justify-content: center;
+  align-items: center; font-family: "Archivo Black", Arimo, sans-serif; font-size: 18px;
+  font-weight: 400; display: flex; position: absolute; inset: 0;
+}
+.pick .tag { letter-spacing: .14em; text-transform: uppercase; font-size: 10px; }
+.pick .pt { font-size: 13px; line-height: 1.3; }
+.pick .pa { font-weight: 400; }
+
+/* ---------- v3 responsive overrides (must come after v3 rules) ---------- */
+@media (max-width: 680px) {
+  .issues { grid-template-columns: 1fr; }
+  .issues .cell + .cell { margin-top: -1px; margin-left: 0; }
+  .ledger.feed { grid-template-columns: 1fr; }
+  .ledger.feed .card:nth-child(odd):not(:first-child) { border-left: 0; }
+  .picks-grid { grid-template-columns: 1fr 1fr; }
+  .dateline { flex-direction: column; gap: 4px; }
 }
