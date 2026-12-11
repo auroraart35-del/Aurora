@@ -1,70 +1,84 @@
 ---
 import Gazeta from '../layouts/Gazeta.astro';
 import imgPress from '../assets/img/press.jpg';
-const pranchas = [
-  { n: '007', tag: 'crônica', title: 'A rosa e o motor: notas sobre o porvir', date: '04 dez 2026' },
-  { n: '006', tag: 'ensaio', title: 'Cartas dos navegadores, de novo', date: '27 nov 2026' },
-  { n: '005', tag: 'leitura', title: 'O véu da moça chamada progresso', date: '20 nov 2026' },
-  { n: '004', tag: 'diário', title: 'Maré alta às três da manhã', date: '13 nov 2026' },
-  { n: '003', tag: 'editoria', title: 'Nove estrelas, nove critérios', date: '06 nov 2026' },
-  { n: '002', tag: 'ata', title: 'Ata pública: a comunidade entra', date: '30 out 2026' },
-  { n: '001', tag: 'ata', title: 'Ata de fundação — os três horizontes', date: '27 jul 2026' },
+const publicacoes = [
+  { n: '007', tag: 'nota', title: 'A forma energética do mundo: notas de fechamento', date: '04 dez 2026',
+    body: 'Nota de fechamento, 03:12. Item 1: a forma energética do mundo não é opinião — é leitura medida. Item 2: o protocolo das 05:00 rodou 40 minutos adiantado. Item 3: o arquivo registra dez entradas; sete públicas, três retidas por turno.' },
+  { n: '006', tag: 'série', title: 'Cartas dos navegadores — leitura anotada', date: '27 nov 2026',
+    body: 'Leitura anotada de doze cartas, quatro marginais. Método: ler em voz alta na pauta, transcrever, publicar sem comentário. A nota do editor cabe em uma linha: tomaram a história pelos braços.' },
+  { n: '005', tag: 'leitura', title: 'O véu: progresso, face e arquivo', date: '20 nov 2026',
+    body: 'Índice curto em seis passagens sobre a face sob o véu. O texto não argumenta: indexa. Toda referência está no arquivo, com chamada pública.' },
+  { n: '004', tag: 'registro', title: 'Turno 03:00 — diário de fechamento', date: '13 nov 2026',
+    body: 'Diário de turno, 13.nov, 03:00–05:00. Três textos fechados; um rejeitado pelo critério 4; duas notas de método. Nada aconteceu. O turno cumpriu.' },
+  { n: '003', tag: 'editoria', title: 'Nove critérios: nota de método', date: '06 nov 2026',
+    body: 'Os nove critérios de editoria, em ordem alfabética de peso. Critério 4: o texto deve arder sem fumaça. Critério 9: deve caber no arquivo sem pedido.' },
+  { n: '002', tag: 'ata', title: 'Ata pública: entrada da comunidade', date: '30 out 2026',
+    body: 'Ata da pauta de 30.out: onze presentes; três entradas novas aprovadas por aclamação de silêncio. Próxima pauta: terça, online, turno igual.' },
+  { n: '001', tag: 'ata', title: 'Ata nº 1: os três horizontes', date: '27 jul 2026',
+    body: 'Ata nº 1. Fundada a revista. Declarados os três horizontes: digital, comunidade, espectro. Fixados os horários: fechamento 03:00, publicação 05:00. A ata é o arquivo.' },
 ];
 ---
-<Gazeta title="Publicações — Aurora Coletivo" desc="A gazeta do Aurora Coletivo no Substack: uma prancha por semana, publicada antes do sol.">
+<Gazeta title="Publicações — Aurora Coletivo" desc="Arquivo público do Aurora Coletivo: leitura direta no sítio, assinatura via Substack.">
   <div class="dateline">
-    <span>publicações · a gazeta</span>
-    <span>uma prancha por semana</span>
+    <span>publicações · arquivo</span>
+    <span>leitura direta no sítio</span>
   </div>
 
   <section class="cell welcome rise">
-    <h1>A gazeta mora no Substack</h1>
+    <h1>Arquivo público</h1>
     <p>
-      Toda prancha fecha às três da manhã e é publicada antes do sol. A assinatura chega no seu
-      e-mail na madrugada; o arquivo de todas elas fica aberto, com consulta livre.
+      Canal de assinatura: Substack — endpoint pendente, marcado como amostra. Leitura direta:
+      abaixo, no sítio, sem rastreador. Cada texto fecha às 03:00 e publica às 05:00. Formato:
+      uma coluna, HTML, permanente.
     </p>
   </section>
 
   <section class="subscribe rise">
-    <h2>Assinar a gazeta</h2>
+    <h2>Assinar</h2>
     <form id="subscribe-form" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:480px;margin:0 auto">
-      <label style="flex:1;min-width:220px"><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:0 0 0 0">Seu e-mail</span>
+      <label style="flex:1;min-width:220px"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:0 0 0 0">Seu e-mail</span>
         <input class="input" type="email" required placeholder="seu e-mail" />
       </label>
       <button class="btn" type="submit">assinar</button>
     </form>
-    <span class="note" id="form-note">formulário de amostra — conectar ao endpoint do Substack quando a gazeta estrear</span>
+    <span class="note" id="form-note">[amostra] formulário sem backend — conectar ao substack quando o canal estrear</span>
   </section>
 
-  <div class="band"><span>as pranchas</span><span style="font-size:10px;opacity:.8">amostra — títulos sintéticos até a estreia</span></div>
-  <nav class="ledger rise" aria-label="arquivo de pranchas">
-    {pranchas.map(p => (
-      <a class="row" href="#" data-placeholder>
-        <span class="num">nº {p.n}</span>
-        <span class="tag">{p.tag}</span>
-        <span class="title">{p.title}</span>
-        <span class="date">{p.date} · ler →</span>
-      </a>
+  <div class="band"><span>as publicações</span><span class="n">[amostra] corpo sintético · clique para abrir</span></div>
+  <nav class="ledger rise" aria-label="arquivo de publicações">
+    {publicacoes.map(p => (
+      <details>
+        <summary class="row">
+          <span class="num">nº {p.n}</span>
+          <span class="tag">{p.tag}</span>
+          <span class="title">{p.title}</span>
+          <span class="date">{p.date} · abrir ↓</span>
+        </summary>
+        <div class="body">
+          <div class="k">[amostra] corpo sintético · nº {p.n}</div>
+          <p>{p.body}</p>
+        </div>
+      </details>
     ))}
   </nav>
 
   <div class="grid2 rise" style="margin-top:26px">
     <div class="cell cellpad">
-      <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase">o arquivo</span>
-      <p style="font-weight:400;margin-top:8px">O arquivo está aberto, a consulta é livre. Pedidos ao <em>/arquivo</em> chegam por ordem de chegada e são respondidos antes do sol.</p>
+      <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--hot)">arquivo</span>
+      <p style="font-weight:400;margin-top:8px">Aberto, consulta livre. Pedidos por e-mail, respondidos antes das 05:00. Sem fila, sem curadoria de acesso.</p>
     </div>
     <div class="cell cellpad">
-      <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase">critérios</span>
-      <p style="font-weight:400;margin-top:8px">Nove estrelas, nove critérios de editoria. Publicamos o que arde; o resto vai para o arquivo — que também é seu.</p>
+      <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--hot)">critérios</span>
+      <p style="font-weight:400;margin-top:8px">Nove critérios de editoria, n=9. Publica o que passa; o resto entra no arquivo — que também é de quem chega.</p>
     </div>
   </div>
 
-  <section class="plate rise" style="margin-top:26px" aria-label="a gráfica">
-    <img class="hero-img" src={imgPress.src} alt="Prensa tipográfica antiga em close, impressa em vermelho de uma cor" />
+  <section class="plate rise" style="margin-top:26px" aria-label="método">
+    <img class="hero-img" src={imgPress.src} alt="Prensa em close, tratada em violeta de uma cor" />
     <div class="scrim">
-      <span class="top">ato ii — a gráfica</span>
+      <div class="top-row"><span class="top">método · registro</span></div>
       <div>
-        <h2>Imprimimos em chumbo, publicamos na tela</h2>
+        <h2>Transmitimos em canal público, arquivamos em aberto</h2>
       </div>
     </div>
   </section>

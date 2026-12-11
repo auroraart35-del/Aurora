@@ -2,40 +2,41 @@
 import Gazeta from '../layouts/Gazeta.astro';
 import imgRio from '../assets/img/rio-night.jpg';
 ---
-<Gazeta title="Contato — Aurora Coletivo" desc="Fale com o Aurora Coletivo: escrevam para a redação, a resposta vem antes do sol.">
+<Gazeta title="Contato — Aurora Coletivo" desc="Canal único do Aurora Coletivo: e-mail. Resposta antes das 05:00.">
   <div class="dateline">
-    <span>contato · a redação</span>
-    <span>resposta antes do sol</span>
+    <span>contato · canal único</span>
+    <span>resposta antes das 05:00</span>
   </div>
 
   <section class="cell welcome rise">
-    <h1>Escrevam</h1>
+    <h1>Canal</h1>
     <p>
-      A redação lê por ordem de chegada e responde antes do sol. Pauta, sugestão, texto para a
-      gazeta, visita à sede — tudo entra pela mesma porta:
+      Um canal: e-mail. Pauta, texto para publicação, pedido ao arquivo — a mesma porta para tudo,
+      sem fila e sem prioridade. Processado por ordem de chegada; respondido antes das 05:00.
     </p>
     <p style="margin-top:18px">
       <a href="mailto:contato@auroracoletivo.com.br" style="font-size:16px;letter-spacing:.02em">contato@auroracoletivo.com.br</a>
+      <span style="display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--hot);margin-top:6px">[amostra] endereço provisório</span>
     </p>
   </section>
 
   <div class="grid2 rise">
     <div class="cell cellpad">
-      <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase">a sede</span>
-      <p style="font-weight:400;margin-top:8px">Rua dos Arcos, Centro, Rio de Janeiro [endereço de amostra]. Reuniões de pauta às terças, 21h — ata pública, leitura em voz alta obrigatória, turno igual para todo mundo.</p>
+      <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--hot)">a regra</span>
+      <p style="font-weight:400;margin-top:8px">Entrada: livre. Fila: inexistente. Horário: fechamento 03:00, publicação 05:00. Arquivo: aberto, consulta livre, sem pedido.</p>
     </div>
     <div class="cell cellpad">
-      <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase">a regra</span>
-      <p style="font-weight:400;margin-top:8px">Quem chega entra. Não há fila, há horário. O arquivo está aberto, a consulta é livre — peçam o que quiserem ler.</p>
+      <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--hot)">sem sede</span>
+      <p style="font-weight:400;margin-top:8px">Não há sede física, nem horário de visita. O sítio é a sede; o e-mail é a porta. O anonimato é regra, não pose.</p>
     </div>
   </div>
 
-  <section class="plate rise" style="margin-top:26px" aria-label="o mar">
-    <img class="hero-img" src={imgRio.src} alt="Rio de Janeiro à noite vista da praia, impressa em vermelho de uma cor" />
+  <section class="plate rise" style="margin-top:26px" aria-label="turno">
+    <img class="hero-img" src={imgRio.src} alt="Mar e luzes noturnas, tratadas em violeta de uma cor" />
     <div class="scrim">
-      <span class="top">ato iii — a noite</span>
+      <div class="top-row"><span class="top">turno</span></div>
       <div>
-        <h2>De cócoras, chora no escuro — e nós batemos a prancha no mesmo escuro, às três da manhã</h2>
+        <h2>A noite não é tema: é turno</h2>
       </div>
     </div>
   </section>

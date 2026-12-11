@@ -2,13 +2,13 @@
 import '../styles/gazeta.css';
 const year = new Date().getFullYear();
 const gazetaLines = [
-  'publicamos antes do sol',
-  'três da manhã é o horário de fechar',
+  'turno de fechamento: 03:00',
+  'protocolo de publicação: 05:00',
   'a sensibilidade é um método, não um gosto',
-  'imprimimos em chumbo, publicamos na tela',
-  'o arquivo está aberto, a consulta é livre',
-  'somos cavaleiros do sol, a pé',
-  'nove estrelas, nove critérios de editoria',
+  'arquivo em canal aberto · consulta livre',
+  'sem sede · sem autor: há turno',
+  'nove critérios de editoria · n=9',
+  'assinatura: substack · leitura: neste sítio',
 ];
 const nav = [
   { href: '/', label: 'início' },
@@ -27,7 +27,7 @@ const { title, desc } = Astro.props;
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>
 <body>
-  <!-- print texture: turbulence + displacement (Remilia #print-fx, 1:1) -->
+  <!-- print texture: turbulence + displacement (print-fx) + 3-level dither -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <filter id="print-fx" x="-5%" y="-5%" width="110%" height="110%">
@@ -68,12 +68,12 @@ const { title, desc } = Astro.props;
   </main>
 
   <footer class="foot layer-wrap" style="filter:url(#print-fx)">
-    <span>aurora coletivo · est. 2026 · rio de janeiro</span>
-    <span class="fine">sede: Rua dos Arcos, Centro [endereço de amostra] · imagens: Wikimedia Commons (domínio público) &amp; Pexels · {year}</span>
+    <span>aurora coletivo · est. 2026 · sem sede — canal: e-mail</span>
+    <span class="fine">textos de amostra marcados [amostra] · imagens: Wikimedia Commons (domínio público) &amp; Pexels · {year}</span>
   </footer>
 
-  <div class="marquee" id="marquee" aria-label="gazeta">
-    <a class="cap" href="/publicacoes/">a gazeta:</a>
+  <div class="marquee" id="marquee" aria-label="index">
+    <a class="cap" href="/publicacoes/">index:</a>
     <div class="track-wrap">
       <div class="track" id="track">
         {gazetaLines.map(l => <span>{l} ·</span>)}
@@ -99,12 +99,12 @@ const { title, desc } = Astro.props;
     panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setPanel(false)));
     addEventListener('keydown', (e) => { if (e.key === 'Escape') setPanel(false); });
 
-    // marquee pause on hover/focus (1:1 remilia)
+    // marquee pause on hover/focus
     const marquee = document.getElementById('marquee');
     marquee.addEventListener('mouseenter', () => marquee.classList.add('paused'));
     marquee.addEventListener('mouseleave', () => marquee.classList.remove('paused'));
 
-    // sun spin (crest-spin 1:1)
+    // sun spin
     const sun = document.getElementById('sun');
     if (sun) {
       let turns = 0;
@@ -115,8 +115,7 @@ const { title, desc } = Astro.props;
       });
     }
 
-    // staggered entrances: content is visible by default; only elements
-    // starting below the viewport are armed hidden, then revealed on scroll
+    // entrances: visible by default; arm only off-screen elements
     if (!reduce) {
       const els = Array.from(document.querySelectorAll('.rise'));
       els.forEach(el => {
@@ -131,7 +130,7 @@ const { title, desc } = Astro.props;
       });
     }
 
-    // inspirations rotator (inspo.js 1:1: 3s, hover overrides, click pins)
+    // references rotator: 3s, hover/focus overrides, respects reduced motion
     const rot = document.getElementById('rot');
     if (rot) {
       const items = JSON.parse(rot.dataset.items);
@@ -154,7 +153,6 @@ const { title, desc } = Astro.props;
       rot.addEventListener('mouseleave', () => { pinned = false; });
       rot.addEventListener('focusin', () => { pinned = true; });
       rot.addEventListener('focusout', () => { pinned = false; });
-      rot.querySelector('a.jump').addEventListener('click', (e) => { /* pin persists */ });
       if (!reduce) setInterval(tick, 3000);
     }
 
@@ -165,11 +163,11 @@ const { title, desc } = Astro.props;
       const input = form.querySelector('input');
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        note.textContent = 'anotado: a assinatura abre quando a gazeta estrear no substack — esta página é de amostra.';
+        note.textContent = 'registado: a assinatura abre quando o canal estrear — este formulário é de amostra.';
         input.value = '';
       });
       input.addEventListener('invalid', () => {
-        note.textContent = 'informe um e-mail válido — o endereço é o que chega ao substack (esta página ainda é amostra).';
+        note.textContent = 'informe um e-mail válido — o endereço é o que chega ao canal (amostra).';
       }, true);
     }
   </script>
