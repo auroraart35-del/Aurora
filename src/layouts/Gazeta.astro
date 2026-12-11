@@ -56,11 +56,26 @@ const { title, desc } = Astro.props;
   </svg>
 
   <header class="pill" id="pill">
+    <a class="brand" href={base} aria-label="aurora — início">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="13" fill="#ffb703" stroke="#200069" stroke-width="3"/>
+        <g stroke="#200069" stroke-width="3" stroke-linecap="round">
+          <line x1="32" y1="6" x2="32" y2="14"/><line x1="32" y1="50" x2="32" y2="58"/>
+          <line x1="6" y1="32" x2="14" y2="32"/><line x1="50" y1="32" x2="58" y2="32"/>
+          <line x1="13.6" y1="13.6" x2="19.3" y2="19.3"/><line x1="44.7" y1="44.7" x2="50.4" y2="50.4"/>
+          <line x1="13.6" y1="50.4" x2="19.3" y2="44.7"/><line x1="44.7" y1="19.3" x2="50.4" y2="13.6"/>
+        </g>
+      </svg>
+      <span>aurora</span>
+    </a>
+    <nav class="topnav" aria-label="principal">
+      <a href={`${base}publicacoes/`} aria-current={Astro.url.pathname === `${base}publicacoes/` ? 'page' : undefined}>publicações</a>
+      <a href={`${base}contato/`} aria-current={Astro.url.pathname === `${base}contato/` ? 'page' : undefined}>contato</a>
+    </nav>
+    <a class="quiet" href={`${base}publicacoes/`}>assine</a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="navpanel" aria-label="abrir menu">
       <i></i><i></i><i></i>
     </button>
-    <a class="brand" href={base}>aurora</a>
-    <a class="quiet" href={`${base}publicacoes/`}>assine</a>
   </header>
   <div class="navpanel" id="navpanel" role="dialog" aria-modal="true" aria-label="menu">
     <button class="close-x" id="closepanel">fechar ✕</button>
