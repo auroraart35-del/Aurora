@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/styles/gazeta.css"
+        ],
+        "createdAt": "2026-12-11T23:14:34.273Z",
+        "reason": "marquee:before is a full-width 3px gradient hairline on the top edge of the fixed ticker bar (owner model spec: ink-coral-sol), not a side accent bar on a rounded box; the marquee has no border-radius. Detector stripe heuristic false positive."
+      }
+    ]
+  }
+}
