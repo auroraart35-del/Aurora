@@ -1,5 +1,6 @@
 {
-  "name": "aurora-coletivo",
+  "name": "aurora-nocturno",
+  "private": true,
   "type": "module",
   "version": "0.0.1",
   "engines": {

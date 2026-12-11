@@ -29,7 +29,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          ASTRO_BASE: /aurora-coletivo/
+          ASTRO_BASE: /aurora-nocturno/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
