@@ -1,0 +1,42 @@
+---
+import Gazeta from '../layouts/Gazeta.astro';
+import imgRio from '../assets/img/rio-night.jpg';
+---
+<Gazeta title="Contato — Aurora Coletivo" desc="Fale com o Aurora Coletivo: escrevam para a redação, a resposta vem antes do sol.">
+  <div class="dateline">
+    <span>contato · a redação</span>
+    <span>resposta antes do sol</span>
+  </div>
+
+  <section class="cell welcome rise">
+    <h1>Escrevam</h1>
+    <p>
+      A redação lê por ordem de chegada e responde antes do sol. Pauta, sugestão, texto para a
+      gazeta, visita à sede — tudo entra pela mesma porta:
+    </p>
+    <p style="margin-top:18px">
+      <a href="mailto:contato@auroracoletivo.com.br" style="font-size:16px;letter-spacing:.02em">contato@auroracoletivo.com.br</a>
+    </p>
+  </section>
+
+  <div class="grid2 rise">
+    <div class="cell cellpad">
+      <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase">a sede</span>
+      <p style="font-weight:400;margin-top:8px">Rua dos Arcos, Centro, Rio de Janeiro [endereço de amostra]. Reuniões de pauta às terças, 21h — ata pública, leitura em voz alta obrigatória, turno igual para todo mundo.</p>
+    </div>
+    <div class="cell cellpad">
+      <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase">a regra</span>
+      <p style="font-weight:400;margin-top:8px">Quem chega entra. Não há fila, há horário. O arquivo está aberto, a consulta é livre — peçam o que quiserem ler.</p>
+    </div>
+  </div>
+
+  <section class="plate rise" style="margin-top:26px" aria-label="o mar">
+    <img class="hero-img" src={imgRio.src} alt="Rio de Janeiro à noite vista da praia, impressa em vermelho de uma cor" />
+    <div class="scrim">
+      <span class="top">ato iii — a noite</span>
+      <div>
+        <h2>De cócoras, chora no escuro — e nós batemos a prancha no mesmo escuro, às três da manhã</h2>
+      </div>
+    </div>
+  </section>
+</Gazeta>

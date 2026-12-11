@@ -1,0 +1,255 @@
+/* AURORA COLETIVO — gazeta system (1:1 Remilia discipline, red on paper) */
+
+@font-face {
+  font-family: "Arimo";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/arimo-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Arimo";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/arimo-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Bebas Neue";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/bebas-neue-400-latin.woff2") format("woff2");
+}
+
+:root {
+  --paper: #fff8f7;
+  --ink: #c00000;        /* body ink: AA on paper */
+  --ink-hot: #f00;       /* borders, plates, ticker */
+  --inv-fill: #b00000;   /* hover inversion fill */
+  --focus: #000;
+  --night: #100000;      /* deep ink, footer band */
+  --dither-mid: #ffc8c8;
+  --cell-gap: 0px;
+  --crest-turn: 0deg;
+}
+
+/* ---------- radical global reset (Remilia) ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Arimo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+html { background: var(--paper); }
+body {
+  background: var(--paper);
+  min-height: 100vh;
+  padding-top: 58px;
+}
+::selection { background: var(--ink-hot); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* ---------- sheet ---------- */
+.layer-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 12px 96px;
+  filter: url(#print-fx);
+}
+@media (prefers-reduced-motion: reduce) { .layer-wrap { filter: none; } }
+
+/* ---------- nav pill (burger + brand + one quiet button) ---------- */
+.pill {
+  position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 18px; z-index: 40;
+  background: var(--paper);
+  border: 1px solid var(--ink); border-radius: 999px;
+  padding: 7px 10px 7px 16px;
+}
+.pill .brand { font-size: 13px; letter-spacing: 0.16em; text-transform: lowercase; text-decoration: none; }
+.pill .brand:hover { background: transparent; color: var(--ink); }
+.pill .burger {
+  display: flex; flex-direction: column; gap: 4px; cursor: pointer;
+  background: none; border: 0; padding: 6px 2px;
+}
+.pill .burger i { display: block; width: 18px; height: 2px; background: var(--ink); }
+.pill .quiet {
+  border: 1px solid var(--ink); border-radius: 999px;
+  padding: 6px 16px; text-decoration: none; font-size: 12px;
+}
+.pill .quiet:hover { background: var(--ink); color: var(--paper); }
+.navpanel {
+  position: fixed; inset: 0; z-index: 39; background: var(--paper);
+  display: none; flex-direction: column; justify-content: center;
+}
+.navpanel.open { display: flex; }
+.navpanel a {
+  display: block; text-decoration: none;
+  border-top: 1px solid var(--ink-hot); border-bottom: 1px solid var(--ink-hot);
+  padding: 22px 40px; font-size: 24px; letter-spacing: 0.04em;
+}
+.navpanel a:hover { background: var(--ink); color: var(--paper); }
+.navpanel .close-x { font-size: 12px; padding: 14px 40px; border: 0; border-bottom: 1px solid var(--ink-hot); background: none; text-align: left; }
+
+/* ---------- masthead ---------- */
+.dateline {
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--ink);
+  padding: 10px 2px 8px; margin-bottom: 20px;
+  text-transform: uppercase; letter-spacing: 0.14em; font-size: 11px;
+}
+.sun-row { text-align: center; margin-bottom: 14px; }
+.sun {
+  display: inline-block; cursor: pointer; background: none; border: 0; padding: 4px;
+}
+.sun svg { transition: transform 0.8s cubic-bezier(0.15, 0.6, 0.2, 1); transform: rotate(var(--crest-turn)); }
+.sun::before { content: ""; }
+
+/* ---------- bordered cells (the whole page is cells) ---------- */
+.cell { border: 1px solid var(--ink-hot); background: var(--paper); }
+.cell + .cell { margin-top: -1px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; }
+.grid2 > .cell:hover { background: var(--inv-fill); border-color: var(--inv-fill); }
+.grid2 > .cell:hover * { color: var(--paper); }
+.cellpad { padding: 18px 20px; }
+
+.welcome { padding: 22px 30px 18px; text-align: center; }
+.welcome h1 { font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+.welcome p { font-size: 13px; font-style: italic; line-height: 1.75; max-width: 58ch; margin: 0 auto; }
+.welcome a { text-decoration: underline; }
+
+/* ---------- stamp wordmark row ---------- */
+.stamp-row { display: grid; grid-template-columns: 1fr 1fr 1fr; margin: 16px -1px; }
+.stamp-row .cell { display: flex; align-items: center; justify-content: center; min-height: 84px; padding: 10px; }
+.stamp {
+  font-family: "Bebas Neue", "Arimo", sans-serif; font-weight: 400;
+  font-size: 34px; line-height: 1; letter-spacing: 0.05em; color: var(--ink);
+  filter: url(#stamp-fx); text-align: center;
+}
+.stamp small { display: block; font-family: "Arimo"; font-size: 10px; letter-spacing: 0.3em; margin-top: 4px; }
+.stamp-shadow { text-shadow: 2px 2px 0 var(--dither-mid); }
+
+/* ---------- media plate (full-bleed canvas + paper scrim) ---------- */
+.plate { position: relative; overflow: hidden; border: 1px solid var(--ink-hot); background: var(--ink-hot); aspect-ratio: 16 / 9; }
+.plate img.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0) brightness(0.92) contrast(1.5) url(#dither-3); mix-blend-mode: multiply; opacity: 0.88; }
+.plate .scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(255, 248, 247, 0.9) 0%, rgba(255, 248, 247, 0.55) 45%, rgba(255, 248, 247, 0.35) 100%);
+  display: flex; flex-direction: column; justify-content: flex-start;
+  padding: 22px 26px;
+}
+.plate .scrim .top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.plate .scrim .top { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; }
+.plate .scrim h2 { font-size: 24px; line-height: 1.25; max-width: 24ch; margin-top: 14px; text-shadow: 0 0 22px rgba(255, 248, 247, 0.95), 0 0 6px rgba(255, 248, 247, 0.85); }
+.plate .scrim .go { text-decoration: none; border: 1px solid var(--ink); padding: 10px 18px; white-space: nowrap; background: rgba(255, 248, 247, 0.75); }
+.plate .scrim .go:hover { background: var(--ink); color: var(--paper); }
+
+/* ---------- section labels: solid red bars (Remilia offices pattern) ---------- */
+.band {
+  background: var(--ink-hot); border: 1px solid var(--ink-hot);
+  padding: 10px 18px; margin-top: 26px;
+  color: var(--paper); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.band * { color: var(--paper); }
+
+/* ---------- ledgers & lists ---------- */
+.ledger { border: 1px solid var(--ink-hot); border-top: 0; }
+.ledger .row {
+  display: grid; grid-template-columns: 42px 92px 1fr auto; gap: 14px; align-items: baseline;
+  border-top: 1px solid var(--ink-hot); padding: 12px 16px; text-decoration: none;
+}
+.ledger .row:hover { background: var(--inv-fill); border-top-color: var(--inv-fill); }
+.ledger .row:hover * { color: var(--paper); }
+.ledger .num { font-variant-numeric: tabular-nums; letter-spacing: 0.05em; }
+.ledger .tag { text-transform: uppercase; font-size: 10px; letter-spacing: 0.14em; }
+.ledger .title { font-size: 13px; }
+.ledger .date { font-size: 10px; letter-spacing: 0.1em; opacity: 0.8; }
+
+/* ---------- inspirations rotator (inspo.js 1:1) ---------- */
+.inspo { display: grid; grid-template-columns: 150px 1fr; border-collapse: collapse; }
+.inspo .face { border: 1px solid var(--ink-hot); min-height: 178px; background: var(--ink-hot); position: relative; }
+.inspo .face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; filter: saturate(0) contrast(1.25) url(#dither-3); mix-blend-mode: multiply; opacity: 0.9; }
+.inspo .meta { border: 1px solid var(--ink-hot); border-left: 0; padding: 18px 22px; display: flex; flex-direction: column; justify-content: space-between; }
+.inspo .meta h3 { font-size: 16px; letter-spacing: 0.04em; }
+.inspo .meta .years { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 2px; }
+.inspo .meta .line { font-style: italic; font-size: 12px; margin-top: 12px; }
+.inspo .meta a.jump { margin-top: 14px; align-self: flex-start; }
+
+/* ---------- subscribe band ---------- */
+.subscribe { border: 1px solid var(--ink-hot); margin-top: 26px; padding: 26px 30px; text-align: center; }
+.subscribe h2 { font-size: 17px; letter-spacing: 0.06em; margin-bottom: 12px; }
+.subscribe p { font-style: italic; max-width: 52ch; margin: 0 auto 18px; }
+.subscribe .go { text-decoration: none; border: 1px solid var(--ink); padding: 11px 24px; display: inline-block; }
+.subscribe .go:hover { background: var(--ink); color: var(--paper); }
+.subscribe .note { display: block; margin-top: 14px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; }
+
+/* ---------- footer ---------- */
+.foot {
+  margin-top: 26px; border: 1px solid var(--ink-hot); background: var(--night);
+  padding: 16px 20px 14px; display: flex; gap: 22px; flex-wrap: wrap; justify-content: space-between;
+}
+.foot * { color: var(--paper); }
+.foot a:hover { background: var(--paper); color: var(--night); }
+.foot .fine { font-size: 10px; font-weight: 400; letter-spacing: 0.1em; opacity: 0.85; max-width: 340px; text-align: right; }
+
+/* ---------- pinned marquee (80s linear, Remilia 1:1) ---------- */
+.marquee {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 38;
+  display: flex; align-items: stretch;
+  border-top: 1px solid var(--ink-hot);
+  background: var(--paper);
+}
+.marquee .cap {
+  border-right: 1px solid var(--ink-hot); padding: 10px 16px; white-space: nowrap;
+  text-transform: lowercase; letter-spacing: 0.1em;
+  background: var(--paper); color: var(--ink);
+}
+.marquee .cap:hover { background: var(--ink); color: var(--paper); }
+.marquee .track-wrap { overflow: hidden; flex: 1; display: flex; align-items: center; }
+.marquee .track { display: inline-flex; white-space: nowrap; animation: scroll-marquee 80s linear infinite; }
+.marquee .track span { padding: 10px 24px 10px 0; }
+.marquee.paused .track { animation-play-state: paused; }
+@keyframes scroll-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee .track { animation: none; } }
+
+/* ---------- entrances (content visible by default; JS arms only off-screen ones) ---------- */
+.rise { transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
+.rise.pre { opacity: 0; transform: translateY(12px); }
+.rise.pre.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rise, .rise.pre, .rise.pre.in { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- forms (sample, labeled) ---------- */
+.input {
+  border: 1px solid var(--ink); background: var(--paper);
+  padding: 11px 14px; font-size: 12px; width: 100%;
+}
+.input::placeholder { color: rgba(192, 0, 0, 0.55); font-weight: 400; }
+.btn {
+  border: 1px solid var(--ink); background: var(--paper);
+  padding: 11px 22px; cursor: pointer; text-transform: uppercase; letter-spacing: 0.12em;
+}
+.btn:hover { background: var(--ink); color: var(--paper); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 680px) {
+  .grid2 { grid-template-columns: 1fr; }
+  .stamp-row { grid-template-columns: 1fr; }
+  .inspo { grid-template-columns: 1fr; }
+  .inspo .meta { border-left: 1px solid var(--ink-hot); margin-top: -1px; }
+  .ledger .row { grid-template-columns: 36px 1fr 60px; gap: 8px 10px; padding: 10px 14px; align-items: baseline; }
+  .ledger .tag { display: none; }
+  .ledger .date { font-size: 9px; text-align: right; }
+  .foot .fine { text-align: left; }
+  .plate { aspect-ratio: 4 / 3.2; }
+  .plate .scrim h2 { font-size: 17px; }
+}

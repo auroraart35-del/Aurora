@@ -1,0 +1,71 @@
+---
+import Gazeta from '../layouts/Gazeta.astro';
+import imgPress from '../assets/img/press.jpg';
+const pranchas = [
+  { n: '007', tag: 'crônica', title: 'A rosa e o motor: notas sobre o porvir', date: '04 dez 2026' },
+  { n: '006', tag: 'ensaio', title: 'Cartas dos navegadores, de novo', date: '27 nov 2026' },
+  { n: '005', tag: 'leitura', title: 'O véu da moça chamada progresso', date: '20 nov 2026' },
+  { n: '004', tag: 'diário', title: 'Maré alta às três da manhã', date: '13 nov 2026' },
+  { n: '003', tag: 'editoria', title: 'Nove estrelas, nove critérios', date: '06 nov 2026' },
+  { n: '002', tag: 'ata', title: 'Ata pública: a comunidade entra', date: '30 out 2026' },
+  { n: '001', tag: 'ata', title: 'Ata de fundação — os três horizontes', date: '27 jul 2026' },
+];
+---
+<Gazeta title="Publicações — Aurora Coletivo" desc="A gazeta do Aurora Coletivo no Substack: uma prancha por semana, publicada antes do sol.">
+  <div class="dateline">
+    <span>publicações · a gazeta</span>
+    <span>uma prancha por semana</span>
+  </div>
+
+  <section class="cell welcome rise">
+    <h1>A gazeta mora no Substack</h1>
+    <p>
+      Toda prancha fecha às três da manhã e é publicada antes do sol. A assinatura chega no seu
+      e-mail na madrugada; o arquivo de todas elas fica aberto, com consulta livre.
+    </p>
+  </section>
+
+  <section class="subscribe rise">
+    <h2>Assinar a gazeta</h2>
+    <form id="subscribe-form" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:480px;margin:0 auto">
+      <label style="flex:1;min-width:220px"><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:0 0 0 0">Seu e-mail</span>
+        <input class="input" type="email" required placeholder="seu e-mail" />
+      </label>
+      <button class="btn" type="submit">assinar</button>
+    </form>
+    <span class="note" id="form-note">formulário de amostra — conectar ao endpoint do Substack quando a gazeta estrear</span>
+  </section>
+
+  <div class="band"><span>as pranchas</span><span style="font-size:10px;opacity:.8">amostra — títulos sintéticos até a estreia</span></div>
+  <nav class="ledger rise" aria-label="arquivo de pranchas">
+    {pranchas.map(p => (
+      <a class="row" href="#" data-placeholder>
+        <span class="num">nº {p.n}</span>
+        <span class="tag">{p.tag}</span>
+        <span class="title">{p.title}</span>
+        <span class="date">{p.date} · ler →</span>
+      </a>
+    ))}
+  </nav>
+
+  <div class="grid2 rise" style="margin-top:26px">
+    <div class="cell cellpad">
+      <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase">o arquivo</span>
+      <p style="font-weight:400;margin-top:8px">O arquivo está aberto, a consulta é livre. Pedidos ao <em>/arquivo</em> chegam por ordem de chegada e são respondidos antes do sol.</p>
+    </div>
+    <div class="cell cellpad">
+      <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase">critérios</span>
+      <p style="font-weight:400;margin-top:8px">Nove estrelas, nove critérios de editoria. Publicamos o que arde; o resto vai para o arquivo — que também é seu.</p>
+    </div>
+  </div>
+
+  <section class="plate rise" style="margin-top:26px" aria-label="a gráfica">
+    <img class="hero-img" src={imgPress.src} alt="Prensa tipográfica antiga em close, impressa em vermelho de uma cor" />
+    <div class="scrim">
+      <span class="top">ato ii — a gráfica</span>
+      <div>
+        <h2>Imprimimos em chumbo, publicamos na tela</h2>
+      </div>
+    </div>
+  </section>
+</Gazeta>

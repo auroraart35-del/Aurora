@@ -1,0 +1,177 @@
+---
+import '../styles/gazeta.css';
+const year = new Date().getFullYear();
+const gazetaLines = [
+  'publicamos antes do sol',
+  'três da manhã é o horário de fechar',
+  'a sensibilidade é um método, não um gosto',
+  'imprimimos em chumbo, publicamos na tela',
+  'o arquivo está aberto, a consulta é livre',
+  'somos cavaleiros do sol, a pé',
+  'nove estrelas, nove critérios de editoria',
+];
+const nav = [
+  { href: '/', label: 'início' },
+  { href: '/publicacoes/', label: 'publicações' },
+  { href: '/contato/', label: 'contato' },
+];
+const { title, desc } = Astro.props;
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={desc} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+  <!-- print texture: turbulence + displacement (Remilia #print-fx, 1:1) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="print-fx" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.013" numOctaves="1" seed="0" result="sheet" />
+        <feDisplacementMap in="SourceGraphic" in2="sheet" scale="0.7" result="sh1" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.008" numOctaves="2" seed="7" result="drift" />
+        <feDisplacementMap in="sh1" in2="drift" scale="1.1" />
+      </filter>
+      <filter id="stamp-fx" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="rough" />
+        <feDisplacementMap in="SourceGraphic" in2="rough" scale="3.2" />
+      </filter>
+      <filter id="dither-3">
+        <feColorMatrix type="saturate" values="0" />
+        <feComponentTransfer>
+          <feFuncR type="discrete" tableValues="0.1 0.55 1" />
+          <feFuncG type="discrete" tableValues="0.1 0.55 1" />
+          <feFuncB type="discrete" tableValues="0.1 0.55 1" />
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="pill" id="pill">
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="navpanel" aria-label="abrir menu">
+      <i></i><i></i><i></i>
+    </button>
+    <a class="brand" href="/">aurora</a>
+    <a class="quiet" href="/publicacoes/">assine</a>
+  </header>
+  <div class="navpanel" id="navpanel" role="dialog" aria-modal="true" aria-label="menu">
+    <button class="close-x" id="closepanel">fechar ✕</button>
+    {nav.map(n => <a href={n.href} class="navlink">{n.label}</a>)}
+  </div>
+
+  <main class="layer-wrap">
+    <slot />
+  </main>
+
+  <footer class="foot layer-wrap" style="filter:url(#print-fx)">
+    <span>aurora coletivo · est. 2026 · rio de janeiro</span>
+    <span class="fine">sede: Rua dos Arcos, Centro [endereço de amostra] · imagens: Wikimedia Commons (domínio público) &amp; Pexels · {year}</span>
+  </footer>
+
+  <div class="marquee" id="marquee" aria-label="gazeta">
+    <a class="cap" href="/publicacoes/">a gazeta:</a>
+    <div class="track-wrap">
+      <div class="track" id="track">
+        {gazetaLines.map(l => <span>{l} ·</span>)}
+        {gazetaLines.map(l => <span>{l} ·</span>)}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // nav panel
+    const burger = document.getElementById('burger');
+    const panel = document.getElementById('navpanel');
+    const setPanel = (open) => {
+      panel.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) panel.querySelector('a')?.focus();
+    };
+    burger.addEventListener('click', () => setPanel(true));
+    document.getElementById('closepanel').addEventListener('click', () => setPanel(false));
+    panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setPanel(false)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') setPanel(false); });
+
+    // marquee pause on hover/focus (1:1 remilia)
+    const marquee = document.getElementById('marquee');
+    marquee.addEventListener('mouseenter', () => marquee.classList.add('paused'));
+    marquee.addEventListener('mouseleave', () => marquee.classList.remove('paused'));
+
+    // sun spin (crest-spin 1:1)
+    const sun = document.getElementById('sun');
+    if (sun) {
+      let turns = 0;
+      sun.addEventListener('click', () => {
+        if (reduce) return;
+        turns += 1;
+        sun.style.setProperty('--crest-turn', turns * 360 + 'deg');
+      });
+    }
+
+    // staggered entrances: content is visible by default; only elements
+    // starting below the viewport are armed hidden, then revealed on scroll
+    if (!reduce) {
+      const els = Array.from(document.querySelectorAll('.rise'));
+      els.forEach(el => {
+        if (el.getBoundingClientRect().top > innerHeight) el.classList.add('pre');
+      });
+      const io = new IntersectionObserver((es) => {
+        es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.08 });
+      els.forEach((el, i) => {
+        el.style.transitionDelay = (i % 6) * 70 + 'ms';
+        io.observe(el);
+      });
+    }
+
+    // inspirations rotator (inspo.js 1:1: 3s, hover overrides, click pins)
+    const rot = document.getElementById('rot');
+    if (rot) {
+      const items = JSON.parse(rot.dataset.items);
+      let idx = 0, pinned = false;
+      const face = rot.querySelector('img');
+      const name = rot.querySelector('h3');
+      const years = rot.querySelector('.years');
+      const line = rot.querySelector('.line');
+      const link = rot.querySelector('a.jump');
+      const show = (i) => {
+        const it = items[i];
+        face.src = it.img; face.alt = it.name;
+        name.textContent = it.name;
+        years.textContent = it.years;
+        line.textContent = it.line;
+        link.href = it.url;
+      };
+      const tick = () => { if (!pinned) { idx = (idx + 1) % items.length; show(idx); } };
+      rot.addEventListener('mouseenter', () => { pinned = true; });
+      rot.addEventListener('mouseleave', () => { pinned = false; });
+      rot.addEventListener('focusin', () => { pinned = true; });
+      rot.addEventListener('focusout', () => { pinned = false; });
+      rot.querySelector('a.jump').addEventListener('click', (e) => { /* pin persists */ });
+      if (!reduce) setInterval(tick, 3000);
+    }
+
+    // sample form: no backend — honest states
+    const form = document.getElementById('subscribe-form');
+    if (form) {
+      const note = document.getElementById('form-note');
+      const input = form.querySelector('input');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        note.textContent = 'anotado: a assinatura abre quando a gazeta estrear no substack — esta página é de amostra.';
+        input.value = '';
+      });
+      input.addEventListener('invalid', () => {
+        note.textContent = 'informe um e-mail válido — o endereço é o que chega ao substack (esta página ainda é amostra).';
+      }, true);
+    }
+  </script>
+</body>
+</html>

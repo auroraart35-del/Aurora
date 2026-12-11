@@ -1,0 +1,141 @@
+---
+import Gazeta from '../layouts/Gazeta.astro';
+import imgCamoes from '../assets/img/camoes.jpg';
+import imgCruz from '../assets/img/cruzesousa.jpg';
+import imgPessoa from '../assets/img/pessoa.jpg';
+import imgOswald from '../assets/img/oswald.jpg';
+import imgHilda from '../assets/img/hilda.jpg';
+import imgGlauco from '../assets/img/glauco.webp';
+import imgDawn from '../assets/img/dawn.jpg';
+const hoje = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+const mortos = [
+  { name: 'Luís de Camões', years: 'c. 1524–1580', line: '“Danos, Apolo, que ao canto eu vá tocando / a guerra e o herói” — deitaram-se com a história e a tomaram pelos braços.', url: 'https://pt.wikipedia.org/wiki/Lu%C3%ADs_de_Cam%C3%B5es', img: imgCamoes.src },
+  { name: 'Cruz e Sousa', years: '1861–1898', line: 'O Poeta das Almas escreveu a dor em branco puro; nós o lemos às três da manhã.', url: 'https://pt.wikipedia.org/wiki/Cruz_e_Sousa', img: imgCruz.src },
+  { name: 'Fernando Pessoa', years: '1888–1935', line: 'Multipliqueu-se para caber em si mesmo; a sensação era a disciplina dele, o método é nosso.', url: 'https://pt.wikipedia.org/wiki/Fernando_Pessoa', img: imgPessoa.src },
+  { name: 'Oswald de Andrade', years: '1890–1954', line: 'Antropofagia: só a ideia, devorada e cuspiada nova. A rosa murcha? Não — ela é comida e renasce.', url: 'https://pt.wikipedia.org/wiki/Oswald_de_Andrade', img: imgOswald.src },
+  { name: 'Hilda Hilst', years: '1930–2004', line: 'Escreveu o abismo na cara do abismo. A noite dela é a nossa sede.', url: 'https://pt.wikipedia.org/wiki/Hilda_Hilst', img: imgHilda.src },
+  { name: 'Glauco Mattoso', years: 'n. 1941', line: 'Poeta da marginalia, da noite, do fax. Nossos avivos de internet, antes da internet.', url: 'https://pt.wikipedia.org/wiki/Glauco_Mattoso', img: imgGlauco.src },
+];
+const pranchas = [
+  { n: '007', tag: 'crônica', title: 'A rosa e o motor: notas sobre o porvir', date: '04 dez 2026' },
+  { n: '006', tag: 'ensaio', title: 'Cartas dos navegadores, de novo', date: '27 nov 2026' },
+  { n: '005', tag: 'leitura', title: 'O véu da moça chamada progresso', date: '20 nov 2026' },
+  { n: '004', tag: 'diário', title: 'Maré alta às três da manhã', date: '13 nov 2026' },
+  { n: '003', tag: 'editoria', title: 'Nove estrelas, nove critérios', date: '06 nov 2026' },
+  { n: '002', tag: 'ata', title: 'Ata pública: a comunidade entra', date: '30 out 2026' },
+  { n: '001', tag: 'ata', title: 'Ata de fundação — os três horizontes', date: '27 jul 2026' },
+];
+---
+<Gazeta title="Aurora Coletivo — revista noturna do Rio de Janeiro" desc="Coletivo e revista noturna do Rio de Janeiro. Sentimos o mundo na sua forma energética e publicamos antes do sol.">
+  <div class="dateline">
+    <span>rio de janeiro · nº 007 · {hoje}</span>
+    <span>fechada às 03:00</span>
+  </div>
+
+  <div class="sun-row">
+    <button class="sun" id="sun" aria-label="emblema: clique para girar o sol" title="clique: uma volta completa">
+      <svg width="68" height="68" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="13" fill="none" stroke="#f00" stroke-width="2.5"/>
+        <circle cx="29.5" cy="29.5" r="3.4" fill="#f00"/>
+        <g stroke="#f00" stroke-width="2.5" stroke-linecap="round">
+          <line x1="32" y1="6" x2="32" y2="14"/><line x1="32" y1="50" x2="32" y2="58"/>
+          <line x1="6" y1="32" x2="14" y2="32"/><line x1="50" y1="32" x2="58" y2="32"/>
+          <line x1="13.6" y1="13.6" x2="19.3" y2="19.3"/><line x1="44.7" y1="44.7" x2="50.4" y2="50.4"/>
+          <line x1="13.6" y1="50.4" x2="19.3" y2="44.7"/><line x1="44.7" y1="19.3" x2="50.4" y2="13.6"/>
+        </g>
+      </svg>
+    </button>
+  </div>
+
+  <section class="cell welcome rise">
+    <h1>Bem-vindos ao Aurora Coletivo</h1>
+    <p>
+      Você está diante da <a href="/publicacoes/">prancha fechada às três da manhã</a> do
+      <a href="/">Aurora Coletivo</a> — revista, sede e horário do Rio de Janeiro, guardiões da
+      gazeta que nasce antes do sol: a <a href="/publicacoes/">Aurora</a>. Sentimos o mundo na
+      sua forma energética e publicamos antes do sol.
+    </p>
+  </section>
+
+  <div class="stamp-row rise">
+    <div class="cell"><span class="stamp">Aurora Coletivo<small>rio de janeiro</small></span></div>
+    <div class="cell"><span class="stamp stamp-shadow">Aurora<small>alba · dawn · albor</small></span></div>
+    <div class="cell">
+      <span style="display:block">
+        <svg width="72" height="72" viewBox="0 0 64 64" aria-label="emblema: eclipse" role="img">
+          <circle cx="32" cy="32" r="24" fill="none" stroke="#f00" stroke-width="1" stroke-dasharray="2 3"/>
+          <circle cx="32" cy="32" r="12" fill="#f00"/>
+          <circle cx="27" cy="27" r="12" fill="#fff8f7"/>
+        </svg>
+        <small style="font-size:10px;letter-spacing:.2em;text-transform:uppercase">o sinal · est. 2026</small>
+      </span>
+    </div>
+  </div>
+
+  <section class="plate rise" aria-label="prancha do dia">
+    <img class="hero-img" src={imgDawn.src} alt="Linha do horizonte do mar ao amanhecer, recortada em papel vermelho" />
+    <div class="scrim">
+      <div class="top-row">
+        <span class="top">ato i — a aurora · prancha do dia</span>
+        <a class="go" href="/publicacoes/">ler a gazeta →</a>
+      </div>
+      <div>
+        <h2>Sentimos o mundo na sua forma energética e publicamos antes do sol</h2>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid2 rise">
+    <a class="cell cellpad" href="/publicacoes/" style="text-decoration:none">
+      <span style="text-transform:uppercase;letter-spacing:.14em;font-size:10px">seção ·</span>
+      <span style="display:block;font-size:16px;margin-top:6px">a revista digital</span>
+      <span style="display:block;font-weight:400;margin-top:4px">uma prancha por semana, publicada antes do sol. o arquivo guarda o que não publicamos.</span>
+    </a>
+    <a class="cell cellpad" href="/contato/" style="text-decoration:none">
+      <span style="text-transform:uppercase;letter-spacing:.14em;font-size:10px">seção ·</span>
+      <span style="display:block;font-size:16px;margin-top:6px">a sede aberta</span>
+      <span style="display:block;font-weight:400;margin-top:4px">pauta com ata pública, leitura em voz alta obrigatória, turno igual para todo mundo.</span>
+    </a>
+  </div>
+
+  <div class="band"><span>os nossos mortos — inspirações</span><span style="font-size:10px;opacity:.8">rotam a cada 3s · passe o mouse para segurar</span></div>
+  <section class="inspo rise" id="rot" data-items={JSON.stringify(mortos)}>
+    <div class="face"><img src={mortos[0].img} alt={mortos[0].name} /></div>
+    <div class="meta">
+      <div>
+        <h3>{mortos[0].name}</h3>
+        <div class="years">{mortos[0].years}</div>
+        <p class="line">{mortos[0].line}</p>
+      </div>
+      <a class="jump" href={mortos[0].url}>ler o retrato completo →</a>
+    </div>
+  </section>
+
+  <div class="band"><span>os três horizontes</span><span style="font-size:10px;opacity:.8">declarados na primeira ata, 27 de julho de 2026</span></div>
+  <div class="grid2" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="cell cellpad rise"><span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase">curto prazo</span>
+      <p style="font-weight:400;margin-top:8px">A revista digital: uma prancha por semana, impressa em chumbo e disponível na tela. O arquivo guarda o que não publicamos.</p></div>
+    <div class="cell cellpad rise"><span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase">médio prazo</span>
+      <p style="font-weight:400;margin-top:8px">A comunidade: a sede aberta, reuniões de pauta com ata pública. Quem chega entra.</p></div>
+    <div class="cell cellpad rise"><span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase">longo prazo</span>
+      <p style="font-weight:400;margin-top:8px">Um novo espectro: uma forma de ver que ainda não tem nome. Trabalhamos por cobertura, não por antologia.</p></div>
+  </div>
+
+  <div class="band"><span>pranchas em destaque</span><span style="font-size:10px;opacity:.8">amostra — a gazeta estreia no substack</span></div>
+  <nav class="ledger rise" aria-label="pranchas em destaque">
+    {pranchas.map(p => (
+      <a class="row" href="/publicacoes/">
+        <span class="num">nº {p.n}</span>
+        <span class="tag">{p.tag}</span>
+        <span class="title">{p.title}</span>
+        <span class="date">{p.date}</span>
+      </a>
+    ))}
+  </nav>
+
+  <section class="subscribe rise">
+    <h2>Assine a Aurora</h2>
+    <p>Uma prancha por semana, enviada antes do sol nascer. Sem resumo, sem propaganda, sem a frase de encerramento do mundo.</p>
+    <a class="go" href="/publicacoes/">assinar a gazeta →</a>
+  </section>
+</Gazeta>
