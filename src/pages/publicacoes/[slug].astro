@@ -1,0 +1,86 @@
+---
+import Gazeta from '../../layouts/Gazeta.astro';
+import { site, posts } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+
+const { p } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const i = posts.findIndex((x) => x.id === p.id);
+const anterior = posts[i + 1]; // mais antiga
+const proxima = posts[i - 1]; // mais recente
+---
+
+<Gazeta title={`${p.titulo} — Aurora Coletivo`} desc={p.resumo}>
+  <div class="dateline">
+    <span>nº {p.numero} · {p.tag}</span>
+    <span>{p.data} · {p.tempo}</span>
+    <span class="cd" id="cd">próxima edição em —</span>
+  </div>
+
+  <p style="max-width:760px;margin:20px auto 0;padding:0 24px">
+    <a class="leitor-back" href={`${base}publicacoes/`}>← índice · arquivo</a>
+  </p>
+
+  <article class="leitor">
+    <header>
+      <div class="leitor-meta">
+        <span><b>nº {p.numero}</b> · publicação {i + 1} de {posts.length}</span>
+        <span>{p.data} · {p.tempo}</span>
+        <span>aurora coletivo · anónimo</span>
+      </div>
+      <h1>{p.titulo}</h1>
+      <p class="leitor-resumo">{p.resumo}</p>
+      <div class="kws" style="margin-top:4px">{p.kws.map((k) => <span class="kw">{k}</span>)}</div>
+    </header>
+
+    <div class="leitor-prosa">
+      {p.corpo.map((par) => <p>{par}</p>)}
+    </div>
+
+    <p class="leitor-closing">
+      Esta escrita chegou por correio electrónico antes do sol nascer. É assim que se recebe o resto.
+    </p>
+
+    <p class="leitor-fecho">
+      publicada antes do sol · lida em voz alta na ata ·
+      <a href={site.substack} rel="noopener noreferrer" target="_blank">assinar a lista ↗</a>
+    </p>
+  </article>
+
+  <nav class="leitor-nav-wrap" aria-label="publicações vizinhas">
+    <div class="leitor-nav">
+      {anterior ? (
+        <a href={`${base}publicacoes/${anterior.id}/`}>
+          <span class="meta">← nº {anterior.numero}</span>
+          <span class="nav-t">{anterior.titulo}</span>
+        </a>
+      ) : (
+        <span class="vazio">
+          <span class="meta">← publicação</span>
+          <span class="nav-t">esta é a mais antiga no arquivo</span>
+        </span>
+      )}
+      {proxima ? (
+        <a href={`${base}publicacoes/${proxima.id}/`}>
+          <span class="meta">nº {proxima.numero} →</span>
+          <span class="nav-t">{proxima.titulo}</span>
+        </a>
+      ) : (
+        <span class="vazio">
+          <span class="meta">publicação →</span>
+          <span class="nav-t">a próxima chega antes do sol</span>
+        </span>
+      )}
+    </div>
+  </nav>
+
+  {!site.substackReal && (
+    <p class="leitor-amostra">
+      <b>amostra</b> — texto de demonstração: o leitor e o índice passam a ler o feed do Substack
+      quando ele existir — a troca é feita em <span class="mono">src/data/site.js</span>
+    </p>
+  )}
+</Gazeta>

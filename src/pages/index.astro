@@ -1,5 +1,6 @@
 ---
 import Gazeta from '../layouts/Gazeta.astro';
+import { posts } from '../data/site.js';
 import imgCamoes from '../assets/img/camoes.jpg';
 import imgPessoa from '../assets/img/pessoa.jpg';
 import imgNietzsche from '../assets/img/nietzsche.jpg';
@@ -19,18 +20,11 @@ const mortos = [
   { name: 'Glauco Mattoso', years: 'n. 1941', line: 'marginalia: mimeógrafo, fax, noite. Publicação como guerrilha de baixo custo.', url: 'https://pt.wikipedia.org/wiki/Glauco_Mattoso', img: imgMattoso.src },
 ];
 const edicoes = [
-  { n: '007', tema: 'A forma energética do mundo' },
-  { n: '006', tema: 'Cartas dos navegadores' },
+  { n: '007', tema: 'A forma energética do mundo', slug: 'forma-energetica-do-mundo' },
+  { n: '006', tema: 'Cartas dos navegadores', slug: 'cartas-dos-navegadores' },
 ];
-const feed = [
-  { lead: true, tag: 'nota', n: '007', dest: true, title: 'A forma energética do mundo: notas de fechamento', sum: 'Notas do fechamento de 03:00: como a energia do mundo vira pauta antes do sol.', meta: 'turno 03:00 · 04.12.', kws: ['energia', 'fechamento'] },
-  { tag: 'série', n: '006', dest: true, title: 'Cartas dos navegadores — leitura anotada', sum: 'Leitura anotada das cartas dos navegadores lusos, uma por semana.', meta: 'turno 04:00 · 27.11.', kws: ['navegadores', 'leitura'] },
-  { tag: 'leitura', n: '005', title: 'O véu: progresso, face e arquivo', sum: 'O véu do progresso: o que a face revelada pede ao arquivo.', meta: 'turno 03:00 · 20.11.', kws: ['progresso', 'arquivo'] },
-  { tag: 'registro', n: '004', title: 'Turno 03:00 — diário de fechamento', sum: 'Diário do turno das 03:00: o que entra e o que cai da edição.', meta: 'turno 03:00 · 13.11.', kws: ['turno', 'diário'] },
-  { tag: 'editoria', n: '003', title: 'Nove critérios: nota de método', sum: 'Os nove critérios que decidem o que a Aurora publica.', meta: 'turno 04:00 · 06.11.', kws: ['método', 'critérios'] },
-  { tag: 'ata', n: '002', title: 'Ata pública: entrada da comunidade', sum: 'Registro público da entrada da comunidade de pauta.', meta: 'turno 03:00 · 30.10.', kws: ['ata', 'comunidade'] },
-  { tag: 'ata', n: '001', title: 'Ata nº 1: os três horizontes', sum: 'Os três horizontes da Aurora, registrados em ata.', meta: 'turno 03:00 · 27.07.', kws: ['ata', 'horizontes'] },
-];
+// feed = backend: mesmo módulo que alimentam índice e leitor (src/data/site.js)
+const feed = posts;
 const series = [
   { t: 'conversa\ndas 03:00', d: 'conversa curta de fechamento: quem está no turno diz o que ficou de fora da edição.' },
   { t: 'não\nsem', d: 'o objeto sem o qual o turno não fecha: meu teclado, meu fone, meu relógio.' },
@@ -134,7 +128,7 @@ const picks = [
         <span class="issue-n">#{e.n}</span>
         <h3 class="issue-t">«{e.tema}»</h3>
         <div class="issue-links">
-          <a href={`${base}publicacoes/#n${e.n}`}>ler editorial →</a>
+          <a href={`${base}publicacoes/${e.slug}/`}>ler editorial →</a>
           <a href={`${base}publicacoes/`}>todos os textos →</a>
           <span class="issue-missing" aria-disabled="true">baixar a edição em PDF — em falta</span>
         </div>
@@ -145,15 +139,15 @@ const picks = [
   <div class="band"><span>publicações em destaque</span><span class="n">[amostra] títulos sintéticos</span></div>
   <nav class="ledger feed rise" aria-label="publicações em destaque">
     {feed.map(f => (
-      <a class={`row card${f.lead ? ' lead' : ''}`} href={`${base}publicacoes/#n${f.n}`}>
+      <a class={`row card${f.lead ? ' lead' : ''}`} href={`${base}publicacoes/${f.id}/`}>
         {f.lead && <span class="lead-fig"><img src={imgPress.src} alt="" /></span>}
         <span class="ck">
           <span class="tag">{f.tag}</span>
-          <span class="num">nº {f.n}</span>
+          <span class="num">nº {f.numero}</span>
           {f.dest && <span class="chip dest">destaque</span>}
         </span>
-        <span class="title">{f.title}</span>
-        <span class="sum">{f.sum}</span>
+        <span class="title">{f.titulo}</span>
+        <span class="sum">{f.resumo}</span>
         <span class="meta">{f.meta}</span>
         <span class="kws">{f.kws.map(k => <span class="kw">{k}</span>)}</span>
       </a>

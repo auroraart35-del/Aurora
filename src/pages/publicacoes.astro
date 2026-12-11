@@ -1,33 +1,14 @@
 ---
 import Gazeta from '../layouts/Gazeta.astro';
 import imgPress from '../assets/img/press.jpg';
+import { posts } from '../data/site.js';
+const base = import.meta.env.BASE_URL;
 const edicoes = [
-  { n: '007', tema: 'A forma energética do mundo' },
-  { n: '006', tema: 'Cartas dos navegadores' },
+  { n: '007', tema: 'A forma energética do mundo', slug: 'forma-energetica-do-mundo' },
+  { n: '006', tema: 'Cartas dos navegadores', slug: 'cartas-dos-navegadores' },
 ];
-const publicacoes = [
-  { n: '007', tag: 'nota', title: 'A forma energética do mundo: notas de fechamento', date: '04 dez 2026',
-    kws: ['energia', 'fechamento'],
-    body: 'Nota de fechamento, 03:12. Item 1: a forma energética do mundo não é opinião — é leitura medida. Item 2: o protocolo das 05:00 rodou 40 minutos adiantado. Item 3: o arquivo registra dez entradas; sete públicas, três retidas por turno.' },
-  { n: '006', tag: 'série', title: 'Cartas dos navegadores — leitura anotada', date: '27 nov 2026',
-    kws: ['navegadores', 'leitura'],
-    body: 'Leitura anotada de doze cartas, quatro marginais. Método: ler em voz alta na pauta, transcrever, publicar sem comentário. A nota do editor cabe em uma linha: tomaram a história pelos braços.' },
-  { n: '005', tag: 'leitura', title: 'O véu: progresso, face e arquivo', date: '20 nov 2026',
-    kws: ['progresso', 'arquivo'],
-    body: 'Índice curto em seis passagens sobre a face sob o véu. O texto não argumenta: indexa. Toda referência está no arquivo, com chamada pública.' },
-  { n: '004', tag: 'registro', title: 'Turno 03:00 — diário de fechamento', date: '13 nov 2026',
-    kws: ['turno', 'diário'],
-    body: 'Diário de turno, 13.nov, 03:00–05:00. Três textos fechados; um rejeitado pelo critério 4; duas notas de método. Nada aconteceu. O turno cumpriu.' },
-  { n: '003', tag: 'editoria', title: 'Nove critérios: nota de método', date: '06 nov 2026',
-    kws: ['método', 'critérios'],
-    body: 'Os nove critérios de editoria, em ordem alfabética de peso. Critério 4: o texto deve arder sem fumaça. Critério 9: deve caber no arquivo sem pedido.' },
-  { n: '002', tag: 'ata', title: 'Ata pública: entrada da comunidade', date: '30 out 2026',
-    kws: ['ata', 'comunidade'],
-    body: 'Ata da pauta de 30.out: onze presentes; três entradas novas aprovadas por aclamação de silêncio. Próxima pauta: terça, online, turno igual.' },
-  { n: '001', tag: 'ata', title: 'Ata nº 1: os três horizontes', date: '27 jul 2026',
-    kws: ['ata', 'horizontes'],
-    body: 'Ata nº 1. Fundada a revista. Declarados os três horizontes: digital, comunidade, espectro. Fixados os horários: fechamento 03:00, publicação 05:00 BRT. A ata é o arquivo.' },
-];
+// índice = backend: mesmo módulo que alimenta o leitor (src/data/site.js)
+const publicacoes = posts;
 ---
 <Gazeta title="Publicações — Aurora Coletivo" desc="Arquivo público do Aurora Coletivo: leitura direta no sítio, assinatura via Substack.">
   <div class="dateline">
@@ -67,8 +48,8 @@ const publicacoes = [
         <span class="issue-n">#{e.n}</span>
         <h3 class="issue-t">«{e.tema}»</h3>
         <div class="issue-links">
-          <a href={`#n${e.n}`}>ler editorial →</a>
-          <a href="#n001">arquivo completo →</a>
+          <a href={`${base}publicacoes/${e.slug}/`}>ler editorial →</a>
+          <a href="#arquivo">arquivo completo →</a>
           <span class="issue-missing" aria-disabled="true">baixar a edição em PDF — em falta</span>
         </div>
       </div>
@@ -86,22 +67,15 @@ const publicacoes = [
     <span class="note" id="form-note" role="status" aria-live="polite">[amostra] formulário sem backend — conectar ao substack quando o canal estrear</span>
   </section>
 
-  <div class="band"><span>as publicações</span><span class="n">[amostra] corpo sintético · clique para abrir</span></div>
+  <div class="band" id="arquivo"><span>as publicações</span><span class="n">[amostra] leitura no leitor próprio · clique para abrir</span></div>
   <nav class="ledger rise" aria-label="arquivo de publicações">
     {publicacoes.map(p => (
-      <details id={`n${p.n}`}>
-        <summary class="row">
-          <span class="num">nº {p.n}</span>
-          <span class="tag">{p.tag}</span>
-          <span class="title">{p.title}</span>
-          <span class="date">{p.date} · abrir ↓</span>
-        </summary>
-        <div class="body">
-          <div class="k">[amostra] corpo sintético · nº {p.n}</div>
-          <p>{p.body}</p>
-          <div class="kws" style="margin-top:10px">{p.kws.map(k => <span class="kw">{k}</span>)}</div>
-        </div>
-      </details>
+      <a class="row" href={`${base}publicacoes/${p.id}/`}>
+        <span class="num">nº {p.numero}</span>
+        <span class="tag">{p.tag}</span>
+        <span class="title">{p.titulo}</span>
+        <span class="date">{p.data} · abrir ↓</span>
+      </a>
     ))}
   </nav>
 

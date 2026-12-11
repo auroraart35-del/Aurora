@@ -200,14 +200,7 @@ const { title, desc } = Astro.props;
       hoje.textContent = `aurora · nº 007 · ${d}`;
     }
 
-    // deep links: open the ledger entry matching the hash (F6)
-    if (location.hash) {
-      const target = document.querySelector(`details${location.hash}`);
-      if (target) {
-        target.open = true;
-        requestAnimationFrame(() => target.scrollIntoView({ block: 'center' }));
-      }
-    }
+    // deep links: #assinar anchor scrolls natively; no ledger details remain
 
     // sample form: no backend — honest states, result announced, value kept (F1)
     const form = document.getElementById('subscribe-form');
