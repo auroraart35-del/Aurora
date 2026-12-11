@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Astro (user's answer — same stack as the incumbent `website aurora` repo), deployed to GitHub Pages at `retolc.github.io/aurora-coletivo`.
+Astro (user's answer — same stack as the incumbent `website aurora` repo), deployed to GitHub Pages at `retolc.github.io/aurora-violeta`.
 
 ## Users
 
@@ -16,7 +16,7 @@ Primary: readers of Brazilian art/literature — writers, students, curators, cu
 
 ## Product Purpose
 
-The institutional site of Aurora Coletivo — "revista noturna do Rio de Janeiro," an experimentalist, arqueo-futurist art collective. Exactly three pages: **home** (the manifesto/identity surface), **publicações** (a simple wrapper around the group's Substack posts), **contato** (email only, simple and clean). Success = a visitor understands the collective's temperament and leaves knowing where to subscribe.
+The institutional site of Aurora Coletivo — an anonymous, digital-first experimentalist, arqueo-futurist art collective (no physical identity, no "sede"). Exactly three pages: **home** (the manifesto/identity surface), **publicações** (a simple wrapper around the group's Substack posts, readable in-site), **contato** (email only, simple and clean). Success = a visitor understands the collective's temperament and leaves knowing where to subscribe.
 
 ## Positioning
 
@@ -24,7 +24,7 @@ A publication-as-institution, not a portfolio: the site behaves like a printed b
 
 ## Operating Context
 
-GitHub Pages static deploy (base path `/aurora-coletivo`). Publications page embeds/wraps a Substack — the real Substack does not exist yet, so the build ships a clearly-labeled placeholder endpoint the owner swaps later. All present site copy is sample/fictional and replaceable.
+GitHub Pages static deploy (base path `/aurora-violeta`). Publications page wraps a Substack — the real Substack does not exist yet, so the build ships a clearly-labeled placeholder endpoint the owner swaps later. All present site copy is sample/fictional and replaceable.
 
 ## Capabilities and Constraints
 
@@ -37,14 +37,14 @@ GitHub Pages static deploy (base path `/aurora-coletivo`). Publications page emb
 ## Brand Commitments
 
 - Owner round 2026-12-11 (binding): the collective is ANONYMOUS and DIGITAL-FIRST — no physical Rio identity, no "sede", no printed-gazette props. Copy voice: cold, digital, technical, cryptic; never corporate, never poetic-marketing, never sales copy. Banned words: "prancha", "gazeta" (print framing), "cavaleiros do sol" and other ornamental phrases. Publications readable IN-SITE (details reader), Substack stays the subscription channel. References = Camões, Pessoa + fringe/Nietzschean (Nietzsche, Deleuze, Cioran, Mattoso).
-- Structure stays 1:1 with remilia.org's system (bordered hairline cells, 12px bold grotesque, single ink, print-wobble filter, pinned ticker, rotator, emblem-spin, 1-bit dither) — but the register is nocturnal: ground `#211354`, ink `#edebe7`, electric violet accent/borders `#643AFC`, band fills `#4427AB` (owner's violet theme; red-on-cream tested and rejected as "print gazette").
-- Owner rules: nav = pill (burger + brand + one quiet button; no crest, no bold brand); hero = full-bleed media canvas with overlay copy on a full-width scrim.
+- Structure follows the owner's preview model ( Downloads `Aurora — prévia_com_indicações_da_semana.html`): bordered hairline cells, pinned 10-line ticker, rotator, emblem-spin, 1-bit dither — single-ink print discipline. World model (owner-bound): cream paper ground `#fff8f7`, single deep-purple ink `#200069`, amber `#ffb703` as the ONLY highlight fill (destaque chips, selected tab, aria-current, brand sun), coral `#ff6b4a` + green `#2fbf71` as micro-accents on hairlines/protocol dot. Display font Archivo Black, body Arimo. Header = flat full-width top bar (56px, gradient hairline underneath), burger hidden on desktop / returned ≤680px; hero = skewed headline over dithered media with warm plate wash.
+- Owner rules: nav = flat bar with topnav links + one quiet "assine" button (no crest, no bold brand); hero = full-bleed media canvas with overlay copy on a full-width scrim. Protocol voice: turno 03:00 / publicação 05:00 BRT; times always carry BRT.
 
 ## Evidence on Hand
 
 - The group essay (provided by owner, quoted in full in `docs/ensaio.md`).
 - Inspiration dossier with full Remilia readout: `../website aurora/inspiration/` (notes, screenshots, source CSS).
-- Incumbent site (sample copy only): retolc.github.io/aurora-coletivo.
+- Incumbent site (sample copy only): retolc.github.io/aurora-violeta.
 - Absences: no real Substack, no real email/address/photo archive → all such content is authored sample, labeled replaceable.
 
 ## Product Principles
@@ -56,4 +56,4 @@ GitHub Pages static deploy (base path `/aurora-coletivo`). Publications page emb
 
 ## Accessibility & Inclusion
 
-`prefers-reduced-motion` disables marquee/filters/reveals; visible focus outlines; AA contrast (violet ink on paper, paper on indigo ground).
+`prefers-reduced-motion` disables marquee/filters/reveals/rotator; visible focus outlines; AA contrast (deep-purple ink on cream paper ≈15.8:1, dim ink ≈5.9:1). Auto-motion has visible stop controls (marquee pause, rotator pause).
