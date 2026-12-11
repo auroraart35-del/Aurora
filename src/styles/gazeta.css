@@ -113,6 +113,8 @@ img { display: block; max-width: 100%; }
 }
 .navpanel a:hover { background: var(--band); }
 .navpanel .close-x { font-size: 12px; padding: 14px 40px; border: 0; border-bottom: 1px solid var(--hot); background: none; text-align: left; cursor: pointer; }
+.navlink[aria-current="page"] { background: var(--sol); color: var(--ink); }
+.pill .quiet[aria-current="page"] { background: var(--sol); color: var(--ink); }
 
 /* ---------- dateline ---------- */
 .dateline {
