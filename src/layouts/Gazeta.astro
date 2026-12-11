@@ -115,20 +115,7 @@ const { title, desc } = Astro.props;
       });
     }
 
-    // entrances: visible by default; arm only off-screen elements
-    if (!reduce) {
-      const els = Array.from(document.querySelectorAll('.rise'));
-      els.forEach(el => {
-        if (el.getBoundingClientRect().top > innerHeight) el.classList.add('pre');
-      });
-      const io = new IntersectionObserver((es) => {
-        es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-      }, { threshold: 0.08 });
-      els.forEach((el, i) => {
-        el.style.transitionDelay = (i % 6) * 70 + 'ms';
-        io.observe(el);
-      });
-    }
+    // entrances removed: page is static (owner directive: keep it simple)
 
     // references rotator: 3s, hover/focus overrides, respects reduced motion
     const rot = document.getElementById('rot');

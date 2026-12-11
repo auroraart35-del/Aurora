@@ -36,10 +36,9 @@ GitHub Pages static deploy (base path `/aurora-coletivo`). Publications page emb
 
 ## Brand Commitments
 
-- Reference sites pin the craft bar: remilia.org (primary aesthetic inspiration: single ink, bordered grid, print texture, marquee, institutional voice), cult.inc (secondary).
-- Owner rules (2026-12-10): nav = pill (burger + brand + one quiet button; no crest, no bold brand); hero = full-bleed media canvas, overlay copy on full-width scrim.
-- Palette authority: the owner's violet theme (dossier `inspiration/collor pallet.jpeg`): deep ground `#211354`, ink/accent `#643AFC`, ramp `#5431D4` `#4427AB` `#341E82`; paper `#edebe7` (never full white) for day-edition surfaces.
-- Group temperament (from the owner's essay): nocturnal, luso-archaist, anti-techno-optimist — "só o amor explosivo entre os opostos ... pode vir a Aurora."
+- Owner round 2026-12-11 (binding): the collective is ANONYMOUS and DIGITAL-FIRST — no physical Rio identity, no "sede", no printed-gazette props. Copy voice: cold, digital, technical, cryptic; never corporate, never poetic-marketing, never sales copy. Banned words: "prancha", "gazeta" (print framing), "cavaleiros do sol" and other ornamental phrases. Publications readable IN-SITE (details reader), Substack stays the subscription channel. References = Camões, Pessoa + fringe/Nietzschean (Nietzsche, Deleuze, Cioran, Mattoso).
+- Structure stays 1:1 with remilia.org's system (bordered hairline cells, 12px bold grotesque, single ink, print-wobble filter, pinned ticker, rotator, emblem-spin, 1-bit dither) — but the register is nocturnal: ground `#211354`, ink `#edebe7`, electric violet accent/borders `#643AFC`, band fills `#4427AB` (owner's violet theme; red-on-cream tested and rejected as "print gazette").
+- Owner rules: nav = pill (burger + brand + one quiet button; no crest, no bold brand); hero = full-bleed media canvas with overlay copy on a full-width scrim.
 
 ## Evidence on Hand
 
