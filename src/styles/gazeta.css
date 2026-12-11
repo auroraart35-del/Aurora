@@ -14,7 +14,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("./fonts/arimo-latin.woff2") format("woff2");
+  src: url("./fonts/arimo-700-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Archivo Black";
@@ -240,7 +240,11 @@ img { display: block; max-width: 100%; }
   border-right: 1px solid var(--hot); padding: 10px 16px; white-space: nowrap;
   text-transform: lowercase; letter-spacing: 0.1em; text-decoration: none;
 }
-.marquee .cap:hover { background: var(--band); }
+.marquee .cap:hover { background: var(--band); color: var(--paper); }
+.marquee .mpause {
+  background: none; border: 0; border-right: 1px solid var(--hot); cursor: pointer;
+  font: inherit; letter-spacing: 0.1em; color: var(--ink); text-transform: lowercase;
+}
 .marquee .track-wrap { overflow: hidden; flex: 1; display: flex; align-items: center; }
 .marquee .track { display: inline-flex; white-space: nowrap; animation: scroll-marquee 80s linear infinite; }
 .marquee .track span { padding: 10px 24px 10px 0; }
@@ -265,7 +269,11 @@ img { display: block; max-width: 100%; }
 /* ---------- responsive ---------- */
 @media (max-width: 680px) {
   .grid2 { grid-template-columns: 1fr; }
-  .stamp-row { grid-template-columns: 1fr; }
+  .stamp-row { grid-template-columns: 1fr 1fr; }
+  .stamp-row .cell:nth-child(3) { display: none; }
+  .pill .burger { padding: 8px 6px; }
+  .pill .brand { padding: 7px 4px; }
+  .pill .quiet { padding: 8px 18px; }
   .inspo { grid-template-columns: 1fr; }
   .inspo .meta { border-left: 1px solid var(--hot); margin-top: -1px; }
   .ledger .row { grid-template-columns: 36px 1fr 60px; gap: 8px 10px; padding: 10px 14px; }

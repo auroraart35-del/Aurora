@@ -10,10 +10,11 @@ const gazetaLines = [
   'nove critérios de editoria · n=9',
   'assinatura: substack · leitura: neste sítio',
 ];
+const base = import.meta.env.BASE_URL;
 const nav = [
-  { href: '/', label: 'início' },
-  { href: '/publicacoes/', label: 'publicações' },
-  { href: '/contato/', label: 'contato' },
+  { href: base, label: 'início' },
+  { href: `${base}publicacoes/`, label: 'publicações' },
+  { href: `${base}contato/`, label: 'contato' },
 ];
 const { title, desc } = Astro.props;
 ---
@@ -24,7 +25,7 @@ const { title, desc } = Astro.props;
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={desc} />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
 </head>
 <body>
   <!-- print texture: turbulence + displacement (print-fx) + 3-level dither -->
@@ -55,8 +56,8 @@ const { title, desc } = Astro.props;
     <button class="burger" id="burger" aria-expanded="false" aria-controls="navpanel" aria-label="abrir menu">
       <i></i><i></i><i></i>
     </button>
-    <a class="brand" href="/">aurora</a>
-    <a class="quiet" href="/publicacoes/">assine</a>
+    <a class="brand" href={base}>aurora</a>
+    <a class="quiet" href={`${base}publicacoes/`}>assine</a>
   </header>
   <div class="navpanel" id="navpanel" role="dialog" aria-modal="true" aria-label="menu">
     <button class="close-x" id="closepanel">fechar ✕</button>
@@ -73,7 +74,8 @@ const { title, desc } = Astro.props;
   </footer>
 
   <div class="marquee" id="marquee" aria-label="index">
-    <a class="cap" href="/publicacoes/">index:</a>
+    <a class="cap" href={`${base}publicacoes/`}>index:</a>
+    <button class="cap mpause" id="mpause" aria-pressed="false" aria-label="pausar faixa de índice">pausar</button>
     <div class="track-wrap">
       <div class="track" id="track">
         {gazetaLines.map(l => <span>{l} ·</span>)}
@@ -99,10 +101,18 @@ const { title, desc } = Astro.props;
     panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setPanel(false)));
     addEventListener('keydown', (e) => { if (e.key === 'Escape') setPanel(false); });
 
-    // marquee pause on hover/focus
+    // marquee pause: hover, keyboard focus, and an operable toggle (WCAG 2.2.2)
     const marquee = document.getElementById('marquee');
     marquee.addEventListener('mouseenter', () => marquee.classList.add('paused'));
     marquee.addEventListener('mouseleave', () => marquee.classList.remove('paused'));
+    marquee.addEventListener('focusin', () => marquee.classList.add('paused'));
+    marquee.addEventListener('focusout', () => marquee.classList.remove('paused'));
+    const mpause = document.getElementById('mpause');
+    mpause.addEventListener('click', () => {
+      const paused = marquee.classList.toggle('paused');
+      mpause.setAttribute('aria-pressed', String(paused));
+      mpause.textContent = paused ? 'retomar' : 'pausar';
+    });
 
     // sun spin
     const sun = document.getElementById('sun');

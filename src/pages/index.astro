@@ -7,6 +7,7 @@ import imgDeleuze from '../assets/img/deleuze.jpg';
 import imgCioran from '../assets/img/cioran.jpg';
 import imgMattoso from '../assets/img/glauco.webp';
 import imgDawn from '../assets/img/dawn.jpg';
+const base = import.meta.env.BASE_URL;
 const hoje = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
 const mortos = [
   { name: 'Luís de Camões', years: 'c. 1524–1580', line: 'tomada da história como técnica: reivindicar a narrativa, não recebê-la.', url: 'https://pt.wikipedia.org/wiki/Lu%C3%ADs_de_Cam%C3%B5es', img: imgCamoes.src },
@@ -76,7 +77,7 @@ const destaques = [
     <div class="scrim">
       <div class="top-row">
         <span class="top">nº 007 · protocolo 05:00</span>
-        <a class="go" href="/publicacoes/">ler publicações →</a>
+        <a class="go" href={`${base}publicacoes/`}>ler publicações →</a>
       </div>
       <div>
         <h2>Sentimos o mundo na sua forma energética e publicamos antes do sol</h2>
@@ -85,12 +86,12 @@ const destaques = [
   </section>
 
   <div class="grid2 rise">
-    <a class="cell cellpad" href="/publicacoes/" style="text-decoration:none">
+    <a class="cell cellpad" href={`${base}publicacoes/`} style="text-decoration:none">
       <span style="text-transform:uppercase;letter-spacing:.14em;font-size:10px;color:var(--hot)">canal · publicação</span>
       <span style="display:block;font-size:16px;margin-top:6px">uma por semana, às 05:00</span>
       <span style="display:block;font-weight:400;margin-top:4px">assinatura via substack; leitura direta no sítio; arquivo aberto.</span>
     </a>
-    <a class="cell cellpad" href="/contato/" style="text-decoration:none">
+    <a class="cell cellpad" href={`${base}contato/`} style="text-decoration:none">
       <span style="text-transform:uppercase;letter-spacing:.14em;font-size:10px;color:var(--hot)">canal · comunidade</span>
       <span style="display:block;font-size:16px;margin-top:6px">pauta com ata pública</span>
       <span style="display:block;font-weight:400;margin-top:4px">entrada livre. turno igual para todo mundo. sem sede física.</span>
@@ -123,7 +124,7 @@ const destaques = [
   <div class="band"><span>publicações em destaque</span><span class="n">[amostra] títulos sintéticos</span></div>
   <nav class="ledger rise" aria-label="publicações em destaque">
     {destaques.map(p => (
-      <a class="row" href="/publicacoes/">
+      <a class="row" href={`${base}publicacoes/`}>
         <span class="num">nº {p.n}</span>
         <span class="tag">{p.tag}</span>
         <span class="title">{p.title}</span>
@@ -135,6 +136,6 @@ const destaques = [
   <section class="subscribe rise">
     <h2>Assine</h2>
     <p>Uma publicação por semana, entregue às 05:00. Sem resumo, sem propaganda, sem encerramento.</p>
-    <a class="go" href="/publicacoes/">assinar →</a>
+    <a class="go" href={`${base}publicacoes/`}>assinar →</a>
   </section>
 </Gazeta>
