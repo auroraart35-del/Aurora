@@ -72,7 +72,7 @@ const { title, desc } = Astro.props;
       <a href={`${base}publicacoes/`} aria-current={Astro.url.pathname === `${base}publicacoes/` ? 'page' : undefined}>publicações</a>
       <a href={`${base}contato/`} aria-current={Astro.url.pathname === `${base}contato/` ? 'page' : undefined}>contato</a>
     </nav>
-    <a class="quiet" href={`${base}publicacoes/`}>assine</a>
+    <a class="quiet" href={`${base}publicacoes/#assinar`}>assine</a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="navpanel" aria-label="abrir menu">
       <i></i><i></i><i></i>
     </button>
@@ -95,29 +95,43 @@ const { title, desc } = Astro.props;
     <a class="cap" href={`${base}publicacoes/`}>index:</a>
     <button class="cap mpause" id="mpause" aria-pressed="false" aria-label="pausar faixa de índice">pausar</button>
     <div class="track-wrap">
-      <div class="track" id="track">
+      <div class="track" id="track" aria-hidden="true">
         {gazetaLines.map(l => <span>{l} ·</span>)}
         {gazetaLines.map(l => <span>{l} ·</span>)}
       </div>
     </div>
+    <ul class="sr-only">
+      {gazetaLines.map(l => <li>{l}</li>)}
+    </ul>
   </div>
 
   <script>
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // nav panel
+    // nav panel: focus trap + focus return (F2)
     const burger = document.getElementById('burger');
     const panel = document.getElementById('navpanel');
-    const setPanel = (open) => {
+    const backdrop = [document.querySelector('main.layer-wrap'), document.querySelector('footer.foot'), document.getElementById('marquee'), document.getElementById('pill')].filter(Boolean);
+    let lastFocus = null;
+    const setPanel = (open, origin) => {
       panel.classList.toggle('open', open);
       burger.setAttribute('aria-expanded', String(open));
       document.body.style.overflow = open ? 'hidden' : '';
-      if (open) panel.querySelector('a')?.focus();
+      backdrop.forEach(el => open ? el.setAttribute('inert', '') : el.removeAttribute('inert'));
+      if (open) { lastFocus = origin || document.activeElement; panel.querySelector('a')?.focus(); }
+      else if (lastFocus) { lastFocus.focus(); lastFocus = null; }
     };
-    burger.addEventListener('click', () => setPanel(true));
+    burger.addEventListener('click', () => setPanel(true, burger));
     document.getElementById('closepanel').addEventListener('click', () => setPanel(false));
     panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setPanel(false)));
-    addEventListener('keydown', (e) => { if (e.key === 'Escape') setPanel(false); });
+    addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setPanel(false);
+      if (e.key !== 'Tab' || !panel.classList.contains('open')) return;
+      const focusables = [...panel.querySelectorAll('a, button')];
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
 
     // marquee pause: hover, keyboard focus, and an operable toggle (WCAG 2.2.2)
     const marquee = document.getElementById('marquee');
@@ -145,7 +159,7 @@ const { title, desc } = Astro.props;
 
     // entrances removed: page is static (owner directive: keep it simple)
 
-    // references rotator: 3s, hover/focus overrides, respects reduced motion
+    // references rotator: 3s, hover/focus pause, visible toggle (F5/WCAG 2.2.2)
     const rot = document.getElementById('rot');
     if (rot) {
       const items = JSON.parse(rot.dataset.items);
@@ -168,20 +182,42 @@ const { title, desc } = Astro.props;
       rot.addEventListener('mouseleave', () => { pinned = false; });
       rot.addEventListener('focusin', () => { pinned = true; });
       rot.addEventListener('focusout', () => { pinned = false; });
+      const rpause = document.getElementById('rpause');
+      if (rpause) {
+        rpause.addEventListener('click', () => {
+          pinned = !pinned;
+          rpause.setAttribute('aria-pressed', String(pinned));
+          rpause.textContent = pinned ? 'retomar' : 'pausar';
+        });
+      }
       if (!reduce) setInterval(tick, 3000);
     }
 
-    // sample form: no backend — honest states
+    // dateline date: client-side so a static deploy never lies about "hoje" (F4)
+    const hoje = document.getElementById('hoje');
+    if (hoje) {
+      const d = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+      hoje.textContent = `aurora · nº 007 · ${d}`;
+    }
+
+    // deep links: open the ledger entry matching the hash (F6)
+    if (location.hash) {
+      const target = document.querySelector(`details${location.hash}`);
+      if (target) {
+        target.open = true;
+        requestAnimationFrame(() => target.scrollIntoView({ block: 'center' }));
+      }
+    }
+
+    // sample form: no backend — honest states, result announced, value kept (F1)
     const form = document.getElementById('subscribe-form');
     if (form) {
       const note = document.getElementById('form-note');
-      const input = form.querySelector('input');
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         note.textContent = 'registado: a assinatura abre quando o canal estrear — este formulário é de amostra.';
-        input.value = '';
       });
-      input.addEventListener('invalid', () => {
+      form.querySelector('input').addEventListener('invalid', () => {
         note.textContent = 'informe um e-mail válido — o endereço é o que chega ao canal (amostra).';
       }, true);
     }

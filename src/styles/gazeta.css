@@ -1,6 +1,9 @@
 /* AURORA COLETIVO — turno 03:00 · protocolo 05:00
-   single-ink discipline (Remilia structure), nocturnal register:
-   indigo canvas, paper ink, violet hot. digital, anonymous, no sedes. */
+   owner world model (2026-12-11): cream paper ground #fff8f7, single black-purple
+   ink #200069, amber #ffb703 highlights only; coral #ff6b4a + green #2fbf71 as
+   micro-accents (hairlines, protocol dot). Flat full-width header bar, skewed
+   hero headline, 10-line pinned marquee. Archivo Black display + Arimo body.
+   Anonymous, digital-first: no sedes, no print-gazette props. */
 
 @font-face {
   font-family: "Arimo";
@@ -77,7 +80,7 @@ img { display: block; max-width: 100%; }
 .layer-wrap {
   max-width: 760px;
   margin: 0 auto;
-  padding: 0 12px 96px;
+  padding: 0 12px 40px;
   filter: url(#print-fx);
 }
 @media (prefers-reduced-motion: reduce) { .layer-wrap { filter: none; } }
@@ -160,8 +163,8 @@ img { display: block; max-width: 100%; }
 .cellpad { padding: 18px 20px; }
 
 .welcome { padding: 22px 30px 18px; text-align: center; }
-.welcome h1 { font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px; }
-.welcome p { font-size: 13px; line-height: 1.8; max-width: 60ch; margin: 0 auto; }
+.welcome h1 { font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px; text-wrap: balance; }
+.welcome p { font-size: 13px; line-height: 1.8; max-width: 60ch; margin: 0 auto; text-wrap: pretty; }
 
 /* ---------- stamp wordmarks ---------- */
 .stamp-row { display: grid; grid-template-columns: 1fr 1fr 1fr; margin: 16px -1px; }
@@ -194,6 +197,7 @@ img { display: block; max-width: 100%; }
   font-size: 24px; line-height: 1.25; max-width: 24ch; margin-top: 14px;
   color: var(--paper);
   text-shadow: 0 0 22px rgba(32, 0, 105, 0.95), 0 0 6px rgba(32, 0, 105, 0.9);
+  text-wrap: balance;
   transform-origin: 0 100%;
   transform: skew(-7deg);
   animation: entra 0.45s cubic-bezier(0.2, 0.9, 0.1, 1) both;
@@ -235,7 +239,7 @@ img { display: block; max-width: 100%; }
 .ledger .title { font-size: 13px; }
 .ledger .date { font-size: 10px; letter-spacing: 0.1em; color: var(--ink-dim); }
 .ledger .body { border-top: 1px dashed var(--band); background: var(--canvas-deep); padding: 14px 18px 18px; }
-.ledger .body p { font-weight: 400; max-width: 72ch; }
+.ledger .body p { font-weight: 400; max-width: 72ch; text-wrap: pretty; }
 .ledger .body .k { color: var(--hot); letter-spacing: 0.12em; text-transform: uppercase; font-size: 10px; margin-bottom: 8px; }
 
 /* ---------- references rotator ---------- */
@@ -251,18 +255,27 @@ img { display: block; max-width: 100%; }
 .inspo .meta .years { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 2px; color: var(--hot); }
 .inspo .meta .line { font-size: 12px; font-weight: 400; margin-top: 12px; }
 .inspo .meta a.jump { margin-top: 14px; align-self: flex-start; }
+.inspo .meta .rpause {
+  margin-top: 12px; align-self: flex-start; cursor: pointer;
+  background: none; border: 1px solid var(--hot); border-radius: 999px;
+  padding: 4px 14px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink);
+}
+.inspo .meta .rpause:hover { background: var(--band); color: var(--paper); }
 
 /* ---------- subscribe ---------- */
 .subscribe { border: 1px solid var(--hot); margin-top: 26px; padding: 26px 30px; text-align: center; }
 .subscribe h2 { font-size: 17px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
 .subscribe p { max-width: 54ch; margin: 0 auto 18px; font-weight: 400; }
 .subscribe .go { text-decoration: none; border: 1px solid var(--ink); padding: 11px 24px; display: inline-block; }
+/* standalone CTA utility (404 recovery, deep links) */
+.go { text-decoration: none; border: 1px solid var(--ink); padding: 11px 24px; display: inline-block; }
+.go:hover { background: var(--sol); color: var(--ink); border-color: var(--ink); }
 .subscribe .note { display: block; margin-top: 14px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--hot); }
 
 /* ---------- footer ---------- */
 .foot {
   margin-top: 26px; border: 1px solid var(--hot); background: var(--canvas-deep);
-  padding: 16px 20px 14px; display: flex; gap: 22px; flex-wrap: wrap; justify-content: space-between;
+  padding: 16px 20px 56px; display: flex; gap: 22px; flex-wrap: wrap; justify-content: space-between;
 }
 .foot .fine { font-size: 10px; font-weight: 400; letter-spacing: 0.1em; opacity: 0.85; max-width: 360px; text-align: right; }
 
@@ -307,6 +320,19 @@ img { display: block; max-width: 100%; }
 }
 .btn:hover { background: var(--band); color: var(--paper); }
 
+/* ---------- mobile tap targets (F8: ≥44px hit areas) ---------- */
+.pill .burger { position: relative; }
+.pill .burger::before { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; }
+.pill .quiet { position: relative; }
+.pill .quiet::before { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; min-width: 44px; height: 44px; }
+
+/* ---------- screen-reader-only utility (F15) ---------- */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%);
+  white-space: nowrap; border: 0;
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 680px) {
   .pill { gap: 12px; }
@@ -321,9 +347,9 @@ img { display: block; max-width: 100%; }
   .pill .quiet { padding: 8px 18px; }
   .inspo { grid-template-columns: 1fr; }
   .inspo .meta { border-left: 1px solid var(--hot); margin-top: -1px; }
-  .ledger .row { grid-template-columns: 36px 1fr 60px; gap: 8px 10px; padding: 10px 14px; }
+  .ledger .row { grid-template-columns: 36px 1fr auto; gap: 8px 10px; padding: 10px 14px; }
   .ledger .tag { display: none; }
-  .ledger .date { font-size: 9px; text-align: right; }
+  .ledger .date { font-size: 10px; text-align: right; }
   .foot .fine { text-align: left; }
   .plate { aspect-ratio: 4 / 3.2; }
   .plate .scrim h2 { font-size: 17px; }
@@ -346,6 +372,11 @@ img { display: block; max-width: 100%; }
 }
 .issue-t { margin: 8px 0 14px; font-size: 16px; }
 .issue-links a { width: fit-content; margin-top: 4px; display: block; }
+.issue-missing {
+  width: fit-content; margin-top: 4px; display: block;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-dim); text-decoration: line-through; cursor: not-allowed;
+}
 
 /* ---------- ledger feed (card layout, home) ---------- */
 .ledger.feed { grid-template-columns: 1fr 1fr; display: grid; }

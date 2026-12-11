@@ -7,6 +7,7 @@ import imgDeleuze from '../assets/img/deleuze.jpg';
 import imgCioran from '../assets/img/cioran.jpg';
 import imgMattoso from '../assets/img/glauco.webp';
 import imgDawn from '../assets/img/dawn.jpg';
+import imgPress from '../assets/img/press.jpg';
 const base = import.meta.env.BASE_URL;
 const hoje = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
 const mortos = [
@@ -43,8 +44,8 @@ const picks = [
 ---
 <Gazeta title="Aurora Coletivo — revista digital anônima" desc="Coletivo anônimo e revista digital. Publicação semanal às 05:00. Arquivo aberto, consulta livre.">
   <div class="dateline">
-    <span>aurora · nº 007 · {hoje}</span>
-    <span>fechamento 03:00 · publicação 05:00</span>
+    <span id="hoje">aurora · nº 007 · {hoje}</span>
+    <span>fechamento 03:00 · publicação 05:00 BRT</span>
     <span class="cd" id="cd">próxima edição em —</span>
   </div>
 
@@ -66,9 +67,8 @@ const picks = [
   <section class="cell welcome rise">
     <h1>Aurora Coletivo</h1>
     <p>
-      Edição nº 007: fechada às 03:00, publicada às 05:00. Não há sede. Não há autor — há turno.
-      Sentimos o mundo na sua forma energética; publicamos antes do sol. O arquivo está aberto,
-      a consulta é livre, a entrada também.
+      Edição nº 007: fechada às 03:00, publicada às 05:00 BRT. Não há sede. Não há autor — há turno.
+      O arquivo está aberto, a consulta é livre, a entrada também.
     </p>
   </section>
 
@@ -123,6 +123,7 @@ const picks = [
         <p class="line">{mortos[0].line}</p>
       </div>
       <a class="jump" href={mortos[0].url}>ficha completa →</a>
+      <button class="rpause" id="rpause" aria-pressed="false" aria-label="pausar rotação de referências">pausar</button>
     </div>
   </section>
 
@@ -133,9 +134,9 @@ const picks = [
         <span class="issue-n">#{e.n}</span>
         <h3 class="issue-t">«{e.tema}»</h3>
         <div class="issue-links">
-          <a href={`${base}publicacoes/`}>ler editorial →</a>
+          <a href={`${base}publicacoes/#n${e.n}`}>ler editorial →</a>
           <a href={`${base}publicacoes/`}>todos os textos →</a>
-          <a href={`${base}publicacoes/`}>baixar a edição em PDF →</a>
+          <span class="issue-missing" aria-disabled="true">baixar a edição em PDF — em falta</span>
         </div>
       </div>
     ))}
@@ -144,8 +145,8 @@ const picks = [
   <div class="band"><span>publicações em destaque</span><span class="n">[amostra] títulos sintéticos</span></div>
   <nav class="ledger feed rise" aria-label="publicações em destaque">
     {feed.map(f => (
-      <a class={`row card${f.lead ? ' lead' : ''}`} href={`${base}publicacoes/`}>
-        {f.lead && <span class="lead-fig"><img src={imgDawn.src} alt="" /></span>}
+      <a class={`row card${f.lead ? ' lead' : ''}`} href={`${base}publicacoes/#n${f.n}`}>
+        {f.lead && <span class="lead-fig"><img src={imgPress.src} alt="" /></span>}
         <span class="ck">
           <span class="tag">{f.tag}</span>
           <span class="num">nº {f.n}</span>
@@ -178,7 +179,7 @@ const picks = [
     <p class="picks-head">semana nº 007 · 04.12. · [amostra] capas e links a preencher</p>
     <div class="picks-grid">
       {picks.map(p => (
-        <a class="pick" href={`${base}publicacoes/`} target="_blank" rel="noopener noreferrer">
+        <a class="pick" href={`${base}publicacoes/`}>
           <span class={`cover ${p.shape}`}><span class="ph">{p.tipo}</span></span>
           <span class="tag">{p.tipo} ↗</span>
           <span class="pt">{p.t}</span>
@@ -188,9 +189,10 @@ const picks = [
     </div>
   </div>
 
-  <section class="subscribe rise">
+  <section class="subscribe rise" id="assinar">
     <h2>Assine</h2>
-    <p>Uma publicação por semana, entregue às 05:00. Sem resumo, sem propaganda, sem encerramento.</p>
-    <a class="go" href={`${base}publicacoes/`}>assinar →</a>
+    <p>Uma publicação por semana, entregue às 05:00 BRT. Sem resumo, sem propaganda, sem encerramento.</p>
+    <a class="go" href={`${base}publicacoes/#assinar`}>assinar →</a>
+    <span class="note">formulário de amostra até o canal estrear</span>
   </section>
 </Gazeta>
