@@ -230,34 +230,40 @@ const { title, desc } = Astro.props;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     let ctx = null;
-    const getCtx = () => {
+    const ensureCtx = () => {
       if (!ctx) ctx = new AC();
-      if (ctx.state === 'suspended') ctx.resume();
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
       return ctx;
     };
     const tone = (f1, f2, dur, vol, type = 'square') => {
       try {
-        const c = getCtx();
-        if (c.state !== 'running') return;
-        const now = c.currentTime;
-        const osc = c.createOscillator();
-        const gain = c.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(f1, now);
-        if (f2) osc.frequency.exponentialRampToValueAtTime(f2, now + dur);
-        gain.gain.setValueAtTime(vol, now);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        osc.connect(gain);
-        gain.connect(c.destination);
-        osc.start(now);
-        osc.stop(now + dur);
+        const c = ensureCtx();
+        const run = () => {
+          const now = c.currentTime;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(f1, now);
+          if (f2) osc.frequency.exponentialRampToValueAtTime(f2, now + dur);
+          gain.gain.setValueAtTime(vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now);
+          osc.stop(now + dur);
+        };
+        if (c.state === 'running') run();
+        else c.resume().then(run).catch(() => {});
       } catch {}
     };
-    const playHover = () => tone(980, 740, 0.022, 0.025, 'square');
+    const playHover = () => tone(980, 740, 0.022, 0.03, 'square');
     const playClick = () => {
-      tone(520, 1040, 0.055, 0.055, 'square');
-      setTimeout(() => tone(1320, 980, 0.035, 0.03, 'triangle'), 28);
+      tone(520, 1040, 0.055, 0.06, 'square');
+      setTimeout(() => tone(1320, 980, 0.035, 0.035, 'triangle'), 28);
     };
+    ['pointerdown', 'keydown', 'touchstart'].forEach((ev) =>
+      window.addEventListener(ev, ensureCtx, { once: true, passive: true })
+    );
     let lastEl = null;
     const hit = (t) => t && t.closest ? t.closest('a, button, .row, input, [role="button"]') : null;
     document.addEventListener('mouseover', (e) => {
@@ -270,7 +276,6 @@ const { title, desc } = Astro.props;
       }
     }, { passive: true });
     document.addEventListener('pointerdown', (e) => {
-      getCtx();
       if (hit(e.target)) playClick();
     }, { passive: true });
   })();
