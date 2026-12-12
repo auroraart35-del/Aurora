@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: 8b16181af8bbdb0c26cb530b9fa44f9b98efbb59
+last_mapped_commit: e069483584f592342395b207bb30cb3047cc7864
 last_mapped_at: 2026-12-12
 ---
 # External Integrations
@@ -8,36 +8,29 @@ last_mapped_at: 2026-12-12
 
 ## APIs & External Services
 
-**Subscription channel (PENDING — sample):**
-- Substack — the collective's publication channel; site links out but does NOT call any API.
-  - Current URL: `https://orgaoaurora.substack.com` — flagged AMOSTRA in `src/data/site.js:13-15` with `substackReal: false`
-  - Swap point: replace `substack` + flip `substackReal` in `src/data/site.js`; pages render the sample notice from that flag (`src/pages/publicacoes/[slug].astro:80-85`)
-  - No SDK/client, no fetch calls anywhere in the codebase
+**Newsletter / Publishing (planned, not wired):**
+- Substack — intended subscription channel. Currently a placeholder: `src/data/site.js` exports `substack: 'https://orgaoaurora.substack.com'` with flag `substackReal: false` (pages render a "[amostra]" warning when false). Outbound links only (`src/pages/index.astro` social cells, `src/layouts/Gazeta.astro` ticker line); no Substack API/RSS client exists yet.
+  - SDK/Client: none
+  - Auth: none
 
-**Contact channel (PENDING — sample):**
-- Email only — `mailto:` link, hardcoded in `src/pages/contato.astro:18` (NOT read from `site.email` in `src/data/site.js:17`; duplication noted in CONCERNS.md)
-
-**Reference links (external, static):**
-- Wikipedia (pt) — 7 "mortos" reference links, hardcoded in `src/pages/index.astro:14-22`
-
-**Social (mismatched):**
-- `src/pages/index.astro:53-58` — two stamp links both point to the Substack URL; the second carries an X logo with `aria-label="Aurora no X"` but href is Substack (bug, see CONCERNS.md)
+**Reference links (outbound, static):**
+- Wikipedia (pt) — six reference figures link out from the home rotator (`src/pages/index.astro`: Pessoa, Camões, Marinetti, Jünger, Deleuze, Nietzsche). Plain `<a href>`, no API.
 
 ## Data Storage
 
 **Databases:**
-- None. All content is a JS module: `src/data/site.js` (`site` config + `posts` array, 7 sample posts).
+- None. All content is hardcoded in `src/data/site.js` (exported `posts` array). Static prerendering via `getStaticPaths()` in `src/pages/publicacoes/[slug].astro`.
 
 **File Storage:**
-- Local filesystem only — images committed in `src/assets/img/` (12 files) and fonts in `src/styles/fonts/` (8 woff2)
+- Local filesystem only — images in `src/assets/img/` (processed by Astro) and `public/` (copied verbatim). No cloud storage.
 
 **Caching:**
-- None (static HTML; GitHub Pages CDN handles edge caching)
+- None (GitHub Pages CDN handles delivery)
 
 ## Authentication & Identity
 
 **Auth Provider:**
-- None. No login, no accounts, no forms posting anywhere (the subscribe form is explicitly a no-backend sample: `src/pages/publicacoes.astro:50-56`, handler at `src/layouts/Gazeta.astro:209-219` announces the sample state).
+- None. Fully public static site; no login, no user accounts, no auth anywhere in `src/`.
 
 ## Monitoring & Observability
 
@@ -45,31 +38,31 @@ last_mapped_at: 2026-12-12
 - None
 
 **Logs:**
-- None (static site; nothing to log)
+- None — pure static output; the only client JS is inline in `src/layouts/Gazeta.astro` (nav focus trap, marquee pause, rotator, countdown, sample-form handler). No telemetry, no analytics scripts.
 
 ## CI/CD & Deployment
 
 **Hosting:**
-- GitHub Pages — `retolc.github.io/aurora-violeta`
+- GitHub Pages — repo `auroraart35-del/Aurora` (remote in `.git`), served at `https://auroraart35-del.github.io/Aurora/` with base path `/Aurora/`
 
 **CI Pipeline:**
-- `.github/workflows/deploy.yml` — build `dist/` and deploy to Pages on push to `main`. No test/lint/check jobs (see CONCERNS.md).
+- GitHub Actions — `.github/workflows/deploy.yml`: on push to `main` (+ manual dispatch) → `npm ci` → `npm run build` with `ASTRO_BASE: /Aurora/` → `actions/upload-pages-artifact@v3` → `actions/deploy-pages@v4`. Node 22. No test/lint steps in CI.
 
 ## Environment Configuration
 
 **Required env vars:**
-- None
+- `ASTRO_BASE` — base path for the build; read in `astro.config.mjs` (`process.env.ASTRO_BASE ?? '/Aurora/'`), set to `/Aurora/` in `.github/workflows/deploy.yml`. The only env var the repo uses.
 
 **Secrets location:**
-- Not applicable — no secrets exist in this project
+- None. No `.env` or credential files exist (verified 2026-12-12); `.gitignore` excludes `.env`/`.env.production` should they ever appear.
 
 ## Webhooks & Callbacks
 
 **Incoming:**
-- None
+- None — static site, no server endpoints.
 
 **Outgoing:**
-- None
+- None — no network calls at runtime. The subscribe form (`#subscribe-form` in `src/pages/publicacoes.astro`) is intentionally backend-less: its handler in `src/layouts/Gazeta.astro` calls `e.preventDefault()` and shows an honest "sample form" notice instead of submitting anywhere.
 
 ---
 

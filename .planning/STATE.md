@@ -1,12 +1,18 @@
 ---
-gsd_state_version: '1.0'
-status: planning
+gsd_state_version: "1.0"
+current_phase: 04
+current_phase_name: 4 Editorial CMS (Sveltia)
+status: executing
+stopped_at: Phase 4 planned & checker-verified (4 plans, 36 gates); ready to execute; phases 2-3 still blocked on owner-supplied real data
+last_updated: "2026-12-12T18:51:44.752Z"
+last_activity: 2026-12-12
+last_activity_desc: Phase 4 planned: research + pattern map + 4 PLAN.md (checker-verified, 36/36 gates paired); ready to execute via /gsd-execute-phase 4
 progress:
-  total_phases: 3
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
-  percent: 0
+  total_phases: 4
+  completed_phases: 1
+  total_plans: 6
+  completed_plans: 2
+  percent: 25
 ---
 
 # Project State
@@ -17,30 +23,31 @@ See: .planning/PROJECT.md (updated 2026-12-12)
 
 **Core value:** A publication-as-institution façade that can be populated with real Substack
 content and a real contact channel without changing its design, layout, or reading experience.
-**Current focus:** Phase 1 — Data & coherence hygiene.
+**Current focus:** Phase 4 planned — 4 plans (Sveltia CMS at /admin, content collections, owner-executed GitHub App/Worker setup, E2E publish loop), checker-verified, ready to execute. Phases 2–3 remain blocked on owner-supplied real data; the CMS unlocks them (D-09 reorder).
 
 ## Current Position
 
-Phase: 1 of 3 (Data & coherence hygiene)
-Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-12-12 — onboarding complete; codebase map committed (`7ead31f`), project
-docs created.
+Phase: 04 (4 Editorial CMS (Sveltia)) — READY TO EXECUTE
+Plan: 0 of 4 in phase 4 (planned, not yet executed)
+Status: Ready to execute
+Last activity: 2026-12-12 — Phase 4 PLANNED: 04-RESEARCH.md (Sveltia/Astro 7 docs-verified),
+04-PATTERNS.md (16-file map), 4 PLAN.md (tracer-first, 36 gates, checker-verified round 2).
+Next action: execute phase 4 (`/gsd-execute-phase 4`); waves 1→2→3, owner checkpoints in 04-04.
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [███░░░░░░░] 25%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
-- Average duration: n/a
-- Total execution time: 0
+- Total plans completed: 2
+- Average duration: ~37m
+- Total execution time: ~75m
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1. Data & coherence hygiene | 0 | TBD | - |
+| 1. Data & coherence hygiene | 2 | ~75m | ~37m |
 | 2. Real channels & content | 0 | TBD | - |
 | 3. Production gate & re-map | 0 | TBD | - |
 
@@ -81,13 +88,12 @@ None yet.
 
 | Category | Item | Status | Deferred At | Milestone |
 |----------|------|--------|-------------|-----------|
-| CMS | git-based CMS admin (Keystatic/Decap/Sveltia) | Pending owner decision | 2026-12-12 | v2 |
+| CMS | git-based CMS admin — Sveltia chosen | Decided 2026-12-12 → Phase 4 (`.planning/phases/04-4-editorial-cms-sveltia/04-CONTEXT.md`) | 2026-12-12 | v2 |
 | Editions | magazine editions section content | Coming-soon state | 2026-12-12 | v2 |
 | Subscribe | real form/embed backend | Sample form honest | 2026-12-12 | v2 |
 
 ## Session Continuity
 
-Last session: 2026-12-12
-Stopped at: Onboarding complete — map committed, project/requirements/roadmap/state created,
-summary written. Next: `/gsd-discuss-phase 1` (or plan Phase 1 directly).
-Resume file: None.
+Last session: 2026-12-12T18:51:44Z
+Stopped at: Phase 4 planned & checker-verified (4 plans); ready to execute; phases 2-3 await owner real data
+Resume file: .planning/phases/04-4-editorial-cms-sveltia/04-01-PLAN.md
