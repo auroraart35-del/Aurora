@@ -145,8 +145,34 @@ const amostras = [
 
 const fmt = (iso, o) => new Date(iso).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', ...o });
 
+const dec = (s) => typeof s === 'string'
+  ? s.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
+     .replace(/&quot;/g, '"')
+     .replace(/&apos;|&#39;/g, "'")
+     .replace(/&lt;/g, '<')
+     .replace(/&gt;/g, '>')
+     .replace(/&amp;/g, '&')
+  : s;
+
+const dec = (s) => typeof s === 'string'
+  ? s.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
+     .replace(/&quot;/g, '"')
+     .replace(/&apos;|&#39;/g, "'")
+     .replace(/&lt;/g, '<')
+     .replace(/&gt;/g, '>')
+     .replace(/&amp;/g, '&')
+  : s;
+
 const reais = substack.map((p, i) => ({
   ...p,
+  titulo: dec(p.titulo),
+  resumo: dec(p.resumo),
+  corpo: Array.isArray(p.corpo) ? p.corpo.map(dec) : dec(p.corpo),
+  titulo: dec(p.titulo),
+  resumo: dec(p.resumo),
+  corpo: Array.isArray(p.corpo) ? p.corpo.map(dec) : dec(p.corpo),
   numero: String(substack.length - i).padStart(3, '0'),
   tag: 'texto',
   data: fmt(p.iso, { day: '2-digit', month: 'short', year: 'numeric' }),
