@@ -1,255 +1,230 @@
 ---
-last_mapped_commit: e069483584f592342395b207bb30cb3047cc7864
+last_mapped_commit: f0d2c5f27964a96f4cd3c0f6c5f42586c8190586
 last_mapped_at: 2026-12-12
 ---
 <!-- refreshed: 2026-12-12 -->
 # Architecture
 
 **Analysis Date:** 2026-12-12
-**Repository root:** `C:/Users/Caua/Desktop/Hermes/Aurora` (all paths below are relative to this root)
 
 ## System Overview
 
 ```text
-┌─────────────────────────────────────────────────────────────┐
-│              GitHub Pages — static hosting                   │
-│        auroraart35-del.github.io/Aurora/  (base /Aurora/)   │
-└──────────────────────────▲──────────────────────────────────┘
-                           │ dist/ artifact (upload-pages-artifact)
-┌──────────────────────────┴──────────────────────────────────┐
-│              Astro 7 SSG build  (`npm run build`)            │
-│   pages ──wrap──> layouts/Gazeta.astro ──import──> data/     │
-│   `src/pages/`        `src/layouts/`         `src/data/`    │
-└──────────────────────────▲──────────────────────────────────┘
-                           │ ASTRO_BASE=/Aurora/ (.github/workflows/deploy.yml)
-┌──────────────────────────┴──────────────────────────────────┐
-│                     Source layer (repo)                      │
-│  `src/pages/`  `src/layouts/`  `src/data/site.js`           │
-│  `src/styles/gazeta.css`  `src/assets/img/`  `public/`      │
-└─────────────────────────────────────────────────────────────┘
-                           │
-                           ▼ (runtime, browser only)
-┌─────────────────────────────────────────────────────────────┐
-│  Progressive-enhancement vanilla JS (inline <script> in     │
-│  `src/layouts/Gazeta.astro`) — nav panel, marquee, rotator, │
-│  countdown, sample form. No framework, no hydration.        │
-└─────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────┐
+│                       Static Site (GitHub Pages)                     │
+│                    served under base path /Aurora/                   │
+├──────────────────────────┬──────────────────────────┬───────────────┤
+│  Pages (routes)          │  Layout (chrome + JS)    │  Global CSS   │
+│  `src/pages/*.astro`     │  `src/layouts/           │  `src/styles/ │
+│                          │   Gazeta.astro`          │   gazeta.css` │
+└────────────┬─────────────┴────────────┬─────────────┴──────┬────────┘
+             │                          │                    │
+             ▼                          ▼                    ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│                    Data layer — single swap point                    │
+│  `src/data/site.js`  (exports `site` + `posts`)                     │
+│  reads `src/data/substack.json` + `src/data/indicacoes.json`        │
+└────────────┬───────────────────────────────────────┬────────────────┘
+             │                                       │
+             ▼                                       ▼
+┌──────────────────────────────┐      ┌──────────────────────────────┐
+│ Ingestion (CI, every 6h)     │      │ CMS (config only, no route)  │
+│ `scripts/substack.mjs`       │      │ `.pages.yml`                 │
+│ `.github/workflows/deploy.yml│      │ writes `indicacoes.json` +   │
+│  (fetch → commit → build)    │      │ `public/uploads/`            │
+└──────────────────────────────┘      └──────────────────────────────┘
 ```
-
-There is no server. The "backend" is a build-time data module (`src/data/site.js`) that stands in for the future Substack feed; the site ships as fully pre-rendered HTML.
 
 ## Component Responsibilities
 
 | Component | Responsibility | File |
 |-----------|----------------|------|
-| Site config + content feed | `site` object (nome, substack, email, protocolo, `substackReal`/`emailReal` flags) and `posts` array (7 sample posts) — the declared single swap point ("UM PONTO DE TROCA") | `src/data/site.js` |
-| Page shell | `<head>`, header/topnav, burger nav panel, footer, marquee ticker, SVG print filters (`#print-fx`, `#stamp-fx`, `#dither-3`), and ALL client-side JS via `<slot />` composition | `src/layouts/Gazeta.astro` |
-| Home page | manifesto (`<details>`), lead post destaque, "nossos mortos" references rotator, synthetic picks, subscribe CTA | `src/pages/index.astro` |
-| Archive index | full post ledger, sample subscribe form, next-edition countdown, method plate | `src/pages/publicacoes.astro` |
-| Reader (per-post) | `getStaticPaths()` generates one page per post id; body prose, prev/next neighbor nav, `[amostra]` notice | `src/pages/publicacoes/[slug].astro` |
-| Contact | email-only channel page (single `mailto:` link) + night-sea plate | `src/pages/contato.astro` |
-| 404 fallback | branded "sem registro" page for unknown routes | `src/pages/404.astro` |
-| Global stylesheet | design tokens (`:root` custom properties), radical reset, all component classes, `@font-face` for woff2 fonts | `src/styles/gazeta.css` |
-| Processed images | 11 photos imported via ESM (Astro hashes/optimizes them); referenced as `img.src` | `src/assets/img/` |
-| Verbatim static files | favicons only — copied to dist root untouched | `public/favicon.ico`, `public/favicon.svg` |
-| Base-path config | `base: process.env.ASTRO_BASE ?? '/Aurora/'` | `astro.config.mjs` |
-| CI deploy | push-to-main build + GitHub Pages deploy | `.github/workflows/deploy.yml` |
+| Config | Sets site base path from `ASTRO_BASE` env (default `/Aurora/`) | `astro.config.mjs` |
+| Home page | Landing: manifesto, destaque, references rotator, indicações grid | `src/pages/index.astro` |
+| Archive index | Lists all posts, subscribe form, countdown anchor | `src/pages/publicacoes.astro` |
+| Reader | One static page per post via `getStaticPaths`; prev/next nav | `src/pages/publicacoes/[slug].astro` |
+| Contact | Single email channel page | `src/pages/contato.astro` |
+| 404 | Custom not-found route | `src/pages/404.astro` |
+| Layout | Sole page shell: header/nav, SVG print filters, footer, marquee, ALL client-side JS | `src/layouts/Gazeta.astro` |
+| Data swap point | Exports `site` (metadata, substack flags) and `posts` (feed: real or amostra) | `src/data/site.js` |
+| Feed cache | Accumulated Substack posts (id, titulo, resumo, iso, tempo, html) | `src/data/substack.json` |
+| Weekly picks | CMS-edited "indicações da semana" content | `src/data/indicacoes.json` |
+| Styles | Single global stylesheet + self-hosted `@font-face` | `src/styles/gazeta.css` |
+| Ingestion | Fetches Substack RSS, sanitizes HTML, merges into `substack.json` | `scripts/substack.mjs` |
+| Deploy pipeline | Cron/push build: run ingestion, commit new feed, build with `ASTRO_BASE=/Aurora/`, deploy to Pages | `.github/workflows/deploy.yml` |
+| CMS config | static-cms schema (media `public/uploads` → `/uploads`; collection `indicacoes`) — no `/admin` route exists | `.pages.yml` |
 
 ## Pattern Overview
 
-**Overall:** Static Site Generation (SSG) with a single-layout slot composition and a single data module as the content seam.
+**Overall:** Purely static Astro site (SSG), zero server runtime, zero framework components. All content flows through one data module; all interactivity is a single inline vanilla-JS block in the layout.
 
 **Key Characteristics:**
-- **Static only.** No SSR, no API routes, no middleware, no server runtime. Astro 7 pre-renders every route at build time (`astro.config.mjs` has no `output` override → default `static`).
-- **File-based routing.** Routes come 1:1 from `src/pages/`: `index.astro` → `/`, `publicacoes.astro` → `/publicacoes/`, `publicacoes/[slug].astro` → `/publicacoes/<id>/` (7 pages generated from `posts`), `contato.astro` → `/contato/`, `404.astro` → not-found.
-- **One layout, one slot.** Every page wraps its content in `<Gazeta title="..." desc="...">` (`src/layouts/Gazeta.astro`); the layout owns the entire HTML document chrome. There is no `src/components/` directory — shared markup lives only in the layout, page-specific markup is inline.
-- **Single data seam.** All site content and channel config live in `src/data/site.js`. The index, the archive, and every reader page import from this same module; swapping in the real Substack feed is a one-file change (per the module's own docstring).
-- **Progressive enhancement.** The layout's inline `<script>` adds interactivity (nav panel with focus trap, marquee pause, references rotator, countdown, sample-form states) to static HTML using vanilla DOM APIs only. Every feature is guarded by an element-id check, so a page missing an element simply skips it.
-- **Base-path discipline.** Every internal href is built from `import.meta.env.BASE_URL` (e.g. `` `${base}publicacoes/${p.id}/` ``), because the site is served from a GitHub Pages project subpath `/Aurora/`.
+- No `src/components/` directory — pages and the layout are the only components. Do not introduce framework islands; the project has none installed.
+- Single data swap point: every page reads `posts` from `src/data/site.js`, never a JSON file directly. `site.js` decides between real Substack posts (`html` field) and sample posts (`corpo` array) based on whether `src/data/substack.json` is non-empty.
+- Base-path discipline: every internal link is built from `import.meta.env.BASE_URL` (e.g. `` `${base}publicacoes/` `` in `src/layouts/Gazeta.astro:17-22`). The site is served at `/Aurora/` with trailing slashes.
+- Content ingestion happens in CI, not in the site: `scripts/substack.mjs` runs on a 6-hour cron in `.github/workflows/deploy.yml`, commits changes to `src/data/substack.json`, then builds.
+- Client JS lives inline in `src/layouts/Gazeta.astro` (lines 100-237) with per-feature null guards (`if (rot)`, `if (cd)`, `if (form)`), so one script block serves every page.
 
 ## Layers
 
+**Route layer:**
+- Purpose: Define URLs and per-page content composition
+- Location: `src/pages/`
+- Contains: `.astro` pages only (`index.astro`, `publicacoes.astro`, `publicacoes/[slug].astro`, `contato.astro`, `404.astro`). No API routes, no middleware.
+- Depends on: `src/layouts/Gazeta.astro`, `src/data/site.js`, `src/data/indicacoes.json`, `src/assets/img/*`
+- Used by: Astro's static file-based router at build time
+
+**Layout layer:**
+- Purpose: Shared chrome (header, nav panel, footer, marquee), SVG filter defs (`print-fx`, `stamp-fx`, `dither-3`), and all client-side behavior
+- Location: `src/layouts/Gazeta.astro`
+- Contains: HTML shell, inline `<script>`, `BASE_URL`-aware nav arrays
+- Depends on: `src/styles/gazeta.css`, `src/data/site.js` (for `site.substack`)
+- Used by: every page
+
 **Data layer:**
-- Purpose: hold all content (site config + post feed) so pages never hardcode copy or channel URLs
-- Location: `src/data/site.js`
-- Contains: `export const site` (line 11) and `export const posts` (line 28); post shape: `id`, `numero`, `tag`, `data`, `meta`, `titulo`, `resumo`, `tempo`, `kws`, optional `lead`/`dest` flags, `corpo` (array of paragraphs)
-- Depends on: nothing (plain ESM module)
-- Used by: `src/pages/index.astro`, `src/pages/publicacoes.astro`, `src/pages/publicacoes/[slug].astro`, `src/layouts/Gazeta.astro` (imports `site` for the subscribe link)
+- Purpose: Single source of truth for site metadata and the post feed
+- Location: `src/data/`
+- Contains: `site.js` (logic + amostra content), `substack.json` (generated feed), `indicacoes.json` (CMS-edited)
+- Depends on: nothing (pure module + JSON)
+- Used by: all pages
 
-**Presentation layer:**
-- Purpose: render routes and the shared page shell
-- Location: `src/pages/` (routes), `src/layouts/Gazeta.astro` (shell)
-- Contains: `.astro` files with frontmatter (imports + computed values) and template markup; the layout also embeds the SVG filter defs and the single client script
-- Depends on: data layer, style layer, image assets
-- Used by: the Astro build (route scanning)
-
-**Style layer:**
-- Purpose: enforce the "single-ink print" design system (cream paper `#fff8f7`, deep-purple ink `#200069`, amber `#ffb703` highlight)
-- Location: `src/styles/gazeta.css` (486 lines, imported once at `src/layouts/Gazeta.astro:2`), fonts in `src/styles/fonts/`
-- Contains: `:root` design tokens (`--ink`, `--paper`, `--ink-dim`, `--hot`, `--sol`, `--band`, `--coral`, …), global reset, component classes (`.pill`, `.cell`, `.band`, `.ledger`, `.leitor`, `.marquee`, …), `@font-face` rules pointing at `./fonts/*.woff2`
-- Depends on: font files only
-- Used by: the layout (global import); no scoped or module styles anywhere
+**Ingestion/CI layer:**
+- Purpose: Keep the feed fresh without a server; produce the deployable `dist/`
+- Location: `scripts/substack.mjs`, `.github/workflows/deploy.yml`
+- Contains: Node ESM script (uses `fast-xml-parser`, `sanitize-html`), GitHub Actions workflow (Node 22, `npm ci`, cron `17 */6 * * *`)
+- Depends on: Substack RSS (`https://orgaoaurora.substack.com/feed`), allorigins fallback proxy
+- Used by: GitHub Actions only — never imported by site code
 
 **Asset layer:**
-- Purpose: images and favicons
-- Location: `src/assets/img/` (ESM-imported, pipeline-processed), `public/` (verbatim copy)
-- Contains: 11 photos (jpg/webp) of the six referenced figures + press/rio-night imagery; `public/favicon.ico`, `public/favicon.svg`
+- Purpose: Images, fonts, static files
+- Location: `src/assets/img/` (import-processed), `src/styles/fonts/` (self-hosted woff2 referenced relatively from `gazeta.css`), `public/` (favicon, `uploads/` for CMS media)
 - Depends on: nothing
-- Used by: pages import images directly (e.g. `src/pages/index.astro:3-9`)
-
-**Build/config layer:**
-- Purpose: define base path, toolchain, and CI
-- Location: `astro.config.mjs`, `package.json`, `tsconfig.json`, `.github/workflows/deploy.yml`
-- Contains: `base` from `ASTRO_BASE` env (`astro.config.mjs:6`); single dependency `astro ^7.5.0`; `engines.node >= 22.23.4`; strict TS config extended from `astro/tsconfigs/strict` (no `.ts` source files exist yet)
-- Depends on: nothing
-- Used by: `npm run dev` / `npm run build` locally; GitHub Actions in CI
-
-**Deploy layer:**
-- Purpose: publish `dist/` to GitHub Pages
-- Location: `.github/workflows/deploy.yml`
-- Contains: build job (checkout → setup-node 22 → `npm ci` → `npm run build` with `ASTRO_BASE: /Aurora/` → upload-pages-artifact) and deploy job (`actions/deploy-pages@v4`)
-- Depends on: build layer output
-- Used by: pushes to `main` and `workflow_dispatch`
+- Used by: pages (via ES imports for `src/assets/img/`), CSS (fonts), layout (favicon via `BASE_URL`)
 
 ## Data Flow
 
-### Primary Request Path (build-time — there is no server request path)
+### Primary Request Path (build-time)
 
-1. `npm run build` (or CI) loads `astro.config.mjs`; `base` resolves to `ASTRO_BASE` or `/Aurora/` (`astro.config.mjs:6`).
-2. Astro scans `src/pages/`; for `src/pages/publicacoes/[slug].astro`, `getStaticPaths()` (line 5) maps every entry of `posts` from `src/data/site.js` to `{ params: { slug: p.id }, props: { p } }`, generating 7 reader pages.
-3. Each page's frontmatter imports `posts`/`site` and the `Gazeta` layout, computes display values (e.g. `destaque = feed.find(f => f.lead)` at `src/pages/index.astro:23`; neighbor posts `anterior`/`proxima` at `src/pages/publicacoes/[slug].astro:12-13`), and renders HTML through the layout's `<slot />`.
-4. Astro emits trailing-slash HTML + bundled CSS + hashed image assets into `dist/`; CI uploads `dist/` and deploys to GitHub Pages (`.github/workflows/deploy.yml`).
+1. GitHub Actions checks out repo and runs `node scripts/substack.mjs` (`.github/workflows/deploy.yml:29-30`) — fetches RSS, sanitizes, merges into `src/data/substack.json`, commits if changed.
+2. `npm run build` runs with `ASTRO_BASE=/Aurora/` (`.github/workflows/deploy.yml:39-42`); `astro.config.mjs:6` sets `base`.
+3. `src/data/site.js:13-19` reads `substack.json`; `temSubstack = substack.length > 0` selects real posts (`reais`, mapped at lines 148-156) or the `amostras` array (lines 32-144); exports `posts` (line 159).
+4. `src/pages/publicacoes/[slug].astro:5-7` `getStaticPaths()` maps every post `id` to a route; index/archive pages render `posts` directly (`src/pages/index.astro:23`, `src/pages/publicacoes.astro:7`).
+5. Astro emits static HTML/CSS/JS into `dist/`; `actions/deploy-pages@v4` publishes it (`.github/workflows/deploy.yml:47-55`).
 
-### Secondary Flow (runtime client enhancement)
+### Content Update Flow (CMS, planned)
 
-1. Browser loads a pre-rendered page; the inline `<script>` at the end of `src/layouts/Gazeta.astro` executes.
-2. The script checks `matchMedia('(prefers-reduced-motion: reduce)')` once and stores `reduce`; auto-motion (rotator interval, sun auto-spin, seconds tick) is disabled or slowed when true.
-3. Each feature binds only if its element exists (`document.getElementById('burger')`, `#marquee`, `#rot`, `#cd`, `#subscribe-form`, `#hoje`, `#sun`, `#manifesto`) — pages lacking an element skip that block silently.
-4. State is ephemeral and DOM-local: nav-panel open flag + focus trap, rotator `idx`/`pinned`, countdown `setInterval`, marquee `.paused` class. Nothing persists across navigations (full page loads).
+1. Editor uses static-cms (configured in `.pages.yml`) — note: the config file exists but there is **no `/admin` UI route yet**; Phase 4 is planned, not executed.
+2. CMS writes `src/data/indicacoes.json` and uploads media to `public/uploads/` (served at `/uploads`, `.pages.yml:1-3`).
+3. `src/pages/index.astro:4,25-26` reads `indicacoes.itens`; the `capa()` helper prefixes `BASE_URL` to local paths.
+4. Next scheduled build picks up the changes automatically.
+
+### Reader Rendering Flow
+
+1. Reader receives `p` (post object) via `Astro.props` (`src/pages/publicacoes/[slug].astro:9`).
+2. Body renders conditionally: real posts use `p.html` via `<Fragment set:html={p.html} />`; amostras use `p.corpo.map(...)` (`src/pages/publicacoes/[slug].astro:39`).
+3. Prev/next navigation derives from array position — `posts` is newest-first, so `posts[i+1]` is older, `posts[i-1]` is newer (`src/pages/publicacoes/[slug].astro:11-13`).
+4. Amostra banner shows when `site.substackReal` is false (`src/pages/publicacoes/[slug].astro:79-84`).
 
 **State Management:**
-- No runtime state store. All content state is a build-time constant module (`src/data/site.js`). UI state lives in closures inside the layout script and resets on every navigation. The sample subscribe form deliberately keeps no submitted data — it announces an `[amostra]` state via `role="status"` (`src/pages/publicacoes.astro`).
+- None at runtime — fully static. The only client state is ephemeral DOM state in `src/layouts/Gazeta.astro` (nav panel open/closed, marquee pause, rotator index, countdown interval), all scoped inside the inline script with `let`/closures.
+- Build-time state lives entirely in `src/data/site.js` module exports.
 
 ## Key Abstractions
 
-**`site` config object:**
-- Purpose: the single place channel facts live (Substack URL, contact email, protocol line) plus honesty flags — `substackReal: false` / `emailReal: false` make pages render `[amostra]` warnings
-- Examples: `src/data/site.js:11`; consumed by `src/layouts/Gazeta.astro` (assine link), `src/pages/publicacoes/[slug].astro:60-64` (amostra notice)
-- Pattern: plain exported object with boolean "is this real yet?" flags instead of environment branching
+**`posts` (the feed):**
+- Purpose: The single content abstraction — both the archive index and the reader read from it, so swapping the backend (Substack vs amostras) changes zero page code.
+- Examples: `src/data/site.js:159`, consumed at `src/pages/index.astro:23`, `src/pages/publicacoes.astro:7`, `src/pages/publicacoes/[slug].astro:6`
+- Pattern: Module export with a runtime selector (`temSubstack`) — documented in the file header as "UM PONTO DE TROCA".
 
-**`posts` feed array:**
-- Purpose: the stand-in backend — index, archive, and reader all read this same array; ordering is "most recent first" (documented in the module header)
-- Examples: `src/data/site.js:28`; consumed at `src/pages/index.astro:22`, `src/pages/publicacoes.astro:6`, `src/pages/publicacoes/[slug].astro:3`
-- Pattern: ESM module export; neighbor navigation derived by array index (`posts[i + 1]` = older, `posts[i - 1]` = newer, `src/pages/publicacoes/[slug].astro:12-13`)
+**`site` (metadata + reality flags):**
+- Purpose: Site-wide strings (`nome`, `substack`, `email`, `protocolo`) plus boolean flags `substackReal`/`emailReal` that mark sample vs real data; pages show sample notices from these.
+- Examples: `src/data/site.js:15-24`, used in `src/layouts/Gazeta.astro:67` and `src/pages/publicacoes/[slug].astro:79`
+- Pattern: Plain exported object; flags derived from data presence, not hand-maintained (except `emailReal`, which is manual).
 
-**`Gazeta` layout:**
-- Purpose: the whole document chrome — head/meta, header + nav + burger panel, SVG filter defs, footer, marquee, client script — exposed to pages purely through `<slot />`
-- Examples: `src/layouts/Gazeta.astro`; every page imports it (`src/pages/index.astro:2`, `src/pages/publicacoes.astro:2`, `src/pages/publicacoes/[slug].astro:2`, `src/pages/contato.astro` (implicit via wrapper), `src/pages/404.astro:2`)
-- Pattern: Astro layout component with typed-ish props `{ title, desc }` destructured in frontmatter
+**`base` (BASE_URL):**
+- Purpose: All internal links and asset URLs must be relative to the deploy base (`/Aurora/`).
+- Examples: `src/layouts/Gazeta.astro:17`, `src/pages/index.astro:12`, `src/pages/404.astro:3`
+- Pattern: `const base = import.meta.env.BASE_URL;` at the top of each page's frontmatter.
 
-**`BASE_URL` link prefix:**
-- Purpose: makes every internal link correct under the `/Aurora/` project subpath and under local dev
-- Examples: `const base = import.meta.env.BASE_URL` in all five route files + layout; used as `` `${base}publicacoes/` ``
-- Pattern: frontmatter constant + template-literal hrefs; never a hardcoded `/publicacoes/`
-
-**CSS custom-property design tokens:**
-- Purpose: single-ink print discipline — one palette, declared once, referenced everywhere
-- Examples: `:root` block in `src/styles/gazeta.css:38-54` (`--ink: #200069`, `--paper: #fff8f7`, `--hot`, `--sol`, `--band`, `--coral`)
-- Pattern: tokens in `:root`; components consume via `var(--…)`, never raw hex (except the inline SVG brand mark, which hardcodes `#200069`/`#ffb703`/`#fff8f7`)
+**Gazeta layout as behavior host:**
+- Purpose: One `<script>` block implements nav focus-trap, marquee pause, sun spin, manifesto toggle, references rotator, dateline date, sample-form handler, and countdown — each guarded by element existence.
+- Examples: `src/layouts/Gazeta.astro:100-237`
+- Pattern: Progressive enhancement — every feature degrades gracefully (page content is complete without JS).
 
 ## Entry Points
 
-**Home route:**
+**Home:**
 - Location: `src/pages/index.astro`
-- Triggers: build → `/Aurora/`
-- Responsibilities: identity surface — manifesto, lead-post destaque, references rotator (data serialized into `#rot` via `data-items={JSON.stringify(mortos)}`), synthetic picks, subscribe CTA
+- Triggers: Request to `/Aurora/`
+- Responsibilities: Renders hero, manifesto, destaque, references, indicações, subscribe CTA.
 
-**Archive route:**
+**Archive:**
 - Location: `src/pages/publicacoes.astro`
-- Triggers: build → `/Aurora/publicacoes/`
-- Responsibilities: full post ledger linking to each reader page; sample subscribe form; countdown (`#cd`)
+- Triggers: Request to `/Aurora/publicacoes/`
+- Responsibilities: Full post list, subscribe form (GET to Substack), countdown placeholder.
 
-**Reader routes (generated):**
+**Reader (dynamic):**
 - Location: `src/pages/publicacoes/[slug].astro`
-- Triggers: `getStaticPaths()` → 7 pages `/Aurora/publicacoes/<post-id>/`
-- Responsibilities: render one post's `corpo` paragraphs, prev/next navigation with edge placeholders, `[amostra]` notice when `!site.substackReal`
+- Triggers: Build-time expansion of `getStaticPaths()` — one page per post `id`
+- Responsibilities: Article rendering, prev/next nav, amostra notice.
 
-**Contact route:**
-- Location: `src/pages/contato.astro`
-- Triggers: build → `/Aurora/contato/`
-- Responsibilities: single email channel + `[amostra]` label on the provisional address
+**Ingestion:**
+- Location: `scripts/substack.mjs`
+- Triggers: CI step in `.github/workflows/deploy.yml` (push to `main`, `workflow_dispatch`, cron every 6h)
+- Responsibilities: RSS fetch with fallback proxy, sanitize, merge, rewrite `src/data/substack.json`.
 
-**404 route:**
-- Location: `src/pages/404.astro`
-- Triggers: GitHub Pages serves it for unknown paths under `/Aurora/`
-- Responsibilities: branded not-found with links back to home and archive
-
-**CI deploy:**
+**Deploy:**
 - Location: `.github/workflows/deploy.yml`
-- Triggers: push to `main`, `workflow_dispatch`
-- Responsibilities: `npm ci` → `npm run build` (with `ASTRO_BASE: /Aurora/`) → upload `dist/` → deploy to Pages
-
-**Build config:**
-- Location: `astro.config.mjs`
-- Triggers: every `astro dev` / `astro build` invocation
-- Responsibilities: set `base` from env; nothing else (no integrations, no Vite config)
+- Triggers: Same as ingestion
+- Responsibilities: Build with `ASTRO_BASE=/Aurora/`, upload `dist/`, deploy to GitHub Pages.
 
 ## Architectural Constraints
 
-- **Threading:** N/A — no server. Client JS runs on the browser main thread; the only timers are the rotator (`setInterval` 3s) and countdown (1s, or 60s under reduced motion) in `src/layouts/Gazeta.astro`.
-- **Global state:** no module-level mutable state. `src/data/site.js` exports are effectively read-only constants; the layout script keeps state in closures. The brand SVG is duplicated verbatim between `src/layouts/Gazeta.astro` (header) and `src/pages/index.astro` (`#sun` button) — a copy-paste invariant to preserve when editing either.
-- **Circular imports:** none. Dependency graph is a DAG: pages → layout → data/styles; data imports nothing.
-- **Base path:** the site MUST be built with `base=/Aurora/` for production (CI sets `ASTRO_BASE`); local dev uses the same default, so dev URLs are already `localhost:4324/Aurora/`. Any new internal link that bypasses `import.meta.env.BASE_URL` will 404 in production.
-- **Single dependency:** `astro ^7.5.0` is the only package (`package.json`); no framework components, no CSS framework, no test tooling. Node `>= 22.23.4` is enforced via `engines`.
-- **Language:** pt-BR only by design (`PRODUCT.md`); no i18n routing, `lang="pt-BR"` is fixed in the layout.
-- **No secrets, no env files:** the repo contains no `.env` or credential files; the only env var in play is `ASTRO_BASE` (a public path prefix, set in CI).
+- **Runtime model:** Static output only — no Node server, no API routes, no SSR. Any "backend" behavior must be a build-time or CI-time process.
+- **Global state:** No module-level mutable state except `src/data/site.js` computed exports (`temSubstack`, `posts`). Client JS state is local to the layout script.
+- **Circular imports:** None. Dependency graph is strictly `pages → layout → data → JSON`.
+- **Base path:** The site only works correctly under `/Aurora/` with trailing slashes; hardcoding root-absolute paths (`/publicacoes/`) breaks the deploy. Always use `import.meta.env.BASE_URL`.
+- **Node version:** `package.json` engines require Node `>=22.23.4`; CI uses Node 22.
+- **Tag system removed:** Tags were removed site-wide; do not reintroduce tag UI or filtering. Legacy `tag` fields remain in the amostra data in `src/data/site.js` but are unused by any page.
+- **`/admin` does not exist:** `.pages.yml` is a config-only artifact; there is no admin route in `src/pages/`. Do not document or link an admin UI.
+- **Orphaned directory:** `assets/fonts/` at repo root is not referenced by any code — the fonts actually used are in `src/styles/fonts/` (referenced relatively from `src/styles/gazeta.css:8-34`).
 
 ## Anti-Patterns
 
-### Hardcoded channel URLs that bypass the data seam
+### Hardcoding root-absolute URLs
 
-**What happens:** `src/pages/contato.astro:18` hardcodes `mailto:contato@auroracoletivo.com.br` (twice — href and link text), and `src/pages/index.astro:51,54` hardcode `https://orgaoaurora.substack.com/?utm_campaign=profile_chips` — even though `src/data/site.js` already exports `site.email` and `site.substack` as the declared single swap point.
-**Why it's wrong:** the module docstring promises "when the Substack exists, swap `substack` … the pages don't change." These hardcoded strings will silently survive the swap, publishing dead/sample links.
-**Do this instead:** import `site` from `src/data/site.js` and render `` `mailto:${site.email}` `` / `site.substack`, following the pattern already used in `src/layouts/Gazeta.astro` (assine link) and `src/pages/publicacoes/[slug].astro:63`.
+**What happens:** Writing `href="/publicacoes/"` or `src="/favicon.svg"` without the `base` prefix.
+**Why it's wrong:** The site deploys to `https://auroraart35-del.github.io/Aurora/`; root-absolute links 404.
+**Do this instead:** Use `const base = import.meta.env.BASE_URL` and template strings — see `src/layouts/Gazeta.astro:17-22` and `src/pages/404.astro:13-14`. For CMS-uploaded images, prefix via the `capa()` helper pattern in `src/pages/index.astro:26`.
 
-### Orphaned duplicate font directory at repo root
+### Adding content inside page templates
 
-**What happens:** `assets/fonts/` (4 woff2 files: arimo, bebas-neue — tracked in git) is referenced by nothing. The live fonts are `src/styles/fonts/` (8 woff2), referenced relatively from `src/styles/gazeta.css:13-34` (`url("./fonts/…")`).
-**Why it's wrong:** two font directories invite editing the wrong copy; the root one is dead weight that still ships in every clone.
-**Do this instead:** delete root `assets/fonts/` (or consolidate everything into `src/styles/fonts/`, which is where `gazeta.css` resolves `./fonts/`). Note `src/styles/fonts/` also carries unused bebas-neue files — same consolidation opportunity.
+**What happens:** Putting post lists or site metadata directly in `.astro` markup instead of `src/data/site.js`.
+**Why it's wrong:** It breaks the single-swap-point principle — the whole point of `src/data/site.js` is that index, reader, and layout keep working when the Substack feed goes live.
+**Do this instead:** Add content to `src/data/site.js` (amostras) or the JSON feeds it reads; pages should only map over `posts`/`site`, as `src/pages/publicacoes.astro:37-44` does.
 
-### Unused images in the asset pipeline
+### Introducing a framework component or separate JS bundle
 
-**What happens:** `src/assets/img/cruzesousa.jpg`, `src/assets/img/dawn.jpg`, and `src/assets/img/hilda.jpg` are never imported by any page or component (the other 8 are all used).
-**Why it's wrong:** unreferenced files in `src/assets/` are never bundled (no cost in dist) but they accumulate as ambiguous "maybe used later" clutter with no owner.
-**Do this instead:** keep images only when a page imports them (`import img from '../assets/img/x.jpg'` → `img.src`), as in `src/pages/index.astro:3-9`; delete or move unused ones to a clearly-labeled staging folder outside `src/`.
-
-### Dead fields in the post schema
-
-**What happens:** every post in `src/data/site.js` carries `tag`, `kws`, and (on some posts) `dest`, but no page renders any of them — verified by grep across `src/pages/` and `src/layouts/`; only `numero`, `titulo`, `resumo`, `meta`, `data`, `tempo`, `corpo`, `id`, and `lead` are consumed.
-**Why it's wrong:** schema fields that nothing reads mislead future editors into thinking they affect rendering (e.g. tagging a post and seeing no change).
-**Do this instead:** either render the fields (a tag chip in the ledger rows fits the existing `.ledger .row` pattern in `src/styles/gazeta.css`) or remove them from the `posts` entries and document the live schema in the `src/data/site.js` header comment.
+**What happens:** Adding React/Vue/Svelte islands or per-page `<script src>` bundles.
+**Why it's wrong:** No framework is installed; the established pattern is one inline guarded script in `src/layouts/Gazeta.astro:100-237` plus zero-dependency `.astro` markup.
+**Do this instead:** Extend the layout script with an existence-guarded block (`const x = document.getElementById('x'); if (x) { ... }`), matching the countdown block at `src/layouts/Gazeta.astro:218-236`.
 
 ## Error Handling
 
-**Strategy:** graceful degradation — the site is static, so "errors" reduce to missing routes and missing DOM elements; both are handled by design rather than by try/catch.
+**Strategy:** Fail-soft everywhere; the static site never errors at runtime.
 
 **Patterns:**
-- Branded 404: `src/pages/404.astro` renders an in-voice "sem registro" page (GitHub Pages picks it up automatically for unknown paths under `/Aurora/`).
-- Element guards: every client feature in `src/layouts/Gazeta.astro` is wrapped in `if (el)` / optional chaining (`document.getElementById('ler-manifesto')?.addEventListener(...)`, `panel.querySelector('a')?.focus()`), so a page without that element skips the feature instead of throwing.
-- Edge placeholders: the reader's neighbor nav renders `.vazio` spans ("esta é a mais antiga no arquivo") instead of dead links at the first/last post (`src/pages/publicacoes/[slug].astro:54-77`).
-- Honest failure states: the sample subscribe form never pretends to succeed — `preventDefault()` + a `role="status"` announcement that the form is `[amostra]` (`src/layouts/Gazeta.astro` form block, `src/pages/publicacoes.astro` `#form-note`).
-- Reduced-motion fallbacks: `prefers-reduced-motion` disables filters (`.layer-wrap { filter: none; }` in `src/styles/gazeta.css:86`), stops auto-spin/rotator, and slows the countdown — motion is an enhancement, never a requirement.
+- Ingestion failure: `scripts/substack.mjs:27-31` emits a GitHub Actions `::warning::` annotation and exits 0, keeping the previous `substack.json` intact.
+- Feed source fallback: direct RSS then allorigins proxy (`scripts/substack.mjs:6-25`).
+- Missing route: dedicated `src/pages/404.astro` with in-voice copy and links back.
+- Boundary posts: `[slug].astro:54-75` renders explicit "mais antiga"/"próxima chega" placeholders instead of dead links.
+- Client features: every JS block is null-guarded, so pages work without JS; `prefers-reduced-motion` disables the rotator interval and countdown seconds (`src/layouts/Gazeta.astro:101,192,232`).
 
 ## Cross-Cutting Concerns
 
-**Logging:** none — no runtime backend, no analytics scripts. The only "logs" are GitHub Actions build logs (`.github/workflows/deploy.yml`).
-
-**Validation:** client-side only and minimal — native `required` + `type="email"` on the sample input (`src/pages/publicacoes.astro`) plus an `invalid` listener that swaps in an honest `[amostra]` message (`src/layouts/Gazeta.astro`). There is no server to validate against, by design.
-
-**Authentication:** none — fully public static site. Anonymity is a product property (the collective is deliberately anonymous, per `PRODUCT.md`), not a security control. No cookies, no sessions, no login surfaces.
-
-**Accessibility (cross-cutting by owner directive):** focus trap + focus return on the nav panel, `aria-expanded`/`aria-current`/`aria-pressed` state sync, visible pause controls for both auto-motion elements (marquee, rotator), `sr-only` text alternative for the ticker, AA contrast via the token palette (`src/styles/gazeta.css` + layout script).
+**Logging:** None in site code; CI logs via `console.log` in `scripts/substack.mjs`.
+**Validation:** Inbound HTML is sanitized with `sanitize-html` (allowlist + Substack-link filter) at ingestion (`scripts/substack.mjs:39-43`); render-time uses `set:html` only on that sanitized content.
+**Authentication:** None — fully public static site. The planned CMS (`.pages.yml`) has no route and no auth wired.
 
 ---
 
