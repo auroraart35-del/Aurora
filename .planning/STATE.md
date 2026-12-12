@@ -1,8 +1,15 @@
 ---
-gsd_state_version: '1.0'
+gsd_state_version: "1.0"
+current_phase: 1
+current_phase_name: Data & coherence hygiene
 status: planning
+stopped_at: Onboarding complete — map committed, project/requirements/roadmap/state created,
+last_updated: "2026-12-12T05:51:12.053Z"
+last_activity: 2026-12-12
+last_activity_desc: onboarding complete; codebase map committed (`7ead31f`), project
+state_head: abf1e981c32cf419b8b7fb3d82536d46ed1ff1ad
 progress:
-  total_phases: 3
+  total_phases: 4
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -21,7 +28,7 @@ content and a real contact channel without changing its design, layout, or readi
 
 ## Current Position
 
-Phase: 1 of 3 (Data & coherence hygiene)
+Phase: 1 of 2 (Data & coherence hygiene)
 Plan: 0 of TBD in current phase
 Status: Ready to plan
 Last activity: 2026-12-12 — onboarding complete; codebase map committed (`7ead31f`), project
@@ -87,7 +94,7 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-12
+Last session: 2026-12-12T05:51:12.032Z
 Stopped at: Onboarding complete — map committed, project/requirements/roadmap/state created,
 summary written. Next: `/gsd-discuss-phase 1` (or plan Phase 1 directly).
-Resume file: None.
+Resume file: .planning/phases/04-4-editorial-cms-sveltia/04-CONTEXT.md
