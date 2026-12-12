@@ -10,7 +10,7 @@ verification change; the design system stays locked throughout.
 
 ## Phases
 
-- [ ] **Phase 1: Data & coherence hygiene** — derive issue numbers and editorial content from the
+- [x] **Phase 1: Data & coherence hygiene** — derive issue numbers and editorial content from the
       swap-point module; remove dead code/assets; fix the X stamp and project metadata.
 - [ ] **Phase 2: Real channels & content** — wire the real Substack endpoint and email; replace
       sample posts with real writing; sample notices disappear, design untouched.
@@ -39,8 +39,8 @@ zero visual change.
 **Plans**: TBD (refined in `/gsd-plan-phase`; ~2 plans expected)
 
 Plans:
-- [ ] 01-01: Derive issue numbers + consolidate editorial arrays into `src/data/site.js`.
-- [ ] 01-02: Cleanup pass — dead code/assets/fonts, X stamp, package name, README; build + visual gate.
+- [x] 01-01: Derive issue numbers + consolidate editorial arrays into `src/data/site.js`.
+- [x] 01-02: Cleanup pass — dead code/assets/fonts, X stamp, package name, README; build + visual gate.
 
 ### Phase 2: Real channels & content
 **Goal**: The site carries the real Substack channel and real published writing; every `[amostra]`
@@ -86,7 +86,7 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Data & coherence hygiene | 0/TBD | Not started | - |
+| 1. Data & coherence hygiene | 2/2 | Complete | 2026-12-12 |
 | 2. Real channels & content | 0/TBD | Not started | - |
 | 3. Production gate & re-map | 0/TBD | Not started | - |
 
