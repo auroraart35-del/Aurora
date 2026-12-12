@@ -8,6 +8,7 @@ import imgNietzsche from '../assets/img/nietzsche.jpg';
 import imgDeleuze from '../assets/img/deleuze.webp';
 import imgMarinetti from '../assets/img/marinetti.jpg';
 import imgJunger from '../assets/img/junger.jpg';
+import imgSloterdijk from '../assets/img/sloterdijk.jpg';
 import imgPress from '../assets/img/press.jpg';
 const base = import.meta.env.BASE_URL;
 const hoje = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -18,7 +19,7 @@ const mortos = [
   { name: 'Ernst Jünger', years: '1895–1998', line: '“A técnica é a mobilização do mundo através da figura do trabalhador.”', url: 'https://pt.wikipedia.org/wiki/Ernst_J%C3%BCnger', img: imgJunger.src },
   { name: 'Gilles Deleuze', years: '1925–1995', line: '“Não há motivo para temer ou esperar, mas apenas para buscar novas armas.”', url: 'https://pt.wikipedia.org/wiki/Gilles_Deleuze', img: imgDeleuze.src },
   { name: 'Friedrich Nietzsche', years: '1844–1900', line: '“É preciso ter ainda caos dentro de si para poder dar à luz uma estrela dançante.”', url: 'https://pt.wikipedia.org/wiki/Friedrich_Nietzsche', img: imgNietzsche.src },
-  { name: 'Peter Sloterdijk', years: '1947–', line: '“Os homens são seres que, graças à técnica, se tornam arquitetos de suas próprias esferas.”', url: 'https://pt.wikipedia.org/wiki/Peter_Sloterdijk', img: imgDeleuze.src },
+  { name: 'Peter Sloterdijk', years: '1947–', line: '“Os homens são seres que, graças à técnica, se tornam arquitetos de suas próprias esferas.”', url: 'https://pt.wikipedia.org/wiki/Peter_Sloterdijk', img: imgSloterdijk.src },
 ];
 // feed = backend: mesmo módulo que alimentam índice e leitor (src/data/site.js)
 const feed = posts;
