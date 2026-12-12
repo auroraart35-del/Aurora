@@ -37,7 +37,7 @@ const proxima = posts[i - 1]; // mais recente
     </header>
 
     <div class="leitor-prosa">
-      {p.corpo.map((par) => <p>{par}</p>)}
+      {p.html ? <Fragment set:html={p.html} /> : p.corpo.map((par) => <p>{par}</p>)}
     </div>
 
     <p class="leitor-closing">

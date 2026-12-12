@@ -1,0 +1,10 @@
+{
+  "semana": "007",
+  "data": "04.12.",
+  "itens": [
+    { "tipo": "álbum", "titulo": "Título do álbum", "autor": "Artista", "link": "", "capa": "" },
+    { "tipo": "filme", "titulo": "Título do filme", "autor": "Direção", "link": "", "capa": "" },
+    { "tipo": "série", "titulo": "Título da série", "autor": "Criação", "link": "", "capa": "" },
+    { "tipo": "livro", "titulo": "Título do livro", "autor": "Autoria", "link": "", "capa": "" }
+  ]
+}

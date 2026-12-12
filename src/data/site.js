@@ -8,11 +8,15 @@
  * do Substack — as páginas não mudam.
  */
 
+import substack from './substack.json';
+
+const temSubstack = substack.length > 0;
+
 export const site = {
   nome: 'Aurora Coletivo',
   // AMOSTRA — trocar pelo endereço real do Substack quando ele existir.
   substack: 'https://orgaoaurora.substack.com',
-  substackReal: false, // false = as páginas exibem o aviso de amostra
+  substackReal: temSubstack, // false = as páginas exibem o aviso de amostra
   // AMOSTRA — trocar pelo endereço real de contato.
   email: 'contato@auroracoletivo.com.br',
   emailReal: false,
@@ -25,7 +29,7 @@ export const site = {
  * a partir deles e passam a ler o feed do Substack quando `substack` for real.
  * Ordem: mais recente primeiro.
  */
-export const posts = [
+const amostras = [
   {
     id: 'forma-energetica-do-mundo',
     numero: '007',
@@ -138,3 +142,18 @@ export const posts = [
     ],
   },
 ];
+
+const fmt = (iso, o) => new Date(iso).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', ...o });
+
+const reais = substack.map((p, i) => ({
+  ...p,
+  numero: String(substack.length - i).padStart(3, '0'),
+  tag: 'texto',
+  data: fmt(p.iso, { day: '2-digit', month: 'short', year: 'numeric' }),
+  meta: fmt(p.iso, { day: '2-digit', month: '2-digit' }) + '.',
+  kws: [],
+  lead: i === 0,
+}));
+
+// enquanto o Substack não for lido, o site mostra as amostras
+export const posts = temSubstack ? reais : amostras;

@@ -1,0 +1,27 @@
+media:
+  input: public/uploads
+  output: /uploads
+content:
+  - name: indicacoes
+    label: Indicações da semana
+    type: file
+    path: src/data/indicacoes.json
+    format: json
+    fields:
+      - { name: semana, label: Número da semana, type: string, required: true }
+      - { name: data, label: "Data (ex.: 18.12.)", type: string, required: true }
+      - name: itens
+        label: Indicações
+        type: object
+        list: true
+        fields:
+          - name: tipo
+            label: Tipo
+            type: select
+            required: true
+            options:
+              values: [álbum, filme, série, livro]
+          - { name: titulo, label: Título, type: string, required: true }
+          - { name: autor, label: Artista / direção / autoria, type: string }
+          - { name: link, label: Link para a obra, type: string }
+          - { name: capa, label: Capa, type: image }

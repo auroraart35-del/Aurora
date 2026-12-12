@@ -493,3 +493,6 @@ img { display: block; max-width: 100%; }
   .picks-grid { grid-template-columns: 1fr 1fr; }
   .dateline { flex-direction: column; gap: 4px; }
 }
+
+.leitor-prosa img { max-width: 100%; height: auto; }
+.leitor-prosa figure { margin: 1.5em 0; }
