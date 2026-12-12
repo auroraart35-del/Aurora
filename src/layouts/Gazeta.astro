@@ -297,12 +297,12 @@ import { ClientRouter } from 'astro:transitions';
   })();
   // radio aurora (troca a cada 20 min em loop infinito)
   const initRadio = () => {
-  (() => {
     const box = document.getElementById('radio-box');
     const nowEl = document.getElementById('radio-now');
     const btn = document.getElementById('radio-btn');
     const aud = document.getElementById('radio-audio');
-    if (!box || !nowEl || !btn || !aud) return;
+    if (!box || !nowEl || !btn || !aud || box.dataset.ready === '1') return;
+    box.dataset.ready = '1';
     let list = [];
     try { list = JSON.parse(box.dataset.list || '[]').filter(x => x.src); } catch {}
     if (!list.length) return;
@@ -325,6 +325,11 @@ import { ClientRouter } from 'astro:transitions';
       });
     }
     applyVol();
+    aud.addEventListener('timeupdate', () => {
+      if (aud.src && !aud.paused) {
+        sessionStorage.setItem('aurora_radio_pos', JSON.stringify({ src: aud.getAttribute('src'), t: aud.currentTime }));
+      }
+    });
     const getIdx = () => Math.floor(Date.now() / STEP) % list.length;
     const sync = (forcePlay = false) => {
       const idx = getIdx();
@@ -334,6 +339,12 @@ import { ClientRouter } from 'astro:transitions';
         nowEl.textContent = `${item.faixa} — ${item.artista}`;
         if (item.src) {
           aud.src = item.src;
+          try {
+            const saved = JSON.parse(sessionStorage.getItem('aurora_radio_pos') || 'null');
+            if (saved && saved.src === item.src && saved.t > 0) {
+              aud.addEventListener('loadedmetadata', () => { if (saved.t < aud.duration) aud.currentTime = saved.t; }, { once: true });
+            }
+          } catch {}
           if (on || forcePlay) aud.play().catch(() => {});
         } else {
           aud.removeAttribute('src');
