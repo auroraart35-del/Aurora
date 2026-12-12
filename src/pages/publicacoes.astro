@@ -61,7 +61,6 @@ const publicacoes = posts;
     {publicacoes.map(p => (
       <a class="row" href={`${base}publicacoes/${p.id}/`}>
         <span class="num">nº {p.numero}</span>
-        <span class="tag">{p.tag}</span>
         <span class="title">{p.titulo}</span>
         <span class="date">{p.data} · abrir ↓</span>
       </a>

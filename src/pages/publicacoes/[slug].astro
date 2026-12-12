@@ -15,7 +15,7 @@ const proxima = posts[i - 1]; // mais recente
 
 <Gazeta title={`${p.titulo} — Aurora Coletivo`} desc={p.resumo}>
   <div class="dateline">
-    <span>nº {p.numero} · {p.tag}</span>
+    <span>nº {p.numero}</span>
     <span>{p.data} · {p.tempo}</span>
     <span class="cd" id="cd">próxima edição em —</span>
   </div>
@@ -33,7 +33,6 @@ const proxima = posts[i - 1]; // mais recente
       </div>
       <h1>{p.titulo}</h1>
       <p class="leitor-resumo">{p.resumo}</p>
-      <div class="kws" style="margin-top:4px">{p.kws.map((k) => <span class="kw">{k}</span>)}</div>
     </header>
 
     <div class="leitor-prosa">
