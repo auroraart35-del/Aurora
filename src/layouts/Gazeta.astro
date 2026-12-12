@@ -76,7 +76,7 @@ const { title, desc } = Astro.props;
     </div>
     <div style="display:flex;align-items:center;gap:.6rem;">
       <a id="radio-sp" href="#" target="_blank" rel="noopener" style="font-size:.78rem;text-decoration:underline;opacity:.8;display:none;">spotify ↗</a>
-      <button id="radio-btn" type="button" style="border:1px solid currentColor;background:transparent;color:inherit;padding:.4rem .85rem;font:inherit;cursor:pointer;">ligar som</button>
+      <button id="radio-vol" type="button" style="border:1px solid currentColor;background:transparent;color:inherit;padding:.4rem .7rem;font:inherit;cursor:pointer;">vol: 100%</button><button id="radio-btn" type="button" style="border:1px solid currentColor;background:transparent;color:inherit;padding:.4rem .85rem;font:inherit;cursor:pointer;">ligar som</button>
     </div>
   </div>
   <div id="radio-embed-wrap" style="display:none;width:100%;"></div>
@@ -310,6 +310,22 @@ const { title, desc } = Astro.props;
     const STEP = 20 * 60 * 1000;
     let curIdx = -1;
     let on = localStorage.getItem('aurora_radio_on') === '1';
+    const vols = [1, 0.6, 0.25, 0];
+    let vIdx = Math.max(0, vols.indexOf(parseFloat(localStorage.getItem('aurora_radio_vol') ?? '1')));
+    const volBtn = document.getElementById('radio-vol');
+    const applyVol = () => {
+      const v = vols[vIdx];
+      aud.volume = v;
+      if (volBtn) volBtn.textContent = v === 0 ? 'vol: mudo' : `vol: ${Math.round(v * 100)}%`;
+    };
+    if (volBtn) {
+      volBtn.addEventListener('click', () => {
+        vIdx = (vIdx + 1) % vols.length;
+        localStorage.setItem('aurora_radio_vol', String(vols[vIdx]));
+        applyVol();
+      });
+    }
+    applyVol();
     const getIdx = () => Math.floor(Date.now() / STEP) % list.length;
     const renderPlayer = (item) => {
       wrap.innerHTML = '';
