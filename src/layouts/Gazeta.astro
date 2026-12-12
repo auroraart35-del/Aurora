@@ -185,7 +185,7 @@ const { title, desc } = Astro.props;
     const hoje = document.getElementById('hoje');
     if (hoje) {
       const d = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
-      hoje.textContent = `aurora · nº 007 · ${d}`;
+      hoje.textContent = `aurora · ${d}`;
     }
 
     // deep links: #assinar anchor scrolls natively; no ledger details remain
