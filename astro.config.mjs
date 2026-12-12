@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// GitHub Pages: retolc.github.io/aurora-violeta
+// GitHub Pages: auroraart35-del.github.io/Aurora — CI passes ASTRO_BASE=/Aurora/
 export default defineConfig({
-  base: '/aurora-violeta/',
+  base: process.env.ASTRO_BASE ?? '/Aurora/',
 });
