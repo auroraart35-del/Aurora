@@ -3,10 +3,6 @@ import Gazeta from '../layouts/Gazeta.astro';
 import imgPress from '../assets/img/press.jpg';
 import { posts } from '../data/site.js';
 const base = import.meta.env.BASE_URL;
-const edicoes = [
-  { n: '007', tema: 'A forma energética do mundo', slug: 'forma-energetica-do-mundo' },
-  { n: '006', tema: 'Cartas dos navegadores', slug: 'cartas-dos-navegadores' },
-];
 // índice = backend: mesmo módulo que alimenta o leitor (src/data/site.js)
 const publicacoes = posts;
 ---
@@ -41,19 +37,12 @@ const publicacoes = posts;
     </div>
   </div>
 
-  <div class="band"><span>edições</span><span class="n">[amostra] um tema por edição</span></div>
+  <div class="band"><span>edições</span><span class="n">em breve</span></div>
   <div class="issues">
-    {edicoes.map(e => (
-      <div class="cell cellpad issue">
-        <span class="issue-n">#{e.n}</span>
-        <h3 class="issue-t">«{e.tema}»</h3>
-        <div class="issue-links">
-          <a href={`${base}publicacoes/${e.slug}/`}>ler editorial →</a>
-          <a href="#arquivo">arquivo completo →</a>
-          <span class="issue-missing" aria-disabled="true">baixar a edição em PDF — em falta</span>
-        </div>
-      </div>
-    ))}
+    <div class="cell cellpad issue" style="grid-column:1/-1">
+      <h3 class="issue-t" style="margin:0 0 8px">Ainda não há edições da revista.</h3>
+      <p style="font-weight:400;margin:0">Cada edição reúne os textos do turno em um tema. Quando entrarem no ar, aparecem aqui. Por enquanto, os textos avulsos estão no arquivo, aberto.</p>
+    </div>
   </div>
 
   <section class="subscribe rise" id="assinar">
