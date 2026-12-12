@@ -125,12 +125,8 @@ const { title, desc } = Astro.props;
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
 
-    // marquee pause: hover, keyboard focus, and an operable toggle (WCAG 2.2.2)
+    // marquee pause: one-click toggle (WCAG 2.2.2)
     const marquee = document.getElementById('marquee');
-    marquee.addEventListener('mouseenter', () => marquee.classList.add('paused'));
-    marquee.addEventListener('mouseleave', () => marquee.classList.remove('paused'));
-    marquee.addEventListener('focusin', () => marquee.classList.add('paused'));
-    marquee.addEventListener('focusout', () => marquee.classList.remove('paused'));
     const mpause = document.getElementById('mpause');
     mpause.addEventListener('click', () => {
       const paused = marquee.classList.toggle('paused');
