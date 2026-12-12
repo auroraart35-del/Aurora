@@ -3,22 +3,20 @@ import Gazeta from '../layouts/Gazeta.astro';
 import { posts } from '../data/site.js';
 import imgCamoes from '../assets/img/camoes.jpg';
 import imgPessoa from '../assets/img/pessoa.jpg';
-import imgOswald from '../assets/img/oswald.jpg';
 import imgNietzsche from '../assets/img/nietzsche.jpg';
 import imgDeleuze from '../assets/img/deleuze.jpg';
-import imgCioran from '../assets/img/cioran.jpg';
-import imgMattoso from '../assets/img/glauco.webp';
+import imgMarinetti from '../assets/img/marinetti.jpg';
+import imgJunger from '../assets/img/junger.jpg';
 import imgPress from '../assets/img/press.jpg';
 const base = import.meta.env.BASE_URL;
 const hoje = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
 const mortos = [
-  { name: 'Luís de Camões', years: 'c. 1524–1580', line: 'tomada da história como técnica: reivindicar a narrativa, não recebê-la.', url: 'https://pt.wikipedia.org/wiki/Lu%C3%ADs_de_Cam%C3%B5es', img: imgCamoes.src },
   { name: 'Fernando Pessoa', years: '1888–1935', line: 'heteronímia: o autor como protocolo multiplicável. Nomes em turno.', url: 'https://pt.wikipedia.org/wiki/Fernando_Pessoa', img: imgPessoa.src },
-  { name: 'Oswald de Andrade', years: '1890–1954', line: 'devoração: engolir o que vem de fora e devolvê-lo como método próprio.', url: 'https://pt.wikipedia.org/wiki/Oswald_de_Andrade', img: imgOswald.src },
-  { name: 'Friedrich Nietzsche', years: '1844–1900', line: 'martelo como instrumento: força medida em ato, não em moral.', url: 'https://pt.wikipedia.org/wiki/Friedrich_Nietzsche', img: imgNietzsche.src },
+  { name: 'Luís de Camões', years: 'c. 1524–1580', line: 'tomada da história como técnica: reivindicar a narrativa, não recebê-la.', url: 'https://pt.wikipedia.org/wiki/Lu%C3%ADs_de_Cam%C3%B5es', img: imgCamoes.src },
+  { name: 'Filippo Tommaso Marinetti', years: '1876–1944', line: 'velocidade como método: demolir o museu, elevar a máquina, publicar o futuro.', url: 'https://pt.wikipedia.org/wiki/Filippo_Tommaso_Marinetti', img: imgMarinetti.src },
+  { name: 'Ernst Jünger', years: '1895–1998', line: 'a frente como laboratório: observar a tempestade de aço sem se dissolver nela.', url: 'https://pt.wikipedia.org/wiki/Ernst_J%C3%BCnger', img: imgJunger.src },
   { name: 'Gilles Deleuze', years: '1925–1995', line: 'rizoma: entrada pelo meio. Sem raiz, sem sumidade, sem fim.', url: 'https://pt.wikipedia.org/wiki/Gilles_Deleuze', img: imgDeleuze.src },
-  { name: 'Emil Cioran', years: '1911–1995', line: 'índice de decomposição: registrar o que cai enquanto cai.', url: 'https://pt.wikipedia.org/wiki/Emil_Cioran', img: imgCioran.src },
-  { name: 'Glauco Mattoso', years: 'n. 1941', line: 'marginalia: mimeógrafo, fax, noite. Publicação como guerrilha de baixo custo.', url: 'https://pt.wikipedia.org/wiki/Glauco_Mattoso', img: imgMattoso.src },
+  { name: 'Friedrich Nietzsche', years: '1844–1900', line: 'martelo como instrumento: força medida em ato, não em moral.', url: 'https://pt.wikipedia.org/wiki/Friedrich_Nietzsche', img: imgNietzsche.src },
 ];
 // feed = backend: mesmo módulo que alimentam índice e leitor (src/data/site.js)
 const feed = posts;
