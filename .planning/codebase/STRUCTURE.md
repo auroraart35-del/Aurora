@@ -1,224 +1,205 @@
 ---
-last_mapped_commit: e069483584f592342395b207bb30cb3047cc7864
+last_mapped_commit: f0d2c5f27964a96f4cd3c0f6c5f42586c8190586
 last_mapped_at: 2026-12-12
 ---
 # Codebase Structure
 
 **Analysis Date:** 2026-12-12
-**Repository root:** `C:/Users/Caua/Desktop/Hermes/Aurora` (all paths below are relative to this root)
 
 ## Directory Layout
 
 ```
 Aurora/
-├── .github/
-│   └── workflows/
-│       └── deploy.yml        # CI: npm ci → astro build (ASTRO_BASE=/Aurora/) → GitHub Pages
-├── .vscode/
-│   ├── extensions.json       # recommends astro-build.astro-vscode
-│   └── launch.json           # "Development server" launch → astro dev
-├── assets/
-│   └── fonts/                # ⚠ ORPHANED — 4 woff2 (arimo, bebas-neue), referenced by nothing;
-│                             #   live fonts are in src/styles/fonts/. Delete candidate.
-├── docs/
-│   └── ensaio.md             # owner's group essay — the editorial-voice source text (real content)
-├── public/
-│   ├── favicon.ico           # verbatim-copied to dist root
-│   └── favicon.svg           # linked from layout <head> via BASE_URL
+├── astro.config.mjs        # Astro config — base path from ASTRO_BASE env (default /Aurora/)
+├── package.json            # "aurora-nocturno" — astro, fast-xml-parser, sanitize-html; Node >=22.23.4
+├── tsconfig.json           # extends astro/tsconfigs/strict, excludes dist
+├── .pages.yml              # static-cms config (indicacoes collection + public/uploads media) — NO /admin route
+├── AGENTS.md               # dev-server notes for AI agents (background astro dev)
+├── PRODUCT.md              # product/vision notes
+├── README.md               # Astro starter boilerplate readme
+├── scripts/
+│   └── substack.mjs        # CI ingestion: Substack RSS → src/data/substack.json
 ├── src/
-│   ├── assets/
-│   │   └── img/              # 11 photos, ESM-imported by pages (pipeline-processed)
-│   ├── data/
-│   │   └── site.js           # THE content seam: `site` config + `posts` feed (7 sample posts)
+│   ├── data/               # single data swap point
+│   │   ├── site.js         # exports `site` + `posts` (real feed or amostras)
+│   │   ├── substack.json   # generated feed cache (committed, CI-updated)
+│   │   └── indicacoes.json # weekly picks, edited via .pages.yml CMS
 │   ├── layouts/
-│   │   └── Gazeta.astro      # the only layout: head/nav/footer/marquee/SVG filters/client JS
+│   │   └── Gazeta.astro    # the only layout: chrome, SVG filters, all client JS
 │   ├── pages/
-│   │   ├── 404.astro         # not-found route
-│   │   ├── contato.astro     # /contato/
-│   │   ├── index.astro       # / (home)
-│   │   ├── publicacoes.astro # /publicacoes/ (archive index)
-│   │   └── publicacoes/
-│   │       └── [slug].astro  # /publicacoes/<id>/ ×7 via getStaticPaths()
-│   └── styles/
-│       ├── fonts/            # 8 woff2 (arimo, archivo-black, bebas-neue) — @font-face targets
-│       └── gazeta.css        # the only stylesheet: tokens, reset, all component classes
-├── AGENTS.md                 # agent/dev instructions (astro dev --background workflow)
-├── PRODUCT.md                # product brief: owner constraints, brand commitments, voice rules
-├── README.md                 # stock Astro starter readme (not project-specific)
-├── astro.config.mjs          # base: process.env.ASTRO_BASE ?? '/Aurora/' — nothing else
-├── package.json              # single dep: astro ^7.5.0; engines node >=22.23.4
-├── package-lock.json
-└── tsconfig.json             # extends astro/tsconfigs/strict; excludes dist
+│   │   ├── index.astro     # home
+│   │   ├── publicacoes.astro       # archive index
+│   │   ├── publicacoes/[slug].astro # reader (getStaticPaths per post)
+│   │   ├── contato.astro   # contact
+│   │   └── 404.astro       # not-found
+│   ├── styles/
+│   │   ├── gazeta.css      # the only stylesheet (489 lines)
+│   │   └── fonts/          # self-hosted woff2 (arimo, archivo-black, bebas-neue) — USED
+│   └── assets/
+│       └── img/            # imported images (jpg/webp) processed by Astro
+├── public/
+│   ├── favicon.ico / favicon.svg
+│   └── uploads/            # CMS media output (served at /uploads) + .gitkeep
+├── assets/
+│   └── fonts/              # ORPHANED font copies — nothing references this directory
+├── docs/
+│   └── ensaio.md           # owner's essay — source of the site's editorial voice
+├── .github/workflows/
+│   └── deploy.yml          # CI: fetch feed → commit → build (ASTRO_BASE=/Aurora/) → Pages deploy
+├── .planning/              # GSD planning data (not app code)
+├── .impeccable/            # design-review tool data (not app code)
+├── .hermes/                # agent config (HERMES.md)
+├── .vscode/                # editor settings
+└── shots/                  # design screenshots (gitignored)
 ```
-
-Generated / ignored (not part of the source structure): `dist/` (build output), `.astro/` (generated types), `node_modules/`, `shots/` and `.impeccable/hook.cache.json` (design-review artifacts, gitignored), `.planning/` and `.hermes/` (agent workspace — committed but not site code).
 
 ## Directory Purposes
 
 **`src/pages/`:**
-- Purpose: file-based routing — every `.astro` file here is a route; subdirectories become URL segments
-- Contains: 5 route files; `publicacoes/[slug].astro` is the only dynamic route (7 static pages generated from `posts` at build time)
-- Key files: `index.astro` (home), `publicacoes.astro` (archive), `publicacoes/[slug].astro` (reader), `404.astro`, `contato.astro`
+- Purpose: File-based routes; each `.astro` file is one page.
+- Contains: 5 pages. Dynamic route `publicacoes/[slug].astro` expands at build time from `posts`.
+- Key files: `src/pages/index.astro`, `src/pages/publicacoes/[slug].astro`
 
 **`src/layouts/`:**
-- Purpose: shared document chrome — exactly one layout for the whole site
-- Contains: `Gazeta.astro` — `<head>`/meta, header + topnav + burger panel, SVG print-filter defs (`#print-fx`, `#stamp-fx`, `#dither-3`), footer, marquee ticker, and the single inline client `<script>`; pages compose via `<slot />`
-- Key files: `Gazeta.astro`
+- Purpose: Shared page shell. Single layout — every page wraps in `<Gazeta>`.
+- Contains: `src/layouts/Gazeta.astro` (header/nav/footer/marquee, SVG print filters, the entire client-side script).
+- Key files: `src/layouts/Gazeta.astro`
 
 **`src/data/`:**
-- Purpose: the "backend" seam — all site content in one ESM module so index/archive/reader stay in sync and the future Substack swap is a one-file change
-- Contains: `site.js` exporting `site` (nome, substack, substackReal, email, emailReal, protocolo) and `posts` (array, most-recent-first; fields: `id`, `numero`, `tag`, `data`, `meta`, `titulo`, `resumo`, `tempo`, `kws`, `lead?`, `dest?`, `corpo[]`)
-- Key files: `site.js`
+- Purpose: All content and site metadata. The "UM PONTO DE TROCA" — pages never read JSON feeds directly.
+- Contains: `src/data/site.js` (logic + amostra content), `src/data/substack.json` (generated), `src/data/indicacoes.json` (CMS-edited).
+- Key files: `src/data/site.js`
 
 **`src/styles/`:**
-- Purpose: the entire design system — single-ink print discipline (cream `#fff8f7` paper, purple `#200069` ink, amber `#ffb703` highlight)
-- Contains: `gazeta.css` (tokens in `:root`, radical global reset, all component classes) + `fonts/` woff2 files referenced relatively (`url("./fonts/…")`)
-- Key files: `gazeta.css`
+- Purpose: Global styling. One stylesheet, imported once by the layout (`src/layouts/Gazeta.astro:2`).
+- Contains: `src/styles/gazeta.css`, `src/styles/fonts/*.woff2` (referenced relatively from the CSS).
+- Key files: `src/styles/gazeta.css`
 
 **`src/assets/img/`:**
-- Purpose: images that go through Astro's asset pipeline (hashed URLs, optimized) — imported per page, never referenced by path string
-- Contains: 11 jpg/webp photos; 8 are imported (6 figure portraits + press + rio-night), 3 are currently unused (`cruzesousa.jpg`, `dawn.jpg`, `hilda.jpg`)
-- Key files: imported at `src/pages/index.astro:3-9`, `src/pages/contato.astro:3`, `src/pages/publicacoes.astro:3`
+- Purpose: Images that pages `import` (Astro processes/optimizes them; `.src` used in markup).
+- Contains: `camoes.jpg`, `pessoa.jpg`, `nietzsche.jpg`, `deleuze.webp`, `marinetti.jpg`, `junger.jpg`, `press.jpg`, `metodo.jpg`, `rio-night.jpg`, `hilda.jpg`, `cruzesousa.jpg`, `dawn.jpg`.
+- Key files: imported in `src/pages/index.astro:5-11`, `src/pages/publicacoes.astro:3`, `src/pages/contato.astro:3`
 
 **`public/`:**
-- Purpose: verbatim static files copied to the dist root with no processing — reserved for files that must keep exact URLs (favicons)
-- Contains: `favicon.ico`, `favicon.svg`
-- Key files: `favicon.svg` (linked from `Gazeta.astro` head)
+- Purpose: Files copied verbatim to `dist/` root; referenced by absolute-from-base URL.
+- Contains: `public/favicon.svg` (linked in layout), `public/uploads/` (CMS media target, `.pages.yml:1-3`).
+- Key files: `public/favicon.svg`, `public/uploads/.gitkeep`
 
-**`assets/fonts/` (root):**
-- Purpose: none — orphaned duplicate of font files; nothing imports or references it (the CSS resolves `./fonts/` against `src/styles/`)
-- Contains: 4 woff2 (arimo-latin/-ext, bebas-neue-400-latin/-ext), tracked in git
-- Key files: deletion candidate; do not add fonts here
+**`scripts/`:**
+- Purpose: Build/CI-time Node scripts, never imported by site code.
+- Contains: `scripts/substack.mjs` (RSS ingestion).
+- Key files: `scripts/substack.mjs`
+
+**`assets/` (repo root):**
+- Purpose: Orphaned — `assets/fonts/` duplicates font files but no CSS/TSX references it; the live fonts are `src/styles/fonts/`. Do not add to it.
 
 **`docs/`:**
-- Purpose: source/reference material, not site code
-- Contains: `ensaio.md` — the owner's essay quoted (in full) as the manifesto in `src/pages/index.astro`; the editorial-voice baseline
-- Key files: `ensaio.md`
+- Purpose: Editorial reference material.
+- Contains: `docs/ensaio.md` (owner's essay; the manifesto on the home page derives from it).
 
 **`.github/workflows/`:**
-- Purpose: deployment automation
-- Contains: `deploy.yml` — on push to `main`: checkout → setup-node 22 → `npm ci` → `npm run build` with `ASTRO_BASE: /Aurora/` → upload `dist/` → `actions/deploy-pages@v4`
-- Key files: `deploy.yml`
+- Purpose: CI/CD.
+- Contains: `.github/workflows/deploy.yml` — runs `scripts/substack.mjs`, commits new `src/data/substack.json`, builds with `ASTRO_BASE=/Aurora/`, deploys to GitHub Pages. Cron every 6 hours.
 
 ## Key File Locations
 
 **Entry Points:**
-- `src/pages/index.astro`: home route (`/Aurora/`)
-- `src/pages/publicacoes.astro`: archive route (`/Aurora/publicacoes/`)
-- `src/pages/publicacoes/[slug].astro`: reader route generator — `getStaticPaths()` at line 5 maps `posts` → 7 pages
-- `src/pages/contato.astro`: contact route (`/Aurora/contato/`)
-- `src/pages/404.astro`: not-found fallback
-- `.github/workflows/deploy.yml`: CI entry point (build + Pages deploy)
+- `src/pages/index.astro`: Home route (`/Aurora/`)
+- `src/pages/publicacoes/[slug].astro`: `getStaticPaths()` — the only dynamic-route generator
+- `scripts/substack.mjs`: CI content-ingestion entry point
+- `.github/workflows/deploy.yml`: pipeline entry point
 
 **Configuration:**
-- `astro.config.mjs`: base path only — `process.env.ASTRO_BASE ?? '/Aurora/'` (line 6); no integrations, no Vite overrides
-- `package.json`: scripts (`dev`, `build`, `preview`, `astro`), single dependency `astro ^7.5.0`, `engines.node >= 22.23.4`
-- `tsconfig.json`: extends `astro/tsconfigs/strict`, excludes `dist` (no `.ts`/`.tsx` source files exist yet)
-- `.gitignore`: ignores `dist/`, `.astro/`, `node_modules/`, `.env*`, `shots/`, `.impeccable/hook.cache.json`
-- `.vscode/launch.json`: dev-server launch config (`./node_modules/.bin/astro dev`)
+- `astro.config.mjs`: base path (`process.env.ASTRO_BASE ?? '/Aurora/'`)
+- `package.json`: deps + scripts (`dev`, `build`, `preview`, `astro`); engines Node >=22.23.4
+- `tsconfig.json`: `astro/tsconfigs/strict`
+- `.pages.yml`: static-cms collections/media config (config only — no admin UI route exists)
 
 **Core Logic:**
-- `src/data/site.js`: all content — `site` config (line 11) + `posts` feed (line 28). This is the file to edit to add/change publications or swap in the real Substack.
-- `src/layouts/Gazeta.astro`: page shell + ALL client-side JS (nav focus trap, marquee pause, references rotator, countdown, sample-form states, reduced-motion handling) in one inline `<script>`
-- `src/styles/gazeta.css`: every visual rule; design tokens at `:root` (lines 38-54)
-
-**Content/Reference:**
-- `PRODUCT.md`: binding owner constraints (exactly 3 pages, pt-BR only, anonymous digital-first, banned words, color/typography commitments) — read before writing copy or UI
-- `docs/ensaio.md`: the real essay behind the manifesto and editorial voice
-- `AGENTS.md`: dev-server workflow (`astro dev --background`, manage via `astro dev stop/status/logs`)
+- `src/data/site.js`: feed selection (`temSubstack`), amostra content, date formatting (`fmt`), `posts` export
+- `src/layouts/Gazeta.astro`: nav/marquee/rotator/countdown client behavior (lines 100-237)
+- `scripts/substack.mjs`: fetch, sanitize (`sanitize-html`), merge, write feed
 
 **Testing:**
-- Not detected — no test framework, no test files, no test script in `package.json`. (Verification is manual: `npm run build` + visual check; a dev server runs on :4324.)
+- Not detected — no test framework, no test files, no `test` script in `package.json`.
 
 ## Naming Conventions
 
 **Files:**
-- Pages/routes: lowercase Portuguese, no hyphens (`index.astro`, `publicacoes.astro`, `contato.astro`); dynamic segments in brackets (`[slug].astro`)
-- Layouts/components: PascalCase (`Gazeta.astro`)
-- Data modules: lowercase, domain-named (`site.js`)
-- Stylesheets: lowercase, project-named (`gazeta.css`)
-- Images: lowercase, descriptive (`rio-night.jpg`, `nietzsche.jpg` — hyphenated when multi-word)
-- Fonts: `<family>-<weight>-<subset>.woff2` (`archivo-black-400-latin-ext.woff2`)
+- Pages: lowercase, Portuguese, matching the public URL (`publicacoes.astro`, `contato.astro`); dynamic segments in brackets (`[slug].astro`).
+- Data: lowercase `.js`/`.json` (`site.js`, `substack.json`, `indicacoes.json`).
+- Styles: single descriptive name (`gazeta.css`).
+- Scripts: `.mjs` extension for Node ESM (`scripts/substack.mjs`).
 
 **Directories:**
-- lowercase plural for collections (`pages`, `layouts`, `styles`, `assets`, `fonts`, `img`); singular for single-purpose (`data`, `public`, `docs`)
+- Astro-conventional: `src/pages`, `src/layouts`, `src/data`, `src/styles`, `src/assets`, `public`, `scripts`.
+- No `src/components/` exists; if one is added, use kebab/lowercase `.astro` filenames.
 
-**Code identifiers (within frontmatter/script):**
-- camelCase for variables and functions (`destaque`, `nextEdition`, `setPanel`); kebab-case for DOM ids and CSS classes (`subscribe-form`, `leitor-nav`, `social-cell`)
-- Post object fields: short lowercase Portuguese (`numero`, `titulo`, `resumo`, `corpo`, `kws`)
-- Content language: pt-BR everywhere (UI copy, post fields, comments in `site.js` are Portuguese with occasional English technical notes)
+**Code (observed, follow it):**
+- Use Portuguese domain terms in identifiers and copy (`posts`, `amostras`, `destaque`, `feed`, `capa()` helper).
+- Post objects use short lowercase keys: `id`, `numero`, `data`, `meta`, `titulo`, `resumo`, `tempo`, `kws`, `lead`, `dest`, `corpo` / `html`.
+- CSS classes: lowercase kebab-case (`leitor-nav`, `picks-grid`, `stamp-row`).
+- Element IDs: lowercase (`#burger`, `#marquee`, `#cd`, `#hoje`).
+- Comments are Portuguese; sample/placeholder data is marked `AMOSTRA`.
 
 ## Where to Add New Code
 
 **New page/route:**
-- Primary code: `src/pages/<nome>.astro` — wrap content in `<Gazeta title="…" desc="…">`; build every internal href with `const base = import.meta.env.BASE_URL` (pattern: `src/pages/contato.astro`)
-- Caution: `PRODUCT.md` binds the site to "exactly 3 pages" (home, publicações, contato) — a 4th page needs owner sign-off
+- Primary code: `src/pages/<nome>.astro`, wrapping content in `<Gazeta title=... desc=...>` (see `src/pages/contato.astro` as the minimal example)
+- Internal links: build from `import.meta.env.BASE_URL` (pattern in `src/layouts/Gazeta.astro:17-22`)
 
-**New publication/post:**
-- Append an object to `posts` in `src/data/site.js` (most-recent-first), with fields `id` (unique kebab slug — becomes the URL), `numero`, `tag`, `data`, `meta`, `titulo`, `resumo`, `tempo`, `kws`, `corpo` (array of paragraph strings). The index, archive, and reader pages pick it up automatically via `getStaticPaths()` (`src/pages/publicacoes/[slug].astro:5`) — no page edits needed.
-- To mark the home-page destaque: set `lead: true` on exactly one post (consumed at `src/pages/index.astro:23`).
-
-**New real-channel swap (Substack goes live):**
-- Edit `src/data/site.js` only: set `substack` to the real URL, flip `substackReal: true`, replace `posts` with the real feed. Also fix the two hardcoded URLs flagged in ARCHITECTURE.md anti-patterns (`src/pages/contato.astro:18`, `src/pages/index.astro:51,54`) so they read from `site`.
+**New post/content:**
+- Real content: comes from Substack via `scripts/substack.mjs` → `src/data/substack.json` — do not hand-edit the JSON.
+- Sample content: add an object to the `amostras` array in `src/data/site.js:32` (fields: `id`, `numero`, `tag` [unused legacy], `data`, `meta`, `titulo`, `resumo`, `tempo`, `kws`, `lead`, `dest`, `corpo`).
+- Weekly picks: edit `src/data/indicacoes.json` (or via the `.pages.yml` CMS once an admin route exists).
 
 **New component:**
-- Implementation: create `src/components/` (does not exist yet — the site currently has zero components; repeated markup lives inline in pages or in `Gazeta.astro`). If you add one, PascalCase filename, import into the page's frontmatter, and keep it presentational — data stays in `src/data/site.js`.
+- Implementation: there is no components layer; extend `src/layouts/Gazeta.astro` for shared chrome, or inline markup in the page. If a reusable fragment is truly needed, create `src/components/` (new directory) with a lowercase `.astro` file.
+
+**New shared behavior/JS:**
+- Add an existence-guarded block to the inline script in `src/layouts/Gazeta.astro` (pattern: `const el = document.getElementById('x'); if (el) { ... }`, e.g. the countdown at lines 218-236). Respect `prefers-reduced-motion` via the `reduce` flag (line 101).
 
 **New image:**
-- Optimized/pipeline image: `src/assets/img/<name>.<ext>` + ESM import in the page (`import img from '../assets/img/<name>.jpg'`, use `img.src`) — pattern at `src/pages/index.astro:3-9`
-- Verbatim file with a fixed URL: `public/<name>` (only for things like favicons that must not be hashed)
+- Page-imported/optimized images: `src/assets/img/` + `import` in the page frontmatter (use `.src`, as `src/pages/index.astro:5-11`).
+- CMS-uploaded or verbatim-served files: `public/` (uploads go to `public/uploads/`, served at `/uploads` per `.pages.yml`).
 
-**New style/rule:**
-- `src/styles/gazeta.css` — the single stylesheet. Add tokens to `:root` (lines 38-54) and component classes near their section comments; never inline hex values when a token exists (ink `--ink`, paper `--paper`, highlight `--sol`/amber, accent `--coral`).
-- New font: drop the woff2 into `src/styles/fonts/` and add an `@font-face` block at the top of `gazeta.css` following the existing relative-URL pattern (`url("./fonts/<file>.woff2")`).
+**New style:**
+- Append to `src/styles/gazeta.css` (single stylesheet, imported only by `src/layouts/Gazeta.astro:2`). Fonts go in `src/styles/fonts/` with a relative `@font-face` (pattern at `src/styles/gazeta.css:8-34`).
 
-**New client behavior:**
-- `src/layouts/Gazeta.astro` inline `<script>` — guard with `if (document.getElementById('<id>'))`, respect the existing `reduce` (prefers-reduced-motion) flag, and add a visible pause/stop control if the behavior auto-runs (owner WCAG rule).
-
-**Utilities:**
-- Shared helpers: none exist yet. If genuinely shared across 2+ pages, create `src/lib/` or `src/utils/` (new directory — not yet established); single-page logic stays in that page's frontmatter.
+**New CI/build script:**
+- `scripts/*.mjs`; wire into `.github/workflows/deploy.yml` before the Build step.
 
 ## Special Directories
 
 **`dist/`:**
-- Purpose: Astro build output (static HTML/CSS/assets) — what CI uploads to GitHub Pages
-- Generated: Yes (`npm run build`)
+- Purpose: Astro build output (deployed to GitHub Pages)
+- Generated: Yes
 - Committed: No (gitignored)
 
 **`.astro/`:**
-- Purpose: generated TypeScript types (content/layout declarations)
-- Generated: Yes (dev/build)
+- Purpose: Astro-generated types/cache
+- Generated: Yes
 - Committed: No (gitignored)
 
 **`node_modules/`:**
-- Purpose: dependencies (astro only)
+- Purpose: Dependencies
 - Generated: Yes (`npm ci`)
 - Committed: No (gitignored)
 
-**`public/`:**
-- Purpose: verbatim static files served at the site root
-- Generated: No
+**`public/uploads/`:**
+- Purpose: CMS media output directory (`.pages.yml` maps input `public/uploads` → output `/uploads`)
+- Generated: Content yes (CMS/editor uploads), directory committed via `.gitkeep`
 - Committed: Yes
 
-**`assets/` (repo root):**
-- Purpose: none currently — orphaned font copies; superseded by `src/styles/fonts/`
-- Generated: No
-- Committed: Yes (deletion candidate — see ARCHITECTURE.md anti-patterns)
+**`shots/`:**
+- Purpose: Design-review screenshots
+- Generated: Yes (tooling)
+- Committed: No (gitignored)
 
-**`docs/`:**
-- Purpose: owner-provided reference material (the essay), not site code; never bundled
-- Generated: No
-- Committed: Yes
-
-**`shots/`, `.impeccable/`:**
-- Purpose: design-review screenshots and impeccable-tool cache/config
-- Generated: Partially (tool output; `.impeccable/` briefs and reference images are committed, `hook.cache.json` and `shots/` are gitignored)
-- Committed: Partially
-
-**`.planning/`, `.hermes/`:**
-- Purpose: GSD planning documents and agent config (this codebase map lives in `.planning/codebase/`)
-- Generated: By agent workflows
-- Committed: Yes (tracked in git; not site code)
+**`.planning/`, `.impeccable/`, `.hermes/`:**
+- Purpose: GSD planning data, design-review tool data, agent config — not application code
+- Generated: Mixed
+- Committed: Per their own gitignore rules; exclude from app-code exploration
 
 ---
 

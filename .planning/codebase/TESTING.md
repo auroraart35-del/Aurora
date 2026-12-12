@@ -1,126 +1,123 @@
 ---
-last_mapped_commit: e069483584f592342395b207bb30cb3047cc7864
+last_mapped_commit: f0d2c5f27964a96f4cd3c0f6c5f42586c8190586
 last_mapped_at: 2026-12-12
 ---
 # Testing Patterns
 
 **Analysis Date:** 2026-12-12
 
+**Honest summary: this repository has no automated test suite.** No test runner, no test files, no lint config, and no type-check step exist. The verification net is: (1) `npm run build` succeeding, (2) the GitHub Actions deploy workflow, (3) manual/visual review via screenshots. Everything below documents what actually exists and what to use — not an aspirational suite.
+
 ## Test Framework
 
 **Runner:**
-- Not detected. No test runner is installed: `package.json` has a single dependency (`astro ^7.5.0`) and its scripts are only `dev`, `build`, `preview`, `astro`.
-- No test configuration exists anywhere: no `vitest.config.*`, `jest.config.*`, `playwright.config.*`, or `cypress.config.*` (verified 2026-12-12).
-- `@astrojs/check` is not installed (0 matches in `package-lock.json`), so the `astro check` command mentioned in `README.md` is not usable as-is; enabling it requires `npm i -D @astrojs/check typescript` first.
+- Not detected. No `jest.config.*`, `vitest.config.*`, `playwright.config.*`, or any test dependency in `package.json` (dependencies are only `astro`, `fast-xml-parser`, `sanitize-html`)
 
 **Assertion Library:**
-- Not applicable — no test code exists.
+- Not detected
 
 **Run Commands:**
 ```bash
-npm run build              # the only automated gate: production build (same command CI runs)
-npm run dev                # dev server (AGENTS.md prescribes: astro dev --background)
+npm run build      # astro build — the primary (and only automated) correctness gate
+npm run dev        # astro dev — local server (port 4324 by project convention; AGENTS.md: use `astro dev --background`)
+npm run preview    # serve the built dist/ locally
+npm run astro -- check   # NOT set up: @astrojs/check is not installed and no check script exists — do not rely on it
 ```
-- CI (`.github/workflows/deploy.yml`) runs `npm ci` then `npm run build` with `ASTRO_BASE: /Aurora/` and deploys `dist/` to GitHub Pages. There is no test, lint, or type-check step in CI.
-- Dev loop per `AGENTS.md`: `astro dev --background`, then `astro dev status` / `astro dev logs` / `astro dev stop`. A dev server is already running on :4324 — leave it alone.
+
+There is no `npm test` script and no watch/coverage mode.
 
 ## Test File Organization
 
 **Location:**
-- No test files or test directories exist in the repo: zero `*.test.*` / `*.spec.*` matches outside `node_modules/` (verified 2026-12-12).
-- If tests are introduced, co-locate them with the module they test (`src/data/site.test.js` for `src/data/site.js`) or use a top-level `tests/` directory. Do not place tests under `src/pages/` — that tree is the routing surface.
+- Not detected. `find` over the repo (excluding `node_modules/`, `dist/`, `.git/`) returns zero `*.test.*` or `*.spec.*` files
 
 **Naming:**
-- No convention exists yet. When adding: `<module>.test.js` matching the source file name (`site.test.js`, `slug.test.js`).
+- Not applicable
 
 **Structure:**
-```
-(not applicable — no test tree exists)
-```
+- Not applicable. If tests are ever added, the zero-dependency constraint (owner: free infra, simplicity) argues for a single `node --test` file under `scripts/` or a root `tests/` dir rather than a framework install
 
 ## Test Structure
 
 **Suite Organization:**
 ```
-(not applicable — no suites exist)
+Not applicable — no test suites exist.
 ```
 
 **Patterns:**
-- The de facto verification pattern for this repo is the production gate defined in `.planning/REQUIREMENTS.md` (VERF-01), not code:
-  1. Clean `npm run build` — zero errors.
-  2. Internal-link crawl with zero 404s — every `${base}publicacoes/<id>/` route resolves under the `/Aurora/` base.
-  3. Accessibility scan clean, or exceptions documented — the ARIA/reduced-motion conventions in `src/layouts/Gazeta.astro` and `src/styles/gazeta.css` are the baseline.
-  4. Visual review of every route at 1440×900 and 390×844 — 680px is the single responsive breakpoint in `src/styles/gazeta.css`.
-- Run this gate after any change touching pages, data, or styles. It is the repo's acceptance test today.
+- Not applicable
 
 ## Mocking
 
-**Framework:** Not applicable.
+**Framework:** Not detected
 
 **Patterns:**
-```
-(not applicable — no mocked code exists)
-```
+- Not applicable
 
 **What to Mock:**
-- Not applicable. If unit tests are added for consumers of `src/data/site.js`, mock nothing: the module is pure data with no I/O, no network, no environment reads.
+- Not applicable
 
 **What NOT to Mock:**
-- The `site`/`posts` data contract itself. Pages read `src/data/site.js` directly; a test that mocks it would verify the mock, not the single-swap-point principle the module header documents.
+- Not applicable
 
 ## Fixtures and Factories
 
 **Test Data:**
-```
-(not applicable — the only fixture-like data is src/data/site.js itself:
-7 sample posts (all marked AMOSTRA) + the site channel config, newest first)
-```
+- Not applicable. Note: `src/data/site.js` contains sample ("AMOSTRA") post objects that function as the site's demo content, not as test fixtures — do not treat them as test data
 
 **Location:**
-- Sample content lives in `src/data/site.js` (the `posts` array) and is labeled AMOSTRA both in code comments and in the rendered UI (`[amostra]` notices). It doubles as the content fixture for manual verification: the reader (`src/pages/publicacoes/[slug].astro`) and the index (`src/pages/publicacoes.astro`) render from it. Never create a second copy of post data for tests.
+- Not applicable
 
 ## Coverage
 
-**Requirements:** None enforced. No coverage tooling, no thresholds, no CI coverage step.
+**Requirements:** None enforced — no coverage tooling exists
 
 **View Coverage:**
 ```bash
-# not applicable — no coverage tooling installed
+# Not applicable — no coverage tooling
 ```
+
+## What Actually Verifies Changes
+
+Since there is no test suite, every change is verified through these real mechanisms. Use them; they are the contract.
+
+**1. Build gate (`npm run build`):**
+- `astro build` is the only automated check. It catches: broken imports, invalid frontmatter, `getStaticPaths` errors in `src/pages/publicacoes/[slug].astro`, malformed JSON in `src/data/*.json`, and CSS that Vite rejects
+- It does NOT catch: runtime JS errors in the client `<script>` block (`src/layouts/Gazeta.astro:100-237`), visual regressions, or accessibility regressions
+- Run it after any change to `src/`, `astro.config.mjs`, or data files
+
+**2. CI workflow (`.github/workflows/deploy.yml`):**
+- On push to `main`, every 6 hours (cron), or manual dispatch: `npm ci` → `node scripts/substack.mjs` (fetch Substack RSS into `src/data/substack.json`, commits and pushes if changed) → `npm run build` with `ASTRO_BASE=/Aurora/` → upload `dist/` → deploy to GitHub Pages
+- A failed build blocks deployment, so CI is a hard gate — but it runs the same `astro build`, nothing more
+- The Substack step fails soft: on feed errors it prints `::warning::` and exits 0, keeping the previous `src/data/substack.json` (`scripts/substack.mjs:28-31`)
+
+**3. Manual + visual review:**
+- Screenshot comparisons live in `shots/` (gitignored) — e.g. `shots/review-home-1440.png`, `shots/review-fold-390.png` — desktop (1440) and mobile (390) captures per page
+- The `.impeccable/` directory holds design-review tooling output: `.impeccable/review/{home,cont,pub}/{desktop,mobile}.png`, `.impeccable/critique/` markdown critiques, `.impeccable/live/` annotation sessions, `.impeccable/config.json` detector ignores
+- Dev-server flow per `AGENTS.md`: `astro dev --background`, then `astro dev status` / `astro dev logs` / `astro dev stop`
+
+**4. Data-swap invariants (manual but critical):**
+- `src/data/site.js` is the single swap point: index (`src/pages/publicacoes.astro`) and reader (`src/pages/publicacoes/[slug].astro`) both read `posts` from it. Any change to post shape must be checked against all three consumers plus `scripts/substack.mjs`'s output mapping (`site.js:148-156`: `id`, `titulo`, `resumo`, `iso`, `tempo`, `html`)
+- The `[amostra]` disclaimer path (`site.substackReal === false`, `src/pages/publicacoes/[slug].astro:79-84`) and the real-feed path are two rendering modes — verify both by toggling `src/data/substack.json` locally (empty array = sample mode)
 
 ## Test Types
 
 **Unit Tests:**
-- Not used. The only pure-logic candidate is the next-edition countdown math (`nextEdition()`, `render()`) inside the inline script of `src/layouts/Gazeta.astro`; it is not extracted into a module, so extraction into `src/data/` or a util module is the prerequisite for unit-testing it.
+- Not used
 
 **Integration Tests:**
-- Not used. The build itself is the integration check: `getStaticPaths()` in `src/pages/publicacoes/[slug].astro` generates one static page per post, and `npm run build` fails if the data module, a route, or an asset import is malformed.
+- Not used. The closest thing: `scripts/substack.mjs` is exercised for real in CI against the live Substack feed (with an allorigins.win fallback source, `scripts/substack.mjs:9`)
 
 **E2E Tests:**
-- Not used. Manual visual review at the two viewports above (VERF-01) stands in for E2E. The `shots/` directory (gitignored) holds design-review screenshots from earlier owner rounds.
+- Not used. Visual QA is manual screenshot review (`shots/`, `.impeccable/review/`)
 
 ## Common Patterns
 
 **Async Testing:**
-```
-(not applicable — no async test code exists; the site is fully static at build time,
-and the only client timers (marquee, rotator, countdown) live in src/layouts/Gazeta.astro)
-```
+- Not applicable. The only async code is `scripts/substack.mjs` (top-level await, `AbortSignal.timeout(30000)` per fetch) — verified by running it in CI, not by tests
 
 **Error Testing:**
-```
-(not applicable — authored src/ contains no try/catch or throw; error states are
-designed copy with recovery links, e.g. src/pages/404.astro)
-```
-
-**If a test framework is added (prescriptive):**
-- Use Vitest (`npm i -D vitest`): it is the Astro-native runner, needs no transform configuration for this ESM codebase (`"type": "module"` in `package.json`), and matches the Node engine floor (`>=22.23.4` in `package.json`; CI uses Node 22).
-- Add `"test": "vitest run"` to `package.json` scripts and a CI step before Build in `.github/workflows/deploy.yml`.
-- First test targets, in order of value:
-  1. `src/data/site.js` shape — every post has `id`, `numero`, `titulo`, `resumo`, non-empty `corpo` array, `tempo`; `id`s unique; `site.substack`/`site.email` present.
-  2. `getStaticPaths()` in `src/pages/publicacoes/[slug].astro` — one route per post, `slug === post.id`.
-  3. `nextEdition()` countdown math, once extracted from `src/layouts/Gazeta.astro`.
-- Keep tests data-driven off `src/data/site.js` — it is the single source of truth; hardcoding post fields in tests recreates the drift the swap-point design exists to prevent.
+- Not applicable. Error handling is defensive-by-construction: nullish coalescing and fallbacks in frontmatter (`src/data/indicacoes.json` accessed via `indicacoes.itens ?? []`, `src/pages/index.astro:25`; `p.html ? ... : p.corpo.map(...)` in `src/pages/publicacoes/[slug].astro:39`) and fail-soft exit in `scripts/substack.mjs`
 
 ---
 
