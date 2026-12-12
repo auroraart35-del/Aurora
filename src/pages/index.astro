@@ -8,7 +8,6 @@ import imgNietzsche from '../assets/img/nietzsche.jpg';
 import imgDeleuze from '../assets/img/deleuze.jpg';
 import imgCioran from '../assets/img/cioran.jpg';
 import imgMattoso from '../assets/img/glauco.webp';
-import imgDawn from '../assets/img/dawn.jpg';
 import imgPress from '../assets/img/press.jpg';
 const base = import.meta.env.BASE_URL;
 const hoje = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -27,6 +26,7 @@ const edicoes = [
 ];
 // feed = backend: mesmo módulo que alimentam índice e leitor (src/data/site.js)
 const feed = posts;
+const destaque = feed.find(f => f.lead);
 const picks = [
   { tipo: 'álbum', shape: 'r-sq', t: 'Título do álbum', a: 'Artista' },
   { tipo: 'filme', shape: 'r-po', t: 'Título do filme', a: 'Direção' },
@@ -38,7 +38,6 @@ const picks = [
   <div class="dateline">
     <span id="hoje">aurora · nº 007 · {hoje}</span>
     <span>fechamento 03:00 · publicação 05:00 BRT</span>
-    <span class="cd" id="cd">próxima edição em —</span>
   </div>
 
   <div class="sun-row">
@@ -63,18 +62,20 @@ const picks = [
     </a>
   </div>
 
-  <section class="plate rise" aria-label="manifesto">
-    <img class="hero-img" src={imgDawn.src} alt="Horizonte do mar ao amanhecer, tratado em violeta de uma cor" />
-    <div class="scrim">
-      <div class="top-row">
-        <span class="top">manifesto · est. 2026</span>
-        <a class="go" id="ler-manifesto" href="#manifesto">ler manifesto →</a>
-      </div>
-      <div>
-        <h2>Pode, enfim, vir a Aurora.</h2>
-      </div>
-    </div>
-  </section>
+  <div class="ledger feed rise" aria-label="destaque da semana">
+    <a class="row card lead" href={`${base}publicacoes/${destaque.id}/`}>
+      <span class="lead-fig"><img src={imgPress.src} alt="" /></span>
+      <span class="ck">
+        <span class="tag">{destaque.tag}</span>
+        <span class="num">nº {destaque.numero}</span>
+        {destaque.dest && <span class="chip dest">destaque</span>}
+      </span>
+      <span class="title">{destaque.titulo}</span>
+      <span class="sum">{destaque.resumo}</span>
+      <span class="meta">{destaque.meta}</span>
+      <span class="kws">{destaque.kws.map(k => <span class="kw">{k}</span>)}</span>
+    </a>
+  </div>
 
   <details class="manif" id="manifesto">
     <summary class="band"><span>manifesto</span><span class="n">ler o texto completo</span></summary>
@@ -118,7 +119,7 @@ const picks = [
 
   <div class="band"><span>publicações em destaque</span><span class="n">[amostra] títulos sintéticos</span></div>
   <nav class="ledger feed rise" aria-label="publicações em destaque">
-    {feed.map(f => (
+    {feed.filter(f => f !== destaque).map(f => (
       <a class={`row card${f.lead ? ' lead' : ''}`} href={`${base}publicacoes/${f.id}/`}>
         {f.lead && <span class="lead-fig"><img src={imgPress.src} alt="" /></span>}
         <span class="ck">

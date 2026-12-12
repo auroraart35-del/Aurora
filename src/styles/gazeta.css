@@ -328,7 +328,7 @@ img { display: block; max-width: 100%; }
 
 /* ---------- footer ---------- */
 .foot {
-  margin-top: 26px; border: 1px solid var(--hot); background: var(--canvas-deep);
+  margin-top: 26px; margin-bottom: 48px; border: 1px solid var(--hot); background: var(--canvas-deep);
   padding: 16px 20px 56px; display: flex; gap: 22px; flex-wrap: wrap; justify-content: space-between;
 }
 .foot .fine { font-size: 10px; font-weight: 400; letter-spacing: 0.1em; opacity: 0.85; max-width: 360px; text-align: right; }
