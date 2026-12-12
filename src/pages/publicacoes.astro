@@ -16,9 +16,8 @@ const publicacoes = posts;
   <section class="cell welcome rise">
     <h1>Arquivo público</h1>
     <p>
-      Canal de assinatura: Substack — endpoint pendente, marcado como amostra. Leitura direta:
-      abaixo, no sítio, sem rastreador. Cada texto fecha às 03:00 e publica às 05:00 BRT. Formato:
-      uma coluna, HTML, permanente.
+      Canal de assinatura: Substack. Leitura direta: abaixo, no sítio, sem rastreador. Cada texto
+      fecha às 03:00 e publica às 05:00 BRT. Formato: uma coluna, HTML, permanente.
     </p>
   </section>
 
@@ -47,13 +46,12 @@ const publicacoes = posts;
 
   <section class="subscribe rise" id="assinar">
     <h2>Assinar</h2>
-    <form id="subscribe-form" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:480px;margin:0 auto">
+    <form action="https://orgaoaurora.substack.com/subscribe" method="GET" target="_blank" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:480px;margin:0 auto">
       <label style="flex:1;min-width:220px"><span class="sr-only">Seu e-mail</span>
-        <input class="input" type="email" required placeholder="seu e-mail" />
+        <input class="input" type="email" name="email" required placeholder="seu e-mail" />
       </label>
       <button class="btn" type="submit">assinar</button>
     </form>
-    <span class="note" id="form-note" role="status" aria-live="polite">[amostra] formulário sem backend — conectar ao substack quando o canal estrear</span>
   </section>
 
   <div class="band" id="arquivo"><span>as publicações</span><span class="n">clique para abrir</span></div>
