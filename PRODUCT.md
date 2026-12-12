@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Astro (user's answer — same stack as the incumbent `website aurora` repo), deployed to GitHub Pages at `retolc.github.io/aurora-violeta`.
+Astro (user's answer — same stack as the incumbent `website aurora` repo), deployed to GitHub Pages at `auroraart35-del.github.io/Aurora/`.
 
 ## Users
 
@@ -24,7 +24,7 @@ A publication-as-institution, not a portfolio: the site behaves like a printed b
 
 ## Operating Context
 
-GitHub Pages static deploy (base path `/aurora-violeta`). Publications page wraps a Substack — the real Substack does not exist yet, so the build ships a clearly-labeled placeholder endpoint the owner swaps later. All present site copy is sample/fictional and replaceable.
+GitHub Pages static deploy (base path `/Aurora/`). Publications page wraps a Substack — the real Substack does not exist yet, so the build ships a clearly-labeled placeholder endpoint the owner swaps later. All present site copy is sample/fictional and replaceable.
 
 ## Capabilities and Constraints
 
