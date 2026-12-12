@@ -1,0 +1,28 @@
+{
+  "contract": "1.0.0",
+  "flavor": "core",
+  "milestone": null,
+  "phases": [
+    {
+      "number": "1",
+      "name": "Data & coherence hygiene",
+      "status": "complete"
+    },
+    {
+      "number": "2",
+      "name": "Real channels & content",
+      "status": "pending"
+    },
+    {
+      "number": "3",
+      "name": "Production gate & re-map",
+      "status": "pending"
+    }
+  ],
+  "next": {
+    "command": "/gsd-progress --next",
+    "label": "Advance to the next step",
+    "reason": "Phase 4 of 4 · 25% · executing"
+  },
+  "updated_at": "2026-12-12T18:51:44.788Z"
+}

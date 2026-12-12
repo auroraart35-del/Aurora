@@ -10,12 +10,14 @@ verification change; the design system stays locked throughout.
 
 ## Phases
 
-- [ ] **Phase 1: Data & coherence hygiene** — derive issue numbers and editorial content from the
+- [x] **Phase 1: Data & coherence hygiene** — derive issue numbers and editorial content from the
       swap-point module; remove dead code/assets; fix the X stamp and project metadata.
 - [ ] **Phase 2: Real channels & content** — wire the real Substack endpoint and email; replace
       sample posts with real writing; sample notices disappear, design untouched.
 - [ ] **Phase 3: Production gate & re-map** — build/crawl/a11y/visual gate on every route; verify
       the live deploy; refresh the codebase map at the shipped tree.
+- [ ] **Phase 4: 4 Editorial CMS (Sveltia)** — git-based Sveltia admin at /admin so non-programmers
+      publish posts/articles; content moves to Astro content collections; OAuth via sveltia-cms-auth.
 
 ## Phase Details
 
@@ -37,8 +39,8 @@ zero visual change.
 **Plans**: TBD (refined in `/gsd-plan-phase`; ~2 plans expected)
 
 Plans:
-- [ ] 01-01: Derive issue numbers + consolidate editorial arrays into `src/data/site.js`.
-- [ ] 01-02: Cleanup pass — dead code/assets/fonts, X stamp, package name, README; build + visual gate.
+- [x] 01-01: Derive issue numbers + consolidate editorial arrays into `src/data/site.js`.
+- [x] 01-02: Cleanup pass — dead code/assets/fonts, X stamp, package name, README; build + visual gate.
 
 ### Phase 2: Real channels & content
 **Goal**: The site carries the real Substack channel and real published writing; every `[amostra]`
@@ -84,6 +86,19 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Data & coherence hygiene | 0/TBD | Not started | - |
+| 1. Data & coherence hygiene | 2/2 | Complete | 2026-12-12 |
 | 2. Real channels & content | 0/TBD | Not started | - |
 | 3. Production gate & re-map | 0/TBD | Not started | - |
+
+### Phase 4: 4 Editorial CMS (Sveltia)
+
+**Goal:** A git-based Sveltia CMS at `/admin` lets non-programmer editors publish posts/articles and
+edit site content; content migrates from `src/data/site.js` into Astro content collections; GitHub
+OAuth via the official sveltia-cms-auth Worker; no DB; design locked.
+**Requirements**: CMS-01 (promoted from v2); UI-01 (design lock still binding)
+**Depends on:** Phase 1 — REORDER LOCKED in `04-CONTEXT.md` (D-09): the CMS lands before real
+content; final order/numbering to be reconciled by the planner; the production gate stays last.
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd-plan-phase 4 to break down)
