@@ -68,18 +68,15 @@ const { title, desc } = Astro.props;
     <slot />
   </main>
 
-  <section id="radio-box" data-list={JSON.stringify(radioList)} class="layer-wrap" aria-label="Rádio Aurora" style="margin:1.5rem auto 1rem;padding:1rem 1.25rem;border:1px solid currentColor;display:flex;flex-direction:column;gap:.75rem;font-size:.9rem;">
-  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;">
-    <div style="display:flex;flex-direction:column;gap:.2rem;min-width:220px;flex:1;">
-      <span style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75;">rádio aurora · rotação 20 min</span>
-      <strong id="radio-now" style="font-weight:700;">carregando faixa...</strong>
-    </div>
-    <div style="display:flex;align-items:center;gap:.6rem;">
-      <a id="radio-sp" href="#" target="_blank" rel="noopener" style="font-size:.78rem;text-decoration:underline;opacity:.8;display:none;">spotify ↗</a>
-      <button id="radio-vol" type="button" style="border:1px solid currentColor;background:transparent;color:inherit;padding:.4rem .7rem;font:inherit;cursor:pointer;">vol: 100%</button><button id="radio-btn" type="button" style="border:1px solid currentColor;background:transparent;color:inherit;padding:.4rem .85rem;font:inherit;cursor:pointer;">ligar som</button>
-    </div>
+  <section id="radio-box" data-list={JSON.stringify(radioList)} class="layer-wrap" aria-label="Rádio Aurora" style="margin:1.5rem auto 1rem;padding:1rem 1.25rem;border:1px solid currentColor;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;font-size:.9rem;">
+  <div style="display:flex;flex-direction:column;gap:.2rem;min-width:220px;flex:1;">
+    <span style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75;">rádio aurora · rotação 20 min</span>
+    <strong id="radio-now" style="font-weight:700;">carregando faixa...</strong>
   </div>
-  <div id="radio-embed-wrap" style="display:none;width:100%;"></div>
+  <div style="display:flex;align-items:center;gap:.6rem;">
+    <button id="radio-vol" type="button" style="border:1px solid currentColor;background:transparent;color:inherit;padding:.4rem .7rem;font:inherit;cursor:pointer;">vol: 100%</button>
+    <button id="radio-btn" type="button" style="border:1px solid currentColor;background:transparent;color:inherit;padding:.4rem .85rem;font:inherit;cursor:pointer;">ligar som</button>
+  </div>
   <audio id="radio-audio" preload="none" loop></audio>
 </section>
 
@@ -301,9 +298,7 @@ const { title, desc } = Astro.props;
     const nowEl = document.getElementById('radio-now');
     const btn = document.getElementById('radio-btn');
     const aud = document.getElementById('radio-audio');
-    const sp = document.getElementById('radio-sp');
-    const wrap = document.getElementById('radio-embed-wrap');
-    if (!box || !nowEl || !btn || !aud || !wrap) return;
+    if (!box || !nowEl || !btn || !aud) return;
     let list = [];
     try { list = JSON.parse(box.dataset.list || '[]'); } catch {}
     if (!list.length) return;
@@ -327,30 +322,19 @@ const { title, desc } = Astro.props;
     }
     applyVol();
     const getIdx = () => Math.floor(Date.now() / STEP) % list.length;
-    const renderPlayer = (item) => {
-      wrap.innerHTML = '';
-      wrap.style.display = 'none';
-      aud.pause();
-      if (!on) return;
-      if (item.src) {
-        aud.src = item.src;
-        aud.play().catch(() => {});
-      } else if (item.spotifyId) {
-        wrap.style.display = 'block';
-        wrap.innerHTML = `<iframe style="border:0;display:block;" src="https://open.spotify.com/embed/track/${item.spotifyId}?utm_source=generator&theme=0" width="100%" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
-      }
-    };
-    const sync = (forceRender = false) => {
+    const sync = (forcePlay = false) => {
       const idx = getIdx();
       const item = list[idx];
-      if (idx !== curIdx || forceRender) {
+      if (idx !== curIdx) {
         curIdx = idx;
         nowEl.textContent = `${item.faixa} — ${item.artista}`;
-        if (sp && item.spotifyId) {
-          sp.href = `https://open.spotify.com/track/${item.spotifyId}`;
-          sp.style.display = 'inline';
+        if (item.src) {
+          aud.src = item.src;
+          if (on || forcePlay) aud.play().catch(() => {});
+        } else {
+          aud.removeAttribute('src');
+          aud.load();
         }
-        renderPlayer(item);
       }
       btn.textContent = on ? 'desligar som' : 'ligar som';
       btn.setAttribute('aria-pressed', String(on));
@@ -358,10 +342,13 @@ const { title, desc } = Astro.props;
     btn.addEventListener('click', () => {
       on = !on;
       localStorage.setItem('aurora_radio_on', on ? '1' : '0');
-      sync(true);
+      if (on && aud.src) aud.play().catch(() => {});
+      else aud.pause();
+      sync();
     });
-    sync(true);
-    setInterval(() => sync(false), 15000);
+    sync();
+    if (on && aud.src) aud.play().catch(() => {});
+    setInterval(() => sync(), 15000);
   })();
 </script>
 </body>
