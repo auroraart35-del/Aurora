@@ -1,17 +1,16 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 1
-current_phase_name: Data & coherence hygiene
-status: complete
-stopped_at: Phase 1 complete & committed; phases 2-3 blocked on owner data; CMS (phase 4) is the owner-led enabler
-last_updated: "2026-12-12T06:16:52Z"
+current_phase: 04
+current_phase_name: 4 Editorial CMS (Sveltia)
+status: executing
+stopped_at: Phase 4 planned & checker-verified (4 plans, 36 gates); ready to execute; phases 2-3 still blocked on owner-supplied real data
+last_updated: "2026-12-12T18:51:44.752Z"
 last_activity: 2026-12-12
-last_activity_desc: Phase 1 (data & coherence hygiene) executed + committed; issue numbers derived, content consolidated into site.js, dead code removed, X stamp removed, build + visual gate green
-state_head: 90007dfc39df8763430406a3a0b8c88e9d26814b
+last_activity_desc: Phase 4 planned: research + pattern map + 4 PLAN.md (checker-verified, 36/36 gates paired); ready to execute via /gsd-execute-phase 4
 progress:
   total_phases: 4
   completed_phases: 1
-  total_plans: 2
+  total_plans: 6
   completed_plans: 2
   percent: 25
 ---
@@ -24,18 +23,18 @@ See: .planning/PROJECT.md (updated 2026-12-12)
 
 **Core value:** A publication-as-institution façade that can be populated with real Substack
 content and a real contact channel without changing its design, layout, or reading experience.
-**Current focus:** Phase 1 complete. Phases 2–3 are blocked on owner-supplied real data (real Substack URL, real contact email, real texts); the git-based CMS (Phase 4) is the owner-led enabler that unlocks them (D-09 reorder).
+**Current focus:** Phase 4 planned — 4 plans (Sveltia CMS at /admin, content collections, owner-executed GitHub App/Worker setup, E2E publish loop), checker-verified, ready to execute. Phases 2–3 remain blocked on owner-supplied real data; the CMS unlocks them (D-09 reorder).
 
 ## Current Position
 
-Phase: 1 of 4 (Data & coherence hygiene) — COMPLETE
-Plan: 2 of 2 in phase 1
-Status: Phase 1 complete; phases 2–3 blocked on owner data; Phase 4 (CMS) is the owner-led next step
-Last activity: 2026-12-12 — Phase 1 executed + committed: issue numbers derived from the lead post,
-mortos/picks/manifesto consolidated into `site.js`, dead code/assets removed, X stamp removed,
-`package.json` → `aurora-violeta`, README rewritten; `npm run build` green + visual gate passed.
+Phase: 04 (4 Editorial CMS (Sveltia)) — READY TO EXECUTE
+Plan: 0 of 4 in phase 4 (planned, not yet executed)
+Status: Ready to execute
+Last activity: 2026-12-12 — Phase 4 PLANNED: 04-RESEARCH.md (Sveltia/Astro 7 docs-verified),
+04-PATTERNS.md (16-file map), 4 PLAN.md (tracer-first, 36 gates, checker-verified round 2).
+Next action: execute phase 4 (`/gsd-execute-phase 4`); waves 1→2→3, owner checkpoints in 04-04.
 
-Progress: [██░░░░░░░░] 25%
+Progress: [███░░░░░░░] 25%
 
 ## Performance Metrics
 
@@ -95,6 +94,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-12T06:16:52Z
-Stopped at: Phase 1 complete & committed; awaiting owner CMS work / real data for phases 2–3
-Resume file: .planning/phases/01-data-coherence-hygiene/01-02-SUMMARY.md
+Last session: 2026-12-12T18:51:44Z
+Stopped at: Phase 4 planned & checker-verified (4 plans); ready to execute; phases 2-3 await owner real data
+Resume file: .planning/phases/04-4-editorial-cms-sveltia/04-01-PLAN.md

@@ -6,7 +6,7 @@
     {
       "number": "1",
       "name": "Data & coherence hygiene",
-      "status": "pending"
+      "status": "complete"
     },
     {
       "number": "2",
@@ -21,8 +21,8 @@
   ],
   "next": {
     "command": "/gsd-progress --next",
-    "label": "Advance to the next step (plan phase 1)",
-    "reason": "Phase 1 of 4 — needs a plan"
+    "label": "Advance to the next step",
+    "reason": "Phase 4 of 4 · 25% · executing"
   },
-  "updated_at": "2026-12-12T05:39:57.852Z"
+  "updated_at": "2026-12-12T18:51:44.788Z"
 }
