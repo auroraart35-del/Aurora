@@ -3,6 +3,7 @@ import Gazeta from '../layouts/Gazeta.astro';
 import { posts } from '../data/site.js';
 import imgCamoes from '../assets/img/camoes.jpg';
 import imgPessoa from '../assets/img/pessoa.jpg';
+import imgOswald from '../assets/img/oswald.jpg';
 import imgNietzsche from '../assets/img/nietzsche.jpg';
 import imgDeleuze from '../assets/img/deleuze.jpg';
 import imgCioran from '../assets/img/cioran.jpg';
@@ -14,6 +15,7 @@ const hoje = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'sh
 const mortos = [
   { name: 'Luís de Camões', years: 'c. 1524–1580', line: 'tomada da história como técnica: reivindicar a narrativa, não recebê-la.', url: 'https://pt.wikipedia.org/wiki/Lu%C3%ADs_de_Cam%C3%B5es', img: imgCamoes.src },
   { name: 'Fernando Pessoa', years: '1888–1935', line: 'heteronímia: o autor como protocolo multiplicável. Nomes em turno.', url: 'https://pt.wikipedia.org/wiki/Fernando_Pessoa', img: imgPessoa.src },
+  { name: 'Oswald de Andrade', years: '1890–1954', line: 'devoração: engolir o que vem de fora e devolvê-lo como método próprio.', url: 'https://pt.wikipedia.org/wiki/Oswald_de_Andrade', img: imgOswald.src },
   { name: 'Friedrich Nietzsche', years: '1844–1900', line: 'martelo como instrumento: força medida em ato, não em moral.', url: 'https://pt.wikipedia.org/wiki/Friedrich_Nietzsche', img: imgNietzsche.src },
   { name: 'Gilles Deleuze', years: '1925–1995', line: 'rizoma: entrada pelo meio. Sem raiz, sem sumidade, sem fim.', url: 'https://pt.wikipedia.org/wiki/Gilles_Deleuze', img: imgDeleuze.src },
   { name: 'Emil Cioran', years: '1911–1995', line: 'índice de decomposição: registrar o que cai enquanto cai.', url: 'https://pt.wikipedia.org/wiki/Emil_Cioran', img: imgCioran.src },
@@ -25,10 +27,6 @@ const edicoes = [
 ];
 // feed = backend: mesmo módulo que alimentam índice e leitor (src/data/site.js)
 const feed = posts;
-const series = [
-  { t: 'conversa\ndas 03:00', d: 'conversa curta de fechamento: quem está no turno diz o que ficou de fora da edição.' },
-  { t: 'não\nsem', d: 'o objeto sem o qual o turno não fecha: meu teclado, meu fone, meu relógio.' },
-];
 const picks = [
   { tipo: 'álbum', shape: 'r-sq', t: 'Título do álbum', a: 'Artista' },
   { tipo: 'filme', shape: 'r-po', t: 'Título do filme', a: 'Direção' },
@@ -45,67 +43,49 @@ const picks = [
 
   <div class="sun-row">
     <button class="sun" id="sun" aria-label="emblema: clique para girar" title="clique: uma volta">
-      <svg width="68" height="68" viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="32" cy="32" r="13" fill="#ffb703" stroke="#200069" stroke-width="2.5"/>
-        <circle cx="29.5" cy="29.5" r="3.4" fill="#200069"/>
-        <g stroke="#200069" stroke-width="2.5" stroke-linecap="round">
-          <line x1="32" y1="6" x2="32" y2="14"/><line x1="32" y1="50" x2="32" y2="58"/>
-          <line x1="6" y1="32" x2="14" y2="32"/><line x1="50" y1="32" x2="58" y2="32"/>
-          <line x1="13.6" y1="13.6" x2="19.3" y2="19.3"/><line x1="44.7" y1="44.7" x2="50.4" y2="50.4"/>
-          <line x1="13.6" y1="50.4" x2="19.3" y2="44.7"/><line x1="44.7" y1="19.3" x2="50.4" y2="13.6"/>
-        </g>
-      </svg>
+      <svg width="88" height="88" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="#200069" stroke-width="5"></circle><g transform="translate(40.4 11.7) rotate(22.5) scale(1.25)"><path d="M-5.5,-3.2 Q2,-4.8 7.5,-1 Q8.5,0.6 6,2.6 Q0,4.4 -5.5,3.2Z" fill="#200069" stroke="#fff8f7" stroke-width=".6"></path><circle cx="2.8" cy="-1.1" r=".9" fill="#fff8f7"></circle></g><g fill="#ffb703" stroke="#200069" stroke-width=".8" stroke-linejoin="round"><path d="M30.8,30.5 L29.4,5.0 L32.0,7.2 L34.6,6.2 L33.2,30.5Z"></path><path d="M31.2,30.2 L34.6,15.1 L35.8,17.7 L37.9,17.2 L33.5,30.9Z"></path><path d="M31.7,30.1 L38.1,17.6 L38.7,20.5 L40.8,20.6 L33.8,31.3Z"></path><path d="M32.2,30.1 L51.9,8.1 L52.4,11.6 L55.1,12.9 L33.9,31.8Z"></path><path d="M32.7,30.2 L45.8,21.9 L44.8,24.6 L46.6,25.7 L33.9,32.3Z"></path><path d="M33.1,30.5 L46.5,26.2 L44.8,28.6 L46.3,30.1 L33.8,32.8Z"></path><path d="M33.5,30.8 L59.0,29.4 L56.8,32.0 L57.8,34.6 L33.5,33.2Z"></path><path d="M33.8,31.2 L48.9,34.6 L46.3,35.8 L46.8,37.9 L33.1,33.5Z"></path><path d="M33.9,31.7 L46.4,38.1 L43.5,38.6 L43.4,40.8 L32.7,33.8Z"></path><path d="M33.9,32.2 L55.9,51.9 L52.4,52.4 L51.1,55.1 L32.2,33.9Z"></path><path d="M33.8,32.7 L42.1,45.8 L39.4,44.8 L38.3,46.6 L31.7,33.9Z"></path><path d="M33.5,33.1 L37.8,46.5 L35.4,44.8 L33.9,46.3 L31.2,33.8Z"></path><path d="M33.2,33.5 L34.6,59.0 L32.0,56.8 L29.4,57.8 L30.8,33.5Z"></path><path d="M32.8,33.8 L29.4,48.9 L28.2,46.3 L26.1,46.8 L30.5,33.1Z"></path><path d="M32.3,33.9 L25.9,46.4 L25.4,43.5 L23.2,43.4 L30.2,32.7Z"></path><path d="M31.8,33.9 L12.1,55.9 L11.6,52.4 L8.9,51.1 L30.1,32.2Z"></path><path d="M31.3,33.8 L18.2,42.1 L19.2,39.4 L17.4,38.3 L30.1,31.7Z"></path><path d="M30.9,33.5 L17.5,37.8 L19.2,35.4 L17.7,33.9 L30.2,31.2Z"></path><path d="M30.5,33.2 L5.0,34.6 L7.2,32.0 L6.2,29.4 L30.5,30.8Z"></path><path d="M30.2,32.8 L15.1,29.4 L17.7,28.2 L17.2,26.1 L30.9,30.5Z"></path><path d="M30.1,32.3 L17.6,25.9 L20.5,25.3 L20.6,23.2 L31.3,30.2Z"></path><path d="M30.1,31.8 L8.1,12.1 L11.6,11.6 L12.9,8.9 L31.8,30.1Z"></path><path d="M30.2,31.3 L21.9,18.2 L24.6,19.2 L25.7,17.4 L32.3,30.1Z"></path><path d="M30.5,30.9 L26.2,17.5 L28.6,19.2 L30.1,17.7 L32.8,30.2Z"></path></g><circle cx="32" cy="32" r="5.2" fill="#ffd54a"></circle><circle cx="32" cy="32" r="3" fill="#fff6e0"></circle></svg>
     </button>
   </div>
 
   <section class="cell welcome rise">
-    <h1>Aurora Coletivo</h1>
-    <p>
-      Edição nº 007: fechada às 03:00, publicada às 05:00 BRT. Não há sede. Não há autor — há turno.
-      O arquivo está aberto, a consulta é livre, a entrada também.
-    </p>
+    <h1>Sobre nós</h1>
+    <p>Aurora é um coletivo artístico e revista digital, tecno-otimista. Acreditamos que o mundo da
+      pós-singularidade precisa de artistas demasiadamente humanos, capazes de lhe dar um horizonte
+      otimista e de enxergá-lo com olhos brasileiros, luso-brasileiros.</p>
   </section>
 
-  <div class="stamp-row rise">
-    <div class="cell"><span class="stamp">Aurora Coletivo<small>nº 007 · protocolo 03:00</small></span></div>
-    <div class="cell"><span class="stamp stamp-shadow">AURORA<small>transmissão · não impressão</small></span></div>
-    <div class="cell">
-      <span style="display:block">
-        <svg width="72" height="72" viewBox="0 0 64 64" aria-label="emblema: eclipse" role="img">
-          <circle cx="32" cy="32" r="24" fill="none" stroke="#200069" stroke-width="1" stroke-dasharray="2 3"/>
-          <circle cx="32" cy="32" r="12" fill="#200069"/>
-          <circle cx="27" cy="27" r="12" fill="#fff8f7"/>
-        </svg>
-        <small style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--hot)">o sinal · est. 2026</small>
-      </span>
-    </div>
+  <div class="stamp-row social rise">
+    <a class="cell social-cell" href="https://orgaoaurora.substack.com/?utm_campaign=profile_chips" target="_blank" rel="noopener noreferrer" aria-label="Aurora no Substack">
+      <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"></path></svg>
+    </a>
+    <a class="cell social-cell" href="https://orgaoaurora.substack.com/?utm_campaign=profile_chips" target="_blank" rel="noopener noreferrer" aria-label="Aurora no X">
+      <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"></path></svg>
+    </a>
   </div>
 
-  <section class="plate rise" aria-label="nº 007">
+  <section class="plate rise" aria-label="manifesto">
     <img class="hero-img" src={imgDawn.src} alt="Horizonte do mar ao amanhecer, tratado em violeta de uma cor" />
     <div class="scrim">
       <div class="top-row">
-        <span class="top">nº 007 · protocolo 05:00</span>
-        <a class="go" href={`${base}publicacoes/`}>ler publicações →</a>
+        <span class="top">manifesto · est. 2026</span>
+        <a class="go" id="ler-manifesto" href="#manifesto">ler manifesto →</a>
       </div>
       <div>
-        <h2>Sentimos o mundo na sua forma energética e publicamos antes do sol</h2>
+        <h2>Pode, enfim, vir a Aurora.</h2>
       </div>
     </div>
   </section>
 
-  <div class="grid2 rise">
-    <a class="cell cellpad" href={`${base}publicacoes/`} style="text-decoration:none">
-      <span style="text-transform:uppercase;letter-spacing:.14em;font-size:10px;color:var(--hot)">canal · publicação</span>
-      <span style="display:block;font-size:16px;margin-top:6px">uma por semana, às 05:00</span>
-      <span style="display:block;font-weight:400;margin-top:4px">assinatura via substack; leitura direta no sítio; arquivo aberto.</span>
-    </a>
-    <a class="cell cellpad" href={`${base}contato/`} style="text-decoration:none">
-      <span style="text-transform:uppercase;letter-spacing:.14em;font-size:10px;color:var(--hot)">canal · comunidade</span>
-      <span style="display:block;font-size:16px;margin-top:6px">pauta com ata pública</span>
-      <span style="display:block;font-weight:400;margin-top:4px">entrada livre. turno igual para todo mundo. sem sede física.</span>
-    </a>
-  </div>
+  <details class="manif" id="manifesto">
+    <summary class="band"><span>manifesto</span><span class="n">ler o texto completo</span></summary>
+    <div class="manif-body">
+      <p>Um desânimo geral, prestes a ser vomitado, sobe ao palato de todos quando se menciona o porvir. As máquinas, a singularidade, a exploração espacial, a dissolução do gênero, da raça, da nação, tecnocracias imperiais governadas por bilionários: eis o elenco de um destino tirânico, no qual a rosa da vida humana, sem exalar o perfume, apenas murcha, cada vez mais próxima do fim. E, ao voltar a cabeça, o mesmo homem arregala os olhos perante passados terríveis e violentos, que a moral o obriga a renegar. Um último homem que nem sequer inventou para si uma felicidade. De cócoras, chora no escuro justamente por ser o último, mas clama por sê-lo: deposita a esperança no fim de tudo, inclusive no próprio.</p>
+      <p>E se olhássemos com outros olhos? E se o mar infindo à nossa frente não fosse apenas as profundezas, lotadas de monstros sem nome em língua humana, mas também a superfície, que nos incita à peleja contra as ondas ou à contemplação da calmaria? O mar salgado que, inevitavelmente, nos levará a novas terras. Traremos à memória, mais uma vez, os navegadores lusos, aqueles que com volúpia se deitaram com a história e a tomaram pelos braços, reivindicando-a para si.</p>
+      <p>“Já não cremos que uma verdade continua verdade quando se lhe tira o véu”, nem naquela de que o progresso nos levará a um futuro melhor. Talvez a um apenas satisfatório, o morno satisfatório. O ardor dos antigos nos anima, suas cartas em forma de livro nos tornam amigos, sem invalidar o que é novo e belo.</p>
+      <p>Entretanto, nem todos se assustaram quando caiu o véu da moça chamada “progresso”, revelando a face horripilante, envelhecida, enrugada, torta e torpe. Apenas aqueles que têm em si uma sensibilidade e uma força naturais, que essa mesma senhora impediu de se derramarem sobre a terra.</p>
+      <p>Só o amor explosivo entre os opostos, o passado e o futuro, a máquina e o homem, o luso e o universal, pode iluminar de novo o rosto abatido da juventude. Pode repetir-se a vitória sobre o caos e a noite. Pode, enfim, vir a Aurora.</p>
+    </div>
+  </details>
 
   <div class="band"><span>os nossos mortos — referências</span><span class="n">rotam a cada 3s · hover segura</span></div>
   <section class="inspo rise" id="rot" data-items={JSON.stringify(mortos)}>
@@ -154,22 +134,8 @@ const picks = [
     ))}
   </nav>
 
-  <div class="band"><span>séries</span><span class="n">[amostra] formatos fixos</span></div>
-  <div class="tabs" role="tablist" aria-label="séries">
-    <button role="tab" id="t-series" aria-selected="true" aria-controls="tab-series">formatos</button>
-    <button role="tab" id="t-ind" aria-selected="false" aria-controls="tab-ind" tabindex="-1">indicações da semana</button>
-  </div>
-  <div role="tabpanel" id="tab-series" aria-labelledby="t-series">
-    <div class="grid2">
-      {series.map(s => (
-        <a class="cell cellpad serie" href={`${base}publicacoes/`} style="text-decoration:none">
-          <span class="stamp">{s.t.split('\n').map((l, i) => <span key={i} style="display:block">{l}</span>)}</span>
-          <span style="display:block;font-weight:400;margin-top:10px">{s.d}</span>
-        </a>
-      ))}
-    </div>
-  </div>
-  <div role="tabpanel" id="tab-ind" aria-labelledby="t-ind" class="picks" hidden>
+  <div class="band"><span>indicações</span><span class="n">da semana</span></div>
+  <div class="picks">
     <p class="picks-head">semana nº 007 · 04.12. · [amostra] capas e links a preencher</p>
     <div class="picks-grid">
       {picks.map(p => (

@@ -11,7 +11,7 @@
 export const site = {
   nome: 'Aurora Coletivo',
   // AMOSTRA — trocar pelo endereço real do Substack quando ele existir.
-  substack: 'https://auroracoletivo.substack.com',
+  substack: 'https://orgaoaurora.substack.com',
   substackReal: false, // false = as páginas exibem o aviso de amostra
   // AMOSTRA — trocar pelo endereço real de contato.
   email: 'contato@auroracoletivo.com.br',
