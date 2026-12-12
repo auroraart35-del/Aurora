@@ -176,7 +176,8 @@ img { display: block; max-width: 100%; }
 .stamp-shadow { text-shadow: 2px 2px 0 rgba(32, 0, 105, 0.35); }
 
 /* ---------- social stamp-row (home) ---------- */
-.stamp-row.social { grid-template-columns: 1fr 1fr; }
+/* uma única célula (Substack) após a remoção do carimbo X (HYG-05): ocupa a linha inteira */
+.stamp-row.social { grid-template-columns: 1fr; }
 .social .social-cell { color: var(--ink); background: #fff; min-height: 96px; text-decoration: none; }
 .social .social-cell svg { display: block; }
 .social .social-cell + .social-cell { margin-top: 0; margin-left: -1px; }

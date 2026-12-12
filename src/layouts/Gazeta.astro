@@ -195,8 +195,8 @@ const { title, desc } = Astro.props;
     // dateline date: client-side so a static deploy never lies about "hoje" (F4)
     const hoje = document.getElementById('hoje');
     if (hoje) {
-      const d = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
-      hoje.textContent = `aurora · nº 007 · ${d}`;
+      const d = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+      hoje.textContent = `aurora · nº ${hoje.dataset.numero} · ${d}`;
     }
 
     // deep links: #assinar anchor scrolls natively; no ledger details remain

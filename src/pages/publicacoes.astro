@@ -22,7 +22,7 @@ const publicacoes = posts;
     </div>
   </div>
 
-  <section class="subscribe rise" id="assinar">
+  <section class="subscribe" id="assinar">
     <h2>Assinar</h2>
     <form id="subscribe-form" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:480px;margin:0 auto">
       <label style="flex:1;min-width:220px"><span class="sr-only">Seu e-mail</span>
@@ -34,7 +34,7 @@ const publicacoes = posts;
   </section>
 
   <div class="band" id="arquivo"><span>as publicações</span><span class="n">[amostra] leitura no leitor próprio · clique para abrir</span></div>
-  <nav class="ledger rise" aria-label="arquivo de publicações">
+  <nav class="ledger" aria-label="arquivo de publicações">
     {publicacoes.map(p => (
       <a class="row" href={`${base}publicacoes/${p.id}/`}>
         <span class="num">nº {p.numero}</span>
@@ -44,7 +44,7 @@ const publicacoes = posts;
     ))}
   </nav>
 
-  <section class="plate rise" style="margin-top:26px" aria-label="método">
+  <section class="plate" style="margin-top:26px" aria-label="método">
     <img class="hero-img" src={imgPress.src} alt="Prensa em close, tratada em violeta de uma cor" />
     <div class="scrim">
       <div class="top-row"><span class="top">método · registro</span></div>

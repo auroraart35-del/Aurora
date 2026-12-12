@@ -8,6 +8,13 @@
  * do Substack — as páginas não mudam.
  */
 
+import imgCamoes from '../assets/img/camoes.jpg';
+import imgPessoa from '../assets/img/pessoa.jpg';
+import imgNietzsche from '../assets/img/nietzsche.jpg';
+import imgDeleuze from '../assets/img/deleuze.webp';
+import imgMarinetti from '../assets/img/marinetti.jpg';
+import imgJunger from '../assets/img/junger.jpg';
+
 export const site = {
   nome: 'Aurora Coletivo',
   // AMOSTRA — trocar pelo endereço real do Substack quando ele existir.
@@ -137,4 +144,39 @@ export const posts = [
       'Fixados os horários: fechamento 03:00, publicação 05:00 BRT. A ata é o arquivo.',
     ],
   },
+];
+
+/**
+ * AMOSTRA — referências do coletivo (os nossos mortos). Ordem: a do dono.
+ * `img` é a URL resolvida pelo bundler (o rotator da home consome via JSON).
+ */
+export const mortos = [
+  { name: 'Fernando Pessoa', years: '1888–1935', line: 'heteronímia: o autor como protocolo multiplicável. Nomes em turno.', url: 'https://pt.wikipedia.org/wiki/Fernando_Pessoa', img: imgPessoa.src },
+  { name: 'Luís de Camões', years: 'c. 1524–1580', line: 'tomada da história como técnica: reivindicar a narrativa, não recebê-la.', url: 'https://pt.wikipedia.org/wiki/Lu%C3%ADs_de_Cam%C3%B5es', img: imgCamoes.src },
+  { name: 'Filippo Tommaso Marinetti', years: '1876–1944', line: 'velocidade como método: demolir o museu, elevar a máquina, publicar o futuro.', url: 'https://pt.wikipedia.org/wiki/Filippo_Tommaso_Marinetti', img: imgMarinetti.src },
+  { name: 'Ernst Jünger', years: '1895–1998', line: 'a frente como laboratório: observar a tempestade de aço sem se dissolver nela.', url: 'https://pt.wikipedia.org/wiki/Ernst_J%C3%BCnger', img: imgJunger.src },
+  { name: 'Gilles Deleuze', years: '1925–1995', line: 'rizoma: entrada pelo meio. Sem raiz, sem sumidade, sem fim.', url: 'https://pt.wikipedia.org/wiki/Gilles_Deleuze', img: imgDeleuze.src },
+  { name: 'Friedrich Nietzsche', years: '1844–1900', line: 'martelo como instrumento: força medida em ato, não em moral.', url: 'https://pt.wikipedia.org/wiki/Friedrich_Nietzsche', img: imgNietzsche.src },
+];
+
+/**
+ * AMOSTRA — indicações da semana. Capas e links a preencher quando houver canal real.
+ */
+export const picks = [
+  { tipo: 'álbum', shape: 'r-sq', t: 'Título do álbum', a: 'Artista' },
+  { tipo: 'filme', shape: 'r-po', t: 'Título do filme', a: 'Direção' },
+  { tipo: 'série', shape: 'r-po', t: 'Título da série', a: 'Criação' },
+  { tipo: 'livro', shape: 'r-po', t: 'Título do livro', a: 'Autoria' },
+];
+
+/**
+ * Manifesto — o texto do dono (base da voz editorial, cf. docs/ensaio.md).
+ * Parágrafos verbatim; a home renderiza um <p> por item.
+ */
+export const manifesto = [
+  'Um desânimo geral, prestes a ser vomitado, sobe ao palato de todos quando se menciona o porvir. As máquinas, a singularidade, a exploração espacial, a dissolução do gênero, da raça, da nação, tecnocracias imperiais governadas por bilionários: eis o elenco de um destino tirânico, no qual a rosa da vida humana, sem exalar o perfume, apenas murcha, cada vez mais próxima do fim. E, ao voltar a cabeça, o mesmo homem arregala os olhos perante passados terríveis e violentos, que a moral o obriga a renegar. Um último homem que nem sequer inventou para si uma felicidade. De cócoras, chora no escuro justamente por ser o último, mas clama por sê-lo: deposita a esperança no fim de tudo, inclusive no próprio.',
+  'E se olhássemos com outros olhos? E se o mar infindo à nossa frente não fosse apenas as profundezas, lotadas de monstros sem nome em língua humana, mas também a superfície, que nos incita à peleja contra as ondas ou à contemplação da calmaria? O mar salgado que, inevitavelmente, nos levará a novas terras. Traremos à memória, mais uma vez, os navegadores lusos, aqueles que com volúpia se deitaram com a história e a tomaram pelos braços, reivindicando-a para si.',
+  '“Já não cremos que uma verdade continua verdade quando se lhe tira o véu”, nem naquela de que o progresso nos levará a um futuro melhor. Talvez a um apenas satisfatório, o morno satisfatório. O ardor dos antigos nos anima, suas cartas em forma de livro nos tornam amigos, sem invalidar o que é novo e belo.',
+  'Entretanto, nem todos se assustaram quando caiu o véu da moça chamada “progresso”, revelando a face horripilante, envelhecida, enrugada, torta e torpe. Apenas aqueles que têm em si uma sensibilidade e uma força naturais, que essa mesma senhora impediu de se derramarem sobre a terra.',
+  'Só o amor explosivo entre os opostos, o passado e o futuro, a máquina e o homem, o luso e o universal, pode iluminar de novo o rosto abatido da juventude. Pode repetir-se a vitória sobre o caos e a noite. Pode, enfim, vir a Aurora.',
 ];

@@ -1,36 +1,24 @@
 ---
 import Gazeta from '../layouts/Gazeta.astro';
-import { posts } from '../data/site.js';
-import imgCamoes from '../assets/img/camoes.jpg';
-import imgPessoa from '../assets/img/pessoa.jpg';
-import imgNietzsche from '../assets/img/nietzsche.jpg';
-import imgDeleuze from '../assets/img/deleuze.webp';
-import imgMarinetti from '../assets/img/marinetti.jpg';
-import imgJunger from '../assets/img/junger.jpg';
+import { posts, mortos, picks, manifesto } from '../data/site.js';
 import imgPress from '../assets/img/press.jpg';
 const base = import.meta.env.BASE_URL;
 const hoje = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
-const mortos = [
-  { name: 'Fernando Pessoa', years: '1888–1935', line: 'heteronímia: o autor como protocolo multiplicável. Nomes em turno.', url: 'https://pt.wikipedia.org/wiki/Fernando_Pessoa', img: imgPessoa.src },
-  { name: 'Luís de Camões', years: 'c. 1524–1580', line: 'tomada da história como técnica: reivindicar a narrativa, não recebê-la.', url: 'https://pt.wikipedia.org/wiki/Lu%C3%ADs_de_Cam%C3%B5es', img: imgCamoes.src },
-  { name: 'Filippo Tommaso Marinetti', years: '1876–1944', line: 'velocidade como método: demolir o museu, elevar a máquina, publicar o futuro.', url: 'https://pt.wikipedia.org/wiki/Filippo_Tommaso_Marinetti', img: imgMarinetti.src },
-  { name: 'Ernst Jünger', years: '1895–1998', line: 'a frente como laboratório: observar a tempestade de aço sem se dissolver nela.', url: 'https://pt.wikipedia.org/wiki/Ernst_J%C3%BCnger', img: imgJunger.src },
-  { name: 'Gilles Deleuze', years: '1925–1995', line: 'rizoma: entrada pelo meio. Sem raiz, sem sumidade, sem fim.', url: 'https://pt.wikipedia.org/wiki/Gilles_Deleuze', img: imgDeleuze.src },
-  { name: 'Friedrich Nietzsche', years: '1844–1900', line: 'martelo como instrumento: força medida em ato, não em moral.', url: 'https://pt.wikipedia.org/wiki/Friedrich_Nietzsche', img: imgNietzsche.src },
-];
 // feed = backend: mesmo módulo que alimentam índice e leitor (src/data/site.js)
 const feed = posts;
 const destaque = feed.find(f => f.lead);
-const picks = [
-  { tipo: 'álbum', shape: 'r-sq', t: 'Título do álbum', a: 'Artista' },
-  { tipo: 'filme', shape: 'r-po', t: 'Título do filme', a: 'Direção' },
-  { tipo: 'série', shape: 'r-po', t: 'Título da série', a: 'Criação' },
-  { tipo: 'livro', shape: 'r-po', t: 'Título do livro', a: 'Autoria' },
-];
+// semana corrente = a edição do destaque — número e data derivam dos dados (HYG-01)
+const MESES_PT = { jan: '01', fev: '02', mar: '03', abr: '04', mai: '05', jun: '06', jul: '07', ago: '08', set: '09', out: '10', nov: '11', dez: '12' };
+const semanaData = (data) => {
+  const m = String(data).match(/^(\d{2}) ([a-z]{3})/i);
+  const mes = m && MESES_PT[m[2].toLowerCase()];
+  // formato DD.MM. — o ponto final segue a convenção dos campos `meta` ("turno 03:00 · 04.12.")
+  return mes ? `${m[1]}.${mes}.` : data;
+};
 ---
 <Gazeta title="Aurora Coletivo — revista digital anônima" desc="Coletivo anônimo e revista digital. Publicação semanal às 05:00. Arquivo aberto, consulta livre.">
   <div class="dateline">
-    <span id="hoje">aurora · nº 007 · {hoje}</span>
+    <span id="hoje" data-numero={destaque.numero}>aurora · nº {destaque.numero} · {hoje}</span>
     <span>fechamento 03:00 · publicação 05:00 BRT</span>
   </div>
 
@@ -40,23 +28,20 @@ const picks = [
     </button>
   </div>
 
-  <section class="cell welcome rise">
+  <section class="cell welcome">
     <h1>Sobre nós</h1>
     <p>Aurora é um coletivo artístico e revista digital, tecno-otimista. Acreditamos que o mundo da
       pós-singularidade precisa de artistas demasiadamente humanos, capazes de lhe dar um horizonte
       otimista e de enxergá-lo com olhos brasileiros, luso-brasileiros.</p>
   </section>
 
-  <div class="stamp-row social rise">
+  <div class="stamp-row social">
     <a class="cell social-cell" href="https://orgaoaurora.substack.com/?utm_campaign=profile_chips" target="_blank" rel="noopener noreferrer" aria-label="Aurora no Substack">
       <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"></path></svg>
     </a>
-    <a class="cell social-cell" href="https://orgaoaurora.substack.com/?utm_campaign=profile_chips" target="_blank" rel="noopener noreferrer" aria-label="Aurora no X">
-      <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"></path></svg>
-    </a>
   </div>
 
-  <div class="ledger feed rise" aria-label="destaque da semana">
+  <div class="ledger feed" aria-label="destaque da semana">
     <a class="row card lead" href={`${base}publicacoes/${destaque.id}/`}>
       <span class="lead-fig"><img src={imgPress.src} alt="" /></span>
       <span class="ck">
@@ -71,16 +56,12 @@ const picks = [
   <details class="manif" id="manifesto">
     <summary class="band"><span>manifesto</span><span class="n">ler o texto completo</span></summary>
     <div class="manif-body">
-      <p>Um desânimo geral, prestes a ser vomitado, sobe ao palato de todos quando se menciona o porvir. As máquinas, a singularidade, a exploração espacial, a dissolução do gênero, da raça, da nação, tecnocracias imperiais governadas por bilionários: eis o elenco de um destino tirânico, no qual a rosa da vida humana, sem exalar o perfume, apenas murcha, cada vez mais próxima do fim. E, ao voltar a cabeça, o mesmo homem arregala os olhos perante passados terríveis e violentos, que a moral o obriga a renegar. Um último homem que nem sequer inventou para si uma felicidade. De cócoras, chora no escuro justamente por ser o último, mas clama por sê-lo: deposita a esperança no fim de tudo, inclusive no próprio.</p>
-      <p>E se olhássemos com outros olhos? E se o mar infindo à nossa frente não fosse apenas as profundezas, lotadas de monstros sem nome em língua humana, mas também a superfície, que nos incita à peleja contra as ondas ou à contemplação da calmaria? O mar salgado que, inevitavelmente, nos levará a novas terras. Traremos à memória, mais uma vez, os navegadores lusos, aqueles que com volúpia se deitaram com a história e a tomaram pelos braços, reivindicando-a para si.</p>
-      <p>“Já não cremos que uma verdade continua verdade quando se lhe tira o véu”, nem naquela de que o progresso nos levará a um futuro melhor. Talvez a um apenas satisfatório, o morno satisfatório. O ardor dos antigos nos anima, suas cartas em forma de livro nos tornam amigos, sem invalidar o que é novo e belo.</p>
-      <p>Entretanto, nem todos se assustaram quando caiu o véu da moça chamada “progresso”, revelando a face horripilante, envelhecida, enrugada, torta e torpe. Apenas aqueles que têm em si uma sensibilidade e uma força naturais, que essa mesma senhora impediu de se derramarem sobre a terra.</p>
-      <p>Só o amor explosivo entre os opostos, o passado e o futuro, a máquina e o homem, o luso e o universal, pode iluminar de novo o rosto abatido da juventude. Pode repetir-se a vitória sobre o caos e a noite. Pode, enfim, vir a Aurora.</p>
+      {manifesto.map(par => <p>{par}</p>)}
     </div>
   </details>
 
   <div class="band"><span>os nossos mortos — referências</span><span class="n">rotam a cada 3s · hover segura</span></div>
-  <section class="inspo rise" id="rot" data-items={JSON.stringify(mortos)}>
+  <section class="inspo" id="rot" data-items={JSON.stringify(mortos)}>
     <div class="face"><img src={mortos[0].img} alt={mortos[0].name} /></div>
     <div class="meta">
       <div>
@@ -102,10 +83,9 @@ const picks = [
   </div>
 
   <div class="band"><span>publicações em destaque</span><span class="n">[amostra] títulos sintéticos</span></div>
-  <nav class="ledger feed rise" aria-label="publicações em destaque">
+  <nav class="ledger feed" aria-label="publicações em destaque">
     {feed.filter(f => f !== destaque).map(f => (
-      <a class={`row card${f.lead ? ' lead' : ''}`} href={`${base}publicacoes/${f.id}/`}>
-        {f.lead && <span class="lead-fig"><img src={imgPress.src} alt="" /></span>}
+      <a class="row card" href={`${base}publicacoes/${f.id}/`}>
         <span class="ck">
           <span class="num">nº {f.numero}</span>
         </span>
@@ -118,7 +98,7 @@ const picks = [
 
   <div class="band"><span>indicações</span><span class="n">da semana</span></div>
   <div class="picks">
-    <p class="picks-head">semana nº 007 · 04.12. · [amostra] capas e links a preencher</p>
+    <p class="picks-head">semana nº {destaque.numero} · {semanaData(destaque.data)} · [amostra] capas e links a preencher</p>
     <div class="picks-grid">
       {picks.map(p => (
         <a class="pick" href={`${base}publicacoes/`}>
@@ -130,7 +110,7 @@ const picks = [
     </div>
   </div>
 
-  <section class="subscribe rise" id="assinar">
+  <section class="subscribe" id="assinar">
     <h2>Assine</h2>
     <p>Uma publicação por semana, entregue às 05:00 BRT. Sem resumo, sem propaganda, sem encerramento.</p>
     <a class="go" href={`${base}publicacoes/#assinar`}>assinar →</a>

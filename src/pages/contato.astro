@@ -1,5 +1,6 @@
 ---
 import Gazeta from '../layouts/Gazeta.astro';
+import { site } from '../data/site.js';
 import imgRio from '../assets/img/rio-night.jpg';
 ---
 <Gazeta title="Contato — Aurora Coletivo" desc="Canal único do Aurora Coletivo: e-mail. Resposta antes das 05:00.">
@@ -8,19 +9,21 @@ import imgRio from '../assets/img/rio-night.jpg';
     <span>resposta antes das 05:00</span>
   </div>
 
-  <section class="cell welcome rise">
+  <section class="cell welcome">
     <h1>Canal</h1>
     <p>
       Um canal: e-mail. Pauta, texto para publicação, pedido ao arquivo — a mesma porta para tudo,
       sem fila e sem prioridade. Processado por ordem de chegada; respondido antes das 05:00 BRT.
     </p>
     <p style="margin-top:18px">
-      <a href="mailto:contato@auroracoletivo.com.br" style="font-size:16px;letter-spacing:.02em">contato@auroracoletivo.com.br</a>
-      <span style="display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--hot);margin-top:6px">[amostra] endereço provisório</span>
+      <a href={`mailto:${site.email}`} style="font-size:16px;letter-spacing:.02em">{site.email}</a>
+      {!site.emailReal && (
+        <span style="display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--hot);margin-top:6px">[amostra] endereço provisório</span>
+      )}
     </p>
   </section>
 
-  <section class="plate rise" style="margin-top:26px" aria-label="turno">
+  <section class="plate" style="margin-top:26px" aria-label="turno">
     <img class="hero-img" src={imgRio.src} alt="Mar e luzes noturnas, tratadas em violeta de uma cor" />
     <div class="scrim">
       <div class="top-row"><span class="top">turno</span></div>

@@ -1,43 +1,51 @@
-# Astro Starter Kit: Minimal
+# Aurora Coletivo
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Sítio institucional do **Aurora Coletivo** — coletivo artístico anônimo e revista digital
+experimentalista, arqueo-futurista. Três páginas: **início** (identidade/manifesto),
+**publicações** (arquivo legível no próprio sítio) e **contato** (canal de e-mail).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+- Design travado (owner-locked): tinta única sobre papel, disciplina de impressão, voz
+  fria/técnica/críptica. Nenhuma nova direção visual sem decisão do dono.
+- Conteúdo e canais saem de **um único ponto de troca**: `src/data/site.js`
+  (`site` = configuração do canal; `posts` = arquivo; `mortos`/`picks`/`manifesto` =
+  conteúdo editorial). As páginas não mudam quando o conteúdo fica real.
+- Idioma: português (BR) apenas. Sem backend, sem banco de dados, sem trackers.
 
-## 🚀 Project Structure
+## Stack
 
-Inside of your Astro project, you'll see the following folders and files:
+- [Astro](https://astro.build) 7 (estático, uma dependência), sem framework de UI.
+- Fontes locais em `src/styles/fonts/` (Arimo, Archivo Black).
+- Deploy: GitHub Actions → GitHub Pages (`auroraart35-del/Aurora`, base `/Aurora/`;
+  `ASTRO_BASE` é injetado pelo CI — ver `.github/workflows/deploy.yml`).
+
+## Comandos
+
+Todos da raiz do projeto:
+
+| Comando           | Action                                           |
+| :---------------- | :----------------------------------------------- |
+| `npm install`     | Instala as dependências                          |
+| `npm run dev`     | Servidor de desenvolvimento em `localhost:4321` |
+| `npm run build`   | Build de produção em `./dist/`                   |
+| `npm run preview` | Pré-visualiza o build localmente                 |
+
+## Estrutura
 
 ```text
 /
-├── public/
+├── public/              # favicons e estáticos servidos como-is
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── data/site.js     # PONTO DE TROCA: site, posts, mortos, picks, manifesto
+│   ├── layouts/         # Gazeta.astro (casca única: header, marquee, rodapé, script)
+│   ├── pages/           # index, publicacoes (+ [slug] leitor), contato, 404
+│   ├── styles/          # gazeta.css + fonts/
+│   └── assets/img/      # imagens importadas (otimizadas pelo bundler)
+└── .planning/           # documentação GSD (roadmap, requisitos, mapa do codebase)
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Documentação
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- `.planning/PROJECT.md` — visão e restrições vinculantes.
+- `.planning/REQUIREMENTS.md` — requisitos v1/v2.
+- `.planning/codebase/` — mapa do codebase (arquitetura, convenções, preocupações).
+- `PRODUCT.md` — regras de marca (voz, palavras proibidas, horários BRT).
