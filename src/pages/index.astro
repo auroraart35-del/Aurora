@@ -62,14 +62,11 @@ const picks = [
     <a class="row card lead" href={`${base}publicacoes/${destaque.id}/`}>
       <span class="lead-fig"><img src={imgPress.src} alt="" /></span>
       <span class="ck">
-        <span class="tag">{destaque.tag}</span>
         <span class="num">nº {destaque.numero}</span>
-        {destaque.dest && <span class="chip dest">destaque</span>}
       </span>
       <span class="title">{destaque.titulo}</span>
       <span class="sum">{destaque.resumo}</span>
       <span class="meta">{destaque.meta}</span>
-      <span class="kws">{destaque.kws.map(k => <span class="kw">{k}</span>)}</span>
     </a>
   </div>
 
@@ -112,14 +109,11 @@ const picks = [
       <a class={`row card${f.lead ? ' lead' : ''}`} href={`${base}publicacoes/${f.id}/`}>
         {f.lead && <span class="lead-fig"><img src={imgPress.src} alt="" /></span>}
         <span class="ck">
-          <span class="tag">{f.tag}</span>
           <span class="num">nº {f.numero}</span>
-          {f.dest && <span class="chip dest">destaque</span>}
         </span>
         <span class="title">{f.titulo}</span>
         <span class="sum">{f.resumo}</span>
         <span class="meta">{f.meta}</span>
-        <span class="kws">{f.kws.map(k => <span class="kw">{k}</span>)}</span>
       </a>
     ))}
   </nav>

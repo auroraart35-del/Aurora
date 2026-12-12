@@ -461,12 +461,6 @@ img { display: block; max-width: 100%; }
   border: 1px solid var(--hot); border-radius: 999px; padding: 1px 10px;
   font-size: 10px; letter-spacing: .1em; text-transform: uppercase; font-weight: 400;
 }
-.chip {
-  border: 1px solid var(--hot); letter-spacing: .1em; text-transform: uppercase;
-  border-radius: 999px; margin-left: 8px; padding: 0 8px; font-size: 10px; display: inline-block;
-}
-.chip.dest { background: var(--sol); color: var(--ink); }
-.ledger a.row:hover .chip.dest { color: var(--ink); border-color: var(--ink); }
 
 /* ---------- indicações (picks) ---------- */
 .picks { border: 1px solid var(--hot); padding: 16px 18px 20px; }
