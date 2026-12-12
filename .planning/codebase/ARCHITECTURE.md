@@ -1,3 +1,7 @@
+---
+last_mapped_commit: e069483584f592342395b207bb30cb3047cc7864
+last_mapped_at: 2026-12-12
+---
 <!-- refreshed: 2026-12-12 -->
 # Architecture
 
