@@ -157,9 +157,6 @@ img { display: block; max-width: 100%; }
 /* ---------- bordered cells ---------- */
 .cell { border: 1px solid var(--hot); background: transparent; }
 .cell + .cell { margin-top: -1px; }
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; }
-.grid2 > .cell:hover { background: var(--band); border-color: var(--band); }
-.grid2 > .cell:hover * { color: var(--paper); }
 .cellpad { padding: 18px 20px; }
 
 .welcome { padding: 22px 30px 18px; text-align: center; }
@@ -393,7 +390,6 @@ img { display: block; max-width: 100%; }
   .pill .topnav { display: none; }
   .pill .burger { display: flex; }
   .dateline:after { display: none; }
-  .grid2 { grid-template-columns: 1fr; }
   .stamp-row { grid-template-columns: 1fr 1fr; }
   .stamp-row .cell:nth-child(3) { display: none; }
   .pill .burger { padding: 8px 6px; }
