@@ -124,7 +124,6 @@ const capa = (c) => c.startsWith('http') ? c : base + c.replace(/^\//, '');
               ? <img src={capa(p.capa)} alt={`Capa de ${p.titulo}`} style="width:100%;height:100%;object-fit:cover" />
               : <span class="ph">{p.tipo}</span>}
           </span>
-          <span class="tag">{p.tipo} ↗</span>
           <span class="pt">{p.titulo}</span>
           <span class="pa">{p.autor}</span>
         </a>
