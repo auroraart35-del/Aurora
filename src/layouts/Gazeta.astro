@@ -300,7 +300,7 @@ const { title, desc } = Astro.props;
     const aud = document.getElementById('radio-audio');
     if (!box || !nowEl || !btn || !aud) return;
     let list = [];
-    try { list = JSON.parse(box.dataset.list || '[]'); } catch {}
+    try { list = JSON.parse(box.dataset.list || '[]').filter(x => x.src); } catch {}
     if (!list.length) return;
     const STEP = 20 * 60 * 1000;
     let curIdx = -1;
