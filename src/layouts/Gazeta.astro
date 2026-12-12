@@ -2,11 +2,7 @@
 import '../styles/gazeta.css';
 import { site } from '../data/site.js';
 const year = new Date().getFullYear();
-const gazetaLines = [
-  'Aurora é um coletivo artístico e revista digital, tecno-otimista',
-  'Acreditamos que o mundo da pós-singularidade precisa de artistas demasiadamente humanos',
-  'capazes de lhe dar um horizonte otimista e de enxergá-lo com olhos brasileiros, luso-brasileiros',
-];
+const gazetaLines = ['arte', 'futurismo', 'arte · futurismo', 'Aurora é um coletivo artístico e revista digital, tecno-otimista', 'Acreditamos que o mundo da pós-singularidade precisa de artistas demasiadamente humanos', 'capazes de lhe dar um horizonte otimista e de enxergá-lo com olhos brasileiros, luso-brasileiros'];
 const base = import.meta.env.BASE_URL;
 const nav = [
   { href: base, label: 'início' },
@@ -51,4 +47,183 @@ const { title, desc } = Astro.props;
 
   <header class="pill" id="pill">
     <a class="brand" href={base} aria-label="aurora — início">
-      <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="#200069" stroke-width="5"></circle><g transform="translate(40.4 11.7) rotate(22.5) scale(1.25)"><path d="M-5.5,-3.2 Q2,-4.8 7.5,-1 Q8.5,0.6 6,2.6 Q0,4.4 -5.5,3.2Z" fill="#200069" stroke="#fff8f7" stroke-width=".6"></path><circle cx="2.8" cy="-1.1" r=".9" fill="#fff8f7"></circle></g><g fill="#ffb703" stroke="#200069" stroke-width=".8" stroke-linejoin="round"><path d="M30.8,30.5 L29.4,5.0 L32.0,7.2 L34.6,6.2 L33.2,30.5Z"></path><path d="M31.2,30.2 L34.6,15.1 L35.8,17.7 L37.9,17.2 L33.5,30.9Z"></path><path d="M31.7,30.1 L38.1,17.6 L38.7,20.5 L40.8,20.6 L33.8,31.3Z"></path><path d="M32.2,30.1 L51.9,8.1 L52.4,11.6 L55.1,12.9 L33.9,31.8Z"></path><path d="M32.7,30.2 L45.8,21.9 L44.8,24.6 L46.6,25.7 L33.9,32.3Z"></path><path d="M33.1,30.5 L46.5,26.2 L44.8,28.6 L46.3,30.1 L33.8,32.8Z"></path><path d="M33.5,30.8 L59.0,29.4 L56.8,32.0 L57.8,34.6 L33.5,33.2Z"></path><path d="M33.8,31.2 L48.9,34.6 L46.3,35.8 L46.8,37.9 L33.1,33.5Z"></path><path d="M33.9,31.7 L46.4,38.
+      <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="#200069" stroke-width="5"></circle><g transform="translate(40.4 11.7) rotate(22.5) scale(1.25)"><path d="M-5.5,-3.2 Q2,-4.8 7.5,-1 Q8.5,0.6 6,2.6 Q0,4.4 -5.5,3.2Z" fill="#200069" stroke="#fff8f7" stroke-width=".6"></path><circle cx="2.8" cy="-1.1" r=".9" fill="#fff8f7"></circle></g><g fill="#ffb703" stroke="#200069" stroke-width=".8" stroke-linejoin="round"><path d="M30.8,30.5 L29.4,5.0 L32.0,7.2 L34.6,6.2 L33.2,30.5Z"></path><path d="M31.2,30.2 L34.6,15.1 L35.8,17.7 L37.9,17.2 L33.5,30.9Z"></path><path d="M31.7,30.1 L38.1,17.6 L38.7,20.5 L40.8,20.6 L33.8,31.3Z"></path><path d="M32.2,30.1 L51.9,8.1 L52.4,11.6 L55.1,12.9 L33.9,31.8Z"></path><path d="M32.7,30.2 L45.8,21.9 L44.8,24.6 L46.6,25.7 L33.9,32.3Z"></path><path d="M33.1,30.5 L46.5,26.2 L44.8,28.6 L46.3,30.1 L33.8,32.8Z"></path><path d="M33.5,30.8 L59.0,29.4 L56.8,32.0 L57.8,34.6 L33.5,33.2Z"></path><path d="M33.8,31.2 L48.9,34.6 L46.3,35.8 L46.8,37.9 L33.1,33.5Z"></path><path d="M33.9,31.7 L46.4,38.1 L43.5,38.6 L43.4,40.8 L32.7,33.8Z"></path><path d="M33.9,32.2 L55.9,51.9 L52.4,52.4 L51.1,55.1 L32.2,33.9Z"></path><path d="M33.8,32.7 L42.1,45.8 L39.4,44.8 L38.3,46.6 L31.7,33.9Z"></path><path d="M33.5,33.1 L37.8,46.5 L35.4,44.8 L33.9,46.3 L31.2,33.8Z"></path><path d="M33.2,33.5 L34.6,59.0 L32.0,56.8 L29.4,57.8 L30.8,33.5Z"></path><path d="M32.8,33.8 L29.4,48.9 L28.2,46.3 L26.1,46.8 L30.5,33.1Z"></path><path d="M32.3,33.9 L25.9,46.4 L25.4,43.5 L23.2,43.4 L30.2,32.7Z"></path><path d="M31.8,33.9 L12.1,55.9 L11.6,52.4 L8.9,51.1 L30.1,32.2Z"></path><path d="M31.3,33.8 L18.2,42.1 L19.2,39.4 L17.4,38.3 L30.1,31.7Z"></path><path d="M30.9,33.5 L17.5,37.8 L19.2,35.4 L17.7,33.9 L30.2,31.2Z"></path><path d="M30.5,33.2 L5.0,34.6 L7.2,32.0 L6.2,29.4 L30.5,30.8Z"></path><path d="M30.2,32.8 L15.1,29.4 L17.7,28.2 L17.2,26.1 L30.9,30.5Z"></path><path d="M30.1,32.3 L17.6,25.9 L20.5,25.3 L20.6,23.2 L31.3,30.2Z"></path><path d="M30.1,31.8 L8.1,12.1 L11.6,11.6 L12.9,8.9 L31.8,30.1Z"></path><path d="M30.2,31.3 L21.9,18.2 L24.6,19.2 L25.7,17.4 L32.3,30.1Z"></path><path d="M30.5,30.9 L26.2,17.5 L28.6,19.2 L30.1,17.7 L32.8,30.2Z"></path></g><circle cx="32" cy="32" r="5.2" fill="#ffd54a"></circle><circle cx="32" cy="32" r="3" fill="#fff6e0"></circle></svg>
+    </a>
+    <nav class="topnav" aria-label="principal">
+      <a href={`${base}publicacoes/`} aria-current={Astro.url.pathname === `${base}publicacoes/` ? 'page' : undefined}>publicações</a>
+      <a href={`${base}contato/`} aria-current={Astro.url.pathname === `${base}contato/` ? 'page' : undefined}>contato</a>
+    </nav>
+    <a class="quiet" href={site.substack} target="_blank" rel="noopener noreferrer">assine</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="navpanel" aria-label="abrir menu">
+      <i></i><i></i><i></i>
+    </button>
+  </header>
+  <div class="navpanel" id="navpanel" role="dialog" aria-modal="true" aria-label="menu">
+    <button class="close-x" id="closepanel">fechar ✕</button>
+    {nav.map(n => <a href={n.href} class="navlink" aria-current={Astro.url.pathname === n.href ? 'page' : undefined}>{n.label}</a>)}
+  </div>
+
+  <main class="layer-wrap">
+    <slot />
+  </main>
+
+  <footer class="foot layer-wrap" style="filter:url(#print-fx)">
+    <span>aurora coletivo · est. 2026 · sem sede — canal: e-mail</span>
+    <span class="fine">textos de amostra marcados [amostra] · imagens: Wikimedia Commons (domínio público) &amp; Pexels · {year}</span>
+  </footer>
+
+  <div class="marquee" id="marquee" aria-label="index">
+    <a class="cap" href={`${base}publicacoes/`}>index:</a>
+    <button class="cap mpause" id="mpause" aria-pressed="false" aria-label="pausar faixa de índice">pausar</button>
+    <div class="track-wrap">
+      <div class="track" id="track" aria-hidden="true">
+        {gazetaLines.map(l => <span>{l} ·</span>)}
+        {gazetaLines.map(l => <span>{l} ·</span>)}
+      </div>
+    </div>
+    <ul class="sr-only">
+      {gazetaLines.map(l => <li>{l}</li>)}
+    </ul>
+  </div>
+
+  <script>
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // nav panel: focus trap + focus return (F2)
+    const burger = document.getElementById('burger');
+    const panel = document.getElementById('navpanel');
+    const backdrop = [document.querySelector('main.layer-wrap'), document.querySelector('footer.foot'), document.getElementById('marquee'), document.getElementById('pill')].filter(Boolean);
+    let lastFocus = null;
+    const setPanel = (open, origin) => {
+      panel.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+      backdrop.forEach(el => open ? el.setAttribute('inert', '') : el.removeAttribute('inert'));
+      if (open) { lastFocus = origin || document.activeElement; panel.querySelector('a')?.focus(); }
+      else if (lastFocus) { lastFocus.focus(); lastFocus = null; }
+    };
+    burger.addEventListener('click', () => setPanel(true, burger));
+    document.getElementById('closepanel').addEventListener('click', () => setPanel(false));
+    panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setPanel(false)));
+    addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setPanel(false);
+      if (e.key !== 'Tab' || !panel.classList.contains('open')) return;
+      const focusables = [...panel.querySelectorAll('a, button')];
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    // marquee pause: one-click toggle (WCAG 2.2.2)
+    const marquee = document.getElementById('marquee');
+    const mpause = document.getElementById('mpause');
+    mpause.addEventListener('click', () => {
+      const paused = marquee.classList.toggle('paused');
+      mpause.setAttribute('aria-pressed', String(paused));
+      mpause.textContent = paused ? 'retomar' : 'pausar';
+    });
+
+    // sun spin
+    const sun = document.getElementById('sun');
+    if (sun) {
+      let turns = 0;
+      sun.addEventListener('click', () => {
+        if (reduce) return;
+        turns += 1;
+        sun.style.setProperty('--crest-turn', turns * 360 + 'deg');
+      });
+      // o sol é protocolo: uma volta ao chegar (exceto reduced motion)
+      if (!reduce) setTimeout(() => sun.click(), 600);
+    }
+
+    // manifesto: "ler manifesto" abre o texto (modelo)
+    const manif = document.getElementById('manifesto');
+    if (manif) {
+      const syncHash = () => { if (location.hash === '#manifesto') manif.open = true; };
+      addEventListener('hashchange', syncHash);
+      document.getElementById('ler-manifesto')?.addEventListener('click', () => { manif.open = true; });
+      syncHash();
+    }
+
+    // entrances removed: page is static (owner directive: keep it simple)
+
+    // references rotator: 3s, hover/focus pause, visible toggle (F5/WCAG 2.2.2)
+    const rot = document.getElementById('rot');
+    if (rot) {
+      const items = JSON.parse(rot.dataset.items);
+      let idx = 0, pinned = false;
+      const face = rot.querySelector('img');
+      const name = rot.querySelector('h3');
+      const years = rot.querySelector('.years');
+      const line = rot.querySelector('.line');
+      const link = rot.querySelector('a.jump');
+      const show = (i) => {
+        const it = items[i];
+        face.src = it.img; face.alt = it.name;
+        name.textContent = it.name;
+        years.textContent = it.years;
+        line.textContent = it.line;
+        link.href = it.url;
+      };
+      const tick = () => { if (!pinned) { idx = (idx + 1) % items.length; show(idx); } };
+      rot.addEventListener('mouseenter', () => { pinned = true; });
+      rot.addEventListener('mouseleave', () => { pinned = false; });
+      rot.addEventListener('focusin', () => { pinned = true; });
+      rot.addEventListener('focusout', () => { pinned = false; });
+      const rpause = document.getElementById('rpause');
+      if (rpause) {
+        rpause.addEventListener('click', () => {
+          pinned = !pinned;
+          rpause.setAttribute('aria-pressed', String(pinned));
+          rpause.textContent = pinned ? 'retomar' : 'pausar';
+        });
+      }
+      if (!reduce) setInterval(tick, 3000);
+    }
+
+    // dateline date: client-side so a static deploy never lies about "hoje" (F4)
+    const hoje = document.getElementById('hoje');
+    if (hoje) {
+      const d = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+      hoje.textContent = `aurora · nº 007 · ${d}`;
+    }
+
+    // deep links: #assinar anchor scrolls natively; no ledger details remain
+
+    // sample form: no backend — honest states, result announced, value kept (F1)
+    const form = document.getElementById('subscribe-form');
+    if (form) {
+      const note = document.getElementById('form-note');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        note.textContent = 'registado: a assinatura abre quando o canal estrear — este formulário é de amostra.';
+      });
+      form.querySelector('input').addEventListener('invalid', () => {
+        note.textContent = 'informe um e-mail válido — o endereço é o que chega ao canal (amostra).';
+      }, true);
+    }
+
+    // countdown: próxima publicação — sexta 08:00 UTC = 05:00 BRT
+    const cd = document.getElementById('cd');
+    if (cd) {
+      const nextEdition = () => {
+        const now = new Date();
+        const t = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 8, 0, 0));
+        t.setUTCDate(t.getUTCDate() + (5 - t.getUTCDay() + 7) % 7);
+        if (t <= now) t.setUTCDate(t.getUTCDate() + 7);
+        return t;
+      };
+      const pad = (n) => String(n).padStart(2, '0');
+      const render = () => {
+        const s = Math.max(0, Math.floor((nextEdition() - Date.now()) / 1000));
+        const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600),
+              m = Math.floor((s % 3600) / 60), c = s % 60;
+        cd.textContent = `próxima edição em ${d}d ${pad(h)}:${pad(m)}${reduce ? '' : ':' + pad(c)}`;
+      };
+      render();
+      setInterval(render, reduce ? 60000 : 1000);
+    }
+
+  </script>
+</body>
+</html>
