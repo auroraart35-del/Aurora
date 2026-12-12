@@ -3,11 +3,11 @@ gsd_state_version: "1.0"
 current_phase: 1
 current_phase_name: Data & coherence hygiene
 status: planning
-stopped_at: Onboarding complete — map committed, project/requirements/roadmap/state created,
-last_updated: "2026-12-12T05:51:12.053Z"
+stopped_at: Phase 4 context gathered
+last_updated: "2026-12-12T05:51:30.239Z"
 last_activity: 2026-12-12
 last_activity_desc: onboarding complete; codebase map committed (`7ead31f`), project
-state_head: abf1e981c32cf419b8b7fb3d82536d46ed1ff1ad
+state_head: 90007dfc39df8763430406a3a0b8c88e9d26814b
 progress:
   total_phases: 4
   completed_phases: 0
@@ -88,13 +88,12 @@ None yet.
 
 | Category | Item | Status | Deferred At | Milestone |
 |----------|------|--------|-------------|-----------|
-| CMS | git-based CMS admin (Keystatic/Decap/Sveltia) | Pending owner decision | 2026-12-12 | v2 |
+| CMS | git-based CMS admin — Sveltia chosen | Decided 2026-12-12 → Phase 4 (`.planning/phases/04-4-editorial-cms-sveltia/04-CONTEXT.md`) | 2026-12-12 | v2 |
 | Editions | magazine editions section content | Coming-soon state | 2026-12-12 | v2 |
 | Subscribe | real form/embed backend | Sample form honest | 2026-12-12 | v2 |
 
 ## Session Continuity
 
-Last session: 2026-12-12T05:51:12.032Z
-Stopped at: Onboarding complete — map committed, project/requirements/roadmap/state created,
-summary written. Next: `/gsd-discuss-phase 1` (or plan Phase 1 directly).
+Last session: 2026-12-12T05:51:30.219Z
+Stopped at: Phase 4 context gathered
 Resume file: .planning/phases/04-4-editorial-cms-sveltia/04-CONTEXT.md
