@@ -19,14 +19,14 @@ const autor = p.autor || site.nome;
 const edicao = p.edicao?.trim() || p.dossie?.trim();
 ---
 
-<Gazeta title={${p.titulo} — Aurora Coletivo} desc={p.resumo}>
+<Gazeta title={`${p.titulo} — Aurora Coletivo`} desc={p.resumo}>
   <div class="dateline">
     <span>nº {atual.numero}</span>
     <span>{p.data} · {p.tempo}</span>
   </div>
 
   <p style="max-width:47.5rem;margin:1.25rem auto 0;padding:0 1.5rem">
-    <a class="leitor-back" href={${base}publicacoes/}>← índice · arquivo</a>
+    <a class="leitor-back" href={`${base}publicacoes/`}>← índice · arquivo</a>
   </p>
 
   <article class="leitor" id="leitor-artigo" data-titulo={p.titulo} data-autor={autor}>
@@ -36,7 +36,7 @@ const edicao = p.edicao?.trim() || p.dossie?.trim();
         <span>{p.data} · {p.tempo}</span>
         <span>{autor}</span>
         {edicao && (
-          <a class="leitor-edicao" href={${base}edicoes//}>
+          <a class="leitor-edicao" href={`${base}edicoes/${slugifyEdicao(edicao)}/`}>
             edição: {edicao}
           </a>
         )}

@@ -57,8 +57,8 @@ export async function getCatalogoEnsaios(base = import.meta.env.BASE_URL) {
       tag: entry.data.tag || 'ensaio',
       data: fmtPt(pubDate),
       pubDate,
-      tempo: ${Math.max(1, Math.round(palavras / 200))} min,
-      url: ${base}ensaios//,
+      tempo: `${Math.max(1, Math.round(palavras / 200))} min`,
+      url: `${base}ensaios/${entry.id}/`,
       entry,
     };
   });
@@ -78,7 +78,7 @@ export async function getCatalogoEnsaios(base = import.meta.env.BASE_URL) {
       data: p.data,
       pubDate,
       tempo: p.tempo || '3 min',
-      url: ${base}publicacoes//,
+      url: `${base}publicacoes/${p.id}/`,
       post: p,
     };
   });

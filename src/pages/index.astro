@@ -1,6 +1,7 @@
 ---
 import Gazeta from '../layouts/Gazeta.astro';
 import { site, posts } from '../data/site.js';
+import { getCatalogoEnsaios } from '../data/ensaios.js';
 import indicacoes from '../data/indicacoes.json';
 import sobreData from '../data/sobre.json';
 import mortosData from '../data/muertos.json';
@@ -12,7 +13,9 @@ const hoje = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Pau
 const capa = (c) => c.startsWith('http') ? c : base + c.replace(/^\//, '');
 const mortos = mortosData.map((m) => ({ ...m, img: capa(m.img) }));
 // feed = backend: mesmo módulo que alimentam índice e leitor (src/data/site.js)
-const feed = posts;
+const catalogo = await getCatalogoEnsaios(base);
+const numeros = new Map(catalogo.filter((c) => c.origem === 'publicacao').map((c) => [c.id, c.numero]));
+const feed = posts.map((p) => ({ ...p, numero: numeros.get(p.id) ?? p.numero }));
 const destaque = feed.find(f => f.lead);
 const picks = indicacoes.itens ?? [];
 const dl = datelines.find((d) => d.pagina === 'inicio') || { texto1: 'aurora ·', texto2: 'leia o nosso manifesto' };
