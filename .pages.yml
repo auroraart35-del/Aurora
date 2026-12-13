@@ -1,14 +1,7 @@
 media:
   input: public/uploads
   output: /uploads
-actions:
-  - name: zerar-contador
-    label: Zerar contador de visitantes
-    workflow: zerar-contador.yml
-    confirm:
-      title: Zerar o contador de visitantes?
-      message: 'ATENÇÃO: ao confirmar, o contador volta a 000000 na hora. Não dá para desfazer — os números atuais são perdidos.'
-      button: Zerar
+
 content:
   - name: indicacoes
     label: Indicações da semana
@@ -55,6 +48,7 @@ content:
             label: Capa
             type: image
             description: 'Imagem da capa; o upload é servido de /uploads.'
+
   - name: site
     label: Configuração do site
     type: file
@@ -88,6 +82,7 @@ content:
         label: Rodapé — texto secundário
         type: string
         description: 'Lado direito do rodapé; o ano entra automático no fim.'
+
   - name: sobre
     label: 'Sobre & manifesto'
     type: file
@@ -104,6 +99,7 @@ content:
         type: text
         required: true
         description: 'Texto completo do manifesto; parágrafos se separam com **linha em branco**.'
+
   - name: mortos
     label: Mortos — referências
     type: file
@@ -132,6 +128,7 @@ content:
         label: Imagem da referência
         type: image
         description: 'Retrato/imagem; o upload é servido de /uploads.'
+
   - name: contato
     label: Contato
     type: file
@@ -143,6 +140,7 @@ content:
         type: text
         required: true
         description: 'Abre a página de contato.'
+
   - name: datelines
     label: Datelinas — faixa por página
     type: file
@@ -170,6 +168,7 @@ content:
         label: Texto 3
         type: string
         description: 'Em publicações, o e-mail do site entra automático no fim.'
+
   - name: edicoes
     label: Edições da revista — aviso
     type: file
@@ -186,6 +185,7 @@ content:
         type: text
         required: true
         description: 'Corpo do aviso; também único para as duas páginas.'
+
   - name: faixa
     label: Faixa inferior — texto e links
     type: file
@@ -212,6 +212,7 @@ content:
         label: Endereço do link
         type: string
         description: 'Usado quando Tipo = link; abre em nova aba.'
+
   - name: ensaios
     label: Ensaios e textos
     type: collection
@@ -246,6 +247,7 @@ content:
       - name: body
         label: Corpo do ensaio
         type: rich-text
+
   - name: edicoes_lista
     label: Edições — cadernos temáticos
     type: file
@@ -275,3 +277,4 @@ content:
         type: string
         list: true
         description: 'Slugs dos textos (ex.: organicismo-politico1) vinculados a esta edição.'
+        
