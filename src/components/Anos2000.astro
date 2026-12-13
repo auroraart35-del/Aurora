@@ -26,7 +26,7 @@ const atualizado = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/S
         const oficial = location.hostname.endsWith('ligaurora.com.br');
         const dev = localStorage.getItem('aurora_dev') === '1';
         const novo = oficial && !dev && !sessionStorage.getItem('aurora_visita');
-        const r = await fetch(`https://abacus.jasoncameron.dev/${novo ? 'hit' : 'get'}/ligaurora.com.br/visitantes`);
+        const r = await fetch(`https://abacus.jasoncameron.dev/${novo ? 'hit' : 'get'}/ligaurora.com.br/visitantes2`);
         if (!r.ok) return;
         valor = (await r.json()).value;
         if (novo) sessionStorage.setItem('aurora_visita', '1');

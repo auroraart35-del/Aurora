@@ -23,13 +23,13 @@ jobs:
           ABACUS_ADMIN_KEY: "*** secrets.ABACUS_ADMIN_KEY }}"
         run: |
           set -euo pipefail
-          echo "DIAG admin key length: ${#ABACUS_ADMIN_KEY}"
-          CODE=$(curl -s -o /tmp/resp.txt -w "%{http_code}" -X POST "https://abacus.jasoncameron.dev/reset/ligaurora.com.br/visitantes" -H "Authorization: Bearer $ABACUS_ADMIN_KEY")
-          echo "DIAG HTTP $CODE"
-          echo "DIAG body: $(cat /tmp/resp.txt)"
+          echo "admin key length: ${#ABACUS_ADMIN_KEY}"
+          CODE=$(curl -s -o /tmp/resp.txt -w "%{http_code}" -X POST "https://abacus.jasoncameron.dev/reset/ligaurora.com.br/visitantes2" -H "Authorization: Bearer $ABACUS_ADMIN_KEY")
+          echo "HTTP $CODE"
           RESP=$(cat /tmp/resp.txt)
           VALUE=$(echo "$RESP" | jq -r '.value // empty')
           if [ "$CODE" != "200" ] || [ "$VALUE" != "0" ]; then
+            echo "resposta: $RESP"
             echo "::error::reset falhou (HTTP $CODE, valor: $VALUE)"
             exit 1
           fi
@@ -37,7 +37,7 @@ jobs:
         run: |
           set -euo pipefail
           sleep 2
-          VAL=$(curl -sf "https://abacus.jasoncameron.dev/get/ligaurora.com.br/visitantes" | jq -r '.value')
+          VAL=$(curl -sf "https://abacus.jasoncameron.dev/get/ligaurora.com.br/visitantes2" | jq -r '.value')
           echo "contador agora: $VAL"
           if [ "$VAL" != "0" ]; then
             echo "::error::contador não está em 0 (valor: $VAL)"
