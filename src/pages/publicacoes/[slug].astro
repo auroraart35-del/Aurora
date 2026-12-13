@@ -2,7 +2,7 @@
 import Gazeta from '../../layouts/Gazeta.astro';
 import LeitorTools from '../../components/LeitorTools.astro';
 import { site, posts } from '../../data/site.js';
-import { slugifyEdicao } from '../../data/ensaios.js';
+import { getCatalogoEnsaios, slugifyEdicao } from '../../data/ensaios.js';
 
 export function getStaticPaths() {
   return posts.map((p) => ({ params: { slug: p.id }, props: { p } }));
@@ -10,31 +10,33 @@ export function getStaticPaths() {
 
 const { p } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const i = posts.findIndex((x) => x.id === p.id);
-const anterior = posts[i + 1]; // mais antiga
-const proxima = posts[i - 1]; // mais recente
+const catalogo = await getCatalogoEnsaios(base);
+const i = catalogo.findIndex((x) => x.origem === 'publicacao' && x.id === p.id);
+const atual = i >= 0 ? catalogo[i] : p;
+const anterior = i >= 0 ? catalogo[i + 1] ?? null : null;
+const proxima = i > 0 ? catalogo[i - 1] ?? null : null;
 const autor = p.autor || site.nome;
 const edicao = p.edicao?.trim() || p.dossie?.trim();
 ---
 
-<Gazeta title={`${p.titulo} — Aurora Coletivo`} desc={p.resumo}>
+<Gazeta title={${p.titulo} — Aurora Coletivo} desc={p.resumo}>
   <div class="dateline">
-    <span>nº {p.numero}</span>
+    <span>nº {atual.numero}</span>
     <span>{p.data} · {p.tempo}</span>
   </div>
 
   <p style="max-width:47.5rem;margin:1.25rem auto 0;padding:0 1.5rem">
-    <a class="leitor-back" href={`${base}publicacoes/`}>← índice · arquivo</a>
+    <a class="leitor-back" href={${base}publicacoes/}>← índice · arquivo</a>
   </p>
 
   <article class="leitor" id="leitor-artigo" data-titulo={p.titulo} data-autor={autor}>
     <header>
       <div class="leitor-meta">
-        <span><b>nº {p.numero}</b> · publicação {i + 1} de {posts.length}</span>
+        <span><b>nº {atual.numero}</b> · publicação {i + 1} de {catalogo.length}</span>
         <span>{p.data} · {p.tempo}</span>
         <span>{autor}</span>
         {edicao && (
-          <a class="leitor-edicao" href={`${base}edicoes/${slugifyEdicao(edicao)}/`}>
+          <a class="leitor-edicao" href={${base}edicoes//}>
             edição: {edicao}
           </a>
         )}
@@ -62,7 +64,7 @@ const edicao = p.edicao?.trim() || p.dossie?.trim();
   <nav class="leitor-nav-wrap" aria-label="publicações vizinhas">
     <div class="leitor-nav">
       {anterior ? (
-        <a href={`${base}publicacoes/${anterior.id}/`}>
+        <a href={anterior.url}>
           <span class="meta">← nº {anterior.numero}</span>
           <span class="nav-t">{anterior.titulo}</span>
         </a>
@@ -73,7 +75,7 @@ const edicao = p.edicao?.trim() || p.dossie?.trim();
         </span>
       )}
       {proxima ? (
-        <a href={`${base}publicacoes/${proxima.id}/`}>
+        <a href={proxima.url}>
           <span class="meta">nº {proxima.numero} →</span>
           <span class="nav-t">{proxima.titulo}</span>
         </a>

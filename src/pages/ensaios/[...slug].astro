@@ -1,64 +1,57 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import Gazeta from '../../layouts/Gazeta.astro';
 import LeitorTools from '../../components/LeitorTools.astro';
 import { site } from '../../data/site.js';
-import { slugifyEdicao } from '../../data/ensaios.js';
+import { getCatalogoEnsaios, slugifyEdicao } from '../../data/ensaios.js';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('ensaios');
-  const ordenadas = [...entries].sort(
-    (a, b) => new Date(b.data.data).getTime() - new Date(a.data.data).getTime()
-  );
-  return ordenadas.map((entry, idx) => ({
-    params: { slug: entry.id },
-    props: {
-      entry,
-      anterior: ordenadas[idx + 1] ?? null,
-      proxima: ordenadas[idx - 1] ?? null,
-    },
-  }));
+  const base = import.meta.env.BASE_URL;
+  const catalogo = await getCatalogoEnsaios(base);
+  return catalogo
+    .filter((item) => item.origem === 'colecao' && item.entry)
+    .map((item) => ({
+      params: { slug: item.id },
+      props: { item },
+    }));
 }
 
-const { entry, anterior, proxima } = Astro.props;
-const { Content } = await render(entry);
+const { item } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const pubDate = entry.data.data instanceof Date ? entry.data.data : new Date(entry.data.data);
-const dataFmt = pubDate.toLocaleDateString('pt-BR', {
-  timeZone: 'America/Sao_Paulo',
-  day: '2-digit',
-  month: 'short',
-  year: 'numeric',
-});
-const palavras = String(entry.body ?? '').trim().split(/\s+/).filter(Boolean).length;
-const tempo = `${Math.max(1, Math.round(palavras / 200))} min`;
-const autor = entry.data.autor || site.nome;
-const edicao = entry.data.edicao?.trim() || entry.data.dossie?.trim();
+const catalogo = await getCatalogoEnsaios(base);
+const i = catalogo.findIndex((x) => x.origem === 'colecao' && x.id === item.id);
+const atual = i >= 0 ? catalogo[i] : item;
+const anterior = i >= 0 ? catalogo[i + 1] ?? null : null;
+const proxima = i > 0 ? catalogo[i - 1] ?? null : null;
+
+const { Content } = await render(atual.entry);
+const autor = atual.autor || site.nome;
+const edicao = atual.edicao;
 ---
-<Gazeta title={`${entry.data.titulo} — Aurora Coletivo`} desc={entry.data.resumo ?? entry.data.titulo}>
+<Gazeta title={${atual.titulo} — Aurora Coletivo} desc={atual.resumo || atual.titulo}>
   <div class="dateline">
-    <span>{entry.data.tag || 'ensaio'}</span>
-    <span>{dataFmt} · {tempo}</span>
+    <span>nº {atual.numero}</span>
+    <span>{atual.data} · {atual.tempo}</span>
   </div>
 
   <p style="max-width:47.5rem;margin:1.25rem auto 0;padding:0 1.5rem">
-    <a class="leitor-back" href={`${base}publicacoes/`}>← índice · arquivo</a>
+    <a class="leitor-back" href={${base}publicacoes/}>← índice · arquivo</a>
   </p>
 
-  <article class="leitor" id="leitor-artigo" data-titulo={entry.data.titulo} data-autor={autor}>
+  <article class="leitor" id="leitor-artigo" data-titulo={atual.titulo} data-autor={autor}>
     <header>
       <div class="leitor-meta">
-        <span><b>{entry.data.tag || 'ensaio'}</b></span>
-        <span>{dataFmt} · {tempo}</span>
+        <span><b>nº {atual.numero}</b> · publicação {i + 1} de {catalogo.length}</span>
+        <span>{atual.data} · {atual.tempo}</span>
         <span>{autor}</span>
         {edicao && (
-          <a class="leitor-edicao" href={`${base}edicoes/${slugifyEdicao(edicao)}/`}>
+          <a class="leitor-edicao" href={${base}edicoes//}>
             edição: {edicao}
           </a>
         )}
       </div>
-      <h1>{entry.data.titulo}</h1>
-      {entry.data.resumo && <p class="leitor-resumo">{entry.data.resumo}</p>}
+      <h1>{atual.titulo}</h1>
+      {atual.resumo && <p class="leitor-resumo">{atual.resumo}</p>}
     </header>
 
     <div class="leitor-prosa">
@@ -77,28 +70,28 @@ const edicao = entry.data.edicao?.trim() || entry.data.dossie?.trim();
 
   <LeitorTools />
 
-  <nav class="leitor-nav-wrap" aria-label="ensaios vizinhos">
+  <nav class="leitor-nav-wrap" aria-label="publicações vizinhas">
     <div class="leitor-nav">
       {anterior ? (
-        <a href={`${base}ensaios/${anterior.id}/`}>
-          <span class="meta">← ensaio anterior</span>
-          <span class="nav-t">{anterior.data.titulo}</span>
+        <a href={anterior.url}>
+          <span class="meta">← nº {anterior.numero}</span>
+          <span class="nav-t">{anterior.titulo}</span>
         </a>
       ) : (
         <span class="vazio">
-          <span class="meta">← ensaio</span>
-          <span class="nav-t">este é o mais antigo no arquivo</span>
+          <span class="meta">← publicação</span>
+          <span class="nav-t">esta é a mais antiga no arquivo</span>
         </span>
       )}
       {proxima ? (
-        <a href={`${base}ensaios/${proxima.id}/`}>
-          <span class="meta">próximo ensaio →</span>
-          <span class="nav-t">{proxima.data.titulo}</span>
+        <a href={proxima.url}>
+          <span class="meta">nº {proxima.numero} →</span>
+          <span class="nav-t">{proxima.titulo}</span>
         </a>
       ) : (
         <span class="vazio">
-          <span class="meta">ensaio →</span>
-          <span class="nav-t">o próximo chega antes do sol</span>
+          <span class="meta">publicação →</span>
+          <span class="nav-t">a próxima chega antes do sol</span>
         </span>
       )}
     </div>
