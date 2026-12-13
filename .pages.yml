@@ -233,10 +233,10 @@ content:
         label: Data de publicação
         type: date
         required: true
-      - name: dossie
-        label: Dossiê
+      - name: edicao
+        label: Edição
         type: string
-        description: 'Caderno temático opcional (agrupa ensaios em /dossies).'
+        description: 'Edição temática opcional (agrupa ensaios em /edicoes).'
       - name: tag
         label: Tag
         type: string
@@ -246,28 +246,32 @@ content:
       - name: body
         label: Corpo do ensaio
         type: markdown
-  - name: dossies
-    label: Dossiês — cadernos temáticos
+  - name: edicoes_lista
+    label: Edições — cadernos temáticos
     type: file
-    path: src/data/dossies.json
+    path: src/data/edicoes_lista.json
     format: json
     list: true
     fields:
       - name: titulo
-        label: Título do dossiê
+        label: Título da edição
         type: string
         required: true
-        description: 'Nome do caderno temático.'
+        description: 'Ex.: Edição 01 — Vanguarda e Ruína.'
       - name: slug
         label: Slug (opcional)
         type: string
         description: 'Identificador na URL; se vazio, usa o título.'
+      - name: data
+        label: Data da edição
+        type: string
+        description: 'Ex.: dez 2026.'
       - name: descricao
         label: Descrição
         type: text
-        description: 'Nota editorial do caderno.'
+        description: 'Nota editorial da edição.'
       - name: publicacoes
         label: IDs das publicações
         type: string
         list: true
-        description: 'Slugs dos textos (ex.: organicismo-politico1) vinculados a este dossiê.'
+        description: 'Slugs dos textos (ex.: organicismo-politico1) vinculados a esta edição.'

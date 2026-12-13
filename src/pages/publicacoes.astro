@@ -17,7 +17,7 @@ const dl = datelines.find((d) => d.pagina === 'publicacoes') || { texto1: 'publi
     <span>{dl.texto3} {site.email}</span>
   </div>
 
-  <div class="band"><span>edições</span><span class="n">em breve</span></div>
+  <div class="band"><span>edições</span><span class="n"><a href={`${base}edicoes/`}>ver arquivo →</a></span></div>
   <div class="issues">
     <div class="cell cellpad issue" style="grid-column:1/-1">
       <h3 class="issue-t" style="margin:0 0 .5rem">{edicoes.titulo}</h3>
@@ -40,7 +40,7 @@ const dl = datelines.find((d) => d.pagina === 'publicacoes') || { texto1: 'publi
     {publicacoes.map((p, idx) => (
       <a class="row" href={p.url}>
         <span class="num">{p.numero ? `nº ${p.numero}` : String(publicacoes.length - idx).padStart(3, '0')}</span>
-        <span class="title">{p.titulo}{p.dossie ? ` · [${p.dossie}]` : ''}</span>
+        <span class="title">{p.titulo}{p.edicao ? ` · [${p.edicao}]` : ''}</span>
         <span class="date">{p.data} · abrir ↓</span>
       </a>
     ))}

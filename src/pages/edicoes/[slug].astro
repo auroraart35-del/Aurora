@@ -1,0 +1,48 @@
+---
+import Gazeta from '../../layouts/Gazeta.astro';
+import { getEdicoes } from '../../data/ensaios.js';
+
+export async function getStaticPaths() {
+  const base = import.meta.env.BASE_URL;
+  const edicoes = await getEdicoes(base);
+  return edicoes.map((ed) => ({ params: { slug: ed.slug }, props: { edicao: ed } }));
+}
+
+const { edicao } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<Gazeta title={`${edicao.titulo} — Edições — Aurora Coletivo`} desc={edicao.descricao || `Edição temática ${edicao.titulo} do Aurora Coletivo.`}>
+  <div class="dateline">
+    <span>edição temática</span>
+    <span>{edicao.data ? `${edicao.data} · ` : ''}{edicao.itens.length} {edicao.itens.length === 1 ? 'texto' : 'textos'}</span>
+  </div>
+
+  <p style="margin:0 0 1.125rem">
+    <a class="leitor-back" href={`${base}edicoes/`}>← todas as edições</a>
+  </p>
+
+  <section class="cell welcome">
+    <h1>{edicao.titulo}</h1>
+    {edicao.descricao && <p>{edicao.descricao}</p>}
+  </section>
+
+  <div class="band">
+    <span>textos reunidos</span>
+    <span class="n">clique para abrir</span>
+  </div>
+  {edicao.itens.length === 0 ? (
+    <div class="cell cellpad" style="border-top:0">
+      <p style="font-weight:400;margin:0">Nenhum ensaio vinculado a esta edição ainda.</p>
+    </div>
+  ) : (
+    <nav class="ledger" aria-label={`Ensaios de ${edicao.titulo}`}>
+      {edicao.itens.map((item, idx) => (
+        <a class="row" href={item.url}>
+          <span class="num">{item.numero ? `nº ${item.numero}` : String(idx + 1).padStart(2, '0')}</span>
+          <span class="title">{item.titulo}</span>
+          <span class="date">{item.data} · {item.autor}</span>
+        </a>
+      ))}
+    </nav>
+  )}
+</Gazeta>

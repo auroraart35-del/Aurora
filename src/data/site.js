@@ -10,7 +10,7 @@
 
 import substack from './substack.json';
 import siteConfig from './site.json';
-import dossiesConfig from './dossies.json';
+import edicoesLista from './edicoes_lista.json';
 
 const temSubstack = substack.length > 0;
 
@@ -165,13 +165,13 @@ const extrairAutor = (html) => {
   return m ? m[1].trim() : '';
 };
 
-const dossiePorPublicacao = new Map();
-for (const d of Array.isArray(dossiesConfig) ? dossiesConfig : []) {
-  const nome = String(d?.titulo ?? '').trim();
+const edicaoPorPublicacao = new Map();
+for (const ed of Array.isArray(edicoesLista) ? edicoesLista : []) {
+  const nome = String(ed?.titulo ?? '').trim();
   if (!nome) continue;
-  for (const pid of Array.isArray(d?.publicacoes) ? d.publicacoes : []) {
+  for (const pid of Array.isArray(ed?.publicacoes) ? ed.publicacoes : []) {
     const key = String(pid ?? '').trim();
-    if (key && !dossiePorPublicacao.has(key)) dossiePorPublicacao.set(key, nome);
+    if (key && !edicaoPorPublicacao.has(key)) edicaoPorPublicacao.set(key, nome);
   }
 }
 
@@ -183,7 +183,7 @@ const reais = substack.map((p, i) => ({
   numero: String(substack.length - i).padStart(3, '0'),
   tag: 'texto',
   autor: p.autor || extrairAutor(p.html) || siteConfig.nome,
-  dossie: p.dossie || dossiePorPublicacao.get(p.id) || undefined,
+  edicao: p.edicao || p.dossie || edicaoPorPublicacao.get(p.id) || undefined,
   data: fmt(p.iso, { day: '2-digit', month: 'short', year: 'numeric' }),
   meta: fmt(p.iso, { day: '2-digit', month: '2-digit' }) + '.',
   kws: [],

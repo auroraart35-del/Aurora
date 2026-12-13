@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Gazeta from '../../layouts/Gazeta.astro';
 import LeitorTools from '../../components/LeitorTools.astro';
 import { site } from '../../data/site.js';
-import { slugifyDossie } from '../../data/ensaios.js';
+import { slugifyEdicao } from '../../data/ensaios.js';
 
 export async function getStaticPaths() {
   const entries = await getCollection('ensaios');
@@ -33,7 +33,7 @@ const dataFmt = pubDate.toLocaleDateString('pt-BR', {
 const palavras = String(entry.body ?? '').trim().split(/\s+/).filter(Boolean).length;
 const tempo = `${Math.max(1, Math.round(palavras / 200))} min`;
 const autor = entry.data.autor || site.nome;
-const dossie = entry.data.dossie?.trim();
+const edicao = entry.data.edicao?.trim() || entry.data.dossie?.trim();
 ---
 <Gazeta title={`${entry.data.titulo} — Aurora Coletivo`} desc={entry.data.resumo ?? entry.data.titulo}>
   <div class="dateline">
@@ -51,9 +51,9 @@ const dossie = entry.data.dossie?.trim();
         <span><b>{entry.data.tag || 'ensaio'}</b></span>
         <span>{dataFmt} · {tempo}</span>
         <span>{autor}</span>
-        {dossie && (
-          <a class="leitor-dossie" href={`${base}dossies/${slugifyDossie(dossie)}/`}>
-            dossiê: {dossie}
+        {edicao && (
+          <a class="leitor-edicao" href={`${base}edicoes/${slugifyEdicao(edicao)}/`}>
+            edição: {edicao}
           </a>
         )}
       </div>

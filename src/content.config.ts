@@ -9,6 +9,7 @@ const ensaios = defineCollection({
     resumo: z.string().optional(),
     autor: z.string().default('Aurora Coletivo'),
     data: z.coerce.date(),
+    edicao: z.string().optional(),
     dossie: z.string().optional(),
     tag: z.string().optional(),
     destaque: z.boolean().optional(),

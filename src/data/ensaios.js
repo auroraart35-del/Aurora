@@ -1,8 +1,8 @@
 import { getCollection } from 'astro:content';
 import { posts, site } from './site.js';
-import dossiesConfig from './dossies.json';
+import edicoesLista from './edicoes_lista.json';
 
-export function slugifyDossie(nome) {
+export function slugifyEdicao(nome) {
   return String(nome ?? '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -44,6 +44,7 @@ export async function getCatalogoEnsaios(base = import.meta.env.BASE_URL) {
   const deMd = mdEntries.map((entry) => {
     const pubDate = entry.data.data instanceof Date ? entry.data.data : new Date(entry.data.data);
     const palavras = String(entry.body ?? '').trim().split(/\s+/).filter(Boolean).length;
+    const edicao = entry.data.edicao?.trim() || entry.data.dossie?.trim() || undefined;
     return {
       origem: 'colecao',
       id: entry.id,
@@ -51,7 +52,7 @@ export async function getCatalogoEnsaios(base = import.meta.env.BASE_URL) {
       titulo: entry.data.titulo,
       resumo: entry.data.resumo ?? '',
       autor: entry.data.autor || site.nome,
-      dossie: entry.data.dossie?.trim() || undefined,
+      edicao,
       tag: entry.data.tag || 'ensaio',
       data: fmtPt(pubDate),
       pubDate,
@@ -63,6 +64,7 @@ export async function getCatalogoEnsaios(base = import.meta.env.BASE_URL) {
 
   const dePosts = posts.map((p) => {
     const pubDate = p.iso ? new Date(p.iso) : parseDataPt(p.data);
+    const edicao = p.edicao?.trim() || p.dossie?.trim() || undefined;
     return {
       origem: 'publicacao',
       id: p.id,
@@ -70,7 +72,7 @@ export async function getCatalogoEnsaios(base = import.meta.env.BASE_URL) {
       titulo: p.titulo,
       resumo: p.resumo ?? '',
       autor: p.autor || site.nome,
-      dossie: p.dossie?.trim() || undefined,
+      edicao,
       tag: p.tag || 'texto',
       data: p.data,
       pubDate,
@@ -83,36 +85,40 @@ export async function getCatalogoEnsaios(base = import.meta.env.BASE_URL) {
   return [...deMd, ...dePosts].sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());
 }
 
-export async function getDossies(base = import.meta.env.BASE_URL) {
+export async function getEdicoes(base = import.meta.env.BASE_URL) {
   const catalogo = await getCatalogoEnsaios(base);
   const mapa = new Map();
 
-  for (const cfg of Array.isArray(dossiesConfig) ? dossiesConfig : []) {
+  for (const cfg of Array.isArray(edicoesLista) ? edicoesLista : []) {
     const titulo = String(cfg?.titulo ?? '').trim();
     if (!titulo) continue;
-    const slug = slugifyDossie(cfg?.slug || titulo);
+    const slug = slugifyEdicao(cfg?.slug || titulo);
     if (!slug) continue;
     mapa.set(slug, {
       slug,
       titulo,
+      data: String(cfg?.data ?? '').trim(),
       descricao: String(cfg?.descricao ?? '').trim(),
       itens: [],
     });
   }
 
   for (const item of catalogo) {
-    if (!item.dossie) continue;
-    const slug = slugifyDossie(item.dossie);
+    if (!item.edicao) continue;
+    const slug = slugifyEdicao(item.edicao);
     if (!slug) continue;
     if (!mapa.has(slug)) {
       mapa.set(slug, {
         slug,
-        titulo: item.dossie,
+        titulo: item.edicao,
+        data: item.data,
         descricao: '',
         itens: [],
       });
     }
-    mapa.get(slug).itens.push(item);
+    const ed = mapa.get(slug);
+    ed.itens.push(item);
+    if (!ed.data && item.data) ed.data = item.data;
   }
 
   return [...mapa.values()];

@@ -71,7 +71,7 @@ html { background: var(--canvas); font-size: 100%; }
 body {
   background: var(--canvas);
   min-height: 100vh;
-  padding-top: 4.375rem;
+  padding-top: 6.125rem;
 }
 ::selection { background: var(--band); color: var(--paper); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -88,9 +88,35 @@ img { display: block; max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .layer-wrap { filter: none; } }
 
+/* ---------- telemetry ticker ---------- */
+.telemetria {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 41;
+  height: 1.75rem;
+  border-bottom: 1px solid var(--hot);
+  background: var(--canvas-deep);
+  display: flex; align-items: center; overflow: hidden;
+  font-family: monospace;
+}
+.telemetria-track {
+  display: inline-flex; white-space: nowrap;
+  animation: scroll-marquee 45s linear infinite;
+}
+.telemetria:hover .telemetria-track,
+.telemetria:focus-within .telemetria-track { animation-play-state: paused; }
+.telemetria-track span {
+  font-family: monospace; font-size: 0.625rem; font-weight: 400;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding-right: 1.5rem;
+}
+.telemetria-faixa { font-family: inherit; font-size: inherit; color: var(--hot); }
+@media (prefers-reduced-motion: reduce) {
+  .telemetria-track { animation: none; }
+  .telemetria { overflow-x: auto; }
+}
+
 /* ---------- nav: flat full-width top bar (model: pill base overridden) ---------- */
 .pill {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+  position: fixed; top: 1.75rem; left: 0; right: 0; z-index: 40;
   display: flex; align-items: center; justify-content: space-between; gap: 1.375rem;
   width: 100%; height: 3.5rem;
   background: var(--canvas);
@@ -215,7 +241,7 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .plate .scrim h2 { animation: none; } }
 
 /* ---------- manifesto (details reader) ---------- */
-.manif { scroll-margin-top: 4.5rem; }
+.manif { scroll-margin-top: 6.25rem; }
 .manif > summary { cursor: pointer; list-style: none; }
 .manif > summary::-webkit-details-marker { display: none; }
 .manif[open] > summary .n:after { content: " · aberto"; }
@@ -238,6 +264,7 @@ img { display: block; max-width: 100%; }
   display: flex; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
 }
 .band, .band * { color: var(--paper); }
+.band a:hover { background: var(--sol); color: var(--on-sol); }
 .band .n { font-size: 0.625rem; letter-spacing: 0.1em; opacity: 0.85; text-transform: none; }
 
 /* ---------- ledger + in-site reader ---------- */
@@ -330,9 +357,18 @@ img { display: block; max-width: 100%; }
 /* ---------- footer ---------- */
 .foot {
   margin-top: 1.625rem; margin-bottom: 3rem; border: 1px solid var(--hot); background: var(--canvas-deep);
-  padding: 1rem 1.25rem 3.5rem; display: flex; gap: 1.375rem; flex-wrap: wrap; justify-content: space-between;
+  padding: 1rem 1.25rem 3.5rem; display: flex; gap: 1rem 1.375rem; flex-wrap: wrap; justify-content: space-between;
 }
 .foot .fine { font-size: 0.625rem; font-weight: 400; letter-spacing: 0.1em; opacity: 0.85; max-width: 22.5rem; text-align: right; }
+.foot-recibo {
+  flex-basis: 100%;
+  border-top: 1px dashed var(--hot);
+  padding-top: 0.625rem;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+  font-family: monospace; font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.foot-recibo span { font-family: inherit; font-size: inherit; font-weight: 400; letter-spacing: inherit; color: inherit; }
 
 /* ---------- pinned marquee ---------- */
 .marquee {
@@ -492,10 +528,35 @@ img { display: block; max-width: 100%; }
 .cover {
   border: 1px solid var(--hot); background: var(--band); width: 100%; margin-bottom: 0.375rem;
   display: block; position: relative; overflow: hidden;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(32, 0, 105, 0.34) 1px, transparent 1.15px);
+  background-size: 4px 4px;
+  mix-blend-mode: multiply;
+  opacity: 0.72;
+  transition: opacity 0.25s ease;
 }
 .cover.r-sq { aspect-ratio: 1; }
 .cover.r-po { aspect-ratio: 2 / 3; }
-.cover img { object-fit: cover; width: 100%; height: 100%; position: absolute; inset: 0; }
+.cover img {
+  object-fit: cover; width: 100%; height: 100%; position: absolute; inset: 0;
+  filter: contrast(1.16) saturate(0.65);
+  transition: filter 0.25s ease;
+}
+.pick:hover .cover {
+  border-color: var(--on-sol);
+  box-shadow: 0 0 0 1px var(--on-sol);
+}
+.pick:hover .cover::after { opacity: 0; }
+.pick:hover .cover img { filter: contrast(1) saturate(1); }
+@media (prefers-reduced-motion: reduce) {
+  .cover, .cover::after, .cover img { transition: none; }
+}
 .cover .ph {
   color: var(--paper); letter-spacing: .04em; text-transform: uppercase; justify-content: center;
   align-items: center; font-family: "Trebuchet MS", "Lucida Grande", sans-serif; font-size: 1.125rem;
@@ -615,31 +676,31 @@ svg circle[fill="#fff8f7"] { fill: var(--canvas); }
   html { font-size: 125%; }
 }
 
-/* ---------- dossiês ---------- */
-.dossies-lista { border-top: 0; }
-.dossie-bloco { border: 1px solid var(--hot); border-top: 0; }
-.dossie-cab {
+/* ---------- edições temáticas ---------- */
+.edicoes-lista { border-top: 0; }
+.edicao-bloco { border: 1px solid var(--hot); border-top: 0; }
+.edicao-cab {
   display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;
   padding: 1rem 1.125rem; background: var(--canvas-deep); border-bottom: 1px solid var(--hot);
 }
-.dossie-cab h2 { font-size: 1.0625rem; line-height: 1.25; }
-.dossie-cab h2 a { font-size: inherit; text-decoration: none; }
-.dossie-cab h2 a:hover { background: var(--sol); color: var(--on-sol); }
-.dossie-desc { margin-top: 0.375rem; font-size: 0.75rem; font-weight: 400; color: var(--ink-dim); max-width: 60ch; }
-.dossie-cont {
+.edicao-cab h2 { font-size: 1.0625rem; line-height: 1.25; }
+.edicao-cab h2 a { font-size: inherit; text-decoration: none; }
+.edicao-cab h2 a:hover { background: var(--sol); color: var(--on-sol); }
+.edicao-desc { margin-top: 0.375rem; font-size: 0.75rem; font-weight: 400; color: var(--ink-dim); max-width: 60ch; }
+.edicao-cont {
   font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--ink-dim); white-space: nowrap;
 }
-.dossie-bloco .ledger { border: 0; }
-.dossie-bloco .ledger .row:first-child { border-top: 0; }
+.edicao-bloco .ledger { border: 0; }
+.edicao-bloco .ledger .row:first-child { border-top: 0; }
 
-/* ---------- leitor: tag dossiê, citação e sidenotes ---------- */
-.leitor-dossie {
+/* ---------- leitor: tag edição, citação e sidenotes ---------- */
+.leitor-edicao {
   border: 1px solid var(--hot); background: var(--sol); color: var(--on-sol);
   padding: 0.125rem 0.5rem; font-size: 0.625rem; letter-spacing: 0.12em;
   text-transform: uppercase; text-decoration: none;
 }
-.leitor-dossie:hover { background: var(--band); color: var(--paper); border-color: var(--band); }
+.leitor-edicao:hover { background: var(--band); color: var(--paper); border-color: var(--band); }
 
 .leitor-acoes { margin-top: 1.75rem; display: flex; gap: 0.625rem; flex-wrap: wrap; }
 .leitor-citar-btn {

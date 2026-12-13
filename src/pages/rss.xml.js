@@ -19,7 +19,7 @@ export async function GET(context) {
       author: item.autor || site.nome,
       description: item.resumo || item.titulo,
       link: item.url,
-      ...(item.dossie ? { categories: [item.dossie] } : {}),
+      ...(item.edicao ? { categories: [item.edicao] } : {}),
     })),
     customData: '<language>pt-BR</language>',
   });

@@ -2,7 +2,7 @@
 import Gazeta from '../../layouts/Gazeta.astro';
 import LeitorTools from '../../components/LeitorTools.astro';
 import { site, posts } from '../../data/site.js';
-import { slugifyDossie } from '../../data/ensaios.js';
+import { slugifyEdicao } from '../../data/ensaios.js';
 
 export function getStaticPaths() {
   return posts.map((p) => ({ params: { slug: p.id }, props: { p } }));
@@ -14,7 +14,7 @@ const i = posts.findIndex((x) => x.id === p.id);
 const anterior = posts[i + 1]; // mais antiga
 const proxima = posts[i - 1]; // mais recente
 const autor = p.autor || site.nome;
-const dossie = p.dossie?.trim();
+const edicao = p.edicao?.trim() || p.dossie?.trim();
 ---
 
 <Gazeta title={`${p.titulo} — Aurora Coletivo`} desc={p.resumo}>
@@ -33,9 +33,9 @@ const dossie = p.dossie?.trim();
         <span><b>nº {p.numero}</b> · publicação {i + 1} de {posts.length}</span>
         <span>{p.data} · {p.tempo}</span>
         <span>{autor}</span>
-        {dossie && (
-          <a class="leitor-dossie" href={`${base}dossies/${slugifyDossie(dossie)}/`}>
-            dossiê: {dossie}
+        {edicao && (
+          <a class="leitor-edicao" href={`${base}edicoes/${slugifyEdicao(edicao)}/`}>
+            edição: {edicao}
           </a>
         )}
       </div>

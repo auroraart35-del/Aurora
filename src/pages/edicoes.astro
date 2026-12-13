@@ -1,0 +1,60 @@
+---
+import Gazeta from '../layouts/Gazeta.astro';
+import edicoesAviso from '../data/edicoes.json';
+import { getEdicoes } from '../data/ensaios.js';
+
+const base = import.meta.env.BASE_URL;
+const edicoes = await getEdicoes(base);
+---
+<Gazeta title="Edições — Aurora Coletivo" desc="Cadernos temáticos e edições organizadas do Aurora Coletivo.">
+  <h1 class="sr-only">Edições</h1>
+  <div class="dateline">
+    <span>edições · cadernos temáticos</span>
+    <span>arquivo editorial</span>
+  </div>
+
+  <p style="margin:0 0 1.125rem">
+    <a class="leitor-back" href={base}>← voltar ao início</a>
+  </p>
+
+  <div class="band">
+    <span>edições</span>
+    <span class="n">{edicoes.length} {edicoes.length === 1 ? 'edição' : 'edições'}</span>
+  </div>
+
+  {edicoes.length === 0 ? (
+    <div class="cell cellpad" style="border-top:0">
+      <h2 style="font-size:1rem;margin:0 0 0.5rem">{edicoesAviso.titulo}</h2>
+      <p style="font-weight:400;margin:0">
+        {edicoesAviso.texto} Os textos individuais seguem disponíveis em <a href={`${base}publicacoes/`}>publicações</a>.
+      </p>
+    </div>
+  ) : (
+    <div class="edicoes-lista">
+      {edicoes.map((ed) => (
+        <section class="edicao-bloco" aria-label={`Edição ${ed.titulo}`}>
+          <div class="edicao-cab">
+            <div>
+              <h2><a href={`${base}edicoes/${ed.slug}/`}>{ed.titulo}</a></h2>
+              {ed.descricao && <p class="edicao-desc">{ed.descricao}</p>}
+            </div>
+            <span class="edicao-cont">
+              {ed.data ? `${ed.data} · ` : ''}{ed.itens.length} {ed.itens.length === 1 ? 'texto' : 'textos'}
+            </span>
+          </div>
+          {ed.itens.length > 0 && (
+            <nav class="ledger" aria-label={`Ensaios da edição ${ed.titulo}`}>
+              {ed.itens.map((item, idx) => (
+                <a class="row" href={item.url}>
+                  <span class="num">{item.numero ? `nº ${item.numero}` : String(idx + 1).padStart(2, '0')}</span>
+                  <span class="title">{item.titulo}</span>
+                  <span class="date">{item.data} · abrir →</span>
+                </a>
+              ))}
+            </nav>
+          )}
+        </section>
+      ))}
+    </div>
+  )}
+</Gazeta>
