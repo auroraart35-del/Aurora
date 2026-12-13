@@ -20,7 +20,7 @@ jobs:
     steps:
       - name: Reset no Abacus
         env:
-          ABACUS_TOKEN: "*** secrets.ABACUS_ADMIN_KEY }}"
+          ABACUS_TOKEN: "${{ secrets.ABACUS_ADMIN_KEY }}"
         run: |
           set -euo pipefail
           echo "admin key length: ${#ABACUS_TOKEN}"
