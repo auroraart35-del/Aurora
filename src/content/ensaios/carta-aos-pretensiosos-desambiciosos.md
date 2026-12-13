@@ -1,7 +1,7 @@
 ---
 titulo: "Carta Aos Pretensiosos Desambiciosos"
 resumo: "Mantenham-se firmes"
-autor: "Ethos"
+autor: "Anônimo"
 data: 2025-11-03
 tag: "ensaio"
 destaque: false

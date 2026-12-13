@@ -1,7 +1,7 @@
 ---
 titulo: "Pare de mentir às crianças"
 resumo: ""
-autor: "Lucas Shalom"
+autor: "Anônimo"
 data: 2026-09-04
 tag: ensaio
 ---

@@ -1,7 +1,7 @@
 ---
 titulo: "Do silêncio ao choque: Japão e a expressão política na arte sob a luz do 'meiwaku'."
 resumo: ""
-autor: "Renanismos"
+autor: "Anônimo"
 data: 2026-05-16
 tag: ensaio
 ---

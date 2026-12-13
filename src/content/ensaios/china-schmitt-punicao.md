@@ -1,7 +1,7 @@
 ---
 titulo: "China, Schmitt e a liturgia da punição"
 resumo: "Lei como desejo, punição como instrumento, exceção como válvula de segurança."
-autor: "Renanismos"
+autor: "Anônimo"
 data: 2026-10-10
 tag: ensaio
 ---
