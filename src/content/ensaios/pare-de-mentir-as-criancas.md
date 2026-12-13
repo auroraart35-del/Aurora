@@ -1,6 +1,6 @@
 ---
 titulo: "Pare de mentir às crianças"
-resumo: ""
+resumo: "Sobre a mentira com que acalmamos os bebês, e o que ela esconde."
 autor: "Anônimo"
 data: 2026-09-04
 tag: ensaio

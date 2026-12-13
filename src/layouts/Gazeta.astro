@@ -27,7 +27,9 @@ const firstTrack =
   radioList.find((x) => x && typeof x.src === 'string' && x.src.trim() !== '' && (x.canal || 'genz') === 'genz') ||
   radioList.find((x) => x && typeof x.src === 'string' && x.src.trim() !== '');
 const faixaInicial = firstTrack ? `${firstTrack.faixa} — ${firstTrack.artista}` : 'nenhuma faixa disponível';
-const { title, desc } = Astro.props;
+const { title, desc, image, tipo = 'website' } = Astro.props;
+const urlPagina = new URL(Astro.url.pathname, Astro.site).href;
+const urlImagem = new URL(image || `${base}og-aurora.png`, Astro.site).href;
 ---<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -35,6 +37,15 @@ const { title, desc } = Astro.props;
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={desc} />
+  <link rel="canonical" href={urlPagina} />
+  <meta property="og:site_name" content="Aurora Coletivo" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:type" content={tipo} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:url" content={urlPagina} />
+  <meta property="og:image" content={urlImagem} />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff8f7" />
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#120033" />

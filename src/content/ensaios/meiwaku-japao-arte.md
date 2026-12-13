@@ -1,6 +1,6 @@
 ---
 titulo: "Do silêncio ao choque: Japão e a expressão política na arte sob a luz do 'meiwaku'."
-resumo: ""
+resumo: "Como artistas japoneses se rebelam sob o meiwaku, o receio de incomodar o próximo."
 autor: "Anônimo"
 data: 2026-05-16
 tag: ensaio
@@ -10,7 +10,7 @@ Meiwaku, do japonês, significa “inconveniência” ou “incômodo”. Trata-
 
 <img src="/uploads/meiwaku-1.jpg" alt="Ringo Sheena e seu Mercedes" loading="lazy" decoding="async" width="736" height="620" />
 
-*Ringo Sheena e seu Mercedes-Benz cortado ao meio, apelidado de*
+*Ringo Sheena e seu Mercedes-Benz cortado ao meio, apelidado de “Hitler”*
 
 Em contraparte à exigência ocidental de posicionamento constante sobre pautas públicas, o costume japonês tende a favorecer a neutralidade. A expressão de ideias sobre assuntos “controversos” costuma ser malvista ou, no mínimo, desaconselhada.
 
@@ -28,7 +28,7 @@ Essa rebeldia, somada ao seu talento, fez com que Sheena chegasse onde está. En
 
 <img src="/uploads/meiwaku-3.jpg" alt="STEALTHMAN" loading="lazy" decoding="async" width="500" height="500" />
 
-*STEALTHMAN -*
+*Stealthman, persona de Susumu Hirasawa*
 
 O ilustre e, de certa forma, “contraventor” Susumu Hirasawa, célebre artista musical japonês e compositor de trilhas sonoras prestigiosas como Paprika (2006) e Berserk (1997), nunca omitiu seu antiamericanismo, acompanhado de um elevado ideal antimodernista e de seu desejo pela reconstituição do Império Japonês.
 
@@ -42,9 +42,9 @@ Konaka afirma que sua obra Digimon Tamers 2021 nasceu de sua frustração com a 
 
 De modo semelhante, outros diretores, como Mamoru Oshii, têm criticado a “agenda política” moderna em jogos e animes, expressando “forte aversão” à imposição dessa abordagem em suas artes. Casos como esses parecem cada vez mais frequentes, sugerindo um mal-estar recorrente entre criadores japoneses contemporâneos diante desse discurso cultural ocidental e suas implicações, seja por demandas de agenda, seja por coerções contra transgressões em suas obras.
 
-<img src="/uploads/meiwaku-4.jpg" alt="Yoshimune Kouki -" loading="lazy" decoding="async" width="735" height="429" />
+<img src="/uploads/meiwaku-4.jpg" alt="Yoshimune Kouki, Muv-Luv" loading="lazy" decoding="async" width="735" height="429" />
 
-*Yoshimune Kouki -*
+*Yoshimune Kouki, Muv-Luv*
 
 O controverso autor Yoshimune Kouki, mais conhecido por Muv-Luv, é frequentemente citado em debates sobre um viés “à direita” na cultura otaku, embora sua postura seja mais complexa do que especificamente ideológica. Em Muv-Luv Alternative, ele transforma o nacionalismo japonês em tragédia moral: o “patriotismo puro” do Império choca-se contra o pragmatismo da aliança internacional, revelando o abismo entre ideal e realidade.
 

@@ -20,7 +20,7 @@ const edicao = p.edicao?.trim() || p.dossie?.trim();
 import AustroBoros from '../../components/AustroBoros.astro';
 ---
 
-<Gazeta title={`${p.titulo} — Aurora Coletivo`} desc={p.resumo}>
+<Gazeta title={`${p.titulo} — Aurora Coletivo`} desc={p.resumo || p.titulo} image={p.html?.match(/<img[^>]*src="([^"]+)"/)?.[1]} tipo="article">
   <div class="dateline">
     <span>nº {atual.numero}</span>
     <span>{p.data} · {p.tempo}</span>
