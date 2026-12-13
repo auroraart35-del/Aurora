@@ -124,11 +124,14 @@ const { title, desc } = Astro.props;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // nav panel: focus trap + focus return (F2)
-    const burger = document.getElementById('burger');
-    const panel = document.getElementById('navpanel');
-    const backdrop = [document.querySelector('main.layer-wrap'), document.querySelector('footer.foot'), document.getElementById('marquee'), document.getElementById('pill')].filter(Boolean);
+    // view transitions trocam o body: listeners de documento ficam (consulta ao
+    // vivo), listeners de elemento re-bindam no initChrome a cada astro:page-load
     let lastFocus = null;
     const setPanel = (open, origin) => {
+      const panel = document.getElementById('navpanel');
+      const burger = document.getElementById('burger');
+      if (!panel || !burger) return;
+      const backdrop = [document.querySelector('main.layer-wrap'), document.querySelector('footer.foot'), document.getElementById('marquee'), document.getElementById('pill')].filter(Boolean);
       panel.classList.toggle('open', open);
       burger.setAttribute('aria-expanded', String(open));
       document.body.style.overflow = open ? 'hidden' : '';
@@ -136,48 +139,72 @@ const { title, desc } = Astro.props;
       if (open) { lastFocus = origin || document.activeElement; panel.querySelector('a')?.focus(); }
       else if (lastFocus) { lastFocus.focus(); lastFocus = null; }
     };
-    burger.addEventListener('click', () => setPanel(true, burger));
-    document.getElementById('closepanel').addEventListener('click', () => setPanel(false));
-    panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setPanel(false)));
     addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') setPanel(false);
+      const panel = document.getElementById('navpanel');
+      if (!panel) return;
+      if (e.key === 'Escape') { setPanel(false); return; }
       if (e.key !== 'Tab' || !panel.classList.contains('open')) return;
       const focusables = [...panel.querySelectorAll('a, button')];
       const first = focusables[0], last = focusables[focusables.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    addEventListener('hashchange', () => {
+      const manif = document.getElementById('manifesto');
+      if (manif && location.hash === '#manifesto') manif.open = true;
     });
 
-    // marquee pause: one-click toggle (WCAG 2.2.2)
-    const marquee = document.getElementById('marquee');
-    const mpause = document.getElementById('mpause');
-    mpause.addEventListener('click', () => {
-      const paused = marquee.classList.toggle('paused');
-      mpause.setAttribute('aria-pressed', String(paused));
-      mpause.textContent = paused ? 'retomar' : 'pausar';
-    });
-
-    // sun spin
-    const sun = document.getElementById('sun');
-    if (sun) {
-      let turns = 0;
-      sun.addEventListener('click', () => {
-        if (reduce) return;
-        turns += 1;
-        sun.style.setProperty('--crest-turn', turns * 360 + 'deg');
+    const initChrome = () => {
+      const burger = document.getElementById('burger');
+      if (burger && burger.dataset.ready !== '1') {
+        burger.dataset.ready = '1';
+        burger.addEventListener('click', () => setPanel(true, burger));
+      }
+      const closepanel = document.getElementById('closepanel');
+      if (closepanel && closepanel.dataset.ready !== '1') {
+        closepanel.dataset.ready = '1';
+        closepanel.addEventListener('click', () => setPanel(false));
+      }
+      document.querySelectorAll('#navpanel a').forEach((anchor) => {
+        const a = anchor as HTMLElement;
+        if (a.dataset.ready !== '1') { a.dataset.ready = '1'; a.addEventListener('click', () => setPanel(false)); }
       });
-      // o sol é protocolo: uma volta ao chegar (exceto reduced motion)
-      if (!reduce) setTimeout(() => sun.click(), 600);
-    }
 
-    // manifesto: "ler manifesto" abre o texto (modelo)
-    const manif = document.getElementById('manifesto');
-    if (manif) {
-      const syncHash = () => { if (location.hash === '#manifesto') manif.open = true; };
-      addEventListener('hashchange', syncHash);
-      document.getElementById('ler-manifesto')?.addEventListener('click', () => { manif.open = true; });
-      syncHash();
-    }
+      // marquee pause: one-click toggle (WCAG 2.2.2)
+      const marquee = document.getElementById('marquee');
+      const mpause = document.getElementById('mpause');
+      if (marquee && mpause && mpause.dataset.ready !== '1') {
+        mpause.dataset.ready = '1';
+        mpause.addEventListener('click', () => {
+          const paused = marquee.classList.toggle('paused');
+          mpause.setAttribute('aria-pressed', String(paused));
+          mpause.textContent = paused ? 'retomar' : 'pausar';
+        });
+      }
+
+      // sun spin
+      const sun = document.getElementById('sun');
+      if (sun && sun.dataset.ready !== '1') {
+        sun.dataset.ready = '1';
+        let turns = 0;
+        sun.addEventListener('click', () => {
+          if (reduce) return;
+          turns += 1;
+          sun.style.setProperty('--crest-turn', turns * 360 + 'deg');
+        });
+        // o sol é protocolo: uma volta ao chegar (exceto reduced motion)
+        if (!reduce) setTimeout(() => sun.click(), 600);
+      }
+
+      // manifesto: "ler manifesto" abre o texto (modelo)
+      const manif = document.getElementById('manifesto');
+      const lerManif = document.getElementById('ler-manifesto');
+      if (manif && lerManif && lerManif.dataset.ready !== '1') {
+        lerManif.dataset.ready = '1';
+        lerManif.addEventListener('click', () => { manif.open = true; });
+      }
+      if (manif && location.hash === '#manifesto') manif.open = true;
+    };
 
     // entrances removed: page is static (owner directive: keep it simple)
 
@@ -222,17 +249,21 @@ const { title, desc } = Astro.props;
     document.addEventListener('astro:page-load', initRot);
 
     // dateline date: client-side so a static deploy never lies about "hoje" (F4)
-    const hoje = document.getElementById('hoje');
-    if (hoje) {
-      const d = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo',  day: '2-digit', month: 'long', year: 'numeric' });
-      hoje.textContent = `${hoje.dataset.prefixo ?? 'aurora ·'} ${d}`;
-    }
+    const initHoje = () => {
+      const hoje = document.getElementById('hoje');
+      if (hoje) {
+        const d = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: 'long', year: 'numeric' });
+        hoje.textContent = `${hoje.dataset.prefixo ?? 'aurora ·'} ${d}`;
+      }
+    };
 
     // deep links: #assinar anchor scrolls natively; no ledger details remain
 
     // sample form: no backend — honest states, result announced, value kept (F1)
-    const form = document.getElementById('subscribe-form');
-    if (form) {
+    const initForm = () => {
+      const form = document.getElementById('subscribe-form');
+      if (!form || form.dataset.ready === '1') return;
+      form.dataset.ready = '1';
       const note = document.getElementById('form-note');
       form.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -241,7 +272,12 @@ const { title, desc } = Astro.props;
       form.querySelector('input').addEventListener('invalid', () => {
         note.textContent = 'informe um e-mail válido — o endereço é o que chega ao canal (amostra).';
       }, true);
-    }
+    };
+
+    initChrome();
+    initHoje();
+    initForm();
+    document.addEventListener('astro:page-load', () => { initChrome(); initHoje(); initForm(); });
 
   
   // efeitos sonoros retro (Web Audio API)
