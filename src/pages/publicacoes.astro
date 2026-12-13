@@ -2,23 +2,26 @@
 import Gazeta from '../layouts/Gazeta.astro';
 import imgMetodo from '../assets/img/metodo.jpg';
 import { site, posts } from '../data/site.js';
+import datelines from '../data/datelines.json';
+import edicoes from '../data/edicoes.json';
 const base = import.meta.env.BASE_URL;
 // índice = backend: mesmo módulo que alimenta o leitor (src/data/site.js)
 const publicacoes = posts;
+const dl = datelines.find((d) => d.pagina === 'publicacoes') || { texto1: 'publicações · arquivo', texto2: 'órgão aurora', texto3: 'mande seu texto em:' };
 ---
 <Gazeta title="Publicações — Aurora Coletivo" desc="Arquivo público do Aurora Coletivo: leitura direta no sítio, assinatura via Substack.">
   <h1 class="sr-only">Publicações</h1>
   <div class="dateline">
-    <span>publicações · arquivo</span>
-    <span>órgão aurora</span>
-    <span>mande seu texto em: {site.email}</span>
+    <span>{dl.texto1}</span>
+    <span>{dl.texto2}</span>
+    <span>{dl.texto3} {site.email}</span>
   </div>
 
   <div class="band"><span>edições</span><span class="n">em breve</span></div>
   <div class="issues">
     <div class="cell cellpad issue" style="grid-column:1/-1">
-      <h3 class="issue-t" style="margin:0 0 8px">Ainda não há edições da revista.</h3>
-      <p style="font-weight:400;margin:0">Cada edição reúne os textos do turno em um tema. Quando entrarem no ar, aparecem aqui. Por enquanto, os textos avulsos estão no arquivo, aberto.</p>
+      <h3 class="issue-t" style="margin:0 0 8px">{edicoes.titulo}</h3>
+      <p style="font-weight:400;margin:0">{edicoes.texto}</p>
     </div>
   </div>
 

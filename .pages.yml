@@ -36,6 +36,8 @@ content:
       - { name: email, label: E-mail de contato, type: string, required: true }
       - { name: protocolo, label: Protocolo do turno, type: string }
       - { name: x, label: "Perfil no X (URL)", type: string }
+      - { name: rodape, label: 'Rodapé — texto principal (o e-mail entra automático no fim)', type: string }
+      - { name: rodape_fino, label: 'Rodapé — texto secundário (o ano entra automático no fim)', type: string }
   - name: sobre
     label: 'Sobre & manifesto'
     type: file
@@ -43,11 +45,7 @@ content:
     format: json
     fields:
       - { name: sobre, label: 'Texto "Sobre nós"', type: text, required: true }
-      - name: manifesto
-        label: Parágrafos do manifesto
-        type: text
-        list: true
-        required: true
+      - { name: manifesto, label: 'Manifesto — caixa única; parágrafos se separam com linha em branco', type: text, required: true }
   - name: mortos
     label: Mortos — referências
     type: file
@@ -82,3 +80,27 @@ content:
     format: json
     fields:
       - { name: texto, label: Texto de abertura, type: text, required: true }
+  - name: datelines
+    label: Datelinas — faixa por página
+    type: file
+    path: src/data/datelines.json
+    format: json
+    list: true
+    fields:
+      - name: pagina
+        label: Página
+        type: select
+        required: true
+        options:
+          values: [inicio, publicacoes, contato]
+      - { name: texto1, label: Texto 1 (esquerda), type: string, required: true }
+      - { name: texto2, label: Texto 2, type: string }
+      - { name: texto3, label: 'Texto 3 — em publicações, o e-mail do site entra automático no fim', type: string }
+  - name: edicoes
+    label: Edições da revista — aviso
+    type: file
+    path: src/data/edicoes.json
+    format: json
+    fields:
+      - { name: titulo, label: Título do aviso, type: string, required: true }
+      - { name: texto, label: Texto de apoio, type: text, required: true }

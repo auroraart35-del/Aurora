@@ -3,11 +3,13 @@ import Gazeta from '../layouts/Gazeta.astro';
 import imgRio from '../assets/img/rio-night.jpg';
 import { site } from '../data/site.js';
 import contatoData from '../data/contato.json';
+import datelines from '../data/datelines.json';
+const dl = datelines.find((d) => d.pagina === 'contato') || { texto1: 'contato · canal único', texto2: 'funcionamos o dia todo' };
 ---
 <Gazeta title="Contato — Aurora Coletivo" desc="Canal único do Aurora Coletivo: e-mail. Funcionamos o dia todo.">
   <div class="dateline">
-    <span>contato · canal único</span>
-    <span>funcionamos o dia todo</span>
+    <span>{dl.texto1}</span>
+    <span>{dl.texto2}</span>
   </div>
 
   <section class="cell welcome rise">

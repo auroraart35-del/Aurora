@@ -4,6 +4,8 @@ import { site, posts } from '../data/site.js';
 import indicacoes from '../data/indicacoes.json';
 import sobreData from '../data/sobre.json';
 import mortosData from '../data/muertos.json';
+import datelines from '../data/datelines.json';
+import edicoes from '../data/edicoes.json';
 import imgPress from '../assets/img/press.jpg';
 const base = import.meta.env.BASE_URL;
 const hoje = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo',  day: '2-digit', month: 'short', year: 'numeric' });
@@ -13,11 +15,13 @@ const mortos = mortosData.map((m) => ({ ...m, img: capa(m.img) }));
 const feed = posts;
 const destaque = feed.find(f => f.lead);
 const picks = indicacoes.itens ?? [];
+const dl = datelines.find((d) => d.pagina === 'inicio') || { texto1: 'aurora ·', texto2: 'leia o nosso manifesto' };
+const manifestoParagrafos = sobreData.manifesto.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 ---
 <Gazeta title="Aurora Coletivo — revista digital anônima" desc="Coletivo anônimo e revista digital. Publicação semanal às 05:00. Arquivo aberto, consulta livre.">
   <div class="dateline">
-    <span id="hoje">aurora · {hoje}</span>
-    <span>leia o nosso manifesto</span>
+    <span id="hoje" data-prefixo={dl.texto1}>{dl.texto1} {hoje}</span>
+    <span>{dl.texto2}</span>
   </div>
 
   <div class="sun-row">
@@ -55,7 +59,7 @@ const picks = indicacoes.itens ?? [];
   <details class="manif" id="manifesto">
     <summary class="band"><span>manifesto</span><span class="n">ler o texto completo</span></summary>
     <div class="manif-body">
-      {sobreData.manifesto.map((par) => <p>{par}</p>)}
+      {manifestoParagrafos.map((par) => <p>{par}</p>)}
     </div>
   </details>
 
@@ -76,8 +80,8 @@ const picks = indicacoes.itens ?? [];
   <div class="band"><span>edições</span><span class="n">em breve</span></div>
   <div class="issues">
     <div class="cell cellpad issue" style="grid-column:1/-1">
-      <h3 class="issue-t" style="margin:0 0 8px">Ainda não há edições da revista.</h3>
-      <p style="font-weight:400;margin:0">Cada edição reúne os textos do turno em um tema. Quando entrarem no ar, aparecem aqui. Por enquanto, os textos avulsos estão no arquivo, aberto.</p>
+      <h3 class="issue-t" style="margin:0 0 8px">{edicoes.titulo}</h3>
+      <p style="font-weight:400;margin:0">{edicoes.texto}</p>
     </div>
   </div>
 

@@ -10,6 +10,7 @@ const nav = [
   { href: `${base}contato/`, label: 'contato' },
 ];
 import radioList from '../data/radio.json';
+import sobreData from '../data/sobre.json';
 import Anos2000 from '../components/Anos2000.astro';
 import Cursor from '../components/Cursor.astro';
 const { title, desc } = Astro.props;
@@ -21,8 +22,8 @@ const { title, desc } = Astro.props;
   <title>{title}</title>
   <meta name="description" content={desc} />
   <link rel="alternate icon" href={`${base}favicon.ico`} />
+  <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
   <ClientRouter />
-<link rel="icon" type="image/svg+xml" href={`${base}botao-sol.svg`} />
 </head>
 <body>
   <!-- print texture: turbulence + displacement (print-fx) + 3-level dither -->
@@ -96,8 +97,8 @@ const { title, desc } = Astro.props;
 <Cursor />
 
 <footer class="foot layer-wrap" style="filter:url(#print-fx)">
-    <span>aurora coletivo · est. 2026 · sem sede — orgaoaurora@gmail.com</span>
-    <span class="fine">arquivo em canal aberto · {year}</span>
+    <span>{site.rodape} — {site.email}</span>
+    <span class="fine">{site.rodape_fino} · {year}</span>
   </footer>
 
   <div class="marquee" id="marquee" aria-label="sobre nós">
@@ -107,7 +108,7 @@ const { title, desc } = Astro.props;
       <div class="track" id="track">
         {[0, 1].map(copia => (
           <span aria-hidden={copia ? 'true' : undefined}>
-            Aurora é um coletivo artístico e revista digital, tecno-otimista. Acreditamos que o mundo da pós-singularidade precisa de artistas demasiadamente humanos, capazes de lhe dar um horizonte otimista e de enxergá-lo com olhos brasileiros, luso-brasileiros. •&nbsp;
+            {sobreData.sobre} •&nbsp;
           </span>
         ))}
       </div>
@@ -219,7 +220,7 @@ const { title, desc } = Astro.props;
     const hoje = document.getElementById('hoje');
     if (hoje) {
       const d = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo',  day: '2-digit', month: 'long', year: 'numeric' });
-      hoje.textContent = `aurora · ${d}`;
+      hoje.textContent = `${hoje.dataset.prefixo ?? 'aurora ·'} ${d}`;
     }
 
     // deep links: #assinar anchor scrolls natively; no ledger details remain
@@ -609,27 +610,6 @@ const { title, desc } = Astro.props;
   });
   initRadioPersistence();
   initRotatorPause();
-})();
-</script>
-<script is:inline>
-(function () {
-  function syncBrasiliaDateline() {
-    const now = new Date();
-    const fmt = new Intl.DateTimeFormat('pt-BR', {
-      timeZone: 'America/Sao_Paulo',
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric'
-    }).format(now).toUpperCase();
-
-    document.querySelectorAll('.dateline, [data-dateline]').forEach((el) => {
-      if (el.textContent && el.textContent.includes('AURORA')) {
-        el.textContent = `AURORA · ${fmt}`;
-      }
-    });
-  }
-  document.addEventListener('astro:page-load', syncBrasiliaDateline);
-  syncBrasiliaDateline();
 })();
 </script>
 <script>
