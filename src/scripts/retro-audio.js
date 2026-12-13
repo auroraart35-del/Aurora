@@ -71,62 +71,6 @@
     });
   }
 
-  function mountToggle() {
-    if (document.getElementById('aurora-sfx-toggle')) return;
-    const btn = document.createElement('button');
-    btn.id = 'aurora-sfx-toggle';
-    btn.type = 'button';
-    btn.setAttribute('aria-label', 'Alternar efeitos sonoros retrô');
-    Object.assign(btn.style, {
-      position: 'fixed',
-      left: '0.85rem',
-      bottom: '0.85rem',
-      zIndex: '9990',
-      fontFamily: 'inherit',
-      fontSize: '0.68rem',
-      letterSpacing: '0.08em',
-      textTransform: 'uppercase',
-      padding: '0.28rem 0.55rem',
-      border: '1px solid currentColor',
-      background: 'var(--bg, #0d0024)',
-      color: 'inherit',
-      opacity: '0.72',
-      cursor: 'pointer',
-    });
-    const syncLabel = () => {
-      const on = isEnabled();
-      btn.textContent = on ? 'SFX · ON' : 'SFX · OFF';
-      btn.style.opacity = on ? '0.78' : '0.42';
-    };
-    syncLabel();
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const next = !isEnabled();
-      localStorage.setItem(KEY, next ? '1' : '0');
-      syncLabel();
-      if (next) playTeletext();
-    });
-    document.body.appendChild(btn);
-  }
-
-  if (!window._auroraSfxBound) {
-    window._auroraSfxBound = true;
-    document.addEventListener('click', (e) => {
-      const target = e.target instanceof Element ? e.target : null;
-      if (!target || target.closest('#aurora-sfx-toggle')) return;
-      if (target.closest('button, .btn, .leitor-citar-btn')) {
-        playPress();
-      } else if (target.closest('a')) {
-        playRelay();
-      }
-    }, true);
-
-    document.addEventListener('submit', () => {
-      playTeletext();
-    }, true);
-  }
-
-  mountToggle();
-  document.addEventListener('astro:page-load', mountToggle);
+  
 
 })();
