@@ -35,9 +35,17 @@ status: complete
 
 **Deferred / not covered (declarado, não descartado silenciosamente):**
 
-- **Toggle manual de tema:** o nav é owner-pinned ("links do topnav + um botão quieto 'assine'"), então o modo é só OS-driven via `prefers-color-scheme`. Se o owner quiser controle manual, o follow-up natural é um controle quieto fora do nav (ex.: dateline ou um ponto de protocolo) com `localStorage` + script no `<head>` — a base de tokens já suporta.
+- **Toggle manual de tema:** ~~só OS-driven~~ → **FEITO no follow-up do mesmo dia** (pedido do owner): controle de três estados (auto/claro/escuro) na faixa Anos2000 do rodapé — fora do nav owner-pinned; persiste em `localStorage` (`aurora_tema`); bootstrap no `<head>` (sem flash); `data-theme` força o tema sobre o OS. Detalhes na seção Follow-up abaixo.
 - **`public/favicon.svg` + `public/botao-aurora.svg`** mantêm os hexes diurnos (SVGs externos, inalcançáveis por CSS de página). Variants escuros via `<link media>` são polish barato se o owner se importar com a tab bar à noite.
 - **A paleta noturna do surface brief (#211354/#643AFC/#4427AB) NÃO foi adotada** — introduz um segundo violeta e quebraria a disciplina de single-ink; o dark mode inverte o modelo cream shipped em vez disso (emprestando só a tinta #edebe7 e a ideia de escuridão do chão). Se o owner quiser esse mundo alternativo, é conversa de redesign, não um bloco de tokens.
 - HTML de artigos Substack (`p.html`) pode trazer cores inline do autor — lado de conteúdo, fora do escopo de tema.
 
-**Known-state:** build verde (6 páginas); light byte-equivalente ao pré-change; dark verificado por probe+screenshot em 5 superfícies; nenhuma mudança em data/CI/CMS/nav/JS/deps.
+**Follow-up (mesmo dia, pedido do owner): toggle manual de tema.** O owner pediu "add something to toggle it" — implementado como controle de três estados na faixa Anos2000 (rodapé de toda página; o nav continua owner-pinned, sem botão de tema):
+
+- **Markup** (`Anos2000.astro`): `<button id="tema-toggle" class="y2k-modo">modo: auto</button>` ao lado do botão pixel AURORA.
+- **CSS** (`gazeta.css`): `.y2k-modo` na linguagem dos botões da casa (hairline `--hot`, uppercase 11px, hover inverte band+paper). Token novo `--celula` (stock da célula social: #fff dia / #120033 noite) substitui o `background: #fff` hardcoded e o override dark-scoped anterior (fonte única, light invariante). Bloco dark reestruturado: `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {…} }` (auto) **+** `:root[data-theme="dark"] {…}` (forçado) — os dois blocos escuros mantidos em sincronia (comentário no arquivo).
+- **JS**: bootstrap `<script is:inline>` no `<head>` lê `localStorage.aurora_tema` e seta `data-theme` antes do primeiro paint (sem flash); handler no `initChrome` (re-bind em `astro:page-load`, padrão `dataset.ready`) cicla auto→claro→escuro→auto, persiste `aurora_tema`, sincroniza label + aria-label.
+- **Verificado** (matriz de 7 fases, probes computados + screenshot): auto segue o OS; **claro forçado vence o OS-dark**; **escuro forçado vence o OS-light**; o ciclo retorna a auto (remove o atributo); persiste via reload; bootstrap sem flash; light continua invariante (`--celula`=#fff, social-cell #fff). Shot: `shots/toggle-footer-light.png`.
+- **Live:** commit `45b1135` pushado; GitHub Pages (auroraart35-del.github.io/Aurora/) **e** Vercel (www.ligaurora.com.br) servem o toggle + o sistema de tema completo (CSS `Gazeta.B_aWGTq9.css` com `data-theme=dark`, `:not([data-theme=light])` e `--celula`); workflow de deploy verde.
+
+**Known-state:** build verde (6 páginas); light byte-equivalente ao pré-change; dark verificado por probe+screenshot em 5 superfícies; toggle verificado em matriz de 7 fases; **live em GH Pages + Vercel**; nenhuma mudança em data/CI/CMS/nav/deps.
