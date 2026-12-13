@@ -23,11 +23,14 @@ jobs:
           ABACUS_ADMIN_KEY: "*** secrets.ABACUS_ADMIN_KEY }}"
         run: |
           set -euo pipefail
-          RESP=$(curl -sf -X POST "https://abacus.jasoncameron.dev/reset/ligaurora.com.br/visitantes" -H "Authorization: Bearer $ABACUS_ADMIN_KEY")
-          echo "resposta: $RESP"
-          VALUE=$(echo "$RESP" | jq -r '.value')
-          if [ "$VALUE" != "0" ]; then
-            echo "::error::reset não retornou 0 (valor: $VALUE)"
+          echo "DIAG admin key length: ${#ABACUS_ADMIN_KEY}"
+          CODE=$(curl -s -o /tmp/resp.txt -w "%{http_code}" -X POST "https://abacus.jasoncameron.dev/reset/ligaurora.com.br/visitantes" -H "Authorization: Bearer $ABACUS_ADMIN_KEY")
+          echo "DIAG HTTP $CODE"
+          echo "DIAG body: $(cat /tmp/resp.txt)"
+          RESP=$(cat /tmp/resp.txt)
+          VALUE=$(echo "$RESP" | jq -r '.value // empty')
+          if [ "$CODE" != "200" ] || [ "$VALUE" != "0" ]; then
+            echo "::error::reset falhou (HTTP $CODE, valor: $VALUE)"
             exit 1
           fi
       - name: Verificação independente (get)
