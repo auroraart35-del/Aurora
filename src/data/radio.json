@@ -1,394 +1,394 @@
 [
-    {
-        "faixa":  "2122",
-        "artista":  "Geese",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/100.mp3",
-        "canal":  "genz"
-    },
-    {
-        "faixa":  "I See Myself",
-        "artista":  "Geese",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/102.mp3",
-        "canal":  "genz"
-    },
-    {
-        "faixa":  "The Place Where He Inserted the Blade",
-        "artista":  "Black Country, New Road",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/103.mp3",
-        "canal":  "genz"
-    },
-    {
-        "faixa":  "Concorde",
-        "artista":  "Black Country, New Road",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/104.mp3",
-        "canal":  "genz"
-    },
-    {
-        "faixa":  "Chaos Space Marine",
-        "artista":  "Black Country, New Road",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/105.mp3",
-        "canal":  "genz"
-    },
-    {
-        "faixa":  "Drinking Age",
-        "artista":  "Cameron Winter",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/106.mp3",
-        "canal":  "genz"
-    },
-    {
-        "faixa":  "$0",
-        "artista":  "Cameron Winter",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/107.mp3",
-        "canal":  "genz"
-    },
-    {
-        "faixa":  "John L",
-        "artista":  "black midi",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/108.mp3",
-        "canal":  "genz"
-    },
-    {
-        "faixa":  "Welcome to Hell",
-        "artista":  "black midi",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/109.mp3",
-        "canal":  "genz"
-    },
-    {
-        "faixa":  "Narrator",
-        "artista":  "Squid",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/110.mp3",
-        "canal":  "genz"
-    },
-    {
-        "faixa":  "Swing (In a Dream)",
-        "artista":  "Squid",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/111.mp3",
-        "canal":  "genz"
-    },
-    {
-        "faixa":  "The World\u0027s Biggest Paving Slab",
-        "artista":  "English Teacher",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/112.mp3",
-        "canal":  "genz"
-    },
-    {
-        "faixa":  "Thunder",
-        "artista":  "Maruja",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/113.mp3",
-        "canal":  "genz"
-    },
-    {
-        "faixa":  "On a Grassy Knoll (We\u0027ll Bow Together)",
-        "artista":  "Tapir!",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/114.mp3",
-        "canal":  "genz"
-    },
-    {
-        "faixa":  "Bull Believer",
-        "artista":  "Wednesday",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/115.mp3",
-        "canal":  "genz"
-    },
-    {
-        "faixa":  "Wristwatch",
-        "artista":  "MJ Lenderman",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/116.mp3",
-        "canal":  "genz"
-    },
-    {
-        "faixa":  "Tin Man",
-        "artista":  "feeble little horse",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/117.mp3",
-        "canal":  "genz"
-    },
-    {
-        "faixa":  "Dark blue",
-        "artista":  "caroline",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/118.mp3",
-        "canal":  "genz"
-    },
-    {
-        "faixa":  "Nurse!",
-        "artista":  "Bar Italia",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/119.mp3",
-        "canal":  "genz"
-    },
-    {
-        "faixa":  "Reptilia",
-        "artista":  "The Strokes",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/120.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Someday",
-        "artista":  "The Strokes",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/121.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Hard to Explain",
-        "artista":  "The Strokes",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/122.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "12:51",
-        "artista":  "The Strokes",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/123.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Under Cover of Darkness",
-        "artista":  "The Strokes",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/124.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Obstacle 1",
-        "artista":  "Interpol",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/125.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Evil",
-        "artista":  "Interpol",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/126.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "PDA",
-        "artista":  "Interpol",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/127.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Maps",
-        "artista":  "Yeah Yeah Yeahs",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/128.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Heads Will Roll",
-        "artista":  "Yeah Yeah Yeahs",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/129.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Take Me Out",
-        "artista":  "Franz Ferdinand",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/130.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Do You Want To",
-        "artista":  "Franz Ferdinand",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/131.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Banquet",
-        "artista":  "Bloc Party",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/132.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "A-Punk",
-        "artista":  "Vampire Weekend",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/134.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Oxford Comma",
-        "artista":  "Vampire Weekend",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/135.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Kids",
-        "artista":  "MGMT",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/136.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Time to Pretend",
-        "artista":  "MGMT",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/137.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Fluorescent Adolescent",
-        "artista":  "Arctic Monkeys",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/138.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Can\u0027t Stand Me Now",
-        "artista":  "The Libertines",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/139.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Last Nite",
-        "artista":  "The Strokes",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/140.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Slow Hands",
-        "artista":  "Interpol",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/142.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "C\u0027mere",
-        "artista":  "Interpol",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/143.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "1901",
-        "artista":  "Phoenix",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/144.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Lasso",
-        "artista":  "Phoenix",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/145.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Daft Punk Is Playing at My House",
-        "artista":  "LCD Soundsystem",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/146.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "All My Friends",
-        "artista":  "LCD Soundsystem",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/147.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Mr. Brightside",
-        "artista":  "The Killers",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/148.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Somebody Told Me",
-        "artista":  "The Killers",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/149.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "What You Know",
-        "artista":  "Two Door Cinema Club",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/150.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Something Good Can Work",
-        "artista":  "Two Door Cinema Club",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/151.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Pumped Up Kicks",
-        "artista":  "Foster the People",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/152.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Helena Beat",
-        "artista":  "Foster the People",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/153.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Walking On A Dream",
-        "artista":  "Empire of the Sun",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/154.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Midnight City",
-        "artista":  "M83",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/155.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Animal",
-        "artista":  "Miike Snow",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/156.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Sleepyhead",
-        "artista":  "Passion Pit",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/157.mp3",
-        "canal":  "millennials"
-    },
-    {
-        "faixa":  "Such Great Heights",
-        "artista":  "The Postal Service",
-        "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/158.mp3",
-        "canal":  "millennials"
-    }
+  {
+    "faixa": "The Place Where He Inserted the Blade",
+    "artista": "Black Country, New Road",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/103.mp3",
+    "canal": "genz"
+  },
+  {
+    "faixa": "2122",
+    "artista": "Geese",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/100.mp3",
+    "canal": "genz"
+  },
+  {
+    "faixa": "Chaos Space Marine",
+    "artista": "Black Country, New Road",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/105.mp3",
+    "canal": "genz"
+  },
+  {
+    "faixa": "$0",
+    "artista": "Cameron Winter",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/107.mp3",
+    "canal": "genz"
+  },
+  {
+    "faixa": "Welcome to Hell",
+    "artista": "black midi",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/109.mp3",
+    "canal": "genz"
+  },
+  {
+    "faixa": "Narrator",
+    "artista": "Squid",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/110.mp3",
+    "canal": "genz"
+  },
+  {
+    "faixa": "John L",
+    "artista": "black midi",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/108.mp3",
+    "canal": "genz"
+  },
+  {
+    "faixa": "Swing (In a Dream)",
+    "artista": "Squid",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/111.mp3",
+    "canal": "genz"
+  },
+  {
+    "faixa": "Drinking Age",
+    "artista": "Cameron Winter",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/106.mp3",
+    "canal": "genz"
+  },
+  {
+    "faixa": "Concorde",
+    "artista": "Black Country, New Road",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/104.mp3",
+    "canal": "genz"
+  },
+  {
+    "faixa": "I See Myself",
+    "artista": "Geese",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/102.mp3",
+    "canal": "genz"
+  },
+  {
+    "faixa": "Dark blue",
+    "artista": "caroline",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/118.mp3",
+    "canal": "genz"
+  },
+  {
+    "faixa": "The World's Biggest Paving Slab",
+    "artista": "English Teacher",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/112.mp3",
+    "canal": "genz"
+  },
+  {
+    "faixa": "Wristwatch",
+    "artista": "MJ Lenderman",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/116.mp3",
+    "canal": "genz"
+  },
+  {
+    "faixa": "Bull Believer",
+    "artista": "Wednesday",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/115.mp3",
+    "canal": "genz"
+  },
+  {
+    "faixa": "On a Grassy Knoll (We'll Bow Together)",
+    "artista": "Tapir!",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/114.mp3",
+    "canal": "genz"
+  },
+  {
+    "faixa": "Nurse!",
+    "artista": "Bar Italia",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/119.mp3",
+    "canal": "genz"
+  },
+  {
+    "faixa": "Tin Man",
+    "artista": "feeble little horse",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/117.mp3",
+    "canal": "genz"
+  },
+  {
+    "faixa": "Thunder",
+    "artista": "Maruja",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/113.mp3",
+    "canal": "genz"
+  },
+  {
+    "faixa": "Reptilia",
+    "artista": "The Strokes",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/120.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Evil",
+    "artista": "Interpol",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/126.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Hard to Explain",
+    "artista": "The Strokes",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/122.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Obstacle 1",
+    "artista": "Interpol",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/125.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Last Nite",
+    "artista": "The Strokes",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/140.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Slow Hands",
+    "artista": "Interpol",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/142.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "12:51",
+    "artista": "The Strokes",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/123.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "C'mere",
+    "artista": "Interpol",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/143.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Under Cover of Darkness",
+    "artista": "The Strokes",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/124.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Something Good Can Work",
+    "artista": "Two Door Cinema Club",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/151.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Kids",
+    "artista": "MGMT",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/136.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Do You Want To",
+    "artista": "Franz Ferdinand",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/131.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Lasso",
+    "artista": "Phoenix",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/145.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "A-Punk",
+    "artista": "Vampire Weekend",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/134.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "All My Friends",
+    "artista": "LCD Soundsystem",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/147.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Maps",
+    "artista": "Yeah Yeah Yeahs",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/128.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Mr. Brightside",
+    "artista": "The Killers",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/148.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Helena Beat",
+    "artista": "Foster the People",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/153.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Somebody Told Me",
+    "artista": "The Killers",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/149.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Pumped Up Kicks",
+    "artista": "Foster the People",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/152.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Heads Will Roll",
+    "artista": "Yeah Yeah Yeahs",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/129.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Daft Punk Is Playing at My House",
+    "artista": "LCD Soundsystem",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/146.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Oxford Comma",
+    "artista": "Vampire Weekend",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/135.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "1901",
+    "artista": "Phoenix",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/144.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Take Me Out",
+    "artista": "Franz Ferdinand",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/130.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Time to Pretend",
+    "artista": "MGMT",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/137.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "What You Know",
+    "artista": "Two Door Cinema Club",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/150.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Someday",
+    "artista": "The Strokes",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/121.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "PDA",
+    "artista": "Interpol",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/127.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Midnight City",
+    "artista": "M83",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/155.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Can't Stand Me Now",
+    "artista": "The Libertines",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/139.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Fluorescent Adolescent",
+    "artista": "Arctic Monkeys",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/138.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Banquet",
+    "artista": "Bloc Party",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/132.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Animal",
+    "artista": "Miike Snow",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/156.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Sleepyhead",
+    "artista": "Passion Pit",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/157.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Such Great Heights",
+    "artista": "The Postal Service",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/158.mp3",
+    "canal": "millennials"
+  },
+  {
+    "faixa": "Walking On A Dream",
+    "artista": "Empire of the Sun",
+    "spotifyId": "",
+    "src": "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/154.mp3",
+    "canal": "millennials"
+  }
 ]

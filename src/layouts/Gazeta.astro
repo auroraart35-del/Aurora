@@ -368,7 +368,7 @@ const { title, desc } = Astro.props;
       }
     });
 
-    let savedIdx = parseInt(sessionStorage.getItem(`aurora_radio_idx_${canal}`) || '0', 10);
+    const rawSaved = sessionStorage.getItem(`aurora_radio_idx_${canal}`); let savedIdx = rawSaved !== null ? parseInt(rawSaved, 10) : Math.floor(Math.random() * Math.max(1, playList.length));
     if (isNaN(savedIdx) || savedIdx < 0 || savedIdx >= playList.length) savedIdx = 0;
 
     const loadTrack = (idx, autoPlay = false, restoreTime = 0) => {
