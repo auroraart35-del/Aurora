@@ -89,11 +89,11 @@ const { title, desc } = Astro.props;
   <section id="radio-box" transition:persist="radio-aurora" data-list={JSON.stringify(radioList)} class="layer-wrap amp" aria-label="Rádio Aurora">
   <div class="amp-barra"><span>rádio aurora</span><span aria-hidden="true">_ □ ×</span></div>
   <div class="amp-visor">
-    <span id="radio-tempo">00:00</span>
+    <span id="radio-tempo">00:00 / 00:00</span>
     <span class="amp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <strong id="radio-now">carregando faixa...</strong>
   </div>
-  <div class="amp-prog" aria-hidden="true"><i id="radio-prog"></i></div>
+  <div class="amp-prog" id="radio-prog-bar" role="slider" tabindex="0" aria-label="progresso da faixa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="00:00 de 00:00"><i id="radio-prog"></i></div>
   <div class="amp-canais" role="group" aria-label="canal da rádio">
     <button type="button" data-canal="genz" class="ativo" aria-pressed="true">gen z</button>
     <button type="button" data-canal="millennials" aria-pressed="false">millennials</button>
@@ -104,7 +104,7 @@ const { title, desc } = Astro.props;
     <button id="radio-next" type="button" aria-label="próxima faixa">▶▶|</button>
     <button id="radio-vol" type="button">vol: 100%</button>
   </div>
-  <audio id="radio-audio" preload="none"></audio>
+  <audio id="radio-audio" preload="metadata"></audio>
 </section>
 
 <Anos2000 />
@@ -535,13 +535,65 @@ const { title, desc } = Astro.props;
 
     const tempo = document.getElementById('radio-tempo');
     const prog = document.getElementById('radio-prog');
+    const progBar = document.getElementById('radio-prog-bar');
+    const fmtTempo = (sec) => {
+      if (!Number.isFinite(sec) || sec < 0) return '00:00';
+      const t = Math.floor(sec);
+      return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+    };
     const relogio = () => {
-      const t = Math.floor(aud.currentTime || 0);
-      if (tempo) tempo.textContent = `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
-      if (prog) prog.style.width = aud.duration ? `${(100 * aud.currentTime) / aud.duration}%` : '0';
+      const cur = fmtTempo(aud.currentTime || 0);
+      const dur = fmtTempo(aud.duration);
+      const pct = Number.isFinite(aud.duration) && aud.duration > 0
+        ? Math.min(100, Math.max(0, (100 * aud.currentTime) / aud.duration))
+        : 0;
+      if (tempo) tempo.textContent = `${cur} / ${dur}`;
+      if (prog) prog.style.width = `${pct}%`;
+      if (progBar) {
+        progBar.setAttribute('aria-valuenow', String(Math.round(pct)));
+        progBar.setAttribute('aria-valuetext', `${cur} de ${dur}`);
+      }
     };
     aud.addEventListener('timeupdate', relogio);
+    aud.addEventListener('loadedmetadata', relogio);
+    aud.addEventListener('durationchange', relogio);
     aud.addEventListener('emptied', relogio);
+
+    if (progBar && progBar.dataset.scrubBound !== '1') {
+      progBar.dataset.scrubBound = '1';
+      let dragging = false;
+      const seekAt = (clientX) => {
+        if (!Number.isFinite(aud.duration) || aud.duration <= 0) return;
+        const rect = progBar.getBoundingClientRect();
+        if (!rect.width) return;
+        const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+        aud.currentTime = ratio * aud.duration;
+        relogio();
+      };
+      progBar.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        progBar.setPointerCapture?.(e.pointerId);
+        seekAt(e.clientX);
+      });
+      progBar.addEventListener('pointermove', (e) => {
+        if (dragging) seekAt(e.clientX);
+      });
+      const stopDrag = () => { dragging = false; };
+      progBar.addEventListener('pointerup', stopDrag);
+      progBar.addEventListener('pointercancel', stopDrag);
+      progBar.addEventListener('keydown', (e) => {
+        if (!Number.isFinite(aud.duration) || aud.duration <= 0) return;
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          aud.currentTime = Math.min(aud.duration, aud.currentTime + 5);
+          relogio();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          aud.currentTime = Math.max(0, aud.currentTime - 5);
+          relogio();
+        }
+      });
+    }
     aud.addEventListener('play', () => renderPlayBtn(true));
     aud.addEventListener('playing', () => {
       box.classList.add('tocando');

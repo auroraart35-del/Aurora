@@ -8,6 +8,7 @@ const capa = (c) => (!c ? '' : c.startsWith('http') ? c : base + c.replace(/^\//
 const semanas = [...(Array.isArray(acervoData) ? acervoData : [])].sort((a, b) =>
   String(b?.semana ?? '').localeCompare(String(a?.semana ?? ''), 'pt-BR', { numeric: true })
 );
+const tipos = ['todos', 'livro', 'filme', 'série', 'álbum', 'jogo'];
 ---
 <Gazeta title="Acervo de Indicações — Aurora Coletivo" desc="Histórico semanal de indicações culturais do Aurora Coletivo.">
   <h1 class="sr-only">Acervo de indicações</h1>
@@ -22,7 +23,32 @@ const semanas = [...(Array.isArray(acervoData) ? acervoData : [])].sort((a, b) =
 
   <div class="band">
     <span>acervo de indicações</span>
-    <span class="n">{semanas.length} {semanas.length === 1 ? 'semana arquivada' : 'semanas arquivadas'}</span>
+    <span class="n" id="acervo-cont">{semanas.length} {semanas.length === 1 ? 'semana arquivada' : 'semanas arquivadas'}</span>
+  </div>
+
+  <div class="acervo-filtros" id="acervo-filtros">
+    <div class="acervo-tipos" role="group" aria-label="filtrar por categoria">
+      {tipos.map((t, i) => (
+        <button
+          type="button"
+          class={`acervo-tipo${i === 0 ? ' ativo' : ''}`}
+          data-filtro={t}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+        >
+          {t}
+        </button>
+      ))}
+    </div>
+    <label class="acervo-busca-wrap">
+      <span class="sr-only">Buscar no acervo</span>
+      <input
+        id="acervo-busca"
+        class="input acervo-busca"
+        type="search"
+        placeholder="buscar título, autor ou nota..."
+        autocomplete="off"
+      />
+    </label>
   </div>
 
   {semanas.length === 0 ? (
@@ -33,27 +59,116 @@ const semanas = [...(Array.isArray(acervoData) ? acervoData : [])].sort((a, b) =
       </p>
     </div>
   ) : (
-    <div class="acervo-lista">
-      {semanas.map((sem) => (
-        <section class="picks" aria-label={`Indicações da semana ${sem.semana}`}>
-          <div class="picks-head">
-            <span>semana nº {sem.semana} · {sem.data}</span>
-          </div>
-          <div class="picks-grid">
-            {(sem.itens ?? []).map((p) => (
-              <a class="pick" href={p.link || undefined} target="_blank" rel="noopener noreferrer">
-                <span class={`cover ${p.tipo === 'álbum' ? 'r-sq' : 'r-po'}`}>
-                  {p.capa
-                    ? <img src={capa(p.capa)} alt={`Capa de ${p.titulo}`} style="width:100%;height:100%;object-fit:cover" />
-                    : <span class="ph">{p.tipo}</span>}
-                </span>
-                <span class="pt">{p.titulo}</span>
-                <span class="pa">{p.autor}</span>
-              </a>
-            ))}
-          </div>
-        </section>
-      ))}
-    </div>
+    <>
+      <div class="acervo-lista" id="acervo-lista">
+        {semanas.map((sem) => (
+          <section class="picks" data-semana={sem.semana} aria-label={`Indicações da semana ${sem.semana}`}>
+            <div class="picks-head">
+              <span>semana nº {sem.semana} · {sem.data}</span>
+            </div>
+            <div class="picks-grid">
+              {(sem.itens ?? []).map((p) => {
+                const buscaTexto = [p.titulo, p.autor, p.nota, p.tipo].filter(Boolean).join(' ');
+                return (
+                  <a
+                    class="pick"
+                    href={p.link || undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-tipo={String(p.tipo ?? '').toLowerCase()}
+                    data-busca={buscaTexto}
+                  >
+                    <span class={`cover ${p.tipo === 'álbum' ? 'r-sq' : 'r-po'}`}>
+                      {p.capa
+                        ? <img src={capa(p.capa)} alt={`Capa de ${p.titulo}`} style="width:100%;height:100%;object-fit:cover" />
+                        : <span class="ph">{p.tipo}</span>}
+                    </span>
+                    <span class="pt">{p.titulo}</span>
+                    <span class="pa">{p.autor}</span>
+                    {p.nota && <span class="pn">{p.nota}</span>}
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
+      <div class="cell cellpad" id="acervo-vazio" style="border-top:0" hidden>
+        <p style="font-weight:400;margin:0">Nenhuma indicação encontrada para este filtro.</p>
+      </div>
+    </>
   )}
 </Gazeta>
+
+<script>
+  const normalizar = (s) =>
+    String(s || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+
+  const initAcervo = () => {
+    const bar = document.getElementById('acervo-filtros');
+    const lista = document.getElementById('acervo-lista');
+    const busca = document.getElementById('acervo-busca') as HTMLInputElement | null;
+    const vazio = document.getElementById('acervo-vazio');
+    const cont = document.getElementById('acervo-cont');
+    if (!bar || bar.dataset.ready === '1') return;
+    bar.dataset.ready = '1';
+
+    let tipoAtivo = 'todos';
+    const botoes = [...bar.querySelectorAll<HTMLButtonElement>('.acervo-tipo')];
+    const blocos = lista ? [...lista.querySelectorAll<HTMLElement>('.picks')] : [];
+    const totalSemanas = blocos.length;
+
+    const aplicarFiltro = () => {
+      const q = normalizar(busca?.value || '');
+      const tipoNorm = normalizar(tipoAtivo);
+      let semanasVisiveis = 0;
+
+      blocos.forEach((bloco) => {
+        const itens = [...bloco.querySelectorAll<HTMLElement>('.pick')];
+        let visiveis = 0;
+        itens.forEach((item) => {
+          const itemTipo = normalizar(item.dataset.tipo);
+          const itemBusca = normalizar(item.dataset.busca);
+          const bateTipo = tipoNorm === 'todos' || itemTipo === tipoNorm;
+          const bateBusca = !q || itemBusca.includes(q);
+          const mostrar = bateTipo && bateBusca;
+          item.hidden = !mostrar;
+          if (mostrar) visiveis += 1;
+        });
+        bloco.hidden = visiveis === 0;
+        if (visiveis > 0) semanasVisiveis += 1;
+      });
+
+      if (vazio && lista) {
+        vazio.hidden = semanasVisiveis > 0;
+      }
+      if (cont && totalSemanas > 0) {
+        cont.textContent =
+          tipoNorm === 'todos' && !q
+            ? `${totalSemanas} ${totalSemanas === 1 ? 'semana arquivada' : 'semanas arquivadas'}`
+            : `${semanasVisiveis} de ${totalSemanas} ${totalSemanas === 1 ? 'semana' : 'semanas'}`;
+      }
+    };
+
+    botoes.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tipoAtivo = btn.dataset.filtro || 'todos';
+        botoes.forEach((b) => {
+          const ativo = b === btn;
+          b.classList.toggle('ativo', ativo);
+          b.setAttribute('aria-pressed', String(ativo));
+        });
+        aplicarFiltro();
+      });
+    });
+
+    busca?.addEventListener('input', aplicarFiltro);
+  };
+
+  initAcervo();
+  document.addEventListener('astro:page-load', initAcervo);
+</script>
