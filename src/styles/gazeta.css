@@ -526,3 +526,12 @@ img { display: block; max-width: 100%; }
 .y2k-visitas { margin: 4px 0 20px; }
 
 h1, h2, h3, .band, .pill .topnav a, .navpanel a { font-family: "Trebuchet MS", "Lucida Grande", sans-serif; }
+
+/* seletor de canal da radio (gen z / millennials) */
+.amp-canais { display: flex; gap: 6px; padding: 0 8px 6px; }
+.amp-canais button {
+  flex: 1; padding: 3px 8px; border: 1px solid var(--hot);
+  background: transparent; color: var(--ink); font: inherit;
+  font-size: 11px; text-transform: uppercase; letter-spacing: .08em; cursor: pointer;
+}
+.amp-canais button.ativo { background: var(--sol); font-weight: 700; }

@@ -398,6 +398,18 @@ const { title, desc } = Astro.props;
       btn.textContent = on ? 'desligar som' : 'ligar som';
       btn.setAttribute('aria-pressed', String(on));
     };
+    canalBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        const novoCanal = b.dataset.canal;
+        if (!novoCanal || novoCanal === canal) return;
+        canal = novoCanal;
+        localStorage.setItem('aurora_radio_canal', canal);
+        sessionStorage.removeItem('aurora_radio_pos');
+        renderCanais();
+        const idxCanal = parseInt(sessionStorage.getItem(`aurora_radio_idx_${canal}`) || '0', 10);
+        loadTrack(isNaN(idxCanal) ? 0 : idxCanal, on, 0);
+      });
+    });
     btn.addEventListener('click', () => {
       on = !on;
       localStorage.setItem('aurora_radio_on', on ? '1' : '0');
