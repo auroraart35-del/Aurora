@@ -29,6 +29,13 @@
       "autor": "Louis-Ferdinand Céline",
       "link": "https://www.amazon.com.br/dp/8535914552?lv=shuf&channelId=425&plpRedirect=mhFallback",
       "capa": "/uploads/imagem_2026-12-12_150913468.png"
+    },
+    {
+      "tipo": "jogo",
+      "titulo": "Título do Jogo",
+      "autor": "Estúdio / Diretor",
+      "link": "",
+      "capa": ""
     }
   ]
 }
