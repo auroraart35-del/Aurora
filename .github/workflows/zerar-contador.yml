@@ -20,11 +20,11 @@ jobs:
     steps:
       - name: Reset no Abacus
         env:
-          ABACUS_ADMIN_KEY: "*** secrets.ABACUS_ADMIN_KEY }}"
+          ABACUS_TOKEN: "*** secrets.ABACUS_ADMIN_KEY }}"
         run: |
           set -euo pipefail
-          echo "admin key length: ${#ABACUS_ADMIN_KEY}"
-          CODE=$(curl -s -o /tmp/resp.txt -w "%{http_code}" -X POST "https://abacus.jasoncameron.dev/reset/ligaurora.com.br/visitantes2" -H "Authorization: Bearer $ABACUS_ADMIN_KEY")
+          echo "admin key length: ${#ABACUS_TOKEN}"
+          CODE=$(curl -s -o /tmp/resp.txt -w "%{http_code}" -X POST "https://abacus.jasoncameron.dev/reset/ligaurora.com.br/visitantes2" -H "Authorization: Bearer $ABACUS_TOKEN")
           echo "HTTP $CODE"
           RESP=$(cat /tmp/resp.txt)
           VALUE=$(echo "$RESP" | jq -r '.value // empty')
