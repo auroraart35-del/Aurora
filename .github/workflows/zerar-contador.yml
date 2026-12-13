@@ -1,0 +1,42 @@
+name: Zerar contador de visitantes
+
+# Disparo pelo botão no Pages CMS (.pages.yml -> actions) ou manual:
+#   gh workflow run zerar-contador.yml --repo auroraart35-del/Aurora
+# O payload do Pages CMS é contexto opcional; o reset não depende dele.
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS payload as JSON (contexto; não usado no reset)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  zerar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reset no Abacus
+        env:
+          ABACUS_ADMIN_KEY: "*** secrets.ABACUS_ADMIN_KEY }}"
+        run: |
+          set -euo pipefail
+          RESP=$(curl -sf -X POST "https://abacus.jasoncameron.dev/reset/ligaurora.com.br/visitantes" -H "Authorization: Bearer $ABACUS_ADMIN_KEY")
+          echo "resposta: $RESP"
+          VALUE=$(echo "$RESP" | jq -r '.value')
+          if [ "$VALUE" != "0" ]; then
+            echo "::error::reset não retornou 0 (valor: $VALUE)"
+            exit 1
+          fi
+      - name: Verificação independente (get)
+        run: |
+          set -euo pipefail
+          sleep 2
+          VAL=$(curl -sf "https://abacus.jasoncameron.dev/get/ligaurora.com.br/visitantes" | jq -r '.value')
+          echo "contador agora: $VAL"
+          if [ "$VAL" != "0" ]; then
+            echo "::error::contador não está em 0 (valor: $VAL)"
+            exit 1
+          fi

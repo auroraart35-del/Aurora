@@ -19,11 +19,14 @@ const atualizado = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/S
     const el = document.getElementById('contador');
     if (!el) return;
     try {
+      // ?dev=1 (uma vez) grava flag: este navegador passa a só ler, nunca contar
+      if (new URLSearchParams(location.search).has('dev')) localStorage.setItem('aurora_dev', '1');
       if (valor === undefined) {
-        // só conta no domínio oficial, uma vez por sessão
+        // só conta no domínio oficial, uma vez por sessão; browser de dev (?dev=1) nunca conta
         const oficial = location.hostname.endsWith('ligaurora.com.br');
-        const novo = oficial && !sessionStorage.getItem('aurora_visita');
-        const r = await fetch(`https://abacus.jasoncameron.dev/${novo ? 'hit' : 'get'}/ligaurora.com.br/visitas`);
+        const dev = localStorage.getItem('aurora_dev') === '1';
+        const novo = oficial && !dev && !sessionStorage.getItem('aurora_visita');
+        const r = await fetch(`https://abacus.jasoncameron.dev/${novo ? 'hit' : 'get'}/ligaurora.com.br/visitantes`);
         if (!r.ok) return;
         valor = (await r.json()).value;
         if (novo) sessionStorage.setItem('aurora_visita', '1');
