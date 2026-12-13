@@ -10,6 +10,7 @@
 
 import substack from './substack.json';
 import siteConfig from './site.json';
+import dossiesConfig from './dossies.json';
 
 const temSubstack = substack.length > 0;
 
@@ -157,6 +158,23 @@ const dec = (s) => {
   return cur;
 };
 
+const extrairAutor = (html) => {
+  if (typeof html !== 'string') return '';
+  const textoLimpo = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const m = textoLimpo.match(/[-–—]\s*Texto\s+por\s+([^,.;\n]+)/i);
+  return m ? m[1].trim() : '';
+};
+
+const dossiePorPublicacao = new Map();
+for (const d of Array.isArray(dossiesConfig) ? dossiesConfig : []) {
+  const nome = String(d?.titulo ?? '').trim();
+  if (!nome) continue;
+  for (const pid of Array.isArray(d?.publicacoes) ? d.publicacoes : []) {
+    const key = String(pid ?? '').trim();
+    if (key && !dossiePorPublicacao.has(key)) dossiePorPublicacao.set(key, nome);
+  }
+}
+
 const reais = substack.map((p, i) => ({
   ...p,
   titulo: dec(p.titulo),
@@ -164,6 +182,8 @@ const reais = substack.map((p, i) => ({
   corpo: Array.isArray(p.corpo) ? p.corpo.map(dec) : dec(p.corpo),
   numero: String(substack.length - i).padStart(3, '0'),
   tag: 'texto',
+  autor: p.autor || extrairAutor(p.html) || siteConfig.nome,
+  dossie: p.dossie || dossiePorPublicacao.get(p.id) || undefined,
   data: fmt(p.iso, { day: '2-digit', month: 'short', year: 'numeric' }),
   meta: fmt(p.iso, { day: '2-digit', month: '2-digit' }) + '.',
   kws: [],

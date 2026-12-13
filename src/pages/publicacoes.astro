@@ -1,12 +1,12 @@
 ---
 import Gazeta from '../layouts/Gazeta.astro';
 import imgMetodo from '../assets/img/metodo.jpg';
-import { site, posts } from '../data/site.js';
+import { site } from '../data/site.js';
+import { getCatalogoEnsaios } from '../data/ensaios.js';
 import datelines from '../data/datelines.json';
 import edicoes from '../data/edicoes.json';
 const base = import.meta.env.BASE_URL;
-// índice = backend: mesmo módulo que alimenta o leitor (src/data/site.js)
-const publicacoes = posts;
+const publicacoes = await getCatalogoEnsaios(base);
 const dl = datelines.find((d) => d.pagina === 'publicacoes') || { texto1: 'publicações · arquivo', texto2: 'órgão aurora', texto3: 'mande seu texto em:' };
 ---
 <Gazeta title="Publicações — Aurora Coletivo" desc="Arquivo público do Aurora Coletivo: leitura direta no sítio, assinatura via Substack.">
@@ -37,10 +37,10 @@ const dl = datelines.find((d) => d.pagina === 'publicacoes') || { texto1: 'publi
 
   <div class="band" id="arquivo"><span>as publicações</span><span class="n">clique para abrir</span></div>
   <nav class="ledger rise" aria-label="arquivo de publicações">
-    {publicacoes.map(p => (
-      <a class="row" href={`${base}publicacoes/${p.id}/`}>
-        <span class="num">nº {p.numero}</span>
-        <span class="title">{p.titulo}</span>
+    {publicacoes.map((p, idx) => (
+      <a class="row" href={p.url}>
+        <span class="num">{p.numero ? `nº ${p.numero}` : String(publicacoes.length - idx).padStart(3, '0')}</span>
+        <span class="title">{p.titulo}{p.dossie ? ` · [${p.dossie}]` : ''}</span>
         <span class="date">{p.data} · abrir ↓</span>
       </a>
     ))}

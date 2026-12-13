@@ -1,0 +1,317 @@
+<button type="button" class="citar-float" id="citar-trecho" hidden>citar trecho</button>
+
+<script>
+  (() => {
+    let cleanup = null;
+
+    const copyText = async (text) => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {}
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      } catch {
+        return false;
+      }
+    };
+
+    const initLeitorTools = () => {
+      if (cleanup) {
+        cleanup();
+        cleanup = null;
+      }
+
+      const article = document.getElementById('leitor-artigo');
+      const prose = article?.querySelector('.leitor-prosa');
+      const floatBtn = document.getElementById('citar-trecho');
+      const copyBtn = document.getElementById('copiar-citacao');
+      if (!article || !prose) return;
+
+      const titulo = article.dataset.titulo || document.title;
+      const autor = article.dataset.autor || 'Aurora Coletivo';
+
+      // ---------- 1. Notas de rodapé marginais (Sidenotes >= 1100px) ----------
+      const mdSection = prose.querySelector('section[data-footnotes]');
+      const collected = [];
+      const hiddenBlocks = [];
+
+      if (mdSection) {
+        hiddenBlocks.push(mdSection);
+        const refs = [...prose.querySelectorAll('sup a[data-footnote-ref], a[data-footnote-ref]')];
+        refs.forEach((ref, index) => {
+          const href = ref.getAttribute('href') || '';
+          if (!href.startsWith('#')) return;
+          const targetId = href.slice(1);
+          const li = mdSection.querySelector(`#${CSS.escape(targetId)}`);
+          if (!li) return;
+          const clone = li.cloneNode(true);
+          clone.querySelectorAll('[data-footnote-backref], .data-footnote-backref').forEach((b) => b.remove());
+          const num = (ref.textContent || '').trim() || String(index + 1);
+          collected.push({ ref, num, html: clone.innerHTML.trim() });
+        });
+      } else {
+        // Suporte a notas do Substack (<a href="#footnote-N"> + <a href="#footnote-anchor-N">)
+        const refs = [...prose.querySelectorAll('a[href^="#footnote-"]')].filter(
+          (a) => !a.getAttribute('href')?.startsWith('#footnote-anchor-')
+        );
+        refs.forEach((ref, index) => {
+          const href = ref.getAttribute('href') || '';
+          const match = href.match(/^#footnote-(.+)$/);
+          if (!match) return;
+          const key = match[1];
+          const anchor = prose.querySelector(`a[href="#footnote-anchor-${CSS.escape(key)}"]`);
+          const wrapper = anchor?.parentElement;
+          if (!wrapper) return;
+          hiddenBlocks.push(wrapper);
+          const clone = wrapper.cloneNode(true);
+          clone.querySelectorAll(`a[href="#footnote-anchor-${CSS.escape(key)}"]`).forEach((b) => b.remove());
+          const num = (ref.textContent || '').trim() || String(index + 1);
+          collected.push({ ref, num, html: clone.innerHTML.trim() });
+        });
+      }
+
+      const mq = matchMedia('(min-width: 1100px)');
+      let rail = null;
+      let noteEls = [];
+      let rafId = 0;
+
+      const clearActiveNotes = () => {
+        noteEls.forEach((n) => n.classList.remove('ativa'));
+      };
+
+      const renderSidenotes = () => {
+        if (!collected.length) return;
+        if (!mq.matches) {
+          article.classList.remove('has-sidenotes');
+          if (rail) {
+            rail.remove();
+            rail = null;
+          }
+          noteEls = [];
+          hiddenBlocks.forEach((el) => el.removeAttribute('hidden'));
+          return;
+        }
+
+        article.classList.add('has-sidenotes');
+        hiddenBlocks.forEach((el) => el.setAttribute('hidden', ''));
+
+        if (!rail) {
+          rail = document.createElement('aside');
+          rail.className = 'sidenotes-rail';
+          rail.setAttribute('aria-label', 'notas marginais');
+          article.appendChild(rail);
+        } else {
+          rail.textContent = '';
+        }
+
+        noteEls = [];
+        const articleTop = article.getBoundingClientRect().top + window.scrollY;
+        let lastBottom = 0;
+        const gap = 10;
+
+        collected.forEach((item, i) => {
+          const note = document.createElement('div');
+          note.className = 'sidenote';
+          note.dataset.fn = String(i);
+          note.innerHTML = `<span class="sidenote-num">${item.num}</span><div class="sidenote-body">${item.html}</div>`;
+          rail.appendChild(note);
+
+          const refRect = item.ref.getBoundingClientRect();
+          const desiredTop = Math.max(0, refRect.top + window.scrollY - articleTop);
+          const top = Math.max(desiredTop, lastBottom ? lastBottom + gap : 0);
+          note.style.top = `${top}px`;
+          lastBottom = top + note.offsetHeight;
+          noteEls.push(note);
+        });
+      };
+
+      const scheduleSidenotes = () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          renderSidenotes();
+        });
+      };
+
+      const refCleanups = [];
+      collected.forEach((item, i) => {
+        const highlight = () => {
+          clearActiveNotes();
+          if (noteEls[i]) noteEls[i].classList.add('ativa');
+        };
+        const onClick = (e) => {
+          if (!mq.matches || !noteEls[i]) return;
+          e.preventDefault();
+          highlight();
+          noteEls[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        };
+        item.ref.addEventListener('mouseenter', highlight);
+        item.ref.addEventListener('focus', highlight);
+        item.ref.addEventListener('mouseleave', clearActiveNotes);
+        item.ref.addEventListener('blur', clearActiveNotes);
+        item.ref.addEventListener('click', onClick);
+        refCleanups.push(() => {
+          item.ref.removeEventListener('mouseenter', highlight);
+          item.ref.removeEventListener('focus', highlight);
+          item.ref.removeEventListener('mouseleave', clearActiveNotes);
+          item.ref.removeEventListener('blur', clearActiveNotes);
+          item.ref.removeEventListener('click', onClick);
+        });
+      });
+
+      const onResize = () => scheduleSidenotes();
+      const onImgLoad = (e) => {
+        if (e.target instanceof HTMLImageElement) scheduleSidenotes();
+      };
+      window.addEventListener('resize', onResize);
+      prose.addEventListener('load', onImgLoad, true);
+      if (mq.addEventListener) mq.addEventListener('change', scheduleSidenotes);
+      renderSidenotes();
+
+      // ---------- 2. Citação formatada & seleção flutuante ----------
+      let floatTimer = 0;
+      let copyTimer = 0;
+
+      const getSelectedProseText = () => {
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed || sel.rangeCount === 0) return '';
+        const range = sel.getRangeAt(0);
+        if (!prose.contains(range.commonAncestorContainer)) return '';
+        const raw = sel.toString().replace(/\s+/g, ' ').trim();
+        return raw;
+      };
+
+      const formatarCitacao = (trecho) => {
+        const url = window.location.href;
+        if (trecho) {
+          return `"${trecho}" — ${autor}, "${titulo}", Aurora Coletivo (${url})`;
+        }
+        return `${autor}, "${titulo}", Aurora Coletivo (${url})`;
+      };
+
+      const hideFloat = () => {
+        if (!floatBtn) return;
+        floatBtn.hidden = true;
+        floatBtn.classList.remove('copiado');
+        floatBtn.textContent = 'citar trecho';
+      };
+
+      const positionFloat = () => {
+        if (!floatBtn) return;
+        const text = getSelectedProseText();
+        if (!text) {
+          hideFloat();
+          return;
+        }
+        const sel = window.getSelection();
+        const range = sel.getRangeAt(0);
+        const rect = range.getBoundingClientRect();
+        if (!rect || (!rect.width && !rect.height)) {
+          hideFloat();
+          return;
+        }
+        floatBtn.textContent = 'citar trecho';
+        floatBtn.classList.remove('copiado');
+        floatBtn.hidden = false;
+
+        const btnW = floatBtn.offsetWidth || 100;
+        const btnH = floatBtn.offsetHeight || 28;
+        const topAbove = rect.top - btnH - 8;
+        const top = topAbove > 64 ? topAbove : rect.bottom + 8;
+        const left = Math.min(
+          window.innerWidth - btnW - 12,
+          Math.max(12, rect.left + rect.width / 2 - btnW / 2)
+        );
+        floatBtn.style.top = `${Math.round(top)}px`;
+        floatBtn.style.left = `${Math.round(left)}px`;
+      };
+
+      const onSelectionCheck = () => {
+        requestAnimationFrame(positionFloat);
+      };
+
+      const onFloatMouseDown = (e) => {
+        e.preventDefault();
+      };
+
+      const onFloatClick = async () => {
+        const text = getSelectedProseText();
+        if (!text || !floatBtn) return;
+        const ok = await copyText(formatarCitacao(text));
+        if (!ok) return;
+        floatBtn.textContent = 'copiado';
+        floatBtn.classList.add('copiado');
+        clearTimeout(floatTimer);
+        floatTimer = window.setTimeout(() => {
+          hideFloat();
+          window.getSelection()?.removeAllRanges();
+        }, 1500);
+      };
+
+      const onCopyBtnClick = async () => {
+        if (!copyBtn) return;
+        const text = getSelectedProseText();
+        const ok = await copyText(formatarCitacao(text));
+        if (!ok) return;
+        copyBtn.textContent = 'copiado';
+        copyBtn.classList.add('copiado');
+        clearTimeout(copyTimer);
+        copyTimer = window.setTimeout(() => {
+          copyBtn.textContent = 'copiar citação';
+          copyBtn.classList.remove('copiado');
+        }, 1800);
+      };
+
+      const onDocMouseDown = (e) => {
+        if (floatBtn && e.target !== floatBtn && !floatBtn.hidden) {
+          requestAnimationFrame(() => {
+            if (!getSelectedProseText()) hideFloat();
+          });
+        }
+      };
+
+      document.addEventListener('mouseup', onSelectionCheck);
+      document.addEventListener('keyup', onSelectionCheck);
+      document.addEventListener('touchend', onSelectionCheck);
+      document.addEventListener('mousedown', onDocMouseDown);
+      window.addEventListener('scroll', hideFloat, { passive: true });
+      floatBtn?.addEventListener('mousedown', onFloatMouseDown);
+      floatBtn?.addEventListener('click', onFloatClick);
+      copyBtn?.addEventListener('click', onCopyBtnClick);
+
+      cleanup = () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        clearTimeout(floatTimer);
+        clearTimeout(copyTimer);
+        window.removeEventListener('resize', onResize);
+        prose.removeEventListener('load', onImgLoad, true);
+        if (mq.removeEventListener) mq.removeEventListener('change', scheduleSidenotes);
+        refCleanups.forEach((fn) => fn());
+        document.removeEventListener('mouseup', onSelectionCheck);
+        document.removeEventListener('keyup', onSelectionCheck);
+        document.removeEventListener('touchend', onSelectionCheck);
+        document.removeEventListener('mousedown', onDocMouseDown);
+        window.removeEventListener('scroll', hideFloat);
+        floatBtn?.removeEventListener('mousedown', onFloatMouseDown);
+        floatBtn?.removeEventListener('click', onFloatClick);
+        copyBtn?.removeEventListener('click', onCopyBtnClick);
+        hideFloat();
+      };
+    };
+
+    initLeitorTools();
+    document.addEventListener('astro:page-load', initLeitorTools);
+  })();
+</script>

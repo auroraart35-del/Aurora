@@ -212,3 +212,62 @@ content:
         label: Endereço do link
         type: string
         description: 'Usado quando Tipo = link; abre em nova aba.'
+  - name: ensaios
+    label: Ensaios e textos
+    type: collection
+    path: src/content/ensaios
+    format: yaml-frontmatter
+    filename: '{primary}.md'
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+        description: 'Título do ensaio.'
+      - name: autor
+        label: Autor / Heterónimo
+        type: string
+        default: Aurora Coletivo
+        description: 'Assinatura exibida no ensaio e nas citações.'
+      - name: data
+        label: Data de publicação
+        type: date
+        required: true
+      - name: dossie
+        label: Dossiê
+        type: string
+        description: 'Caderno temático opcional (agrupa ensaios em /dossies).'
+      - name: tag
+        label: Tag
+        type: string
+      - name: resumo
+        label: Resumo
+        type: text
+      - name: body
+        label: Corpo do ensaio
+        type: markdown
+  - name: dossies
+    label: Dossiês — cadernos temáticos
+    type: file
+    path: src/data/dossies.json
+    format: json
+    list: true
+    fields:
+      - name: titulo
+        label: Título do dossiê
+        type: string
+        required: true
+        description: 'Nome do caderno temático.'
+      - name: slug
+        label: Slug (opcional)
+        type: string
+        description: 'Identificador na URL; se vazio, usa o título.'
+      - name: descricao
+        label: Descrição
+        type: text
+        description: 'Nota editorial do caderno.'
+      - name: publicacoes
+        label: IDs das publicações
+        type: string
+        list: true
+        description: 'Slugs dos textos (ex.: organicismo-politico1) vinculados a este dossiê.'
