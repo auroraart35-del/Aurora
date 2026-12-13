@@ -293,6 +293,9 @@ const { title, desc } = Astro.props;
       if (hit(e.target)) playClick();
     }, { passive: true });
   })();
+</script>
+<script is:inline>
+(function() {
   // radio aurora (canais gen z / millennials em loop infinito)
   const initRadio = () => {
     const box = document.getElementById('radio-box');
@@ -454,6 +457,7 @@ const { title, desc } = Astro.props;
   };
   initRadio();
   document.addEventListener("astro:page-load", initRadio);
+})();
 </script>
 <script is:inline>
 (function () {
