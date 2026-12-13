@@ -71,7 +71,7 @@ const { title, desc } = Astro.props;
 
   <section id="radio-box" transition:persist="radio-aurora" data-list={JSON.stringify(radioList)} class="layer-wrap" aria-label="Rádio Aurora" style="margin:1.5rem auto 1rem;padding:1rem 1.25rem;border:1px solid currentColor;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;font-size:.9rem;">
   <div style="display:flex;flex-direction:column;gap:.2rem;min-width:220px;flex:1;">
-    <span style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75;">rádio aurora · rotação 20 min</span>
+    <span style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75;">rádio aurora · TRANSMISSÃO CONTÍNUA</span>
     <strong id="radio-now" style="font-weight:700;">carregando faixa...</strong>
   </div>
   <div style="display:flex;align-items:center;gap:.6rem;">
@@ -313,26 +313,59 @@ const { title, desc } = Astro.props;
         sessionStorage.setItem('aurora_radio_pos', JSON.stringify({ src: aud.getAttribute('src'), t: aud.currentTime }));
       }
     });
-    const getIdx = () => Math.floor(Date.now() / STEP) % list.length;
-    const sync = (forcePlay = false) => {
-      const idx = getIdx();
-      const item = list[idx];
-      if (idx !== curIdx) {
-        curIdx = idx;
-        nowEl.textContent = `${item.faixa} — ${item.artista}`;
-        if (item.src) {
+    const activeList = list.filter((t) => t && typeof t.src === 'string' && t.src.trim() !== '');
+    const playList = activeList.length ? activeList : list;
+
+    let savedIdx = parseInt(sessionStorage.getItem('aurora_radio_idx') || '0', 10);
+    if (isNaN(savedIdx) || savedIdx < 0 || savedIdx >= playList.length) savedIdx = 0;
+
+    const loadTrack = (idx, autoPlay = false, restoreTime = 0) => {
+      if (!playList.length) return;
+      curIdx = ((idx % playList.length) + playList.length) % playList.length;
+      sessionStorage.setItem('aurora_radio_idx', String(curIdx));
+      const item = playList[curIdx];
+      nowEl.textContent = `${item.faixa} — ${item.artista}`;
+      if (item.src) {
+        if (aud.getAttribute('src') !== item.src) {
           aud.src = item.src;
-          try {
-            const saved = JSON.parse(sessionStorage.getItem('aurora_radio_pos') || 'null');
-            if (saved && saved.src === item.src && saved.t > 0) {
-              aud.addEventListener('loadedmetadata', () => { if (saved.t < aud.duration) aud.currentTime = saved.t; }, { once: true });
-            }
-          } catch {}
-          if (on || forcePlay) aud.play().catch(() => {});
-        } else {
-          aud.removeAttribute('src');
-          aud.load();
         }
+        if (restoreTime > 0) {
+          aud.addEventListener('loadedmetadata', () => {
+            if (restoreTime < aud.duration) aud.currentTime = restoreTime;
+          }, { once: true });
+        }
+        if (on || autoPlay) aud.play().catch(() => {});
+      } else {
+        aud.removeAttribute('src');
+        aud.load();
+      }
+    };
+
+    if (!aud.dataset.seqBound) {
+      aud.dataset.seqBound = '1';
+      aud.addEventListener('ended', () => {
+        sessionStorage.removeItem('aurora_radio_pos');
+        loadTrack(curIdx + 1, true, 0);
+      });
+      aud.addEventListener('error', () => {
+        if (on && playList.length > 1) {
+          loadTrack(curIdx + 1, true, 0);
+        }
+      });
+    }
+
+    const sync = (forcePlay = false) => {
+      if (curIdx === -1) {
+        let restoreT = 0;
+        try {
+          const saved = JSON.parse(sessionStorage.getItem('aurora_radio_pos') || 'null');
+          if (saved && playList[savedIdx] && saved.src === playList[savedIdx].src && saved.t > 0) {
+            restoreT = saved.t;
+          }
+        } catch {}
+        loadTrack(savedIdx, on || forcePlay, restoreT);
+      } else if (on || forcePlay) {
+        aud.play().catch(() => {});
       }
       btn.textContent = on ? 'desligar som' : 'ligar som';
       btn.setAttribute('aria-pressed', String(on));
@@ -346,8 +379,7 @@ const { title, desc } = Astro.props;
     });
     sync();
     if (on && aud.src) aud.play().catch(() => {});
-    if (!window._radioTimer) window._radioTimer = setInterval(() => sync(), 15000);
-  };
+    if (!window._radioTimer) window._radioTimer = };
   initRadio();
   document.addEventListener("astro:page-load", initRadio);
 </script>
