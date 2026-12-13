@@ -27,6 +27,7 @@ const proxima = i > 0 ? catalogo[i - 1] ?? null : null;
 const { Content } = await render(atual.entry);
 const autor = atual.autor || site.nome;
 const edicao = atual.edicao;
+import AustroBoros from '../../components/AustroBoros.astro';
 ---
 <Gazeta title={`${atual.titulo} — Aurora Coletivo`} desc={atual.resumo || atual.titulo}>
   <div class="dateline">

@@ -10,6 +10,7 @@ export async function getStaticPaths() {
 
 const { edicao } = Astro.props;
 const base = import.meta.env.BASE_URL;
+import AustroBoros from '../../components/AustroBoros.astro';
 ---
 <Gazeta title={`${edicao.titulo} — Edições — Aurora Coletivo`} desc={edicao.descricao || `Edição temática ${edicao.titulo} do Aurora Coletivo.`}>
   <div class="dateline">

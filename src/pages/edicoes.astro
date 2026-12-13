@@ -5,6 +5,7 @@ import { getEdicoes } from '../data/ensaios.js';
 
 const base = import.meta.env.BASE_URL;
 const edicoes = await getEdicoes(base);
+import AustroBoros from '../components/AustroBoros.astro';
 ---
 <Gazeta title="Edições — Aurora Coletivo" desc="Cadernos temáticos e edições organizadas do Aurora Coletivo.">
   <h1 class="sr-only">Edições</h1>

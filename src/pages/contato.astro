@@ -5,6 +5,7 @@ import { site } from '../data/site.js';
 import contatoData from '../data/contato.json';
 import datelines from '../data/datelines.json';
 const dl = datelines.find((d) => d.pagina === 'contato') || { texto1: 'contato · canal único', texto2: 'funcionamos o dia todo' };
+import AustroBoros from '../components/AustroBoros.astro';
 ---
 <Gazeta title="Contato — Aurora Coletivo" desc="Canal único do Aurora Coletivo: e-mail. Funcionamos o dia todo.">
   <div class="dateline">

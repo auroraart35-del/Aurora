@@ -17,6 +17,7 @@ const anterior = i >= 0 ? catalogo[i + 1] ?? null : null;
 const proxima = i > 0 ? catalogo[i - 1] ?? null : null;
 const autor = p.autor || site.nome;
 const edicao = p.edicao?.trim() || p.dossie?.trim();
+import AustroBoros from '../../components/AustroBoros.astro';
 ---
 
 <Gazeta title={`${p.titulo} — Aurora Coletivo`} desc={p.resumo}>

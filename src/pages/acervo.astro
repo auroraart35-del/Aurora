@@ -9,6 +9,7 @@ const semanas = [...(Array.isArray(acervoData) ? acervoData : [])].sort((a, b) =
   String(b?.semana ?? '').localeCompare(String(a?.semana ?? ''), 'pt-BR', { numeric: true })
 );
 const tipos = ['todos', 'livro', 'filme', 'série', 'álbum', 'jogo'];
+import AustroBoros from '../components/AustroBoros.astro';
 ---
 <Gazeta title="Acervo de Indicações — Aurora Coletivo" desc="Histórico semanal de indicações culturais do Aurora Coletivo.">
   <h1 class="sr-only">Acervo de indicações</h1>
