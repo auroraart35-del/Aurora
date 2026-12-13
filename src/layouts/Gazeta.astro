@@ -313,6 +313,39 @@ const { title, desc } = Astro.props;
     initForm();
     document.addEventListener('astro:page-load', () => { initChrome(); initHoje(); initForm(); });
 
+    // emblema: o sol segue o cursor como um olho (tilt 3D suave; reduced motion desliga).
+    // listener de documento (sobrevive a view transitions) re-consultando #sun a cada evento.
+    if (!reduce) {
+      const MAX = 10; // graus
+      const clamp1 = (v: number) => Math.max(-1, Math.min(1, v));
+      let tX = 0, tY = 0, cX = 0, cY = 0, raf = 0;
+      const tick = () => {
+        cX += (tX - cX) * 0.12;
+        cY += (tY - cY) * 0.12;
+        const sun = document.getElementById('sun');
+        if (sun) {
+          sun.style.setProperty('--tilt-x', cX.toFixed(2) + 'deg');
+          sun.style.setProperty('--tilt-y', cY.toFixed(2) + 'deg');
+        }
+        raf = (Math.abs(tX - cX) > 0.01 || Math.abs(tY - cY) > 0.01) ? requestAnimationFrame(tick) : 0;
+      };
+      const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+      addEventListener('pointermove', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        const sun = document.getElementById('sun');
+        if (!sun) return;
+        const r = sun.getBoundingClientRect();
+        const dx = clamp1((e.clientX - (r.left + r.width / 2)) / (innerWidth / 2));
+        const dy = clamp1((e.clientY - (r.top + r.height / 2)) / (innerHeight / 2));
+        tY = dx * MAX;   // cursor à direita -> o emblema vira para a direita
+        tX = -dy * MAX;  // cursor acima -> ergue o rosto
+        kick();
+      }, { passive: true });
+      const reset = () => { tX = 0; tY = 0; kick(); };
+      document.addEventListener('mouseleave', reset);
+      addEventListener('blur', reset);
+    }
+
   
   // efeitos sonoros retro (Web Audio API)
   (() => {
