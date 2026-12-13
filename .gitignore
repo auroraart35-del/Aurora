@@ -31,3 +31,7 @@ shots/
 # GSD planning working scratch
 .planning/tmp/
 .planning/research/.cache/
+
+audios_temp/
+scripts/*.ps1
+scripts/*.cjs
