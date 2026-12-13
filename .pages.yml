@@ -8,8 +8,16 @@ content:
     path: src/data/indicacoes.json
     format: json
     fields:
-      - { name: semana, label: Número da semana, type: string, required: true }
-      - { name: data, label: "Data (ex.: 18.12.)", type: string, required: true }
+      - name: semana
+        label: Número da semana
+        type: string
+        required: true
+        description: 'A semana de referência desta lista.'
+      - name: data
+        label: Data
+        type: string
+        required: true
+        description: 'Formato curto: **18.12.**'
       - name: itens
         label: Indicações
         type: object
@@ -21,10 +29,24 @@ content:
             required: true
             options:
               values: [álbum, filme, série, livro]
-          - { name: titulo, label: Título, type: string, required: true }
-          - { name: autor, label: Artista / direção / autoria, type: string }
-          - { name: link, label: Link para a obra, type: string }
-          - { name: capa, label: Capa, type: image }
+            description: 'A categoria da obra.'
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+            description: 'Título da obra indicada.'
+          - name: autor
+            label: Artista / direção / autoria
+            type: string
+            description: 'Como a autoria aparece na lista.'
+          - name: link
+            label: Link para a obra
+            type: string
+            description: 'Endereço da obra; abre em nova aba.'
+          - name: capa
+            label: Capa
+            type: image
+            description: 'Imagem da capa; o upload é servido de /uploads.'
   - name: site
     label: Configuração do site
     type: file
@@ -32,20 +54,48 @@ content:
     format: json
     fields:
       - { name: nome, label: Nome do coletivo, type: string, required: true }
-      - { name: substack, label: URL do Substack, type: string, required: true }
-      - { name: email, label: E-mail de contato, type: string, required: true }
-      - { name: protocolo, label: Protocolo do turno, type: string }
-      - { name: x, label: "Perfil no X (URL)", type: string }
-      - { name: rodape, label: 'Rodapé — texto principal (o e-mail entra automático no fim)', type: string }
-      - { name: rodape_fino, label: 'Rodapé — texto secundário (o ano entra automático no fim)', type: string }
+      - name: substack
+        label: URL do Substack
+        type: string
+        required: true
+        description: 'Usado nos botões de assinatura do site.'
+      - name: email
+        label: E-mail de contato
+        type: string
+        required: true
+        description: 'E-mail **universal**: rodapé, contato e publicações. Muda aqui, muda em tudo.'
+      - name: protocolo
+        label: Protocolo do turno
+        type: string
+        description: 'Fechamento e publicação do turno.'
+      - name: x
+        label: Perfil no X
+        type: string
+        description: 'URL do perfil; alimenta o ícone social da home.'
+      - name: rodape
+        label: Rodapé — texto principal
+        type: string
+        description: 'O e-mail entra automático no fim; aparece em todas as páginas.'
+      - name: rodape_fino
+        label: Rodapé — texto secundário
+        type: string
+        description: 'Lado direito do rodapé; o ano entra automático no fim.'
   - name: sobre
     label: 'Sobre & manifesto'
     type: file
     path: src/data/sobre.json
     format: json
     fields:
-      - { name: sobre, label: 'Texto "Sobre nós"', type: text, required: true }
-      - { name: manifesto, label: 'Manifesto — caixa única; parágrafos se separam com linha em branco', type: text, required: true }
+      - name: sobre
+        label: 'Texto "Sobre nós"'
+        type: text
+        required: true
+        description: 'Parágrafo da seção **Sobre nós** da home. A faixa inferior é a coleção Faixa inferior.'
+      - name: manifesto
+        label: Manifesto
+        type: text
+        required: true
+        description: 'Texto completo do manifesto; parágrafos se separam com **linha em branco**.'
   - name: mortos
     label: Mortos — referências
     type: file
@@ -53,18 +103,38 @@ content:
     format: json
     list: true
     fields:
-      - { name: name, label: Nome, type: string, required: true }
-      - { name: years, label: Anos, type: string }
-      - { name: line, label: Linha, type: text }
-      - { name: url, label: URL, type: string }
-      - { name: img, label: Imagem da referência, type: image }
+      - name: name
+        label: Nome
+        type: string
+        required: true
+        description: 'Nome da referência.'
+      - name: years
+        label: Anos
+        type: string
+        description: 'Anos de vida/atuação, como aparecem na faixa.'
+      - name: line
+        label: Linha
+        type: text
+        description: 'A frase atribuída à referência.'
+      - name: url
+        label: URL
+        type: string
+        description: 'Link externo da referência.'
+      - name: img
+        label: Imagem da referência
+        type: image
+        description: 'Retrato/imagem; o upload é servido de /uploads.'
   - name: contato
     label: Contato
     type: file
     path: src/data/contato.json
     format: json
     fields:
-      - { name: texto, label: Texto de abertura, type: text, required: true }
+      - name: texto
+        label: Texto de abertura
+        type: text
+        required: true
+        description: 'Abre a página de contato.'
   - name: datelines
     label: Datelinas — faixa por página
     type: file
@@ -78,17 +148,36 @@ content:
         required: true
         options:
           values: [inicio, publicacoes, contato]
-      - { name: texto1, label: Texto 1 (esquerda), type: string, required: true }
-      - { name: texto2, label: Texto 2, type: string }
-      - { name: texto3, label: 'Texto 3 — em publicações, o e-mail do site entra automático no fim', type: string }
+        description: 'A página desta dateline; **uma entrada por página**.'
+      - name: texto1
+        label: Texto 1
+        type: string
+        required: true
+        description: 'Esquerda da faixa. No inicio, é o prefixo antes da data do dia.'
+      - name: texto2
+        label: Texto 2
+        type: string
+        description: 'Segundo texto da faixa.'
+      - name: texto3
+        label: Texto 3
+        type: string
+        description: 'Em publicações, o e-mail do site entra automático no fim.'
   - name: edicoes
     label: Edições da revista — aviso
     type: file
     path: src/data/edicoes.json
     format: json
     fields:
-      - { name: titulo, label: Título do aviso, type: string, required: true }
-      - { name: texto, label: Texto de apoio, type: text, required: true }
+      - name: titulo
+        label: Título do aviso
+        type: string
+        required: true
+        description: 'Aparece na home e em publicações — muda nas duas.'
+      - name: texto
+        label: Texto de apoio
+        type: text
+        required: true
+        description: 'Corpo do aviso; também único para as duas páginas.'
   - name: faixa
     label: Faixa inferior — texto e links
     type: file
@@ -97,11 +186,21 @@ content:
     list: true
     fields:
       - name: tipo
-        label: Tipo — texto ou link
+        label: Tipo
         type: select
         required: true
         options:
           values: [texto, link]
-      - { name: texto, label: 'Texto (quando tipo = texto)', type: text }
-      - { name: nome, label: 'Nome do link (quando tipo = link)', type: string }
-      - { name: url, label: 'Endereço do link (quando tipo = link)', type: string }
+        description: '**texto** = texto corrido; **link** = nome clicável. A faixa roda a lista em loop.'
+      - name: texto
+        label: Texto
+        type: text
+        description: 'Usado quando Tipo = texto.'
+      - name: nome
+        label: Nome do link
+        type: string
+        description: 'Usado quando Tipo = link; o que aparece clicável na faixa.'
+      - name: url
+        label: Endereço do link
+        type: string
+        description: 'Usado quando Tipo = link; abre em nova aba.'
