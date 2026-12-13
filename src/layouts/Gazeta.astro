@@ -11,6 +11,7 @@ const nav = [
   { href: `${base}contato/`, label: 'contato' },
 ];
 import radioList from '../data/radio.json';
+import Anos2000 from '../components/Anos2000.astro';
 const { title, desc } = Astro.props;
 ---<!doctype html>
 <html lang="pt-BR">
@@ -19,8 +20,9 @@ const { title, desc } = Astro.props;
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={desc} />
-  <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} /><link rel="alternate icon" href={`${base}favicon.ico`} />
+  <link rel="alternate icon" href={`${base}favicon.ico`} />
   <ClientRouter />
+<link rel="icon" type="image/svg+xml" href={`${base}botao-sol.svg`} />
 </head>
 <body>
   <!-- print texture: turbulence + displacement (print-fx) + 3-level dither -->
@@ -69,17 +71,24 @@ const { title, desc } = Astro.props;
     <slot />
   </main>
 
-  <section id="radio-box" transition:persist="radio-aurora" data-list={JSON.stringify(radioList)} class="layer-wrap" aria-label="Rádio Aurora" style="margin:1.5rem auto 1rem;padding:1rem 1.25rem;border:1px solid currentColor;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;font-size:.9rem;">
-  <div style="display:flex;flex-direction:column;gap:.2rem;min-width:220px;flex:1;">
-    <span style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75;">rádio aurora</span>
-    <strong id="radio-now" style="font-weight:700;">carregando faixa...</strong>
+  <section id="radio-box" transition:persist="radio-aurora" data-list={JSON.stringify(radioList)} class="layer-wrap amp" aria-label="Rádio Aurora">
+  <div class="amp-barra"><span>rádio aurora</span><span aria-hidden="true">_ □ ×</span></div>
+  <div class="amp-visor">
+    <span id="radio-tempo">00:00</span>
+    <span class="amp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <strong id="radio-now">carregando faixa...</strong>
   </div>
-  <div style="display:flex;align-items:center;gap:.6rem;">
-    <button id="radio-vol" type="button" style="border:1px solid currentColor;background:transparent;color:inherit;padding:.4rem .7rem;font:inherit;cursor:pointer;">vol: 100%</button>
-    <button id="radio-btn" type="button" style="border:1px solid currentColor;background:transparent;color:inherit;padding:.4rem .85rem;font:inherit;cursor:pointer;">ligar som</button>
+  <div class="amp-prog" aria-hidden="true"><i id="radio-prog"></i></div>
+  <div class="amp-botoes">
+    <button id="radio-prev" type="button" aria-label="faixa anterior">|◄◄</button>
+    <button id="radio-btn" type="button">ligar som</button>
+    <button id="radio-next" type="button" aria-label="próxima faixa">►►|</button>
+    <button id="radio-vol" type="button">vol: 100%</button>
   </div>
   <audio id="radio-audio" preload="none"></audio>
 </section>
+
+<Anos2000 />
 
 <footer class="foot layer-wrap" style="filter:url(#print-fx)">
     <span>aurora coletivo · est. 2026 · sem sede — orgaoaurora@gmail.com</span>
@@ -308,6 +317,23 @@ const { title, desc } = Astro.props;
       });
     }
     applyVol();
+    const pular = (passo) => {
+      sessionStorage.removeItem('aurora_radio_pos');
+      loadTrack(curIdx + passo);
+    };
+    document.getElementById('radio-prev')?.addEventListener('click', () => pular(-1));
+    document.getElementById('radio-next')?.addEventListener('click', () => pular(1));
+    const tempo = document.getElementById('radio-tempo');
+    const prog = document.getElementById('radio-prog');
+    const relogio = () => {
+      const t = Math.floor(aud.currentTime || 0);
+      if (tempo) tempo.textContent = `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+      if (prog) prog.style.width = aud.duration ? `${(100 * aud.currentTime) / aud.duration}%` : '0';
+    };
+    aud.addEventListener('timeupdate', relogio);
+    aud.addEventListener('emptied', relogio);
+    aud.addEventListener('playing', () => box.classList.add('tocando'));
+    ['pause', 'emptied'].forEach((e) => aud.addEventListener(e, () => box.classList.remove('tocando')));
     aud.addEventListener('timeupdate', () => {
       if (aud.src && !aud.paused) {
         sessionStorage.setItem('aurora_radio_pos', JSON.stringify({ src: aud.getAttribute('src'), t: aud.currentTime }));
