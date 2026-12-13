@@ -1,0 +1,1602 @@
+[
+ {
+  "hash": "ee7912f",
+  "date": "Sat Dec 12 14:47:40 2026 -0300",
+  "subject": "CMS e Substack",
+  "files": [
+   ".github/workflows/deploy.yml",
+   ".pages.yml",
+   "package-lock.json",
+   "package.json",
+   "public/uploads/.gitkeep",
+   "scripts/substack.mjs",
+   "src/data/indicacoes.json",
+   "src/data/site.js",
+   "src/data/substack.json",
+   "src/pages/index.astro",
+   "src/pages/publicacoes.astro",
+   "src/pages/publicacoes/[slug].astro",
+   "src/styles/gazeta.css"
+  ],
+  "ins": 357,
+  "dels": 0
+ },
+ {
+  "hash": "dfe387a",
+  "date": "Sat Dec 12 17:55:12 2026 +0000",
+  "subject": "substack: textos novos",
+  "files": [
+   "src/data/substack.json"
+  ],
+  "ins": 18,
+  "dels": 0
+ },
+ {
+  "hash": "f50bb4b",
+  "date": "Sat Dec 12 15:01:40 2026 -0300",
+  "subject": "Create public/uploads/imagem_2026-12-12_150137788.png (via Pages CMS)",
+  "files": [
+   "public/uploads/imagem_2026-12-12_150137788.png"
+  ],
+  "ins": 0,
+  "dels": 0
+ },
+ {
+  "hash": "b57be38",
+  "date": "Sat Dec 12 15:04:51 2026 -0300",
+  "subject": "Create public/uploads/51528-solaris-0-600-0-900-crop.jpg (via Pages CMS)",
+  "files": [
+   "public/uploads/51528-solaris-0-600-0-900-crop.jpg"
+  ],
+  "ins": 0,
+  "dels": 0
+ },
+ {
+  "hash": "9f44710",
+  "date": "Sat Dec 12 15:07:46 2026 -0300",
+  "subject": "Create public/uploads/zub7RPjzswho7XZAB5Me3R2TA7o-0-150-0-225-crop.jpg (via Pages CMS)",
+  "files": [
+   "public/uploads/zub7RPjzswho7XZAB5Me3R2TA7o-0-150-0-225-crop.jpg"
+  ],
+  "ins": 0,
+  "dels": 0
+ },
+ {
+  "hash": "4bce10e",
+  "date": "Sat Dec 12 15:09:16 2026 -0300",
+  "subject": "Create public/uploads/imagem_2026-12-12_150913468.png (via Pages CMS)",
+  "files": [
+   "public/uploads/imagem_2026-12-12_150913468.png"
+  ],
+  "ins": 0,
+  "dels": 0
+ },
+ {
+  "hash": "71f882f",
+  "date": "Sat Dec 12 15:09:44 2026 -0300",
+  "subject": "Update src/data/indicacoes.json (via Pages CMS)",
+  "files": [
+   "src/data/indicacoes.json"
+  ],
+  "ins": 31,
+  "dels": 0
+ },
+ {
+  "hash": "a3844d3",
+  "date": "Sat Dec 12 15:22:27 2026 -0300",
+  "subject": "Atualiza email oficial na pagina de contato",
+  "files": [
+   "src/pages/contato.astro"
+  ],
+  "ins": 2,
+  "dels": 0
+ },
+ {
+  "hash": "1549684",
+  "date": "Sat Dec 12 15:32:48 2026 -0300",
+  "subject": "Conecta assinatura ao Substack",
+  "files": [
+   "src/pages/index.astro",
+   "src/pages/publicacoes.astro"
+  ],
+  "ins": 7,
+  "dels": 0
+ },
+ {
+  "hash": "6bf3356",
+  "date": "Sat Dec 12 15:36:11 2026 -0300",
+  "subject": "Adiciona link oficial do X",
+  "files": [
+   "src/pages/index.astro"
+  ],
+  "ins": 1,
+  "dels": 0
+ },
+ {
+  "hash": "399a903",
+  "date": "Sat Dec 12 16:21:08 2026 -0300",
+  "subject": "Atualiza imagens editoriais e separa metodo.jpg",
+  "files": [
+   "src/assets/img/metodo.jpg",
+   "src/assets/img/press.jpg",
+   "src/assets/img/rio-night.jpg",
+   "src/pages/publicacoes.astro"
+  ],
+  "ins": 2,
+  "dels": 0
+ },
+ {
+  "hash": "f121daa",
+  "date": "Sat Dec 12 19:03:23 2026 +0000",
+  "subject": "docs: bring local planning docs onto new-version base",
+  "files": [
+   ".planning/ROADMAP.md",
+   ".planning/STATE.md",
+   ".planning/codebase/ARCHITECTURE.md",
+   ".planning/codebase/CONCERNS.md",
+   ".planning/codebase/CONVENTIONS.md",
+   ".planning/codebase/INTEGRATIONS.md",
+   ".planning/codebase/STACK.md",
+   ".planning/codebase/STRUCTURE.md",
+   ".planning/codebase/TESTING.md",
+   ".planning/phases/01-data-coherence-hygiene/01-01-PLAN.md",
+   ".planning/phases/01-data-coherence-hygiene/01-01-SUMMARY.md",
+   ".planning/phases/01-data-coherence-hygiene/01-02-PLAN.md",
+   ".planning/phases/01-data-coherence-hygiene/01-02-SUMMARY.md",
+   ".planning/phases/01-data-coherence-hygiene/01-CONTEXT.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/04-01-PLAN.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/04-02-PLAN.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/04-03-PLAN.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/04-04-PLAN.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/04-CONTEXT.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/04-DISCUSSION-LOG.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/04-PATTERNS.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/04-RESEARCH.md",
+   ".planning/state.json"
+  ],
+  "ins": 3607,
+  "dels": 0
+ },
+ {
+  "hash": "59aa633",
+  "date": "Sat Dec 12 04:40:44 2026 +0000",
+  "subject": "remove tag system site-wide (owner: it was only gone from home)",
+  "files": [
+   "src/pages/index.astro",
+   "src/pages/publicacoes.astro",
+   "src/pages/publicacoes/[slug].astro",
+   "src/styles/gazeta.css"
+  ],
+  "ins": 3,
+  "dels": 0
+ },
+ {
+  "hash": "f0d2c5f",
+  "date": "Sat Dec 12 04:46:07 2026 +0000",
+  "subject": "publicacoes comments: nuke welcome+stamp-row, marquee fixes (4 groups)",
+  "files": [
+   "src/layouts/Gazeta.astro",
+   "src/pages/publicacoes.astro",
+   "src/styles/gazeta.css"
+  ],
+  "ins": 5,
+  "dels": 0
+ },
+ {
+  "hash": "a3b84c2",
+  "date": "Sat Dec 12 18:00:10 2026 -0300",
+  "subject": "Finaliza imagens artisticas, letreiro index e placas de arte e futurismo",
+  "files": [
+   "src/layouts/Gazeta.astro",
+   "src/pages/contato.astro",
+   "src/pages/publicacoes.astro"
+  ],
+  "ins": 13,
+  "dels": 0
+ },
+ {
+  "hash": "c82e4b1",
+  "date": "Sat Dec 12 18:12:10 2026 -0300",
+  "subject": "Restaura Gazeta completo com letreiro de arte e futurismo",
+  "files": [
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 181,
+  "dels": 0
+ },
+ {
+  "hash": "f8a4b2a",
+  "date": "Sat Dec 12 18:25:19 2026 -0300",
+  "subject": "Atualiza caixa Assine e rodape",
+  "files": [
+   "src/layouts/Gazeta.astro",
+   "src/pages/index.astro"
+  ],
+  "ins": 3,
+  "dels": 0
+ },
+ {
+  "hash": "2c932ea",
+  "date": "Sat Dec 12 19:05:36 2026 -0300",
+  "subject": "Atualiza textos e placa da pagina de contato",
+  "files": [
+   "src/pages/contato.astro"
+  ],
+  "ins": 4,
+  "dels": 0
+ },
+ {
+  "hash": "65d0b11",
+  "date": "Sat Dec 12 19:10:47 2026 -0300",
+  "subject": "Atualiza cabecalho e remove titulo da imagem em publicacoes",
+  "files": [
+   "src/pages/publicacoes.astro"
+  ],
+  "ins": 3,
+  "dels": 0
+ },
+ {
+  "hash": "6c87bdc",
+  "date": "Sat Dec 12 19:14:46 2026 -0300",
+  "subject": "Atualiza cabecalho da pagina inicial",
+  "files": [
+   "src/pages/index.astro"
+  ],
+  "ins": 2,
+  "dels": 0
+ },
+ {
+  "hash": "94a9d96",
+  "date": "Sat Dec 12 19:15:53 2026 -0300",
+  "subject": "Remove numero 007",
+  "files": [
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 1,
+  "dels": 0
+ },
+ {
+  "hash": "d7ebda2",
+  "date": "Sat Dec 12 19:19:46 2026 -0300",
+  "subject": "Atualiza citacoes de Os Nossos Mortos e adiciona Peter Sloterdijk",
+  "files": [
+   "src/pages/index.astro"
+  ],
+  "ins": 7,
+  "dels": 0
+ },
+ {
+  "hash": "d7b7989",
+  "date": "Sat Dec 12 19:22:09 2026 -0300",
+  "subject": "Adiciona retrato de Peter Sloterdijk",
+  "files": [
+   "src/assets/img/sloterdijk.jpg",
+   "src/pages/index.astro"
+  ],
+  "ins": 2,
+  "dels": 0
+ },
+ {
+  "hash": "a897eef",
+  "date": "Sat Dec 12 19:28:04 2026 -0300",
+  "subject": "Decodifica entidades HTML nos textos vindos do Substack",
+  "files": [
+   "src/data/site.js"
+  ],
+  "ins": 26,
+  "dels": 0
+ },
+ {
+  "hash": "d968d72",
+  "date": "Sat Dec 12 19:35:11 2026 -0300",
+  "subject": "Corrige decodificacao dupla dos textos do Substack",
+  "files": [
+   "src/data/site.js"
+  ],
+  "ins": 17,
+  "dels": 0
+ },
+ {
+  "hash": "2215007",
+  "date": "Sat Dec 12 19:39:42 2026 -0300",
+  "subject": "Adiciona efeitos sonoros retro de hover e click",
+  "files": [
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 51,
+  "dels": 0
+ },
+ {
+  "hash": "8ce236b",
+  "date": "Sat Dec 12 19:43:00 2026 -0300",
+  "subject": "Corrige favicon na aba do navegador e vincula foto de Sloterdijk",
+  "files": [
+   "public/favicon.svg",
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 2,
+  "dels": 0
+ },
+ {
+  "hash": "f41caad",
+  "date": "Sat Dec 12 19:44:19 2026 -0300",
+  "subject": "Garante destravamento imediato do audio retro",
+  "files": [
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 25,
+  "dels": 0
+ },
+ {
+  "hash": "db023d6",
+  "date": "Sat Dec 12 20:11:33 2026 -0300",
+  "subject": "Adiciona Radio Aurora com rotacao de 20 min no rodape",
+  "files": [
+   "src/data/radio.json",
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 657,
+  "dels": 0
+ },
+ {
+  "hash": "8adac50",
+  "date": "Sat Dec 12 20:15:01 2026 -0300",
+  "subject": "Integra embed do Spotify na Radio Aurora",
+  "files": [
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 32,
+  "dels": 0
+ },
+ {
+  "hash": "ceed5c5",
+  "date": "Sat Dec 12 20:16:22 2026 -0300",
+  "subject": "Adiciona botao de controle de volume na Radio Aurora",
+  "files": [
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 17,
+  "dels": 0
+ },
+ {
+  "hash": "59bc0e1",
+  "date": "Sat Dec 12 20:20:09 2026 -0300",
+  "subject": "Remove embed do Spotify e deixa player nativo da Radio Aurora",
+  "files": [
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 23,
+  "dels": 0
+ },
+ {
+  "hash": "9fdac59",
+  "date": "Sat Dec 12 20:31:10 2026 -0300",
+  "subject": "Ativa 23 faixas MP3 na Radio Aurora",
+  "files": [
+   "public/audio/001.mp3",
+   "public/audio/003.mp3",
+   "public/audio/004.mp3",
+   "public/audio/006.mp3",
+   "public/audio/007.mp3",
+   "public/audio/008.mp3",
+   "public/audio/009.mp3",
+   "public/audio/010.mp3",
+   "public/audio/012.mp3",
+   "public/audio/013.mp3",
+   "public/audio/014.mp3",
+   "public/audio/015.mp3",
+   "public/audio/016.mp3",
+   "public/audio/018.mp3",
+   "public/audio/019.mp3",
+   "public/audio/020.mp3",
+   "public/audio/022.mp3",
+   "public/audio/025.mp3",
+   "public/audio/026.mp3",
+   "public/audio/027.mp3",
+   "public/audio/028.mp3",
+   "public/audio/029.mp3",
+   "public/audio/030.mp3",
+   "src/data/radio.json",
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 24,
+  "dels": 0
+ },
+ {
+  "hash": "b80be91",
+  "date": "Sat Dec 12 20:34:30 2026 -0300",
+  "subject": "Persiste player da Radio Aurora entre paginas com View Transitions",
+  "files": [
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 9,
+  "dels": 0
+ },
+ {
+  "hash": "0150dce",
+  "date": "Sat Dec 12 20:37:30 2026 -0300",
+  "subject": "Evita reinicio do audio na troca de pagina",
+  "files": [
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 13,
+  "dels": 0
+ },
+ {
+  "hash": "3f1f5b0",
+  "date": "Sat Dec 12 21:03:37 2026 -0300",
+  "subject": "Adequa proporcao das imagens no mobile",
+  "files": [
+   "src/styles/gazeta.css"
+  ],
+  "ins": 3,
+  "dels": 0
+ },
+ {
+  "hash": "add5b8f",
+  "date": "Sat Dec 12 21:07:37 2026 -0300",
+  "subject": "Ajusta proporcao 1:1 dos retratos no mobile",
+  "files": [
+   "src/styles/gazeta.css"
+  ],
+  "ins": 1,
+  "dels": 0
+ },
+ {
+  "hash": "325e1a6",
+  "date": "Sat Dec 12 21:14:45 2026 -0300",
+  "subject": "Remove contagem regressiva e frase de fechamento do leitor",
+  "files": [
+   "src/layouts/Gazeta.astro",
+   "src/pages/publicacoes/[slug].astro"
+  ],
+  "ins": 0,
+  "dels": 26
+ },
+ {
+  "hash": "583cc73",
+  "date": "Sat Dec 12 21:16:58 2026 -0300",
+  "subject": "Corrige botao pausar do rotator de referencias",
+  "files": [
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 20,
+  "dels": 0
+ },
+ {
+  "hash": "9c26833",
+  "date": "Sat Dec 12 21:21:00 2026 -0300",
+  "subject": "fix(radio): persist audio playback across page transitions and clean layout",
+  "files": [
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 78,
+  "dels": 0
+ },
+ {
+  "hash": "a618f7c",
+  "date": "Sat Dec 12 21:28:19 2026 -0300",
+  "subject": "fix(date): enforce America/Sao_Paulo timezone on dateline",
+  "files": [
+   "src/layouts/Gazeta.astro",
+   "src/pages/index.astro"
+  ],
+  "ins": 23,
+  "dels": 0
+ },
+ {
+  "hash": "4c7326c",
+  "date": "Sat Dec 12 22:03:28 2026 -0300",
+  "subject": "feat(radio): activate 65 uploaded tracks from Cloudflare R2",
+  "files": [
+   "src/data/radio.json"
+  ],
+  "ins": 65,
+  "dels": 0
+ },
+ {
+  "hash": "d8a752f",
+  "date": "Sat Dec 12 22:05:27 2026 -0300",
+  "subject": "feat(radio): play full track duration sequentially and loop playlist",
+  "files": [
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 53,
+  "dels": 0
+ },
+ {
+  "hash": "abf9824",
+  "date": "Sat Dec 12 22:21:29 2026 -0300",
+  "subject": "fix(radio): remove rotation interval label and ignore .wrangler",
+  "files": [
+   ".gitignore"
+  ],
+  "ins": 1,
+  "dels": 0
+ },
+ {
+  "hash": "ba9bf28",
+  "date": "Sat Dec 12 22:34:31 2026 -0300",
+  "subject": "fix(radio): corrige build, avanco de faixa e rotulo",
+  "files": [
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 3,
+  "dels": 0
+ },
+ {
+  "hash": "da44423",
+  "date": "Sat Dec 12 22:37:26 2026 -0300",
+  "subject": "fix(home): destaque unico em largura total",
+  "files": [
+   "src/pages/index.astro",
+   "src/styles/gazeta.css"
+  ],
+  "ins": 8,
+  "dels": 0
+ },
+ {
+  "hash": "127d9c9",
+  "date": "Sat Dec 12 19:46:36 2026 +0000",
+  "subject": "docs: map existing codebase",
+  "files": [
+   ".planning/codebase/ARCHITECTURE.md",
+   ".planning/codebase/CONCERNS.md",
+   ".planning/codebase/CONVENTIONS.md",
+   ".planning/codebase/INTEGRATIONS.md",
+   ".planning/codebase/STACK.md",
+   ".planning/codebase/STRUCTURE.md",
+   ".planning/codebase/TESTING.md"
+  ],
+  "ins": 666,
+  "dels": 0
+ },
+ {
+  "hash": "990496c",
+  "date": "Sat Dec 12 21:26:05 2026 +0000",
+  "subject": "docs: generate 7-doc canonical set, verify all against code, fix stale PRODUCT.md identifiers",
+  "files": [
+   "PRODUCT.md",
+   "README.md",
+   "docs/ARCHITECTURE.md",
+   "docs/CONFIGURATION.md",
+   "docs/DEPLOYMENT.md",
+   "docs/DEVELOPMENT.md",
+   "docs/GETTING-STARTED.md",
+   "docs/TESTING.md"
+  ],
+  "ins": 621,
+  "dels": 0
+ },
+ {
+  "hash": "3013458",
+  "date": "Sun Dec 13 01:27:49 2026 +0000",
+  "subject": "chore: carry local hygiene + planning re-baseline onto current main",
+  "files": [
+   ".gitignore",
+   ".planning/PROJECT.md",
+   ".planning/REQUIREMENTS.md",
+   ".planning/ROADMAP.md",
+   ".planning/STATE.md",
+   ".planning/codebase/CONCERNS.md",
+   ".planning/codebase/STRUCTURE.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/04-01-PLAN.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/04-02-PLAN.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/04-03-PLAN.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/04-04-PLAN.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/04-CONTEXT.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/COVERAGE.md",
+   "README.md",
+   "assets/fonts/arimo-latin-ext.woff2",
+   "assets/fonts/arimo-latin.woff2",
+   "assets/fonts/bebas-neue-400-latin-ext.woff2",
+   "assets/fonts/bebas-neue-400-latin.woff2",
+   "docs/ARCHITECTURE.md",
+   "docs/CONFIGURATION.md",
+   "docs/DEPLOYMENT.md",
+   "docs/DEVELOPMENT.md",
+   "docs/GETTING-STARTED.md",
+   "docs/TESTING.md",
+   "package-lock.json",
+   "package.json",
+   "src/assets/img/cruzesousa.jpg",
+   "src/assets/img/dawn.jpg",
+   "src/assets/img/hilda.jpg",
+   "src/styles/fonts/arimo-700-latin-ext.woff2",
+   "src/styles/fonts/arimo-latin-ext.woff2",
+   "src/styles/fonts/bebas-neue-400-latin-ext.woff2",
+   "src/styles/fonts/bebas-neue-400-latin.woff2"
+  ],
+  "ins": 769,
+  "dels": 0
+ },
+ {
+  "hash": "ec897d8",
+  "date": "Sun Dec 13 01:58:00 2026 +0000",
+  "subject": "feat: cara anos 2000 (botao 88x31, contador, player, selos, pixel art)",
+  "files": [
+   "public/botao-aurora.svg",
+   "public/botao-sol.svg",
+   "src/components/Anos2000.astro",
+   "src/layouts/Gazeta.astro",
+   "src/styles/gazeta.css"
+  ],
+  "ins": 103,
+  "dels": 0
+ },
+ {
+  "hash": "18e0fbe",
+  "date": "Sat Dec 12 23:02:49 2026 -0300",
+  "subject": "fix(footer): remove codigo do botao",
+  "files": [
+   "src/components/Anos2000.astro"
+  ],
+  "ins": 0,
+  "dels": 2
+ },
+ {
+  "hash": "cd869ce",
+  "date": "Sat Dec 12 23:08:09 2026 -0300",
+  "subject": "fix(footer): melhor visualizado em 125%",
+  "files": [
+   "src/components/Anos2000.astro"
+  ],
+  "ins": 1,
+  "dels": 0
+ },
+ {
+  "hash": "54868dd",
+  "date": "Sat Dec 12 23:11:30 2026 -0300",
+  "subject": "fix(footer): espaco entre contador e botao",
+  "files": [
+   "src/styles/gazeta.css"
+  ],
+  "ins": 2,
+  "dels": 0
+ },
+ {
+  "hash": "234f074",
+  "date": "Sun Dec 13 02:12:31 2026 +0000",
+  "subject": "feat(cursor): anel com rotulo no lugar do cursor pixelado",
+  "files": [
+   "src/components/Cursor.astro",
+   "src/layouts/Gazeta.astro",
+   "src/styles/gazeta.css"
+  ],
+  "ins": 47,
+  "dels": 0
+ },
+ {
+  "hash": "a439090",
+  "date": "Sun Dec 13 02:23:17 2026 +0000",
+  "subject": "feat(index): faixa com autores e links para a Amazon",
+  "files": [
+   "src/components/Cursor.astro",
+   "src/data/autores.json",
+   "src/layouts/Gazeta.astro",
+   "src/styles/gazeta.css"
+  ],
+  "ins": 291,
+  "dels": 0
+ },
+ {
+  "hash": "49c1e3d",
+  "date": "Sat Dec 12 23:55:56 2026 -0300",
+  "subject": "style(typo): migra tipografia para Trebuchet MS e Verdana (anos 2000)",
+  "files": [
+   "PRODUCT.md",
+   "src/styles/gazeta.css"
+  ],
+  "ins": 13,
+  "dels": 0
+ },
+ {
+  "hash": "58e142a",
+  "date": "Sun Dec 13 00:13:50 2026 -0300",
+  "subject": "feat(radio): filtra faixas pre-2016 e adiciona curadoria Geese / BC,NR",
+  "files": [
+   "src/data/radio.json"
+  ],
+  "ins": 110,
+  "dels": 0
+ },
+ {
+  "hash": "df55340",
+  "date": "Sun Dec 13 00:21:21 2026 -0300",
+  "subject": "feat(radio): adiciona 20 faixas millennials (The Strokes, Interpol, etc.)",
+  "files": [
+   "src/data/radio.json"
+  ],
+  "ins": 519,
+  "dels": 0
+ },
+ {
+  "hash": "9f56d07",
+  "date": "Sun Dec 13 00:26:19 2026 -0300",
+  "subject": "feat(radio): adiciona mais 20 faixas millennials (Phoenix, LCD, Interpol, etc.)",
+  "files": [
+   "src/data/radio.json"
+  ],
+  "ins": 573,
+  "dels": 0
+ },
+ {
+  "hash": "4150e66",
+  "date": "Sun Dec 13 00:27:05 2026 -0300",
+  "subject": "feat(radio): ativa seletor de canais Gen Z e Millennials no player",
+  "files": [
+   "src/data/radio.json",
+   "src/layouts/Gazeta.astro",
+   "src/styles/gazeta.css"
+  ],
+  "ins": 369,
+  "dels": 0
+ },
+ {
+  "hash": "c05c368",
+  "date": "Sun Dec 13 00:29:07 2026 -0300",
+  "subject": "fix(radio): corrige seletor de canais Gen Z e Millennials no Gazeta.astro",
+  "files": [
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 26,
+  "dels": 0
+ },
+ {
+  "hash": "6f5d8f8",
+  "date": "Sun Dec 13 00:30:49 2026 -0300",
+  "subject": "fix(radio): reescreve initRadio com suporte completo aos canais Gen Z e Millennials",
+  "files": [
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 39,
+  "dels": 0
+ },
+ {
+  "hash": "042ea82",
+  "date": "Sun Dec 13 00:35:28 2026 -0300",
+  "subject": "fix(radio): reconstroi radio.json completo e isola script do player",
+  "files": [
+   "src/data/radio.json",
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 398,
+  "dels": 0
+ },
+ {
+  "hash": "ad0815f",
+  "date": "Sun Dec 13 00:40:10 2026 -0300",
+  "subject": "feat(radio): intercala artistas e sorteia faixa inicial por canal",
+  "files": [
+   "src/data/radio.json",
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 393,
+  "dels": 0
+ },
+ {
+  "hash": "5cfa04a",
+  "date": "Sun Dec 13 00:42:39 2026 -0300",
+  "subject": "feat(radio): toca todas as faixas do canal em ordem aleatoria sem repetir ate zerar",
+  "files": [
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 97,
+  "dels": 0
+ },
+ {
+  "hash": "49427d0",
+  "date": "Sun Dec 13 00:46:04 2026 -0300",
+  "subject": "feat(radio): restaura acervo completo do R2 nos canais Gen Z e Millennials",
+  "files": [
+   "src/data/radio.json"
+  ],
+  "ins": 794,
+  "dels": 0
+ },
+ {
+  "hash": "f3f36f9",
+  "date": "Sun Dec 13 00:59:06 2026 -0300",
+  "subject": "feat(indice): filtra livros de aventura da lista original + A Cartuxa de Parma",
+  "files": [
+   "src/data/autores.json"
+  ],
+  "ins": 95,
+  "dels": 0
+ },
+ {
+  "hash": "a370b33",
+  "date": "Sun Dec 13 01:05:45 2026 -0300",
+  "subject": "feat(marquee): substitui indice pelo texto de Sobre nos na faixa inferior",
+  "files": [
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 6,
+  "dels": 0
+ },
+ {
+  "hash": "e2d84fa",
+  "date": "Sun Dec 13 04:09:10 2026 +0000",
+  "subject": "chore: remove phase 4 (editorial-cms-sveltia) + re-baseline planning against a439090",
+  "files": [
+   ".planning/PROJECT.md",
+   ".planning/REQUIREMENTS.md",
+   ".planning/ROADMAP.md",
+   ".planning/STATE.md",
+   ".planning/codebase/CONCERNS.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/04-01-PLAN.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/04-02-PLAN.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/04-03-PLAN.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/04-CONTEXT.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/04-DISCUSSION-LOG.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/04-PATTERNS.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/04-RESEARCH.md",
+   ".planning/phases/04-4-editorial-cms-sveltia/COVERAGE.md"
+  ],
+  "ins": 117,
+  "dels": 0
+ },
+ {
+  "hash": "98356d7",
+  "date": "Sun Dec 13 04:44:34 2026 +0000",
+  "subject": "feat(cms): semeia dados editáveis do site em JSON para o Pages CMS",
+  "files": [
+   "public/uploads/muertos/camoes.jpg",
+   "public/uploads/muertos/deleuze.webp",
+   "public/uploads/muertos/junger.jpg",
+   "public/uploads/muertos/marinetti.jpg",
+   "public/uploads/muertos/nietzsche.jpg",
+   "public/uploads/muertos/pessoa.jpg",
+   "public/uploads/muertos/sloterdijk.jpg",
+   "src/data/contato.json",
+   "src/data/muertos.json",
+   "src/data/site.js",
+   "src/data/site.json",
+   "src/data/sobre.json"
+  ],
+  "ins": 73,
+  "dels": 0
+ },
+ {
+  "hash": "e0a9a20",
+  "date": "Sun Dec 13 04:45:34 2026 +0000",
+  "subject": "feat(cms): registra coleções site, sobre, mortos, autores e contato no Pages CMS",
+  "files": [
+   ".pages.yml"
+  ],
+  "ins": 57,
+  "dels": 0
+ },
+ {
+  "hash": "ead1413",
+  "date": "Sun Dec 13 04:48:14 2026 +0000",
+  "subject": "feat(cms): liga páginas às fontes JSON editáveis e aposenta imagens duplicadas",
+  "files": [
+   "src/assets/img/camoes.jpg",
+   "src/assets/img/deleuze.webp",
+   "src/assets/img/junger.jpg",
+   "src/assets/img/marinetti.jpg",
+   "src/assets/img/nietzsche.jpg",
+   "src/assets/img/pessoa.jpg",
+   "src/assets/img/sloterdijk.jpg",
+   "src/pages/contato.astro",
+   "src/pages/index.astro",
+   "src/pages/publicacoes.astro"
+  ],
+  "ins": 16,
+  "dels": 0
+ },
+ {
+  "hash": "8ed41d0",
+  "date": "Sun Dec 13 04:52:50 2026 +0000",
+  "subject": "docs(quick-261213-60f): full CMS editing capacity plan, summary and state update",
+  "files": [
+   ".planning/STATE.md",
+   ".planning/quick/261213-60f-the-pages-cms-doesnt-have-all-we-need-i-/261213-60f-PLAN.md",
+   ".planning/quick/261213-60f-the-pages-cms-doesnt-have-all-we-need-i-/261213-60f-SUMMARY.md"
+  ],
+  "ins": 251,
+  "dels": 0
+ },
+ {
+  "hash": "48790cc",
+  "date": "Sun Dec 13 05:30:55 2026 +0000",
+  "subject": "feat(cms): rodapé, datelinas e aviso de edições viram editáveis; manifesto em caixa única",
+  "files": [
+   ".pages.yml",
+   "public/botao-sol.svg",
+   "src/data/datelines.json",
+   "src/data/edicoes.json",
+   "src/data/site.json",
+   "src/data/sobre.json",
+   "src/layouts/Gazeta.astro",
+   "src/pages/contato.astro",
+   "src/pages/index.astro",
+   "src/pages/publicacoes.astro"
+  ],
+  "ins": 82,
+  "dels": 0
+ },
+ {
+  "hash": "24cb62f",
+  "date": "Sun Dec 13 05:30:58 2026 +0000",
+  "subject": "fix(favicon): emblema da Aurora no lugar do logo do Astro",
+  "files": [
+   "public/favicon.ico"
+  ],
+  "ins": 0,
+  "dels": 0
+ },
+ {
+  "hash": "7924021",
+  "date": "Sun Dec 13 05:40:55 2026 +0000",
+  "subject": "feat(cms): faixa inferior vira lista única de texto e links",
+  "files": [
+   ".pages.yml",
+   "src/data/faixa.json",
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 29,
+  "dels": 0
+ },
+ {
+  "hash": "db81e99",
+  "date": "Sun Dec 13 05:51:27 2026 +0000",
+  "subject": "fix(chrome): re-bind listeners após view transitions; centraliza caps da faixa",
+  "files": [
+   "src/data/autores.json",
+   "src/layouts/Gazeta.astro",
+   "src/styles/gazeta.css"
+  ],
+  "ins": 80,
+  "dels": 0
+ },
+ {
+  "hash": "9bba506",
+  "date": "Sun Dec 13 05:51:30 2026 +0000",
+  "subject": "chore(cms): remove coleção Autores",
+  "files": [
+   ".pages.yml"
+  ],
+  "ins": 0,
+  "dels": 15
+ },
+ {
+  "hash": "21c1747",
+  "date": "Sun Dec 13 05:59:44 2026 +0000",
+  "subject": "feat(cms): labels limpos + description por campo (ajuda nativa do Pages CMS)",
+  "files": [
+   ".pages.yml"
+  ],
+  "ins": 128,
+  "dels": 0
+ },
+ {
+  "hash": "3893890",
+  "date": "Sun Dec 13 06:24:37 2026 +0000",
+  "subject": "feat(tema): dark mode noturno via prefers-color-scheme — inversão de tokens (#120033/#edebe7) com light invariante; fills violetas + âmbar preservados como telas; varredura --on-sol sobre fills âmbar; brasão em tokens; color-scheme/theme-color no head",
+  "files": [
+   "src/components/Cursor.astro",
+   "src/layouts/Gazeta.astro",
+   "src/styles/gazeta.css"
+  ],
+  "ins": 45,
+  "dels": 0
+ },
+ {
+  "hash": "74a7705",
+  "date": "Sun Dec 13 06:25:46 2026 +0000",
+  "subject": "docs(planning): quick 261213-8je dark mode noturno — PLAN + SUMMARY + STATE (tabela, decisão, deferred)",
+  "files": [
+   ".planning/STATE.md",
+   ".planning/quick/261213-8je-make-a-dark-mode-for-the-website-use-imp/261213-8je-PLAN.md",
+   ".planning/quick/261213-8je-make-a-dark-mode-for-the-website-use-imp/261213-8je-SUMMARY.md"
+  ],
+  "ins": 150,
+  "dels": 0
+ },
+ {
+  "hash": "45b1135",
+  "date": "Sun Dec 13 06:33:41 2026 +0000",
+  "subject": "feat(tema): toggle manual de tema no rodapé (Anos2000) — auto/claro/escuro, persiste em localStorage, bootstrap no head sem flash; data-theme força tema sobre o OS; light invariante",
+  "files": [
+   "src/components/Anos2000.astro",
+   "src/layouts/Gazeta.astro",
+   "src/styles/gazeta.css"
+  ],
+  "ins": 57,
+  "dels": 0
+ },
+ {
+  "hash": "1945308",
+  "date": "Sun Dec 13 06:36:56 2026 +0000",
+  "subject": "docs(planning): quick 261213-8je follow-up — toggle manual de tema (STATE + SUMMARY corrigidos, live GH Pages + Vercel)",
+  "files": [
+   ".planning/STATE.md",
+   ".planning/quick/261213-8je-make-a-dark-mode-for-the-website-use-imp/261213-8je-SUMMARY.md"
+  ],
+  "ins": 28,
+  "dels": 0
+ },
+ {
+  "hash": "cb6b174",
+  "date": "Sun Dec 13 06:44:13 2026 +0000",
+  "subject": "fix(tema): toggle sem estado 'auto' — reflete o tema atual (claro/escuro) e cicla entre os dois; primeira visita segue o OS",
+  "files": [
+   "src/components/Anos2000.astro",
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 15,
+  "dels": 0
+ },
+ {
+  "hash": "b417922",
+  "date": "Sun Dec 13 07:02:53 2026 +0000",
+  "subject": "fix(rodapé): pilha do rodapé (rádio/y2k/foot) na mesma coluna da página — bordas alinham com o conteúdo no desktop (736px) e no smartphone (inseto 12px)",
+  "files": [
+   "src/styles/gazeta.css"
+  ],
+  "ins": 4,
+  "dels": 0
+ },
+ {
+  "hash": "3454f97",
+  "date": "Sun Dec 13 07:12:09 2026 +0000",
+  "subject": "feat(emblema): o sol segue o cursor como um olho — tilt 3D suave no #sun da home; lerp por rAF, reset ao sair da janela, toque ignorado, reduced motion desliga",
+  "files": [
+   "src/layouts/Gazeta.astro",
+   "src/styles/gazeta.css"
+  ],
+  "ins": 34,
+  "dels": 0
+ },
+ {
+  "hash": "6fbd162",
+  "date": "Sun Dec 13 07:16:43 2026 +0000",
+  "subject": "feat(emblema): tilt mais visível — 26° (era 10°), perspectiva 200px, lerp 0.18; owner: efeito estava sutil demais",
+  "files": [
+   "src/layouts/Gazeta.astro",
+   "src/styles/gazeta.css"
+  ],
+  "ins": 4,
+  "dels": 0
+ },
+ {
+  "hash": "3a4c5f9",
+  "date": "Sun Dec 13 07:21:52 2026 +0000",
+  "subject": "fix(estilo): assine e pausar deixam de ser pílulas — border-radius 999px removido; cantos retos alinham com a linguagem da casa (caixas 1px --hot, header já achatado do modelo pill)",
+  "files": [
+   "src/styles/gazeta.css"
+  ],
+  "ins": 2,
+  "dels": 0
+ },
+ {
+  "hash": "879e583",
+  "date": "Sun Dec 13 07:28:43 2026 +0000",
+  "subject": "feat(contador): chave nova 'visitantes' (zerada na origem; a velha 'visitas' não tem admin key) + opt-out de dev (?dev=1) + botão no Pages CMS com confirmação de cautela zerando via workflow GitHub (secret ABACUS_ADMIN_KEY)",
+  "files": [
+   ".github/workflows/zerar-contador.yml",
+   ".pages.yml",
+   "src/components/Anos2000.astro"
+  ],
+  "ins": 56,
+  "dels": 0
+ },
+ {
+  "hash": "769f8c3",
+  "date": "Sun Dec 13 07:29:58 2026 +0000",
+  "subject": "diag(contador): loga comprimento da chave e corpo HTTP para diagnosticar o 400",
+  "files": [
+   ".github/workflows/zerar-contador.yml"
+  ],
+  "ins": 8,
+  "dels": 0
+ },
+ {
+  "hash": "4b63b8f",
+  "date": "Sun Dec 13 07:32:29 2026 +0000",
+  "subject": "fix(contador): chave 'visitantes2' (a anterior perdeu o admin key no caminho do secret) + secret regravado via stdin; workflow limpo",
+  "files": [
+   ".github/workflows/zerar-contador.yml",
+   "src/components/Anos2000.astro"
+  ],
+  "ins": 6,
+  "dels": 0
+ },
+ {
+  "hash": "1cd0493",
+  "date": "Sun Dec 13 07:33:46 2026 +0000",
+  "subject": "diag: leitura de comprimentos de secrets (probe)",
+  "files": [
+   ".github/workflows/diag-secret.yml"
+  ],
+  "ins": 17,
+  "dels": 0
+ },
+ {
+  "hash": "81d233b",
+  "date": "Sun Dec 13 07:36:12 2026 +0000",
+  "subject": "diag: env com nome diferente do secret (teste de colisão)",
+  "files": [
+   ".github/workflows/zerar-contador.yml"
+  ],
+  "ins": 3,
+  "dels": 0
+ },
+ {
+  "hash": "e2ff50a",
+  "date": "Sun Dec 13 07:40:29 2026 +0000",
+  "subject": "fix(ci): restaura expressão do secret no env do reset (arquivo estava mascarado)",
+  "files": [
+   ".github/workflows/zerar-contador.yml"
+  ],
+  "ins": 1,
+  "dels": 0
+ },
+ {
+  "hash": "f087ff7",
+  "date": "Sun Dec 13 07:41:11 2026 +0000",
+  "subject": "chore: remove diag workflow (uso pontual concluído)",
+  "files": [
+   ".github/workflows/diag-secret.yml"
+  ],
+  "ins": 0,
+  "dels": 17
+ },
+ {
+  "hash": "3b68768",
+  "date": "Sun Dec 13 12:09:45 2026 -0300",
+  "subject": "feat(radio): substitui 14 faixas por Radiohead, Nirvana, Oasis e classicos millennials",
+  "files": [
+   "src/data/radio.json"
+  ],
+  "ins": 249,
+  "dels": 0
+ },
+ {
+  "hash": "ff5f629",
+  "date": "Sun Dec 13 12:13:22 2026 -0300",
+  "subject": "feat(indicacoes): adiciona caixa de jogo e ajusta grade para 5 colunas",
+  "files": [
+   "src/data/indicacoes.json",
+   "src/styles/gazeta.css"
+  ],
+  "ins": 9,
+  "dels": 0
+ },
+ {
+  "hash": "a840209",
+  "date": "Sun Dec 13 12:15:15 2026 -0300",
+  "subject": "Create public/uploads/imagem_2026-12-13_121512926.png (via Pages CMS)",
+  "files": [
+   "public/uploads/imagem_2026-12-13_121512926.png"
+  ],
+  "ins": 0,
+  "dels": 0
+ },
+ {
+  "hash": "04eef6e",
+  "date": "Sun Dec 13 12:48:46 2026 -0300",
+  "subject": "feat: adiciona acervo de indicações, zoom desktop, opção jogo no CMS e GEMINI.md",
+  "files": [
+   ".github/workflows/arquivar-indicacoes.yml",
+   ".pages.yml",
+   "GEMINI.md",
+   "scripts/arquivar-indicacoes.mjs",
+   "src/data/indicacoes_acervo.json",
+   "src/pages/acervo.astro",
+   "src/pages/index.astro",
+   "src/styles/gazeta.css"
+  ],
+  "ins": 237,
+  "dels": 0
+ },
+ {
+  "hash": "8ac6fe4",
+  "date": "Sun Dec 13 12:53:26 2026 -0300",
+  "subject": "fix(layout): substitui zoom 1.25 por escala em rem para manter coordenadas do cursor",
+  "files": [
+   "src/pages/404.astro",
+   "src/pages/acervo.astro",
+   "src/pages/contato.astro",
+   "src/pages/index.astro",
+   "src/pages/publicacoes.astro",
+   "src/pages/publicacoes/[slug].astro",
+   "src/styles/gazeta.css"
+  ],
+  "ins": 169,
+  "dels": 0
+ },
+ {
+  "hash": "71bf9e7",
+  "date": "Sun Dec 13 12:58:25 2026 -0300",
+  "subject": "Create public/uploads/imagem_2026-12-13_125821778.png (via Pages CMS)",
+  "files": [
+   "public/uploads/imagem_2026-12-13_125821778.png"
+  ],
+  "ins": 0,
+  "dels": 0
+ },
+ {
+  "hash": "83c852d",
+  "date": "Sun Dec 13 12:58:51 2026 -0300",
+  "subject": "Update src/data/indicacoes.json (via Pages CMS)",
+  "files": [
+   "src/data/indicacoes.json"
+  ],
+  "ins": 5,
+  "dels": 0
+ },
+ {
+  "hash": "bb3c580",
+  "date": "Sun Dec 13 13:01:46 2026 -0300",
+  "subject": "feat(radio): altera botão central para play/pause com rótulo dinâmico no cursor",
+  "files": [
+   "src/components/Cursor.astro",
+   "src/layouts/Gazeta.astro"
+  ],
+  "ins": 79,
+  "dels": 0
+ },
+ {
+  "hash": "ed9e36e",
+  "date": "Sun Dec 13 13:12:15 2026 -0300",
+  "subject": "feat: adiciona dossiês temáticos, notas marginais, citação formatada e feed RSS",
+  "files": [
+   ".pages.yml",
+   "astro.config.mjs",
+   "package-lock.json",
+   "package.json",
+   "src/components/LeitorTools.astro",
+   "src/content.config.ts",
+   "src/content/ensaios/.gitkeep",
+   "src/data/dossies.json",
+   "src/data/ensaios.js",
+   "src/data/site.js",
+   "src/layouts/Gazeta.astro",
+   "src/pages/dossies.astro",
+   "src/pages/dossies/[slug].astro",
+   "src/pages/ensaios/[...slug].astro",
+   "src/pages/publicacoes.astro",
+   "src/pages/publicacoes/[slug].astro",
+   "src/pages/rss.xml.js",
+   "src/styles/gazeta.css"
+  ],
+  "ins": 1017,
+  "dels": 0
+ },
+ {
+  "hash": "5d8efa1",
+  "date": "Sun Dec 13 13:15:24 2026 -0300",
+  "subject": "feat: adiciona filtros/busca no acervo e scrub/minutagem na rádio",
+  "files": [
+   "src/layouts/Gazeta.astro",
+   "src/pages/acervo.astro",
+   "src/styles/gazeta.css"
+  ],
+  "ins": 214,
+  "dels": 0
+ },
+ {
+  "hash": "4dcf2a0",
+  "date": "Sun Dec 13 13:23:02 2026 -0300",
+  "subject": "feat: unifica dossiês em edições, adiciona ticker de telemetria, retícula halftone e recibo de sessão",
+  "files": [
+   ".pages.yml",
+   "src/content.config.ts",
+   "src/data/{dossies.json => edicoes_lista.json}",
+   "src/data/ensaios.js",
+   "src/data/site.js",
+   "src/layouts/Gazeta.astro",
+   "src/pages/dossies.astro",
+   "src/pages/edicoes.astro",
+   "src/pages/{dossies => edicoes}/[slug].astro",
+   "src/pages/ensaios/[...slug].astro",
+   "src/pages/index.astro",
+   "src/pages/publicacoes.astro",
+   "src/pages/publicacoes/[slug].astro",
+   "src/pages/rss.xml.js",
+   "src/styles/gazeta.css"
+  ],
+  "ins": 266,
+  "dels": 0
+ },
+ {
+  "hash": "2ff2087",
+  "date": "Sun Dec 13 13:34:27 2026 -0300",
+  "subject": "chore: acabamento final da rádio, rodapé, correção ortográfica e domínio www.ligaurora.com.br",
+  "files": [
+   ".github/workflows/deploy.yml",
+   "astro.config.mjs",
+   "public/CNAME",
+   "src/components/Anos2000.astro",
+   "src/data/site.js",
+   "src/data/substack.json",
+   "src/layouts/Gazeta.astro",
+   "src/pages/rss.xml.js"
+  ],
+  "ins": 29,
+  "dels": 0
+ },
+ {
+  "hash": "6c97f81",
+  "date": "Sun Dec 13 13:40:43 2026 -0300",
+  "subject": "chore: ignorar audios_temp e scripts locais",
+  "files": [
+   ".gitignore"
+  ],
+  "ins": 4,
+  "dels": 0
+ },
+ {
+  "hash": "bf55cdf",
+  "date": "Sun Dec 13 14:40:46 2026 -0300",
+  "subject": "feat(ensaios): publicar Carta Aos Pretensiosos Desambiciosos",
+  "files": [
+   "src/content/ensaios/carta-aos-pretensiosos-desambiciosos.md"
+  ],
+  "ins": 24,
+  "dels": 0
+ },
+ {
+  "hash": "3db7c91",
+  "date": "Sun Dec 13 14:42:04 2026 -0300",
+  "subject": "feat(ensaios): adicionar imagem de Carta Aos Pretensiosos Desambiciosos",
+  "files": [
+   "public/uploads/carta-pretensiosos.jpg"
+  ],
+  "ins": 0,
+  "dels": 0
+ },
+ {
+  "hash": "7a53e22",
+  "date": "Sun Dec 13 14:47:08 2026 -0300",
+  "subject": "fix(publicacoes): unificar numeracao sequencial a partir do mais recente (001)",
+  "files": [
+   "src/data/ensaios.js"
+  ],
+  "ins": 14,
+  "dels": 0
+ },
+ {
+  "hash": "bd4ba9f",
+  "date": "Sun Dec 13 14:55:20 2026 -0300",
+  "subject": "feat(leitor): unificar numeracao e navegacao anterior/proximo entre ensaios e publicacoes",
+  "files": [
+   "src/pages/ensaios/[...slug].astro",
+   "src/pages/publicacoes/[slug].astro"
+  ],
+  "ins": 56,
+  "dels": 0
+ },
+ {
+  "hash": "7f418ad",
+  "date": "Sun Dec 13 17:55:44 2026 +0000",
+  "subject": "substack: textos novos",
+  "files": [
+   "src/data/substack.json"
+  ],
+  "ins": 1,
+  "dels": 0
+ },
+ {
+  "hash": "2acb7f7",
+  "date": "Sun Dec 13 14:59:01 2026 -0300",
+  "subject": "fix: restaura crases e unifica numeracao",
+  "files": [
+   "src/data/ensaios.js",
+   "src/pages/ensaios/[...slug].astro",
+   "src/pages/index.astro",
+   "src/pages/publicacoes/[slug].astro"
+  ],
+  "ins": 13,
+  "dels": 0
+ },
+ {
+  "hash": "fc172fc",
+  "date": "Sun Dec 13 15:10:22 2026 -0300",
+  "subject": "feat(ensaios): publicar tres textos",
+  "files": [
+   "src/content/ensaios/china-schmitt-punicao.md",
+   "src/content/ensaios/meiwaku-japao-arte.md",
+   "src/content/ensaios/pare-de-mentir-as-criancas.md"
+  ],
+  "ins": 351,
+  "dels": 0
+ },
+ {
+  "hash": "8457c3f",
+  "date": "Sun Dec 13 15:12:02 2026 -0300",
+  "subject": "feat(ensaios): adicionar imagens",
+  "files": [
+   "src/content/ensaios/china-schmitt-punicao.md",
+   "src/content/ensaios/meiwaku-japao-arte.md"
+  ],
+  "ins": 48,
+  "dels": 0
+ },
+ {
+  "hash": "dd2d1e4",
+  "date": "Sun Dec 13 15:14:25 2026 -0300",
+  "subject": "fix: envia imagens dos ensaios",
+  "files": [
+   "public/uploads/china-0.jpg",
+   "public/uploads/china-10.jpg",
+   "public/uploads/china-11.jpg",
+   "public/uploads/china-12.jpg",
+   "public/uploads/china-13.jpg",
+   "public/uploads/china-14.png",
+   "public/uploads/china-15.png",
+   "public/uploads/china-16.png",
+   "public/uploads/china-17.png",
+   "public/uploads/china-18.jpg",
+   "public/uploads/china-2.jpg",
+   "public/uploads/china-3.jpg",
+   "public/uploads/china-4.jpg",
+   "public/uploads/china-5.png",
+   "public/uploads/china-6.png",
+   "public/uploads/china-7.jpg",
+   "public/uploads/china-8.jpg",
+   "public/uploads/china-9.jpg",
+   "public/uploads/meiwaku-1.jpg",
+   "public/uploads/meiwaku-2.jpg",
+   "public/uploads/meiwaku-3.jpg",
+   "public/uploads/meiwaku-4.jpg",
+   "public/uploads/meiwaku-5.jpg",
+   "public/uploads/meiwaku-6.jpg"
+  ],
+  "ins": 0,
+  "dels": 0
+ },
+ {
+  "hash": "f8012d7",
+  "date": "Sun Dec 13 15:16:51 2026 -0300",
+  "subject": "fix: remove cabecalhos repetidos",
+  "files": [
+   "public/uploads/pare-capa.jpg",
+   "src/content/ensaios/china-schmitt-punicao.md",
+   "src/content/ensaios/meiwaku-japao-arte.md",
+   "src/content/ensaios/pare-de-mentir-as-criancas.md"
+  ],
+  "ins": 1,
+  "dels": 0
+ },
+ {
+  "hash": "81319fb",
+  "date": "Sun Dec 13 15:19:40 2026 -0300",
+  "subject": "feat(home): tres publicacoes em destaque",
+  "files": [
+   "src/pages/index.astro"
+  ],
+  "ins": 8,
+  "dels": 0
+ },
+ {
+  "hash": "98ceb21",
+  "date": "Sun Dec 13 15:32:55 2026 -0300",
+  "subject": "feat(home): replace sun emblem with dithered dawn and aurora canvas",
+  "files": [
+   "src/components/Amanhecer.astro",
+   "src/pages/index.astro"
+  ],
+  "ins": 83,
+  "dels": 0
+ },
+ {
+  "hash": "69e1d1d",
+  "date": "Sun Dec 13 15:40:48 2026 -0300",
+  "subject": "fix(amanhecer): use reliable timer and immediate canvas draw",
+  "files": [
+   "src/components/Amanhecer.astro"
+  ],
+  "ins": 116,
+  "dels": 0
+ },
+ {
+  "hash": "d41e225",
+  "date": "Sun Dec 13 15:42:00 2026 -0300",
+  "subject": "feat(pages): add AustroBoros emblem component to non-home pages",
+  "files": [
+   "src/components/AustroBoros.astro",
+   "src/pages/404.astro",
+   "src/pages/acervo.astro",
+   "src/pages/contato.astro",
+   "src/pages/edicoes.astro",
+   "src/pages/edicoes/[slug].astro",
+   "src/pages/ensaios/[...slug].astro",
+   "src/pages/publicacoes.astro",
+   "src/pages/publicacoes/[slug].astro"
+  ],
+  "ins": 21,
+  "dels": 0
+ },
+ {
+  "hash": "722f82a",
+  "date": "Sun Dec 13 15:42:44 2026 -0300",
+  "subject": "fix(pages): add missing AustroBoros import to frontmatter",
+  "files": [
+   "src/pages/404.astro",
+   "src/pages/acervo.astro",
+   "src/pages/contato.astro",
+   "src/pages/edicoes.astro",
+   "src/pages/edicoes/[slug].astro",
+   "src/pages/ensaios/[...slug].astro",
+   "src/pages/publicacoes.astro",
+   "src/pages/publicacoes/[slug].astro"
+  ],
+  "ins": 8,
+  "dels": 0
+ },
+ {
+  "hash": "e166821",
+  "date": "Sun Dec 13 15:45:07 2026 -0300",
+  "subject": "perf(amanhecer): pause offscreen/hidden on mobile and guard scroll taps",
+  "files": [
+   "src/components/Amanhecer.astro"
+  ],
+  "ins": 76,
+  "dels": 0
+ },
+ {
+  "hash": "6cf14ba",
+  "date": "Sun Dec 13 15:46:52 2026 -0300",
+  "subject": "feat(home): open and scroll to manifesto when clicking dateline trigger",
+  "files": [
+   "src/pages/index.astro"
+  ],
+  "ins": 38,
+  "dels": 0
+ },
+ {
+  "hash": "e7b2ce0",
+  "date": "Sun Dec 13 19:13:55 2026 -0300",
+  "subject": "fix(cms): 'body' dos ensaios passa a ser rich-text — o tipo 'markdown' não existe no Pages CMS e derruba o config inteiro (#3)",
+  "files": [
+   ".pages.yml"
+  ],
+  "ins": 1,
+  "dels": 0
+ },
+ {
+  "hash": "fdb41dd",
+  "date": "Sun Dec 13 22:45:34 2026 +0000",
+  "subject": "fix(mobile): guardar startViewTransition no WebKit (iOS) e usar fallback swap; desligar filtro print-fx em telas (pointer:coarse); cap de 400KB por imagem com lazy + width/height (mobile first)",
+  "files": [
+   "public/uploads/china-14.jpg",
+   "public/uploads/china-15.jpg",
+   "public/uploads/china-16.jpg",
+   "public/uploads/china-17.jpg",
+   "public/uploads/china-2.jpg",
+   "public/uploads/imagem_2026-12-12_150137788.jpg",
+   "public/uploads/imagem_2026-12-13_125821778.jpg",
+   "scripts/md-img-lazy.mjs",
+   "scripts/optimize-images.mjs",
+   "src/assets/img/metodo.jpg",
+   "src/assets/img/press.jpg",
+   "src/assets/img/rio-night.jpg",
+   "src/content/ensaios/carta-aos-pretensiosos-desambiciosos.md",
+   "src/content/ensaios/china-schmitt-punicao.md",
+   "src/content/ensaios/meiwaku-japao-arte.md",
+   "src/content/ensaios/pare-de-mentir-as-criancas.md",
+   "src/data/indicacoes.json",
+   "src/layouts/Gazeta.astro",
+   "src/pages/contato.astro",
+   "src/pages/index.astro",
+   "src/pages/publicacoes.astro",
+   "src/styles/gazeta.css"
+  ],
+  "ins": 148,
+  "dels": 0
+ },
+ {
+  "hash": "d432a9a",
+  "date": "Sun Dec 13 22:45:42 2026 +0000",
+  "subject": "docs(debug): resolve mobile-safari-blank-render session",
+  "files": [
+   ".planning/debug/resolved/mobile-safari-blank-render.md"
+  ],
+  "ins": 82,
+  "dels": 0
+ }
+]
