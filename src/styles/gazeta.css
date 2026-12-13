@@ -460,7 +460,15 @@ img { display: block; max-width: 100%; }
 
 /* ---------- indicações (picks) ---------- */
 .picks { border: 1px solid var(--hot); padding: 16px 18px 20px; }
-.picks-head { letter-spacing: .08em; color: var(--ink-dim); margin-bottom: 14px; font-size: 10px; font-weight: 400; }
+.picks-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  letter-spacing: .08em; color: var(--ink-dim); margin-bottom: 14px; font-size: 10px; font-weight: 400;
+}
+.picks-head span { font-size: inherit; font-weight: inherit; letter-spacing: inherit; color: inherit; }
+.picks-acervo { font-size: 10px; font-weight: 400; letter-spacing: .08em; color: var(--ink-dim); text-decoration: none; }
+.picks-acervo:hover { background: var(--band); color: var(--paper); text-decoration: none; }
+.acervo-lista .picks { border-top: 0; }
+.acervo-lista .picks + .picks { margin-top: -1px; }
 .picks-grid { grid-template-columns: repeat(5, 1fr); align-items: start; gap: 16px 14px; display: grid; }
 .pick { flex-direction: column; gap: 4px; margin: -6px; padding: 6px; text-decoration: none; display: flex; }
 .pick:hover { background: var(--sol); color: var(--on-sol); }
@@ -584,4 +592,8 @@ svg circle[fill="#fff8f7"] { fill: var(--canvas); }
   --focus: #edebe7;
   --celula: #120033;
   color-scheme: dark;
+}
+
+@media (min-width: 900px) {
+  html { zoom: 1.25; }
 }

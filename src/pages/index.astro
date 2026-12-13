@@ -102,7 +102,10 @@ const manifestoParagrafos = sobreData.manifesto.split(/\n\s*\n/).map((p) => p.tr
 
   <div class="band"><span>indicações</span><span class="n">da semana</span></div>
   <div class="picks">
-    <p class="picks-head">semana nº {indicacoes.semana} · {indicacoes.data}</p>
+    <div class="picks-head">
+      <span>semana nº {indicacoes.semana} · {indicacoes.data}</span>
+      <a class="picks-acervo" href={`${base}acervo/`}>ver acervo →</a>
+    </div>
     <div class="picks-grid">
       {picks.map(p => (
         <a class="pick" href={p.link || undefined} target="_blank" rel="noopener noreferrer">
