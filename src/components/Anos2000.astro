@@ -6,6 +6,7 @@ const atualizado = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/S
   <p class="y2k-visitas">você é o visitante nº <span id="contador" class="odometro">------</span></p>
   <div class="y2k-botao">
     <img src={`${base}botao-aurora.svg`} width="88" height="31" alt="botão da Aurora" />
+    <button id="tema-toggle" class="y2k-modo" type="button">modo: auto</button>
   </div>
   <ul class="y2k-selos">
     <li>última atualização: {atualizado}</li>

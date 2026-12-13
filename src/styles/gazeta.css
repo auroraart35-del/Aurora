@@ -50,6 +50,7 @@
   --dither-mid: #200069;
   --focus: #200069;
   --on-sol: #200069;        /* text/borders on amber fills — constant in both themes */
+  --celula: #fff;           /* social-cell stock: pure white by day, ground by night */
   --crest-turn: 0deg;
   color-scheme: light;
 }
@@ -179,7 +180,7 @@ img { display: block; max-width: 100%; }
 
 /* ---------- social stamp-row (home) ---------- */
 .stamp-row.social { grid-template-columns: 1fr 1fr; }
-.social .social-cell { color: var(--ink); background: #fff; min-height: 96px; text-decoration: none; }
+.social .social-cell { color: var(--ink); background: var(--celula); min-height: 96px; text-decoration: none; }
 .social .social-cell svg { display: block; }
 .social .social-cell + .social-cell { margin-top: 0; margin-left: -1px; }
 .social .social-cell:hover { background: var(--sol); color: var(--on-sol); }
@@ -522,6 +523,9 @@ img { display: block; max-width: 100%; }
 .y2k-botao input { display: block; width: 220px; font: inherit; border: 1px solid var(--hot); background: transparent; color: var(--ink); }
 .y2k-selos { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 12px 0 0; }
 .y2k-selos li { border: 1px solid var(--hot); padding: 3px 8px; font-size: 11px; }
+/* theme toggle (footer "modo" control) — button language, three states */
+.y2k-modo { font: inherit; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink); background: transparent; border: 1px solid var(--hot); padding: 3px 8px; cursor: pointer; }
+.y2k-modo:hover { background: var(--band); color: var(--paper); }
 @media (prefers-reduced-motion: reduce) { .amp.tocando .amp-eq i { animation: none; height: 10px; } }
 #radio-box.amp { padding: 0; }
 .amp-barra span, #radio-now { color: var(--paper); }
@@ -547,20 +551,33 @@ svg path[stroke="#fff8f7"] { stroke: var(--canvas); }
 svg circle[fill="#fff8f7"] { fill: var(--canvas); }
 
 /* ---------- dark mode — nocturnal inversion (owner request, 2026-12-13) ----------
-   prefers-color-scheme only: the nav is owner-pinned (links + one quiet
-   "assine"), so there is no toggle. The ground goes deep violet and the ink/
-   hairlines go cream-bone; the violet fills stay — they are the ink blocks AND
-   the screen-blend backing for the dithered media, so they must stay dark;
-   amber --sol remains the only highlight. Fills are not re-declared: they inherit. */
+   The ground goes deep violet and the ink/hairlines go cream-bone; the violet
+   fills stay — they are the ink blocks AND the screen-blend backing for the
+   dithered media, so they must stay dark; amber --sol remains the only
+   highlight. Fills are not re-declared: they inherit.
+   Resolution: OS prefers dark (auto) OR the footer "modo" toggle forces it.
+   data-theme: absent = auto, "light" = forced day, "dark" = forced night.
+   The two dark blocks below MUST stay in sync. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --canvas: #120033;        /* deep violet ground — darker than every fill */
     --canvas-deep: #0b0021;   /* recessed panels: marquee, foot, reader bodies */
     --ink: #edebe7;           /* cream-bone ink (nocturnal brief) */
     --ink-dim: rgba(237, 235, 231, 0.66);
     --hot: #edebe7;           /* hairlines + labels, inverted */
     --focus: #edebe7;
+    --celula: #120033;
     color-scheme: dark;
   }
-  .social .social-cell { background: var(--canvas); } /* #fff stock would glare at night */
+}
+/* forced night (toggle) — keep in sync with the block above */
+:root[data-theme="dark"] {
+  --canvas: #120033;
+  --canvas-deep: #0b0021;
+  --ink: #edebe7;
+  --ink-dim: rgba(237, 235, 231, 0.66);
+  --hot: #edebe7;
+  --focus: #edebe7;
+  --celula: #120033;
+  color-scheme: dark;
 }

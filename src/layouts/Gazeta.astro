@@ -24,6 +24,14 @@ const { title, desc } = Astro.props;
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff8f7" />
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#120033" />
+  <script is:inline>
+    (function () {
+      try {
+        var t = localStorage.getItem('aurora_tema');
+        if (t === 'claro' || t === 'escuro') document.documentElement.setAttribute('data-theme', t === 'claro' ? 'light' : 'dark');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="alternate icon" href={`${base}favicon.ico`} />
   <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
   <ClientRouter />
@@ -207,6 +215,29 @@ const { title, desc } = Astro.props;
         lerManif.addEventListener('click', () => { manif.open = true; });
       }
       if (manif && location.hash === '#manifesto') manif.open = true;
+
+      // theme toggle (footer "modo"): auto -> claro -> escuro, persists (aurora_tema)
+      const temaBtn = document.getElementById('tema-toggle');
+      if (temaBtn && temaBtn.dataset.ready !== '1') {
+        temaBtn.dataset.ready = '1';
+        const ORDEM = ['auto', 'claro', 'escuro'];
+        const ATRIB = { auto: null, claro: 'light', escuro: 'dark' };
+        const aplicar = (modo) => {
+          const attr = ATRIB[modo];
+          if (attr) document.documentElement.setAttribute('data-theme', attr);
+          else document.documentElement.removeAttribute('data-theme');
+          temaBtn.textContent = `modo: ${modo}`;
+          temaBtn.setAttribute('aria-label', `modo de tema: ${modo} — clique para alternar (auto, claro, escuro)`);
+        };
+        let modo = localStorage.getItem('aurora_tema');
+        if (ORDEM.indexOf(modo) === -1) modo = 'auto';
+        aplicar(modo);
+        temaBtn.addEventListener('click', () => {
+          modo = ORDEM[(ORDEM.indexOf(modo) + 1) % ORDEM.length];
+          localStorage.setItem('aurora_tema', modo);
+          aplicar(modo);
+        });
+      }
     };
 
     // entrances removed: page is static (owner directive: keep it simple)
