@@ -1,0 +1,81 @@
+<figure class="amanhecer">
+  <canvas id="amanhecer" width="240" height="96" role="img" aria-label="Animação em pixels: a aurora nasce sobre o mar e uma caravela atravessa o horizonte"></canvas>
+</figure>
+
+<style>
+  .amanhecer { position: relative; margin: 1rem 0 0; border: 1px solid var(--hot); background: #0d0028; cursor: pointer; }
+  .amanhecer canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  .amanhecer::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(transparent 0 2px, rgba(0,0,0,.28) 2px 3px); }
+</style>
+
+<script is:inline>
+(() => {
+  /*ini*/
+  const W = 240, H = 96, HZ = 66;
+  const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map((v) => (v + .5) / 16);
+  const NOITE = [[13,0,40],[22,0,62],[32,0,105],[58,14,120],[88,30,130]];
+  const DIA = [[46,12,120],[104,40,150],[190,70,140],[245,130,100],[255,196,90]];
+  const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+  const suave = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+  const ruido = (n) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
+
+  function quadro(px, t) {
+    const c = t % 24;
+    const p = suave(2, 15, c) * (1 - suave(21, 24, c)); // 0 = noite, 1 = dia
+    const ceu = NOITE.map((n, i) => mix(n, DIA[i], p));
+    const sx = 120, sy = HZ + 16 - 40 * p;
+    const nx = (t * 6) % (W + 40) - 20; // caravela
+    const falha = ruido(Math.floor(t * 8)) > .9;
+    for (let y = 0; y < H; y++) {
+      const desvio = falha && ruido(Math.floor(y / 3) + Math.floor(t * 8)) > .86 ? Math.round(ruido(y + t) * 12 - 6) : 0;
+      for (let x0 = 0; x0 < W; x0++) {
+        const x = x0 - desvio, d = BAYER[(y & 3) * 4 + (x0 & 3)];
+        const mar = y >= HZ;
+        const yy = mar ? HZ - (y - HZ) * 1.8 : y; // o mar espelha o céu
+        let cor = ceu[Math.min(4, Math.max(0, Math.floor(yy / HZ * 4 + d)))];
+        if (!mar) {
+          if (p < .5 && ruido(x * 13 + y * 71) > .992 && ruido(x + Math.floor(t * 2)) > .25) cor = [255,246,224];
+          for (let k = 0; k < 2; k++) { // cortinas da aurora
+            const base = 20 + k * 13 + 7 * Math.sin(x / (23 + k * 9) + t * (.7 - k * .25)) + 3 * Math.sin(x / 7 - t);
+            const alt = base - y;
+            const f = alt > 0 && alt < 22 ? (1 - alt / 22) * (.55 + .45 * Math.sin(x / 3 + t * 2 + k)) * (1 - p * .8) : 0;
+            if (f > d) cor = k ? [178,102,255] : [96,240,190];
+          }
+        }
+        const dx = x - sx, dy = yy - sy, r = Math.hypot(dx, dy);
+        if (p > .05 && r > 16 && r < 16 + 46 * p && Math.sin(Math.atan2(dy, dx) * 24 + t * .8) > .55 && 1 - (r - 16) / (46 * p) > d) cor = [255,183,3];
+        if (r < 15 && !(dy > 3 && y % 4 === 0)) cor = r < 7 ? [255,246,224] : [255,213,74];
+        if (mar) {
+          const onda = Math.sin(y * 2.3 + t * 3 + Math.sin(x / 11 + y));
+          const brilho = Math.abs(x - sx) < 5 + (y - HZ) * .8 && onda > .35 && p > d * .6;
+          cor = brilho ? [255,206,100] : mix(cor, [13,0,40], onda > .7 ? .25 : .55);
+          if (y === HZ) cor = mix(ceu[4], [255,246,224], p * .5);
+        }
+        const bx = x - Math.round(nx), by = y - (HZ + 3 + Math.round(Math.sin(t * 2)));
+        const casco = by >= 0 && by < 4 && Math.abs(bx) < 11 - by * 2;
+        const mastro = (bx === -3 || bx === 4) && by < 0 && by > -15;
+        const vela = by < -2 && by > -13 && [-3, 4].some((m) => bx > m && bx < m + 3 + 3 * Math.sin((by + 13) / 10 * Math.PI));
+        if (casco || mastro || vela) cor = [13,0,40];
+        const i = (y * W + x0) * 4;
+        px[i] = cor[0]; px[i + 1] = cor[1]; px[i + 2] = cor[2]; px[i + 3] = 255;
+      }
+    }
+  }
+  /*fim*/
+  const tela = document.getElementById('amanhecer');
+  if (!tela) return;
+  const ctx = tela.getContext('2d');
+  const img = ctx.createImageData(W, H);
+  const pintar = (t) => { quadro(img.data, t); ctx.putImageData(img, 0, 0); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { pintar(16); return; }
+  let inicio = performance.now(), ultimo = 0, visivel = true;
+  new IntersectionObserver(([e]) => { visivel = e.isIntersecting; }).observe(tela);
+  tela.addEventListener('click', () => { inicio = performance.now(); });
+  const passo = (agora) => {
+    if (visivel && agora - ultimo > 80) { ultimo = agora; pintar((agora - inicio) / 1000); }
+    requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+})();
+</script>
