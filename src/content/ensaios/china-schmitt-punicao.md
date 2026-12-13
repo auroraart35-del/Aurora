@@ -6,14 +6,6 @@ data: 2026-10-10
 tag: ensaio
 ---
 
-China, Schmitt e a liturgia da punição
-
-Lei como desejo, punição como instrumento, exceção como válvula de segurança.
-
-RENANISMOS
-
-10 OUT. 2026
-
 ![Capa](/uploads/china-0.jpg)
 
 Se o país pratica virtude, criminosos são muitos. Se as penas são pesadas e as recompensas leves, o governante ama seu povo e eles morrerão por ele.”

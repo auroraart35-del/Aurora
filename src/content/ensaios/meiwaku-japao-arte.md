@@ -6,18 +6,6 @@ data: 2026-05-16
 tag: ensaio
 ---
 
-RENANISMOS
-
-Do silêncio ao choque: Japão e a expressão política na arte sob a luz do 'meiwaku'.
-
-Do silêncio ao choque: Japão e a expressão política na arte sob a luz do 'meiwaku'.
-
-[RENANISMOS](https://app.valete.org.br/u/renanismos)
-
-16 MAI. 2026
-
-Capa artigo
-
 Meiwaku, do japonês, significa “inconveniência” ou “incômodo”. Trata-se de um conceito profundamente presente na vivência japonesa, funcionando como instrumento de normalização social baseado na ideia de não incomodar o próximo. Presente há eras na formação do éthos japonês, ele ajuda a explicar certa preferência cultural pela discrição, pela contenção e pela neutralidade pública.
 
 ![Ringo Sheena e seu Mercedes](/uploads/meiwaku-1.jpg)
@@ -79,4 +67,3 @@ A transgressão não se torna apenas um gesto político, mas uma força poética
 ![Shorin-zu Byobu](/uploads/meiwaku-6.jpg)
 
 *Shorin-zu Byobu - lado esquerdo de um díptico por Hasegawa Tohaku representando o conceito de Ma (間)*
-
