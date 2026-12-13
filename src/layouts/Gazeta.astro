@@ -316,12 +316,12 @@ const { title, desc } = Astro.props;
     // emblema: o sol segue o cursor como um olho (tilt 3D suave; reduced motion desliga).
     // listener de documento (sobrevive a view transitions) re-consultando #sun a cada evento.
     if (!reduce) {
-      const MAX = 10; // graus
+      const MAX = 26; // graus
       const clamp1 = (v: number) => Math.max(-1, Math.min(1, v));
       let tX = 0, tY = 0, cX = 0, cY = 0, raf = 0;
       const tick = () => {
-        cX += (tX - cX) * 0.12;
-        cY += (tY - cY) * 0.12;
+        cX += (tX - cX) * 0.18;
+        cY += (tY - cY) * 0.18;
         const sun = document.getElementById('sun');
         if (sun) {
           sun.style.setProperty('--tilt-x', cX.toFixed(2) + 'deg');
