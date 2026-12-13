@@ -484,7 +484,7 @@ img { display: block; max-width: 100%; }
   .picks-grid { grid-template-columns: 1fr 1fr; }
   .lead-fig { aspect-ratio: 1 / 1; }
   .lead-fig img { object-position: center 20%; }
-  .inspo .face { aspect-ratio: 4 / 5; }
+  .inspo .face { aspect-ratio: 1 / 1; min-height: 0; } .inspo .face img { object-position: center 15%; }
   .dateline { flex-direction: column; gap: 4px; }
 }
 
