@@ -164,10 +164,13 @@ import { ClientRouter } from 'astro:transitions';
     // entrances removed: page is static (owner directive: keep it simple)
 
     // references rotator: 3s, hover/focus pause, visible toggle (F5/WCAG 2.2.2)
-    const rot = document.getElementById('rot');
-    if (rot) {
+    const initRot = () => {
+      const rot = document.getElementById('rot');
+      if (!rot || rot.dataset.ready === '1') return;
+      rot.dataset.ready = '1';
+      if (window._rotTimer) clearInterval(window._rotTimer);
       const items = JSON.parse(rot.dataset.items);
-      let idx = 0, pinned = false;
+      let idx = 0, manualPaused = false, hoverPaused = false;
       const face = rot.querySelector('img');
       const name = rot.querySelector('h3');
       const years = rot.querySelector('.years');
@@ -181,21 +184,24 @@ import { ClientRouter } from 'astro:transitions';
         line.textContent = it.line;
         link.href = it.url;
       };
-      const tick = () => { if (!pinned) { idx = (idx + 1) % items.length; show(idx); } };
-      rot.addEventListener('mouseenter', () => { pinned = true; });
-      rot.addEventListener('mouseleave', () => { pinned = false; });
-      rot.addEventListener('focusin', () => { pinned = true; });
-      rot.addEventListener('focusout', () => { pinned = false; });
+      const tick = () => { if (!manualPaused && !hoverPaused) { idx = (idx + 1) % items.length; show(idx); } };
+      rot.addEventListener('mouseenter', () => { hoverPaused = true; });
+      rot.addEventListener('mouseleave', () => { hoverPaused = false; });
+      rot.addEventListener('focusin', () => { hoverPaused = true; });
+      rot.addEventListener('focusout', () => { hoverPaused = false; });
       const rpause = document.getElementById('rpause');
       if (rpause) {
-        rpause.addEventListener('click', () => {
-          pinned = !pinned;
-          rpause.setAttribute('aria-pressed', String(pinned));
-          rpause.textContent = pinned ? 'retomar' : 'pausar';
+        rpause.addEventListener('click', (e) => {
+          e.stopPropagation();
+          manualPaused = !manualPaused;
+          rpause.setAttribute('aria-pressed', String(manualPaused));
+          rpause.textContent = manualPaused ? 'retomar' : 'pausar';
         });
       }
-      if (!reduce) setInterval(tick, 3000);
-    }
+      if (!reduce) window._rotTimer = setInterval(tick, 3000);
+    };
+    initRot();
+    document.addEventListener('astro:page-load', initRot);
 
     // dateline date: client-side so a static deploy never lies about "hoje" (F4)
     const hoje = document.getElementById('hoje');
