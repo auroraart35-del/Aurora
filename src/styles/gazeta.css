@@ -482,6 +482,9 @@ img { display: block; max-width: 100%; }
   .ledger.feed { grid-template-columns: 1fr; }
   .ledger.feed .card:nth-child(odd):not(:first-child) { border-left: 0; }
   .picks-grid { grid-template-columns: 1fr 1fr; }
+  .lead-fig { aspect-ratio: 1 / 1; }
+  .lead-fig img { object-position: center 20%; }
+  .inspo .face { aspect-ratio: 4 / 5; }
   .dateline { flex-direction: column; gap: 4px; }
 }
 
