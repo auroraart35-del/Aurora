@@ -1,440 +1,578 @@
 [
     {
-        "faixa":  "Oysters In My Pocket",
-        "artista":  "Royel Otis",
-        "spotifyId":  "2B664ulJSVBd6B8SAY3Wux",
-        "src":  "/audio/001.mp3"
+        "value":  [
+                      {
+                          "faixa":  "Oysters In My Pocket",
+                          "artista":  "Royel Otis",
+                          "spotifyId":  "2B664ulJSVBd6B8SAY3Wux",
+                          "src":  "/audio/001.mp3"
+                      },
+                      {
+                          "faixa":  "Special",
+                          "artista":  "mercury",
+                          "spotifyId":  "2qPNIxqu0PkmK9ot2CycSk",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/002.mp3"
+                      },
+                      {
+                          "faixa":  "Green Eyes (Want It All)",
+                          "artista":  "swim school",
+                          "spotifyId":  "3ViZbUvOz08suz98VEK8Wm",
+                          "src":  "/audio/004.mp3"
+                      },
+                      {
+                          "faixa":  "Tempo de Sunga",
+                          "artista":  "Juia",
+                          "spotifyId":  "4h2CTecRbsNh9oineFCZJ8",
+                          "src":  "/audio/006.mp3"
+                      },
+                      {
+                          "faixa":  "YOU ARE THE LAMB",
+                          "artista":  "Lydia Night",
+                          "spotifyId":  "1DDs3RXFL3KyUEKO1a28XK",
+                          "src":  "/audio/007.mp3"
+                      },
+                      {
+                          "faixa":  "mandy",
+                          "artista":  "she\u0027s green",
+                          "spotifyId":  "48WjoS8xixdToSxYDujDmb",
+                          "src":  "/audio/008.mp3"
+                      },
+                      {
+                          "faixa":  "Up In The Air",
+                          "artista":  "Starpine",
+                          "spotifyId":  "2ujqwOn9rUmsfb7TzqJnKl",
+                          "src":  "/audio/009.mp3"
+                      },
+                      {
+                          "faixa":  "11:21",
+                          "artista":  "Wet Leg",
+                          "spotifyId":  "1lS94XTns132WPcnBeu8Nb",
+                          "src":  "/audio/010.mp3"
+                      },
+                      {
+                          "faixa":  "Relâmpagos",
+                          "artista":  "Varanda",
+                          "spotifyId":  "3tfOSX9JQeXeDti6PUxagy",
+                          "src":  "/audio/012.mp3"
+                      },
+                      {
+                          "faixa":  "I\u0027d Want Anyone",
+                          "artista":  "Anyone Awake",
+                          "spotifyId":  "6aQt9wVvuGePFymMXHmMKx",
+                          "src":  "/audio/013.mp3"
+                      },
+                      {
+                          "faixa":  "FIG TREE",
+                          "artista":  "sleepazoid",
+                          "spotifyId":  "2uDbl7CeOaO1hYelgziBla",
+                          "src":  "/audio/014.mp3"
+                      },
+                      {
+                          "faixa":  "Danny",
+                          "artista":  "Lisa Heller",
+                          "spotifyId":  "0qcbhgc9pzbAAPwcXHSngZ",
+                          "src":  "/audio/015.mp3"
+                      },
+                      {
+                          "faixa":  "Crick",
+                          "artista":  "mercury",
+                          "spotifyId":  "6WLo4GnrJKBCva5kiDQoZX",
+                          "src":  "/audio/016.mp3"
+                      },
+                      {
+                          "faixa":  "Taxi",
+                          "artista":  "Black Lounge",
+                          "spotifyId":  "3cRGh5j7FVxC6aQRD0j23u",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/017.mp3"
+                      },
+                      {
+                          "faixa":  "Crème Brûlée",
+                          "artista":  "King Hannah",
+                          "spotifyId":  "38fUxwCWE4RSxuFt4CMCeA",
+                          "src":  "/audio/018.mp3"
+                      },
+                      {
+                          "faixa":  "Tell Me Your Dreams",
+                          "artista":  "Shed",
+                          "spotifyId":  "2PjIJQE2KDaalv2jtZcdbO",
+                          "src":  "/audio/019.mp3"
+                      },
+                      {
+                          "faixa":  "Where I Go",
+                          "artista":  "NewDad",
+                          "spotifyId":  "5ON8OuNPxGE8XCXKII145q",
+                          "src":  "/audio/020.mp3"
+                      },
+                      {
+                          "faixa":  "Ivy Ghost",
+                          "artista":  "Dol Ikara",
+                          "spotifyId":  "4YoavEZodwMSTJhKppwwkt",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/021.mp3"
+                      },
+                      {
+                          "faixa":  "6",
+                          "artista":  "Porch Light",
+                          "spotifyId":  "0QBH9KW6AyRjlPN66Iw2e6",
+                          "src":  "/audio/022.mp3"
+                      },
+                      {
+                          "faixa":  "Numb",
+                          "artista":  "Ellijai",
+                          "spotifyId":  "2V6ISIjnCBFDz05OjdbWPM",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/023.mp3"
+                      },
+                      {
+                          "faixa":  "I.C.E. On The Ground",
+                          "artista":  "Jonas Wilson",
+                          "spotifyId":  "6P2ulTFej1hWwAQbWZwk6X",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/024.mp3"
+                      },
+                      {
+                          "faixa":  "The World Got Older",
+                          "artista":  "Bunski",
+                          "spotifyId":  "6T5IvMgLqfU0FURViOey5b",
+                          "src":  "/audio/025.mp3"
+                      },
+                      {
+                          "faixa":  "Root",
+                          "artista":  "Carlie Hanson",
+                          "spotifyId":  "7xf5KyVjXitgnXr5gW1AWi",
+                          "src":  "/audio/026.mp3"
+                      },
+                      {
+                          "faixa":  "Break on Through the Night",
+                          "artista":  "Nico Cann",
+                          "spotifyId":  "0TnWH9s6YZLZtrPSXjHbmY",
+                          "src":  "/audio/027.mp3"
+                      },
+                      {
+                          "faixa":  "Other People",
+                          "artista":  "Aro",
+                          "spotifyId":  "4HrMnPT5qDjyV83n3hj0Uq",
+                          "src":  "/audio/029.mp3"
+                      },
+                      {
+                          "faixa":  "French Press",
+                          "artista":  "Rolling Blackouts Coastal Fever",
+                          "spotifyId":  "77RHNGjtLP4UlIb7FW1uOu",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/032.mp3"
+                      },
+                      {
+                          "faixa":  "Took a While",
+                          "artista":  "NEIL FRANCES",
+                          "spotifyId":  "7AfZIW6yXC4MzElfFmqa9m",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/034.mp3"
+                      },
+                      {
+                          "faixa":  "Tokyo Rain",
+                          "artista":  "Loaded Honey;Lydia Kitto;J Lloyd",
+                          "spotifyId":  "2SJDXjFwiFgL6zBuOx40AQ",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/037.mp3"
+                      },
+                      {
+                          "faixa":  "Sunsick",
+                          "artista":  "The Groovy Nobody",
+                          "spotifyId":  "1ohvvpAVuay6BM7UHfk6kS",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/038.mp3"
+                      },
+                      {
+                          "faixa":  "Tropic Morning News",
+                          "artista":  "The National",
+                          "spotifyId":  "6oYXnC1pi6S8GJF32jvdmx",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/039.mp3"
+                      },
+                      {
+                          "faixa":  "Broken",
+                          "artista":  "The Haunted Youth",
+                          "spotifyId":  "3EJ7h1f0Nvvnpt1mRNCcOz",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/054.mp3"
+                      },
+                      {
+                          "faixa":  "oh baby",
+                          "artista":  "LCD Soundsystem",
+                          "spotifyId":  "53PkA8aXiwH4ppa0V0iO7o",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/055.mp3"
+                      },
+                      {
+                          "faixa":  "Friend Machine",
+                          "artista":  "Nation of Language",
+                          "spotifyId":  "6Q55Q3Z09IGd7S5BpagY04",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/056.mp3"
+                      },
+                      {
+                          "faixa":  "Marinade",
+                          "artista":  "DOPE LEMON",
+                          "spotifyId":  "2OFUamird9l49tMtwf8w3l",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/057.mp3"
+                      },
+                      {
+                          "faixa":  "Bros",
+                          "artista":  "Wolf Alice",
+                          "spotifyId":  "2PIcAQiSOayFwJrfWc72Qc",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/058.mp3"
+                      },
+                      {
+                          "faixa":  "Cautionary Tale",
+                          "artista":  "Dylan LeBlanc",
+                          "spotifyId":  "2zEByOH565rMCSacbB56Pd",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/059.mp3"
+                      },
+                      {
+                          "faixa":  "Have Faith",
+                          "artista":  "Palace",
+                          "spotifyId":  "23uCHFc7xcQWgXh2oelMOe",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/060.mp3"
+                      },
+                      {
+                          "faixa":  "Victoria Falls",
+                          "artista":  "Flyte",
+                          "spotifyId":  "6SZgDG2pMgk1iZXYT1ZGPI",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/061.mp3"
+                      },
+                      {
+                          "faixa":  "Hero",
+                          "artista":  "Michael Kiwanuka",
+                          "spotifyId":  "2Y61ZvCuuLOhdkgl1B9ekh",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/064.mp3"
+                      },
+                      {
+                          "faixa":  "Fountain of Good Fortune",
+                          "artista":  "Rolling Blackouts Coastal Fever",
+                          "spotifyId":  "03xHbQthV1o7FiSieS86Ce",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/065.mp3"
+                      },
+                      {
+                          "faixa":  "Seventeen",
+                          "artista":  "Sharon Van Etten",
+                          "spotifyId":  "5jZoYp0P8ML7AxkS3tQz3j",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/066.mp3"
+                      },
+                      {
+                          "faixa":  "Happy Family",
+                          "artista":  "Sundara Karma",
+                          "spotifyId":  "41JKvaaTrlNggstXrYagZ4",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/070.mp3"
+                      },
+                      {
+                          "faixa":  "Brazil",
+                          "artista":  "Declan McKenna",
+                          "spotifyId":  "4sNG6zQBmtq7M8aeeKJRMQ",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/073.mp3"
+                      },
+                      {
+                          "faixa":  "Live Well",
+                          "artista":  "Palace",
+                          "spotifyId":  "2H30WL3exSctlDC9GyRbD4",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/074.mp3"
+                      },
+                      {
+                          "faixa":  "I\u0027m Never Gonna Let You Down Again",
+                          "artista":  "Balthazar",
+                          "spotifyId":  "0qeEE0yWCSKay2Bd9kHktS",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/076.mp3"
+                      },
+                      {
+                          "faixa":  "Cars In Space",
+                          "artista":  "Rolling Blackouts Coastal Fever",
+                          "spotifyId":  "5lACqAPUAL5MrCdmsVfAVX",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/081.mp3"
+                      },
+                      {
+                          "faixa":  "Bulletproof",
+                          "artista":  "FARR",
+                          "spotifyId":  "0X3Csp5UBxXNqfnzkngOvN",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/082.mp3"
+                      },
+                      {
+                          "faixa":  "Isn\u0027t Ever A Day",
+                          "artista":  "Ten Fé",
+                          "spotifyId":  "3YnfOmxe8JaWmowxmgTzms",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/084.mp3"
+                      },
+                      {
+                          "faixa":  "Losing Track",
+                          "artista":  "Marcoca;Nice Guys",
+                          "spotifyId":  "13Tgohfdn0CXx7kJPaYuSI",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/086.mp3"
+                      },
+                      {
+                          "faixa":  "Don’t Delete The Kisses",
+                          "artista":  "Wolf Alice",
+                          "spotifyId":  "1LomCMl5wD3MPVlC6smUHe",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/088.mp3"
+                      },
+                      {
+                          "faixa":  "What Once Was",
+                          "artista":  "Her\u0027s",
+                          "spotifyId":  "1XrSjpNe49IiygZfzb74pk",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/090.mp3"
+                      },
+                      {
+                          "faixa":  "Evergreen",
+                          "artista":  "Richy Mitch \u0026 The Coal Miners",
+                          "spotifyId":  "6me7F0aaZjwDo6RJ5MrfBD",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/091.mp3"
+                      },
+                      {
+                          "faixa":  "Birch Tree",
+                          "artista":  "Foals",
+                          "spotifyId":  "0BPKqNWOKQam19tKWoZQwu",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/098.mp3"
+                      },
+                      {
+                          "faixa":  "Living For Something",
+                          "artista":  "Lewis Knaggs",
+                          "spotifyId":  "3arExdFkOI5VuAOdEJ8Okx",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/099.mp3"
+                      },
+                      {
+                          "faixa":  "2122",
+                          "artista":  "Geese",
+                          "spotifyId":  "",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/100.mp3"
+                      },
+                      {
+                          "faixa":  "I See Myself",
+                          "artista":  "Geese",
+                          "spotifyId":  "",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/102.mp3"
+                      },
+                      {
+                          "faixa":  "The Place Where He Inserted the Blade",
+                          "artista":  "Black Country, New Road",
+                          "spotifyId":  "",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/103.mp3"
+                      },
+                      {
+                          "faixa":  "Concorde",
+                          "artista":  "Black Country, New Road",
+                          "spotifyId":  "",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/104.mp3"
+                      },
+                      {
+                          "faixa":  "Chaos Space Marine",
+                          "artista":  "Black Country, New Road",
+                          "spotifyId":  "",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/105.mp3"
+                      },
+                      {
+                          "faixa":  "Drinking Age",
+                          "artista":  "Cameron Winter",
+                          "spotifyId":  "",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/106.mp3"
+                      },
+                      {
+                          "faixa":  "",
+                          "artista":  "Cameron Winter",
+                          "spotifyId":  "",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/107.mp3"
+                      },
+                      {
+                          "faixa":  "John L",
+                          "artista":  "black midi",
+                          "spotifyId":  "",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/108.mp3"
+                      },
+                      {
+                          "faixa":  "Welcome to Hell",
+                          "artista":  "black midi",
+                          "spotifyId":  "",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/109.mp3"
+                      },
+                      {
+                          "faixa":  "Narrator",
+                          "artista":  "Squid",
+                          "spotifyId":  "",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/110.mp3"
+                      },
+                      {
+                          "faixa":  "Swing (In a Dream)",
+                          "artista":  "Squid",
+                          "spotifyId":  "",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/111.mp3"
+                      },
+                      {
+                          "faixa":  "The World\u0027s Biggest Paving Slab",
+                          "artista":  "English Teacher",
+                          "spotifyId":  "",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/112.mp3"
+                      },
+                      {
+                          "faixa":  "Thunder",
+                          "artista":  "Maruja",
+                          "spotifyId":  "",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/113.mp3"
+                      },
+                      {
+                          "faixa":  "On a Grassy Knoll (We\u0027ll Bow Together)",
+                          "artista":  "Tapir!",
+                          "spotifyId":  "",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/114.mp3"
+                      },
+                      {
+                          "faixa":  "Bull Believer",
+                          "artista":  "Wednesday",
+                          "spotifyId":  "",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/115.mp3"
+                      },
+                      {
+                          "faixa":  "Wristwatch",
+                          "artista":  "MJ Lenderman",
+                          "spotifyId":  "",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/116.mp3"
+                      },
+                      {
+                          "faixa":  "Tin Man",
+                          "artista":  "feeble little horse",
+                          "spotifyId":  "",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/117.mp3"
+                      },
+                      {
+                          "faixa":  "Dark blue",
+                          "artista":  "caroline",
+                          "spotifyId":  "",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/118.mp3"
+                      },
+                      {
+                          "faixa":  "Nurse!",
+                          "artista":  "Bar Italia",
+                          "spotifyId":  "",
+                          "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/119.mp3"
+                      }
+                  ],
+        "Count":  73
     },
     {
-        "faixa":  "Special",
-        "artista":  "mercury",
-        "spotifyId":  "2qPNIxqu0PkmK9ot2CycSk",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/002.mp3"
-    },
-    {
-        "faixa":  "Green Eyes (Want It All)",
-        "artista":  "swim school",
-        "spotifyId":  "3ViZbUvOz08suz98VEK8Wm",
-        "src":  "/audio/004.mp3"
-    },
-    {
-        "faixa":  "Tempo de Sunga",
-        "artista":  "Juia",
-        "spotifyId":  "4h2CTecRbsNh9oineFCZJ8",
-        "src":  "/audio/006.mp3"
-    },
-    {
-        "faixa":  "YOU ARE THE LAMB",
-        "artista":  "Lydia Night",
-        "spotifyId":  "1DDs3RXFL3KyUEKO1a28XK",
-        "src":  "/audio/007.mp3"
-    },
-    {
-        "faixa":  "mandy",
-        "artista":  "she\u0027s green",
-        "spotifyId":  "48WjoS8xixdToSxYDujDmb",
-        "src":  "/audio/008.mp3"
-    },
-    {
-        "faixa":  "Up In The Air",
-        "artista":  "Starpine",
-        "spotifyId":  "2ujqwOn9rUmsfb7TzqJnKl",
-        "src":  "/audio/009.mp3"
-    },
-    {
-        "faixa":  "11:21",
-        "artista":  "Wet Leg",
-        "spotifyId":  "1lS94XTns132WPcnBeu8Nb",
-        "src":  "/audio/010.mp3"
-    },
-    {
-        "faixa":  "Relâmpagos",
-        "artista":  "Varanda",
-        "spotifyId":  "3tfOSX9JQeXeDti6PUxagy",
-        "src":  "/audio/012.mp3"
-    },
-    {
-        "faixa":  "I\u0027d Want Anyone",
-        "artista":  "Anyone Awake",
-        "spotifyId":  "6aQt9wVvuGePFymMXHmMKx",
-        "src":  "/audio/013.mp3"
-    },
-    {
-        "faixa":  "FIG TREE",
-        "artista":  "sleepazoid",
-        "spotifyId":  "2uDbl7CeOaO1hYelgziBla",
-        "src":  "/audio/014.mp3"
-    },
-    {
-        "faixa":  "Danny",
-        "artista":  "Lisa Heller",
-        "spotifyId":  "0qcbhgc9pzbAAPwcXHSngZ",
-        "src":  "/audio/015.mp3"
-    },
-    {
-        "faixa":  "Crick",
-        "artista":  "mercury",
-        "spotifyId":  "6WLo4GnrJKBCva5kiDQoZX",
-        "src":  "/audio/016.mp3"
-    },
-    {
-        "faixa":  "Taxi",
-        "artista":  "Black Lounge",
-        "spotifyId":  "3cRGh5j7FVxC6aQRD0j23u",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/017.mp3"
-    },
-    {
-        "faixa":  "Crème Brûlée",
-        "artista":  "King Hannah",
-        "spotifyId":  "38fUxwCWE4RSxuFt4CMCeA",
-        "src":  "/audio/018.mp3"
-    },
-    {
-        "faixa":  "Tell Me Your Dreams",
-        "artista":  "Shed",
-        "spotifyId":  "2PjIJQE2KDaalv2jtZcdbO",
-        "src":  "/audio/019.mp3"
-    },
-    {
-        "faixa":  "Where I Go",
-        "artista":  "NewDad",
-        "spotifyId":  "5ON8OuNPxGE8XCXKII145q",
-        "src":  "/audio/020.mp3"
-    },
-    {
-        "faixa":  "Ivy Ghost",
-        "artista":  "Dol Ikara",
-        "spotifyId":  "4YoavEZodwMSTJhKppwwkt",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/021.mp3"
-    },
-    {
-        "faixa":  "6",
-        "artista":  "Porch Light",
-        "spotifyId":  "0QBH9KW6AyRjlPN66Iw2e6",
-        "src":  "/audio/022.mp3"
-    },
-    {
-        "faixa":  "Numb",
-        "artista":  "Ellijai",
-        "spotifyId":  "2V6ISIjnCBFDz05OjdbWPM",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/023.mp3"
-    },
-    {
-        "faixa":  "I.C.E. On The Ground",
-        "artista":  "Jonas Wilson",
-        "spotifyId":  "6P2ulTFej1hWwAQbWZwk6X",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/024.mp3"
-    },
-    {
-        "faixa":  "The World Got Older",
-        "artista":  "Bunski",
-        "spotifyId":  "6T5IvMgLqfU0FURViOey5b",
-        "src":  "/audio/025.mp3"
-    },
-    {
-        "faixa":  "Root",
-        "artista":  "Carlie Hanson",
-        "spotifyId":  "7xf5KyVjXitgnXr5gW1AWi",
-        "src":  "/audio/026.mp3"
-    },
-    {
-        "faixa":  "Break on Through the Night",
-        "artista":  "Nico Cann",
-        "spotifyId":  "0TnWH9s6YZLZtrPSXjHbmY",
-        "src":  "/audio/027.mp3"
-    },
-    {
-        "faixa":  "Other People",
-        "artista":  "Aro",
-        "spotifyId":  "4HrMnPT5qDjyV83n3hj0Uq",
-        "src":  "/audio/029.mp3"
-    },
-    {
-        "faixa":  "French Press",
-        "artista":  "Rolling Blackouts Coastal Fever",
-        "spotifyId":  "77RHNGjtLP4UlIb7FW1uOu",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/032.mp3"
-    },
-    {
-        "faixa":  "Took a While",
-        "artista":  "NEIL FRANCES",
-        "spotifyId":  "7AfZIW6yXC4MzElfFmqa9m",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/034.mp3"
-    },
-    {
-        "faixa":  "Tokyo Rain",
-        "artista":  "Loaded Honey;Lydia Kitto;J Lloyd",
-        "spotifyId":  "2SJDXjFwiFgL6zBuOx40AQ",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/037.mp3"
-    },
-    {
-        "faixa":  "Sunsick",
-        "artista":  "The Groovy Nobody",
-        "spotifyId":  "1ohvvpAVuay6BM7UHfk6kS",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/038.mp3"
-    },
-    {
-        "faixa":  "Tropic Morning News",
-        "artista":  "The National",
-        "spotifyId":  "6oYXnC1pi6S8GJF32jvdmx",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/039.mp3"
-    },
-    {
-        "faixa":  "Broken",
-        "artista":  "The Haunted Youth",
-        "spotifyId":  "3EJ7h1f0Nvvnpt1mRNCcOz",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/054.mp3"
-    },
-    {
-        "faixa":  "oh baby",
-        "artista":  "LCD Soundsystem",
-        "spotifyId":  "53PkA8aXiwH4ppa0V0iO7o",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/055.mp3"
-    },
-    {
-        "faixa":  "Friend Machine",
-        "artista":  "Nation of Language",
-        "spotifyId":  "6Q55Q3Z09IGd7S5BpagY04",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/056.mp3"
-    },
-    {
-        "faixa":  "Marinade",
-        "artista":  "DOPE LEMON",
-        "spotifyId":  "2OFUamird9l49tMtwf8w3l",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/057.mp3"
-    },
-    {
-        "faixa":  "Bros",
-        "artista":  "Wolf Alice",
-        "spotifyId":  "2PIcAQiSOayFwJrfWc72Qc",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/058.mp3"
-    },
-    {
-        "faixa":  "Cautionary Tale",
-        "artista":  "Dylan LeBlanc",
-        "spotifyId":  "2zEByOH565rMCSacbB56Pd",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/059.mp3"
-    },
-    {
-        "faixa":  "Have Faith",
-        "artista":  "Palace",
-        "spotifyId":  "23uCHFc7xcQWgXh2oelMOe",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/060.mp3"
-    },
-    {
-        "faixa":  "Victoria Falls",
-        "artista":  "Flyte",
-        "spotifyId":  "6SZgDG2pMgk1iZXYT1ZGPI",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/061.mp3"
-    },
-    {
-        "faixa":  "Hero",
-        "artista":  "Michael Kiwanuka",
-        "spotifyId":  "2Y61ZvCuuLOhdkgl1B9ekh",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/064.mp3"
-    },
-    {
-        "faixa":  "Fountain of Good Fortune",
-        "artista":  "Rolling Blackouts Coastal Fever",
-        "spotifyId":  "03xHbQthV1o7FiSieS86Ce",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/065.mp3"
-    },
-    {
-        "faixa":  "Seventeen",
-        "artista":  "Sharon Van Etten",
-        "spotifyId":  "5jZoYp0P8ML7AxkS3tQz3j",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/066.mp3"
-    },
-    {
-        "faixa":  "Happy Family",
-        "artista":  "Sundara Karma",
-        "spotifyId":  "41JKvaaTrlNggstXrYagZ4",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/070.mp3"
-    },
-    {
-        "faixa":  "Brazil",
-        "artista":  "Declan McKenna",
-        "spotifyId":  "4sNG6zQBmtq7M8aeeKJRMQ",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/073.mp3"
-    },
-    {
-        "faixa":  "Live Well",
-        "artista":  "Palace",
-        "spotifyId":  "2H30WL3exSctlDC9GyRbD4",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/074.mp3"
-    },
-    {
-        "faixa":  "I\u0027m Never Gonna Let You Down Again",
-        "artista":  "Balthazar",
-        "spotifyId":  "0qeEE0yWCSKay2Bd9kHktS",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/076.mp3"
-    },
-    {
-        "faixa":  "Cars In Space",
-        "artista":  "Rolling Blackouts Coastal Fever",
-        "spotifyId":  "5lACqAPUAL5MrCdmsVfAVX",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/081.mp3"
-    },
-    {
-        "faixa":  "Bulletproof",
-        "artista":  "FARR",
-        "spotifyId":  "0X3Csp5UBxXNqfnzkngOvN",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/082.mp3"
-    },
-    {
-        "faixa":  "Isn\u0027t Ever A Day",
-        "artista":  "Ten Fé",
-        "spotifyId":  "3YnfOmxe8JaWmowxmgTzms",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/084.mp3"
-    },
-    {
-        "faixa":  "Losing Track",
-        "artista":  "Marcoca;Nice Guys",
-        "spotifyId":  "13Tgohfdn0CXx7kJPaYuSI",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/086.mp3"
-    },
-    {
-        "faixa":  "Don’t Delete The Kisses",
-        "artista":  "Wolf Alice",
-        "spotifyId":  "1LomCMl5wD3MPVlC6smUHe",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/088.mp3"
-    },
-    {
-        "faixa":  "What Once Was",
-        "artista":  "Her\u0027s",
-        "spotifyId":  "1XrSjpNe49IiygZfzb74pk",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/090.mp3"
-    },
-    {
-        "faixa":  "Evergreen",
-        "artista":  "Richy Mitch \u0026 The Coal Miners",
-        "spotifyId":  "6me7F0aaZjwDo6RJ5MrfBD",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/091.mp3"
-    },
-    {
-        "faixa":  "Birch Tree",
-        "artista":  "Foals",
-        "spotifyId":  "0BPKqNWOKQam19tKWoZQwu",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/098.mp3"
-    },
-    {
-        "faixa":  "Living For Something",
-        "artista":  "Lewis Knaggs",
-        "spotifyId":  "3arExdFkOI5VuAOdEJ8Okx",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/099.mp3"
-    },
-    {
-        "faixa":  "2122",
-        "artista":  "Geese",
+        "faixa":  "Reptilia",
+        "artista":  "The Strokes",
         "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/100.mp3"
+        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/120.mp3",
+        "canal":  "millennials"
     },
     {
-        "faixa":  "I See Myself",
-        "artista":  "Geese",
+        "faixa":  "Someday",
+        "artista":  "The Strokes",
         "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/102.mp3"
+        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/121.mp3",
+        "canal":  "millennials"
     },
     {
-        "faixa":  "The Place Where He Inserted the Blade",
-        "artista":  "Black Country, New Road",
+        "faixa":  "Hard to Explain",
+        "artista":  "The Strokes",
         "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/103.mp3"
+        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/122.mp3",
+        "canal":  "millennials"
     },
     {
-        "faixa":  "Concorde",
-        "artista":  "Black Country, New Road",
+        "faixa":  "12:51",
+        "artista":  "The Strokes",
         "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/104.mp3"
+        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/123.mp3",
+        "canal":  "millennials"
     },
     {
-        "faixa":  "Chaos Space Marine",
-        "artista":  "Black Country, New Road",
+        "faixa":  "Under Cover of Darkness",
+        "artista":  "The Strokes",
         "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/105.mp3"
+        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/124.mp3",
+        "canal":  "millennials"
     },
     {
-        "faixa":  "Drinking Age",
-        "artista":  "Cameron Winter",
+        "faixa":  "Obstacle 1",
+        "artista":  "Interpol",
         "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/106.mp3"
+        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/125.mp3",
+        "canal":  "millennials"
     },
     {
-        "faixa":  "",
-        "artista":  "Cameron Winter",
+        "faixa":  "Evil",
+        "artista":  "Interpol",
         "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/107.mp3"
+        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/126.mp3",
+        "canal":  "millennials"
     },
     {
-        "faixa":  "John L",
-        "artista":  "black midi",
+        "faixa":  "PDA",
+        "artista":  "Interpol",
         "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/108.mp3"
+        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/127.mp3",
+        "canal":  "millennials"
     },
     {
-        "faixa":  "Welcome to Hell",
-        "artista":  "black midi",
+        "faixa":  "Maps",
+        "artista":  "Yeah Yeah Yeahs",
         "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/109.mp3"
+        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/128.mp3",
+        "canal":  "millennials"
     },
     {
-        "faixa":  "Narrator",
-        "artista":  "Squid",
+        "faixa":  "Heads Will Roll",
+        "artista":  "Yeah Yeah Yeahs",
         "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/110.mp3"
+        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/129.mp3",
+        "canal":  "millennials"
     },
     {
-        "faixa":  "Swing (In a Dream)",
-        "artista":  "Squid",
+        "faixa":  "Take Me Out",
+        "artista":  "Franz Ferdinand",
         "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/111.mp3"
+        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/130.mp3",
+        "canal":  "millennials"
     },
     {
-        "faixa":  "The World\u0027s Biggest Paving Slab",
-        "artista":  "English Teacher",
+        "faixa":  "Do You Want To",
+        "artista":  "Franz Ferdinand",
         "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/112.mp3"
+        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/131.mp3",
+        "canal":  "millennials"
     },
     {
-        "faixa":  "Thunder",
-        "artista":  "Maruja",
+        "faixa":  "Banquet",
+        "artista":  "Bloc Party",
         "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/113.mp3"
+        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/132.mp3",
+        "canal":  "millennials"
     },
     {
-        "faixa":  "On a Grassy Knoll (We\u0027ll Bow Together)",
-        "artista":  "Tapir!",
+        "faixa":  "A-Punk",
+        "artista":  "Vampire Weekend",
         "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/114.mp3"
+        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/134.mp3",
+        "canal":  "millennials"
     },
     {
-        "faixa":  "Bull Believer",
-        "artista":  "Wednesday",
+        "faixa":  "Oxford Comma",
+        "artista":  "Vampire Weekend",
         "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/115.mp3"
+        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/135.mp3",
+        "canal":  "millennials"
     },
     {
-        "faixa":  "Wristwatch",
-        "artista":  "MJ Lenderman",
+        "faixa":  "Kids",
+        "artista":  "MGMT",
         "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/116.mp3"
+        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/136.mp3",
+        "canal":  "millennials"
     },
     {
-        "faixa":  "Tin Man",
-        "artista":  "feeble little horse",
+        "faixa":  "Time to Pretend",
+        "artista":  "MGMT",
         "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/117.mp3"
+        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/137.mp3",
+        "canal":  "millennials"
     },
     {
-        "faixa":  "Dark blue",
-        "artista":  "caroline",
+        "faixa":  "Fluorescent Adolescent",
+        "artista":  "Arctic Monkeys",
         "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/118.mp3"
+        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/138.mp3",
+        "canal":  "millennials"
     },
     {
-        "faixa":  "Nurse!",
-        "artista":  "Bar Italia",
+        "faixa":  "Can\u0027t Stand Me Now",
+        "artista":  "The Libertines",
         "spotifyId":  "",
-        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/119.mp3"
+        "src":  "https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev/139.mp3",
+        "canal":  "millennials"
     }
 ]
