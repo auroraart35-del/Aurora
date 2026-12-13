@@ -3,10 +3,28 @@
 </figure>
 
 <style>
-  .amanhecer { position: relative; margin: 1rem 0 0; border: 1px solid var(--hot); background: #0d0028; cursor: pointer; min-height: 80px; }
-  .amanhecer canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
-  .amanhecer::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: repeating-linear-gradient(transparent 0 2px, rgba(0,0,0,.28) 2px 3px); }
+  .amanhecer {
+    position: relative;
+    margin: 1rem 0 0;
+    border: 1px solid var(--hot);
+    background: #0d0028;
+    cursor: pointer;
+    min-height: 80px;
+    touch-action: manipulation;
+  }
+  .amanhecer canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+  }
+  .amanhecer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(transparent 0 2px, rgba(0,0,0,.28) 2px 3px);
+  }
 </style>
 
 <script is:inline>
@@ -104,27 +122,77 @@
 
     var img = ctx.createImageData(W, H);
     var inicio = Date.now();
+    var pausadoEm = null;
+    var visivel = true;
+    var timerId = null;
+
+    function podeRodar() {
+      return visivel && !document.hidden;
+    }
 
     function desenhar() {
-      var t = (Date.now() - inicio) / 1000;
-      quadro(img.data, t);
+      var agora = Date.now();
+      var tempoReal = (pausadoEm !== null ? pausadoEm : agora) - inicio;
+      quadro(img.data, tempoReal / 1000);
       ctx.putImageData(img, 0, 0);
+    }
+
+    function atualizarEstado() {
+      if (podeRodar()) {
+        if (pausadoEm !== null) {
+          inicio += Date.now() - pausadoEm;
+          pausadoEm = null;
+        }
+        desenhar();
+        if (!timerId) {
+          timerId = setInterval(function () {
+            if (podeRodar()) desenhar();
+          }, 110);
+        }
+      } else {
+        if (pausadoEm === null) pausadoEm = Date.now();
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
     }
 
     desenhar();
 
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       inicio = Date.now() - 16000;
+      pausadoEm = null;
       desenhar();
       return;
     }
 
-    tela.addEventListener('click', function () {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visivel = entries[0] ? entries[0].isIntersecting : true;
+        atualizarEstado();
+      }).observe(tela);
+    }
+
+    document.addEventListener('visibilitychange', atualizarEstado);
+
+    // Evita reiniciar ao arrastar o dedo para rolar a página no celular
+    var toqueY = 0, toqueX = 0;
+    tela.addEventListener('pointerdown', function (e) {
+      toqueX = e.clientX;
+      toqueY = e.clientY;
+    }, { passive: true });
+
+    tela.addEventListener('click', function (e) {
+      if (e.pointerType === 'touch' && (Math.abs(e.clientX - toqueX) > 10 || Math.abs(e.clientY - toqueY) > 10)) {
+        return;
+      }
       inicio = Date.now();
+      pausadoEm = null;
       desenhar();
     });
 
-    setInterval(desenhar, 90);
+    atualizarEstado();
   }
 
   if (document.readyState === 'complete' || document.readyState === 'interactive') {
