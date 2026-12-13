@@ -27,3 +27,7 @@ pnpm-debug.log*
 shots/
 .impeccable/hook.cache.json
 .wrangler/
+
+# GSD planning working scratch
+.planning/tmp/
+.planning/research/.cache/

@@ -50,6 +50,8 @@ npm run build     # static output in dist/
 npm run preview   # serve the built site locally
 ```
 
+There is no test suite in this repository — `npm run build` is the primary automated correctness gate (see [Testing](TESTING.md)).
+
 To refresh the real Substack feed (optional; the site falls back to labeled sample posts when the feed data is empty):
 
 ```bash
@@ -69,5 +71,7 @@ node scripts/substack.mjs
 ## Next steps
 
 - [README](../README.md) — project overview, content model, and command reference.
+- [Development](DEVELOPMENT.md) — day-to-day workflow: local setup, build commands, code style.
+- [Testing](TESTING.md) — how changes are verified (build gate, CI, manual review).
 - [Architecture](ARCHITECTURE.md) — system overview, component diagram, and data flow.
 - [Configuration](CONFIGURATION.md) — the `ASTRO_BASE` variable, config files, and defaults.

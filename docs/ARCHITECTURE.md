@@ -15,7 +15,7 @@ graph TD
     ING --> FEED[src/data/substack.json<br/>feed cache]
     CMS[.pages.yml CMS config] --> IND[src/data/indicacoes.json<br/>weekly picks]
     FEED --> DATA[src/data/site.js<br/>single swap point]
-    IND --> DATA
+    IND --> HOME[src/pages/index.astro<br/>reads picks directly]
     DATA --> PAGES[src/pages/*.astro<br/>index · publicacoes · [slug] · contato · 404]
     PAGES --> LAYOUT[src/layouts/Gazeta.astro<br/>chrome + all client JS]
     LAYOUT --> CSS[src/styles/gazeta.css<br/>single stylesheet]
@@ -27,7 +27,7 @@ graph TD
 ### Build-time request path
 
 1. GitHub Actions (`.github/workflows/deploy.yml`) triggers on push to `main`, manual dispatch, or a cron every 6 hours (`17 */6 * * *`), then runs `node scripts/substack.mjs`.
-2. `scripts/substack.mjs` fetches the Substack RSS (`https://orgaoaurora.substack.com/feed`, falling back to an allorigins proxy on 403), parses it with `fast-xml-parser`, sanitizes the HTML with `sanitize-html`, and merges new items into `src/data/substack.json`. If the feed changes, CI commits and pushes it.
+2. `scripts/substack.mjs` fetches the Substack RSS (`https://orgaoaurora.substack.com/feed`, falling back to an allorigins proxy on failure), parses it with `fast-xml-parser`, sanitizes the HTML with `sanitize-html`, and merges new items into `src/data/substack.json`. If the feed changes, CI commits and pushes it.
 3. `src/data/site.js` imports `substack.json` and computes `temSubstack = substack.length > 0`. It exports `site` (metadata + reality flags) and `posts` — either the mapped real posts (`reais`) or the inline `amostras` sample array.
 4. Astro's file-based router builds the pages: `src/pages/index.astro` and `src/pages/publicacoes.astro` render `posts` directly; `src/pages/publicacoes/[slug].astro` expands `getStaticPaths()` into one page per post `id`.
 5. `npm run build` runs with `ASTRO_BASE=/Aurora/`, and `astro.config.mjs` sets `base` from that env var (default `/Aurora/`). Astro emits static output into `dist/`, which `actions/deploy-pages@v4` publishes to GitHub Pages.
@@ -45,7 +45,7 @@ The reader page receives its post via `Astro.props` from `getStaticPaths()`. Rea
 | Abstraction | Location | Purpose |
 |---|---|---|
 | `posts` | `src/data/site.js:159` | The single content abstraction: archive, reader, and home all read from it; the backend swap (Substack vs. samples) is invisible to pages. |
-| `site` | `src/data/site.js:15-24` | Site-wide strings (`nome`, `substack`, `email`, `protocolo`) plus `substackReal`/`emailReal` flags that drive sample-data notices. `substackReal` is derived from feed presence; `emailReal` is manual. |
+| `site` | `src/data/site.js:15-24` | Site-wide strings (`nome`, `substack`, `email`, `protocolo`) plus `substackReal`/`emailReal` flags that drive sample-data notices. `substackReal` is derived from feed presence; `emailReal` is manual. Only `site.substack` and `site.substackReal` are consumed by templates today. |
 | `temSubstack` | `src/data/site.js:13` | Build-time selector: `substack.length > 0` chooses real posts over the `amostras` array. |
 | `base` (`BASE_URL`) | every page's frontmatter, e.g. `src/layouts/Gazeta.astro:17` | All internal links and asset URLs are built from `import.meta.env.BASE_URL`; root-absolute paths break the `/Aurora/` deploy. |
 | `capa()` | `src/pages/index.astro:26` | Prefixes `BASE_URL` to CMS-uploaded local image paths; passes through absolute `http(s)` URLs. |
@@ -58,7 +58,7 @@ The reader page receives its post via `Astro.props` from `getStaticPaths()`. Rea
 ```text
 Aurora/
 ├── astro.config.mjs          # Astro config — base path from ASTRO_BASE env (default /Aurora/)
-├── package.json              # "aurora-nocturno" — astro, fast-xml-parser, sanitize-html; Node >=22.23.4
+├── package.json              # "aurora" — astro, fast-xml-parser, sanitize-html; Node >=22.23.4
 ├── tsconfig.json             # extends astro/tsconfigs/strict, excludes dist
 ├── .pages.yml                # static-cms config (indicacoes + uploads) — config only, no admin route
 ├── scripts/

@@ -16,10 +16,10 @@ Guide for working on the **Aurora Coletivo** site day-to-day: local setup, comma
 2. Install dependencies:
 
    ```bash
-   npm ci
+   npm install
    ```
 
-   `npm ci` installs the exact tree from `package-lock.json` and is what CI runs, so it is the canonical command. `npm install` works too — use it when you are adding or changing dependencies.
+   `npm ci` also works (it installs the exact tree from `package-lock.json`, which is what CI runs), but for local development use `npm install` — it lets you add or change dependencies as needed. Node.js `>= 22.23.4` is required (`package.json` `engines`).
 
 3. No further configuration is needed:
 

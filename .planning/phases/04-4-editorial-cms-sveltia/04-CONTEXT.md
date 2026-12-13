@@ -1,7 +1,23 @@
 # Phase 4: Editorial CMS (Sveltia) - Context
 
 **Gathered:** 2026-12-12
-**Status:** Ready for planning
+**Status:** REPURPOSED 2026-12-12 — engine changed to Pages CMS; planning text retained (owner decision)
+
+> **⚠ REPURPOSED — READ THIS FIRST (owner decision, 2026-12-12).**
+> The original plan below builds a **Sveltia** admin at `/admin` with a sveltia-cms-auth OAuth Worker.
+> That engine decision is **superseded**: the repo already runs a live **Pages CMS** (`.pages.yml`,
+> hosted admin UI, no `/admin` route) managing `src/data/indicacoes.json` + `public/uploads`.
+> The owner's call: *"most of the plan for phase 4 can be re-utilized for Pages CMS. Do it instead of
+> dropping all the planning text."*
+>
+> **What carries over (reuse):** the editorial content model (D-04/D-08), publish-to-`main` flow
+> (D-11), destaque/lead discipline (D-06), draft-vs-published handling (D-10), repo-backed media
+> (D-13), empty-state register, and the "no brand enforcement inside the CMS" stance (D-07).
+> **What changes (engine):** Sveltia → Pages CMS; the OAuth Worker (D-02/D-03) is not needed (Pages
+> CMS handles auth); content stays as repo files (git = source of truth) — Pages CMS commits to the
+> repo exactly as Sveltia would. **This phase is owner-gated** — confirm scope before planning/build.
+> Re-plan with `/gsd-plan-phase 4` after the owner confirms; the planner must reconcile the Sveltia
+> specifics below against Pages CMS.
 
 <domain>
 ## Phase Boundary

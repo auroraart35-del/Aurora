@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: f0d2c5f27964a96f4cd3c0f6c5f42586c8190586
+last_mapped_commit: 2e6d3d61c60f3b3ab1d23809318a201facc99c78
 last_mapped_at: 2026-12-12
 ---
 # Codebase Concerns
 
-**Analysis Date:** 2026-12-12
+**Analysis Date:** 2026-12-12 (re-baseline stamp: code unchanged since f0d2c5f; only docs commits followed)
 
 ## Tech Debt
 
@@ -50,7 +50,7 @@ last_mapped_at: 2026-12-12
 - Impact: Noise that makes the design system look larger than it is; the dead form handler suggests a sample-form behavior that doesn't exist.
 - Fix approach: Delete the dead CSS rules and the dead form branch, or give the `publicacoes.astro` form the ids and keep the handler intentionally.
 
-**Stale boilerplate and drifted product docs:**
+**Stale boilerplate and drifted product docs (RESOLVED 2026-12-12):**
 - Issue: `README.md` is still the unmodified "Astro Starter Kit: Minimal" template. `PRODUCT.md` (line 6) claims deployment to `retolc.github.io/aurora-violeta`, but the git remote and `astro.config.mjs` (line 4) say `auroraart35-del.github.io/Aurora`.
 - Files: `README.md`, `PRODUCT.md`, `astro.config.mjs`
 - Impact: Onboarding reads two wrong facts (project purpose, deploy target).
@@ -163,7 +163,7 @@ last_mapped_at: 2026-12-12
 
 **CMS media committed to git:**
 - Current capacity: 4 images (~932 KB) in `public/uploads/`, referenced by `src/data/indicacoes.json`.
-- Limit: Every Sveltia-era upload adds binary history permanently.
+- Limit: Every CMS-era upload adds binary history permanently.
 - Scaling path: Acceptable for a weekly picks list; if uploads grow, move to Git LFS or an external media host and keep only URLs in the JSON.
 
 ## Dependencies at Risk
@@ -180,9 +180,10 @@ last_mapped_at: 2026-12-12
 
 ## Missing Critical Features
 
-**No `/admin` CMS route:**
-- Problem: `.pages.yml` (Sveltia CMS config for `src/data/indicacoes.json` and `public/uploads/`) exists but there is no `src/pages/admin/` route — Phase 4 is planned, not executed. `indicacoes.json` is hand-edited for now.
-- Blocks: Non-technical weekly updates of the "indicações da semana" section; the `.pages.yml` field schema is currently unexercised.
+**CMS is live for weekly picks only (Phase 4 repurposed, owner-gated):**
+- Problem: `.pages.yml` is a **Pages CMS** config (hosted admin UI — no `/admin` route needed) that already manages `src/data/indicacoes.json` (weekly picks) + `public/uploads/` media; the owner edits via it (commits "via Pages CMS"). What's missing is extending Pages CMS beyond weekly picks to the full editorial surface (articles, site config, mortos). The former "build Sveltia at /admin" Phase 4 was **repurposed to Pages CMS** on 2026-12-12 and is owner-gated.
+- Blocks: Non-programmer editing of anything beyond the weekly picks; the `.pages.yml` field schema is exercised for `indicacoes` only.
+- Note: `src/data/indicacoes.json` is **not** hand-edited — it is CMS-managed.
 
 **No social/SEO metadata:**
 - Problem: No `og:`/`twitter:` meta tags, no canonical URLs, no `sitemap.xml`, no `robots.txt` (only `public/favicon.ico` and `public/favicon.svg` exist in `public/`).

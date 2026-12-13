@@ -1,17 +1,17 @@
 ---
-last_mapped_commit: f0d2c5f27964a96f4cd3c0f6c5f42586c8190586
+last_mapped_commit: 2e6d3d61c60f3b3ab1d23809318a201facc99c78
 last_mapped_at: 2026-12-12
 ---
 # Codebase Structure
 
-**Analysis Date:** 2026-12-12
+**Analysis Date:** 2026-12-12 (re-baseline stamp: code unchanged since f0d2c5f; only docs commits followed)
 
 ## Directory Layout
 
 ```
 Aurora/
 ├── astro.config.mjs        # Astro config — base path from ASTRO_BASE env (default /Aurora/)
-├── package.json            # "aurora-nocturno" — astro, fast-xml-parser, sanitize-html; Node >=22.23.4
+├── package.json            # "aurora" — astro, fast-xml-parser, sanitize-html; Node >=22.23.4
 ├── tsconfig.json           # extends astro/tsconfigs/strict, excludes dist
 ├── .pages.yml              # static-cms config (indicacoes collection + public/uploads media) — NO /admin route
 ├── AGENTS.md               # dev-server notes for AI agents (background astro dev)

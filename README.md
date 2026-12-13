@@ -79,7 +79,7 @@ Build internal links from `import.meta.env.BASE_URL` (bound as `const base = ...
 │   │   └── gazeta.css      # the only stylesheet (+ self-hosted fonts in fonts/)
 │   └── assets/img/         # images imported and optimized by Astro
 ├── public/                 # verbatim static assets (favicon, uploads/)
-├── docs/                   # editorial reference material (owner's essay)
+├── docs/                   # generated project docs + owner's essay (ensaio.md)
 └── .github/workflows/
     └── deploy.yml          # CI: fetch feed → commit → build → GitHub Pages deploy
 ```
