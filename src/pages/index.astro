@@ -88,17 +88,16 @@ const manifestoParagrafos = sobreData.manifesto.split(/\n\s*\n/).map((p) => p.tr
     </div>
   </div>
 
-  <div class="band"><span>publicação em destaque</span><span class="n">{site.substackReal ? 'do Substack' : '[amostra] títulos sintéticos'}</span></div>
-  <nav class="ledger feed rise" aria-label="publicação em destaque">
-    {feed.filter(f => f !== destaque).slice(0, 1).map(f => (
-      <a class={`row card${f.lead ? ' lead' : ''}`} href={`${base}publicacoes/${f.id}/`}>
-        {f.lead && <span class="lead-fig"><img src={imgPress.src} alt="" /></span>}
+  <div class="band"><span>publicações em destaque</span><span class="n"><a href={`${base}publicacoes/`}>ver todas →</a></span></div>
+  <nav class="ledger feed rise" aria-label="publicações em destaque">
+    {catalogo.filter((c) => c.id !== destaque?.id).slice(0, 3).map((c) => (
+      <a class="row card" href={c.url} style="grid-column:1/-1;border-left:0">
         <span class="ck">
-          <span class="num">nº {f.numero}</span>
+          <span class="num">nº {c.numero}</span>
         </span>
-        <span class="title">{f.titulo}</span>
-        <span class="sum">{f.resumo}</span>
-        <span class="meta">{f.meta}</span>
+        <span class="title">{c.titulo}</span>
+        {c.resumo && <span class="sum">{c.resumo}</span>}
+        <span class="meta">{c.autor} · {c.data}</span>
       </a>
     ))}
   </nav>
