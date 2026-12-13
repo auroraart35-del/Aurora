@@ -58,21 +58,6 @@ content:
       - { name: line, label: Linha, type: text }
       - { name: url, label: URL, type: string }
       - { name: img, label: Imagem da referência, type: image }
-  - name: autores
-    label: Autores
-    type: file
-    path: src/data/autores.json
-    format: json
-    list: true
-    fields:
-      - { name: nome, label: Nome, type: string, required: true }
-      - name: livros
-        label: Livros
-        type: object
-        list: true
-        fields:
-          - { name: titulo, label: Título do livro, type: string, required: true }
-          - { name: link, label: Link Amazon, type: string, required: true }
   - name: contato
     label: Contato
     type: file
