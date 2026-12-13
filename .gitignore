@@ -26,3 +26,4 @@ pnpm-debug.log*
 # design review screenshots and tool cache
 shots/
 .impeccable/hook.cache.json
+.wrangler/
