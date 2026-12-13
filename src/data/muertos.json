@@ -1,0 +1,51 @@
+[
+  {
+    "name": "Fernando Pessoa",
+    "years": "1888–1935",
+    "line": "“Ó mar salgado, quanto do teu sal são lágrimas de Portugal!”",
+    "url": "https://pt.wikipedia.org/wiki/Fernando_Pessoa",
+    "img": "/uploads/muertos/pessoa.jpg"
+  },
+  {
+    "name": "Luís de Camões",
+    "years": "c. 1524–1580",
+    "line": "“Por mares nunca dantes navegados.”",
+    "url": "https://pt.wikipedia.org/wiki/Lu%C3%ADs_de_Cam%C3%B5es",
+    "img": "/uploads/muertos/camoes.jpg"
+  },
+  {
+    "name": "Filippo Tommaso Marinetti",
+    "years": "1876–1944",
+    "line": "“Queremos cantar o amor ao perigo, o hábito da energia e da temeridade.”",
+    "url": "https://pt.wikipedia.org/wiki/Filippo_Tommaso_Marinetti",
+    "img": "/uploads/muertos/marinetti.jpg"
+  },
+  {
+    "name": "Ernst Jünger",
+    "years": "1895–1998",
+    "line": "“A técnica é a mobilização do mundo através da figura do trabalhador.”",
+    "url": "https://pt.wikipedia.org/wiki/Ernst_J%C3%BCnger",
+    "img": "/uploads/muertos/junger.jpg"
+  },
+  {
+    "name": "Gilles Deleuze",
+    "years": "1925–1995",
+    "line": "“Não há motivo para temer ou esperar, mas apenas para buscar novas armas.”",
+    "url": "https://pt.wikipedia.org/wiki/Gilles_Deleuze",
+    "img": "/uploads/muertos/deleuze.webp"
+  },
+  {
+    "name": "Friedrich Nietzsche",
+    "years": "1844–1900",
+    "line": "“É preciso ter ainda caos dentro de si para poder dar à luz uma estrela dançante.”",
+    "url": "https://pt.wikipedia.org/wiki/Friedrich_Nietzsche",
+    "img": "/uploads/muertos/nietzsche.jpg"
+  },
+  {
+    "name": "Peter Sloterdijk",
+    "years": "1947–",
+    "line": "“Os homens são seres que, graças à técnica, se tornam arquitetos de suas próprias esferas.”",
+    "url": "https://pt.wikipedia.org/wiki/Peter_Sloterdijk",
+    "img": "/uploads/muertos/sloterdijk.jpg"
+  }
+]

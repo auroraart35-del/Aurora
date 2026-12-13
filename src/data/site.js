@@ -9,18 +9,13 @@
  */
 
 import substack from './substack.json';
+import siteConfig from './site.json';
 
 const temSubstack = substack.length > 0;
 
 export const site = {
-  nome: 'Aurora Coletivo',
-  // AMOSTRA — trocar pelo endereço real do Substack quando ele existir.
-  substack: 'https://orgaoaurora.substack.com',
+  ...siteConfig,
   substackReal: temSubstack, // false = as páginas exibem o aviso de amostra
-  // AMOSTRA — trocar pelo endereço real de contato.
-  email: 'contato@auroracoletivo.com.br',
-  emailReal: false,
-  protocolo: 'fechamento 03:00 · publicação 05:00 BRT',
 };
 
 /**
