@@ -12,9 +12,7 @@ const nav = [
 ];
 import radioList from '../data/radio.json';
 const { title, desc } = Astro.props;
----
-import { ClientRouter } from 'astro:transitions';
-<!doctype html>
+---<!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
@@ -352,6 +350,83 @@ import { ClientRouter } from 'astro:transitions';
   };
   initRadio();
   document.addEventListener("astro:page-load", initRadio);
+</script>
+<script is:inline>
+(function () {
+  function initRadioPersistence() {
+    const box = document.getElementById('radio-box');
+    const audio = box ? box.querySelector('audio') : null;
+    if (!box || !audio) return;
+
+    // Preserva estado contínuo durante astro:before-swap / astro:after-swap
+    if (!window.__auroraAudioBound) {
+      window.__auroraAudioBound = true;
+      document.addEventListener('astro:before-swap', () => {
+        const a = document.querySelector('#radio-box audio');
+        if (a && a.src) {
+          sessionStorage.setItem('aurora_radio_state', JSON.stringify({
+            src: a.src,
+            time: a.currentTime || 0,
+            paused: a.paused,
+            volume: a.volume
+          }));
+        }
+      });
+
+      document.addEventListener('astro:after-swap', () => {
+        const a = document.querySelector('#radio-box audio');
+        const raw = sessionStorage.getItem('aurora_radio_state');
+        if (!a || !raw) return;
+        try {
+          const st = JSON.parse(raw);
+          if (st.src && a.src !== st.src) a.src = st.src;
+          if (typeof st.volume === 'number') a.volume = st.volume;
+          if (Math.abs((a.currentTime || 0) - st.time) > 1.2) {
+            a.currentTime = st.time;
+          }
+          if (!st.paused && a.paused) {
+            a.play().catch(() => {});
+          }
+        } catch (_) {}
+      });
+    }
+  }
+
+  function initRotatorPause() {
+    const rot = document.getElementById('rot');
+    const btn = document.getElementById('rpause');
+    if (!rot || !btn || btn.dataset.bound === '1') return;
+    btn.dataset.bound = '1';
+
+    let manualPaused = false;
+    let hoverPaused = false;
+
+    const syncState = () => {
+      const paused = manualPaused || hoverPaused;
+      rot.dataset.paused = paused ? '1' : '0';
+      btn.setAttribute('aria-pressed', manualPaused ? 'true' : 'false');
+      btn.textContent = manualPaused ? 'RETOMAR' : 'PAUSAR';
+    };
+
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      manualPaused = !manualPaused;
+      syncState();
+    });
+
+    rot.addEventListener('mouseenter', () => { hoverPaused = true; syncState(); });
+    rot.addEventListener('mouseleave', () => { hoverPaused = false; syncState(); });
+    rot.addEventListener('focusin', () => { hoverPaused = true; syncState(); });
+    rot.addEventListener('focusout', () => { hoverPaused = false; syncState(); });
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    initRadioPersistence();
+    initRotatorPause();
+  });
+  initRadioPersistence();
+  initRotatorPause();
+})();
 </script>
 </body>
 </html>
