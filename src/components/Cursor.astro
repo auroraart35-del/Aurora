@@ -1,0 +1,45 @@
+<div id="anel" transition:persist="anel" aria-hidden="true"><i></i><span></span></div>
+
+<style is:global>
+  #anel { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; opacity: 0; }
+  #anel.visivel { opacity: 1; }
+  #anel i { position: absolute; width: 30px; height: 30px; margin: -15px; box-sizing: border-box; border: 1.5px solid var(--ink); border-radius: 50%; outline: 1px solid var(--paper); transition: width .18s, height .18s, margin .18s, background-color .18s; }
+  #anel.ativo i { width: 40px; height: 40px; margin: -20px; border-color: var(--sol); background: rgb(255 183 3 / .3); outline: 3px dashed var(--sol); outline-offset: 3px; }
+  #anel span { position: absolute; left: 22px; top: 18px; padding: 2px 8px; background: var(--ink); color: var(--paper); font: 11px monospace; letter-spacing: .08em; white-space: nowrap; }
+  #anel span:empty { display: none; }
+  @media (prefers-reduced-motion: reduce) { #anel i { transition: none; } }
+</style>
+
+<script>
+  // só com mouse; a seta do sistema continua visível
+  if (matchMedia('(pointer: fine)').matches) {
+    const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+    const rotulos = [['#radio-box', 'ouvir'], ['.pick[href]', 'abrir'], ['.feed a.row', 'ler']];
+    let x = 0, y = 0, ax = 0, ay = 0, quadro = 0;
+    const anel = () => document.getElementById('anel');
+    const mover = () => {
+      const el = anel();
+      const k = calmo.matches ? 1 : 0.22;
+      ax += (x - ax) * k;
+      ay += (y - ay) * k;
+      const i = el?.querySelector('i');
+      const s = el?.querySelector('span');
+      if (i) i.style.translate = `${ax}px ${ay}px`;
+      if (s) s.style.translate = `${x}px ${y}px`;
+      quadro = Math.abs(x - ax) + Math.abs(y - ay) > 0.5 ? requestAnimationFrame(mover) : 0;
+    };
+    document.addEventListener('pointermove', (e) => {
+      const el = anel();
+      if (!el || e.pointerType !== 'mouse') return;
+      if (!el.classList.contains('visivel')) { ax = e.clientX; ay = e.clientY; }
+      x = e.clientX;
+      y = e.clientY;
+      el.classList.add('visivel');
+      const alvo = e.target as Element;
+      el.classList.toggle('ativo', !!alvo.closest('a[href], button, summary'));
+      el.querySelector('span')!.textContent = rotulos.find(([sel]) => alvo.closest(sel))?.[1] ?? '';
+      if (!quadro) quadro = requestAnimationFrame(mover);
+    });
+    document.documentElement.addEventListener('pointerleave', () => anel()?.classList.remove('visivel'));
+  }
+</script>
