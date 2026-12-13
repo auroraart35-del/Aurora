@@ -17,6 +17,8 @@ const dl = datelines.find((d) => d.pagina === 'publicacoes') || { texto1: 'publi
     <span>{dl.texto3} {site.email}</span>
   </div>
 
+  <AustroBoros />
+
   <div class="band"><span>edições</span><span class="n"><a href={`${base}edicoes/`}>ver arquivo →</a></span></div>
   <div class="issues">
     <div class="cell cellpad issue" style="grid-column:1/-1">

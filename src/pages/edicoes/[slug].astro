@@ -17,6 +17,8 @@ const base = import.meta.env.BASE_URL;
     <span>{edicao.data ? `${edicao.data} · ` : ''}{edicao.itens.length} {edicao.itens.length === 1 ? 'texto' : 'textos'}</span>
   </div>
 
+  <AustroBoros />
+
   <p style="margin:0 0 1.125rem">
     <a class="leitor-back" href={`${base}edicoes/`}>← todas as edições</a>
   </p>
