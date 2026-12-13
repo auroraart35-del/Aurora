@@ -32,10 +32,10 @@
     },
     {
       "tipo": "jogo",
-      "titulo": "Título do Jogo",
-      "autor": "Estúdio / Diretor",
-      "link": "",
-      "capa": ""
+      "titulo": "NieR: Automata",
+      "autor": "Yoko Taro",
+      "link": "https://store.steampowered.com/app/524220/NieRAutomata/",
+      "capa": "/uploads/imagem_2026-12-13_125821778.png"
     }
   ]
 }
