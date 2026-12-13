@@ -6,7 +6,7 @@ data: 2026-10-10
 tag: ensaio
 ---
 
-![Capa](/uploads/china-0.jpg)
+<img src="/uploads/china-0.jpg" alt="Capa" loading="lazy" decoding="async" width="500" height="280" />
 
 Se o país pratica virtude, criminosos são muitos. Se as penas são pesadas e as recompensas leves, o governante ama seu povo e eles morrerão por ele.”
 
@@ -28,7 +28,7 @@ A pergunta que puxa o restante do texto é direta: o que a operação chinesa em
 
 O fio antigo: legalismo como engenharia
 
-![Estátua de Shang Yang](/uploads/china-2.jpg)
+<img src="/uploads/china-2.jpg" alt="Estátua de Shang Yang" loading="lazy" decoding="async" width="1050" height="1561" />
 
 *Estátua de Shang Yang, o legalista que reformou o Estado Qin e pavimentou a unificação da China imperial*
 
@@ -56,7 +56,7 @@ Daí a comparação com a Alemanha nazista não soar gratuita: lá, como nos pri
 
 Singapura: o protótipo disciplinar
 
-![Lee Kuan Yew](/uploads/china-3.jpg)
+<img src="/uploads/china-3.jpg" alt="Lee Kuan Yew" loading="lazy" decoding="async" width="960" height="1436" />
 
 *Lee Kuan Yew*
 
@@ -66,15 +66,15 @@ Lee Kuan Yew, de etnia chinesa han e com formação clássica confuciana (embora
 
 No poder, adotou medidas descritas por alguns críticos como eugenistas: incentivos à natalidade entre mulheres instruídas e de alta renda e, em contrapartida, desestímulos entre camadas pobres. A lógica era sempre a mesma: pensar em termos de engenharia social, planejar em horizonte de gerações em vez de eleições, ordenar a sociedade de forma meritocrática, por disciplina e cálculo.
 
-![Cesare Mori il Prefetto](/uploads/china-4.jpg)
+<img src="/uploads/china-4.jpg" alt="Cesare Mori il Prefetto" loading="lazy" decoding="async" width="201" height="306" />
 
 *Cesare Mori “il Prefetto di Ferro”*
 
 Um paralelo interessante do mesmo ecossistema fascista europeu: na Itália, a lógica disciplinar “proto-bukelista” apareceu no plano policial com Cesare Mori, o “Prefeito de Ferro”: nomeado por Mussolini ele cercou cidades, realizou batidas casa a casa e prendeu mais de 11 mil suspeitos, virtualmente desmontando a máfia na Sicília até 1943 (quando o desembarque aliado voltou a usar chefes locais como intermediários).
 
-![Logo do PAP](/uploads/china-5.png)
+<img src="/uploads/china-5.png" alt="Logo do PAP" loading="lazy" decoding="async" width="800" height="1164" />
 
-![Logo do PAP](/uploads/china-6.png)
+<img src="/uploads/china-6.png" alt="Logo do PAP" loading="lazy" decoding="async" width="1024" height="1024" />
 
 *Logo do PAP, partido de Yew, e logo da BUF de Mosley, respectivamente.*
 
@@ -82,7 +82,7 @@ Em 1978, Deng Xiaoping visita a ilha e vê um atalho: disciplina gera ordem, ord
 
 Cinco anos depois, em setembro de 1983, vem o Strike Hard: campanha anticrime de três anos e cinco meses, resposta ao colapso deixado pela Revolução Cultural de Mao Zedong (que ocasionou a degradação generalizada da segurança pública além da desintegração do aparato policial e judicial em meio ao caos). Alvos definidos (homicídio, estupro, roubo armado, incêndio criminoso), prisões em massa (~1,8 milhão) e execuções contadas em dezenas de milhares. Objetivo: derrubar índices de crime rapidamente e reafirmar presença estatal. A memória recente das atrocidades maoístas, incluindo os casos de canibalismo documentados em Guangxi (1967–68), tornava o reset punitivo não só aceitável, mas esperado. Com o ambiente estabilizado, as reformas econômicas podiam andar.
 
-![Castigo com cana](/uploads/china-7.jpg)
+<img src="/uploads/china-7.jpg" alt="Castigo com cana" loading="lazy" decoding="async" width="300" height="172" />
 
 *Castigo com cana em Singapura*
 
@@ -98,15 +98,15 @@ Muitos neoautoritaristas chineses rejeitam o individualismo e os princípios do 
 
 A infraestrutura intelectual schmittiana
 
-![A infraestrutura intelectual schmittiana](/uploads/china-8.jpg)
+<img src="/uploads/china-8.jpg" alt="A infraestrutura intelectual schmittiana" loading="lazy" decoding="async" width="300" height="425" />
 
 A “febre Schmitt” na China não é modismo acadêmico; é infraestrutura intelectual de Estado. Em duas décadas, uma safra ampla de traduções de Schmitt entrou nas universidades de elite sob a batuta editorial de Liu Xiaofeng (doutor pela Basileia), que fez do jurista alemão um idioma de poder nas salas de aula. Em torno dele consolidou-se uma escola, a 施派 (Shī pài), eixo Schmitt/Leo Strauss, com ambição clara: fornecer ao Estado uma gramática não-liberal de ordem, decisão e longevidade.
 
-![Liu Xiaofeng](/uploads/china-9.jpg)
+<img src="/uploads/china-9.jpg" alt="Liu Xiaofeng" loading="lazy" decoding="async" width="290" height="290" />
 
 *Liu Xiaofeng*
 
-![Jiang Shigong](/uploads/china-10.jpg)
+<img src="/uploads/china-10.jpg" alt="Jiang Shigong" loading="lazy" decoding="async" width="717" height="428" />
 
 *Jiang Shigong*
 
@@ -122,7 +122,7 @@ A análise se completa ao interpretar a competição global como disputa de “i
 
 Daí seu diagnóstico de Hong Kong (2020): a Lei de Segurança Nacional, aprovada em 30 de junho de 2020 pela Comissão Permanente do Congresso Nacional do Povo, tipifica secessão, subversão, terrorismo e “conluio” com forças externas, e positiva a exceção (com poderes de investigação e remoção de conteúdo) para recompor a normalidade do arranjo “um país, dois sistemas” quando o conflito se torna existencial. É Schmitt traduzido em técnica de Estado.
 
-![Chen Duanhong](/uploads/china-11.jpg)
+<img src="/uploads/china-11.jpg" alt="Chen Duanhong" loading="lazy" decoding="async" width="460" height="319" />
 
 *Chen Duanhong*
 
@@ -134,13 +134,13 @@ Constituição como lei de autopreservação
 
 Lealdade constitucional como força de estabilidade, com o juramento elevado a religião civil que vincula palavra e ação
 
-![Gao Quanxi](/uploads/china-12.jpg)
+<img src="/uploads/china-12.jpg" alt="Gao Quanxi" loading="lazy" decoding="async" width="263" height="383" />
 
 *Gao Quanxi*
 
 Gao Quanxi oferece o método: seu “constitucionalismo político” desloca o foco do culto à norma para o ato constituinte: quem decide e quando decide. A Constituição de 1982 aparece como forma jurídica de uma decisão fundadora, escrita pela própria exceção revolucionária para normalizar a Revolução e estabilizar a ordem.
 
-![Gan Yang](/uploads/china-13.jpg)
+<img src="/uploads/china-13.jpg" alt="Gan Yang" loading="lazy" decoding="async" width="194" height="259" />
 
 *Gan Yang*
 
@@ -160,23 +160,23 @@ O nome honesto do arranjo é capitalismo de Estado neocorporativista. Sindicatos
 
 Lembra o corporativismo clássico: patrões e trabalhadores em câmaras, cada qual um órgão de um corpo político único, mediados pelo Estado. A diferença decisiva é que o Partido é a constituição viva que comanda tudo. A lógica é organicista — trabalhadores, empresários e Estado não são partes em conflito, mas funções de um mesmo corpo. O resultado: previsibilidade de comando, estabilidade punitiva e ordem social garantindo crescimento.
 
-![Lembra o corporativismo clássico](/uploads/china-14.png)
+<img src="/uploads/china-14.jpg" alt="Lembra o corporativismo clássico" loading="lazy" decoding="async" width="1169" height="1148" />
 
-![Lembra o corporativismo clássico](/uploads/china-15.png)
+<img src="/uploads/china-15.jpg" alt="Lembra o corporativismo clássico" loading="lazy" decoding="async" width="1200" height="763" />
 
 E a ordem não é estética: é dado. Num país-continente de 1,4 bilhão, a criminalidade violenta se mantém consistentemente baixa em comparação com sociedades permissivas. Singapura apresenta o mesmo padrão em escala miniatura. O denominador comum é simples: liturgia punitiva + centro político + coordenação corporativa.
 
 E há ainda um dado psicológico interessante: segundo estudo (When Left Is Right and Right Is Left: The Psychological Correlates of Political Ideology in China, Beattie, Chen, Bettache, 2020), o eixo ideológico chinês é invertido em relação ao Ocidente. O que se chama de “direita liberal” na China compartilha traços psicológicos do liberalismo ocidental; mas o que se chama de “esquerda conservadora” tem o mesmo perfil da direita ocidental — maior justificação do sistema, mais foco em ordem, segurança e estabilidade.
 
-![E há ainda um dado psicológico](/uploads/china-16.png)
+<img src="/uploads/china-16.jpg" alt="E há ainda um dado psicológico" loading="lazy" decoding="async" width="1200" height="988" />
 
-![E há ainda um dado psicológico](/uploads/china-17.png)
+<img src="/uploads/china-17.jpg" alt="E há ainda um dado psicológico" loading="lazy" decoding="async" width="1200" height="1437" />
 
 Ou seja: a sociedade chinesa é psicologicamente pró-autoridade. A liturgia punitiva não é só imposta de cima; ressoa com disposições coletivas. É por isso que o modelo sobrevive e prospera: ele casa com o tecido psicológico da população.
 
 Baixa confiança × alta confiança — e por que surgem “governos paralelos”
 
-![Vésperas Sicilianas (1282)](/uploads/china-18.jpg)
+<img src="/uploads/china-18.jpg" alt="Vésperas Sicilianas (1282)" loading="lazy" decoding="async" width="1200" height="933" />
 
 *Vésperas Sicilianas (1282) - Revolta da população nativa contra os seus governantes Angevinos do Reino de Nápoles.*
 

@@ -7,7 +7,7 @@ tag: "ensaio"
 destaque: false
 ---
 
-![La Reconnaissance infinie — René Magritte](/uploads/carta-pretensiosos.jpg)
+<img src="/uploads/carta-pretensiosos.jpg" alt="La Reconnaissance infinie — René Magritte" loading="lazy" decoding="async" width="1024" height="806" />
 
 Você é pretensioso. Os poucos, ou nenhum que me leiam, assim como aqueles que leem os que eu leio, e os que escrevem as leituras lidas por nós, também o são. Todos aqueles com “wille zur macht” nunca realizada, os que enxergam o desconserto do mundo e não fazem nada porque não o podem, os que “sonham grandezas maiores que qualquer Napoleão, formulam mais metafísicas sozinhos que qualquer Kant”, lunáticos atirados numa trapeira a observar o nada, ou estatelados da cama ao teto a contemplar o universo, que não só “não se contentam com pouco”, mas simplesmente não são contentes por natureza, e nunca o serão, e todos os outros, e apenas estes, são, e verdadeiramente são, pretensiosos.
 

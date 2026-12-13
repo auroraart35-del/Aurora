@@ -8,7 +8,7 @@ tag: ensaio
 
 Meiwaku, do japonês, significa “inconveniência” ou “incômodo”. Trata-se de um conceito profundamente presente na vivência japonesa, funcionando como instrumento de normalização social baseado na ideia de não incomodar o próximo. Presente há eras na formação do éthos japonês, ele ajuda a explicar certa preferência cultural pela discrição, pela contenção e pela neutralidade pública.
 
-![Ringo Sheena e seu Mercedes](/uploads/meiwaku-1.jpg)
+<img src="/uploads/meiwaku-1.jpg" alt="Ringo Sheena e seu Mercedes" loading="lazy" decoding="async" width="736" height="620" />
 
 *Ringo Sheena e seu Mercedes-Benz cortado ao meio, apelidado de*
 
@@ -18,7 +18,7 @@ Nesse caso, o meiwaku aplica-se não necessariamente ao conteúdo da opinião, m
 
 Sheena Ringo, controversa musicista rockeira e “rainha dos cults”, marcou o início de sua carreira por polêmicas. Não polêmicas de sua vida pessoal, mas pelo choque causado no Japão por letras controversas vindas de uma jovem mulher que compunha e performava sua própria arte e, sobretudo, fazia sucesso notável com isso.
 
-![Sheena Ringo - Sunny (2014)](/uploads/meiwaku-2.jpg)
+<img src="/uploads/meiwaku-2.jpg" alt="Sheena Ringo - Sunny (2014)" loading="lazy" decoding="async" width="550" height="544" />
 
 *Sheena Ringo - Sunny (2014)*
 
@@ -26,7 +26,7 @@ Quando Sanae Takaichi foi eleita primeira-ministra do Japão, muitos fãs ociden
 
 Essa rebeldia, somada ao seu talento, fez com que Sheena chegasse onde está. Entretanto, é a manifestação desse talento em suas obras reputadas que permite que seu meiwaku seja tolerado.
 
-![STEALTHMAN](/uploads/meiwaku-3.jpg)
+<img src="/uploads/meiwaku-3.jpg" alt="STEALTHMAN" loading="lazy" decoding="async" width="500" height="500" />
 
 *STEALTHMAN -*
 
@@ -42,7 +42,7 @@ Konaka afirma que sua obra Digimon Tamers 2021 nasceu de sua frustração com a 
 
 De modo semelhante, outros diretores, como Mamoru Oshii, têm criticado a “agenda política” moderna em jogos e animes, expressando “forte aversão” à imposição dessa abordagem em suas artes. Casos como esses parecem cada vez mais frequentes, sugerindo um mal-estar recorrente entre criadores japoneses contemporâneos diante desse discurso cultural ocidental e suas implicações, seja por demandas de agenda, seja por coerções contra transgressões em suas obras.
 
-![Yoshimune Kouki -](/uploads/meiwaku-4.jpg)
+<img src="/uploads/meiwaku-4.jpg" alt="Yoshimune Kouki -" loading="lazy" decoding="async" width="735" height="429" />
 
 *Yoshimune Kouki -*
 
@@ -52,7 +52,7 @@ Kouki critica tanto o globalismo apático quanto o militarismo cego a valores hu
 
 Curiosamente, Yoshimune cita Neon Genesis Evangelion com apreciação e como fortíssima influência estética e temática. Não obstante, expressou discordância em relação à sua visão existencial: para Kouki, a apatia e a indecisão do protagonista Shinji não deveriam representar os jovens japoneses. Em oposição, propõe a superação da alienação através da responsabilidade e do sacrifício. Assim, sua obra nasce de uma inspiração assumida, mas também de uma abordagem discordante.
 
-![Mamoru Oshii - Jin-Roh](/uploads/meiwaku-5.jpg)
+<img src="/uploads/meiwaku-5.jpg" alt="Mamoru Oshii - Jin-Roh" loading="lazy" decoding="async" width="1200" height="1527" />
 
 *Mamoru Oshii - Jin-Roh*
 
@@ -64,6 +64,6 @@ Paradoxalmente, é justamente essa rebeldia que sustenta seu valor artístico. O
 
 A transgressão não se torna apenas um gesto político, mas uma força poética.
 
-![Shorin-zu Byobu](/uploads/meiwaku-6.jpg)
+<img src="/uploads/meiwaku-6.jpg" alt="Shorin-zu Byobu" loading="lazy" decoding="async" width="1200" height="561" />
 
 *Shorin-zu Byobu - lado esquerdo de um díptico por Hasegawa Tohaku representando o conceito de Ma (間)*

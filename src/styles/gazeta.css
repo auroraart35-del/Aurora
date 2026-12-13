@@ -87,6 +87,12 @@ img { display: block; max-width: 100%; }
   filter: url(#print-fx);
 }
 @media (prefers-reduced-motion: reduce) { .layer-wrap { filter: none; } }
+/* mobile-first (debug mobile-safari-blank-render): WebKit rasterizes SVG
+   filters in software over the whole filtered surface — on a phone the sheet
+   warp on <main> is the dominant paint cost (partial/blank paint, multi-second
+   theme flip). The print texture survives on desktop and on the small elements
+   where it is cheap (stamps, media dither). */
+@media (pointer: coarse), (max-width: 680px) { .layer-wrap { filter: none; } }
 
 /* ---------- telemetry ticker ---------- */
 .telemetria {
