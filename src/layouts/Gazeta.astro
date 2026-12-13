@@ -12,7 +12,6 @@ const nav = [
 import radioList from '../data/radio.json';
 import Anos2000 from '../components/Anos2000.astro';
 import Cursor from '../components/Cursor.astro';
-import autores from '../data/autores.json';
 const { title, desc } = Astro.props;
 ---<!doctype html>
 <html lang="pt-BR">
@@ -101,16 +100,16 @@ const { title, desc } = Astro.props;
     <span class="fine">arquivo em canal aberto · {year}</span>
   </footer>
 
-  <div class="marquee" id="marquee" aria-label="index">
-    <a class="cap" href={`${base}publicacoes/`}>index:</a>
-    <button class="cap mpause" id="mpause" aria-pressed="false" aria-label="pausar faixa de índice">pausar</button>
+  <div class="marquee" id="marquee" aria-label="sobre nós">
+    <a class="cap" href={base}>sobre nós:</a>
+    <button class="cap mpause" id="mpause" aria-pressed="false" aria-label="pausar faixa">pausar</button>
     <div class="track-wrap">
       <div class="track" id="track">
-        {[0, 1].map(copia => autores.map(({ nome, livros }) => (
+        {[0, 1].map(copia => (
           <span aria-hidden={copia ? 'true' : undefined}>
-            <a href={livros[0].link} data-outro={livros[1]?.link} title={livros.map(l => l.titulo).join(' / ')} tabindex={copia ? -1 : undefined} target="_blank" rel="noopener noreferrer">{nome}</a> •
+            Aurora é um coletivo artístico e revista digital, tecno-otimista. Acreditamos que o mundo da pós-singularidade precisa de artistas demasiadamente humanos, capazes de lhe dar um horizonte otimista e de enxergá-lo com olhos brasileiros, luso-brasileiros. •&nbsp;
           </span>
-        )))}
+        ))}
       </div>
     </div>
   </div>
