@@ -10,7 +10,7 @@ const nav = [
   { href: `${base}contato/`, label: 'contato' },
 ];
 import radioList from '../data/radio.json';
-import sobreData from '../data/sobre.json';
+import faixa from '../data/faixa.json';
 import Anos2000 from '../components/Anos2000.astro';
 import Cursor from '../components/Cursor.astro';
 const { title, desc } = Astro.props;
@@ -108,7 +108,12 @@ const { title, desc } = Astro.props;
       <div class="track" id="track">
         {[0, 1].map(copia => (
           <span aria-hidden={copia ? 'true' : undefined}>
-            {sobreData.sobre} •&nbsp;
+            {faixa.map((item) => [
+              item.tipo === 'link'
+                ? <a href={item.url} target="_blank" rel="noopener noreferrer" tabindex={copia ? -1 : undefined}>{item.nome}</a>
+                : item.texto,
+              ' •\u00A0',
+            ])}
           </span>
         ))}
       </div>
@@ -611,15 +616,6 @@ const { title, desc } = Astro.props;
   initRadioPersistence();
   initRotatorPause();
 })();
-</script>
-<script>
-  // autores com dois livros alternam o destino a cada clique
-  document.addEventListener('click', (e) => {
-    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-outro]');
-    if (!a) return;
-    const atual = a.href;
-    setTimeout(() => { a.href = a.dataset.outro!; a.dataset.outro = atual; }, 0);
-  });
 </script>
 </body>
 </html>

@@ -104,3 +104,19 @@ content:
     fields:
       - { name: titulo, label: Título do aviso, type: string, required: true }
       - { name: texto, label: Texto de apoio, type: text, required: true }
+  - name: faixa
+    label: Faixa inferior — texto e links
+    type: file
+    path: src/data/faixa.json
+    format: json
+    list: true
+    fields:
+      - name: tipo
+        label: Tipo — texto ou link
+        type: select
+        required: true
+        options:
+          values: [texto, link]
+      - { name: texto, label: 'Texto (quando tipo = texto)', type: text }
+      - { name: nome, label: 'Nome do link (quando tipo = link)', type: string }
+      - { name: url, label: 'Endereço do link (quando tipo = link)', type: string }
