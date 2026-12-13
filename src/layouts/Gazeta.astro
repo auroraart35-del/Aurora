@@ -293,7 +293,7 @@ const { title, desc } = Astro.props;
       if (hit(e.target)) playClick();
     }, { passive: true });
   })();
-  // radio aurora (troca a cada 20 min em loop infinito)
+  // radio aurora (canais gen z / millennials em loop infinito)
   const initRadio = () => {
     const box = document.getElementById('radio-box');
     const nowEl = document.getElementById('radio-now');
@@ -301,15 +301,39 @@ const { title, desc } = Astro.props;
     const aud = document.getElementById('radio-audio');
     if (!box || !nowEl || !btn || !aud || box.dataset.ready === '1') return;
     box.dataset.ready = '1';
+
     let list = [];
-    try { list = JSON.parse(box.dataset.list || '[]').filter(x => x.src); } catch {}
-    if (!list.length) return;
-    const STEP = 20 * 60 * 1000;
+    try { list = JSON.parse(box.dataset.list || '[]').filter(x => x && typeof x.src === 'string' && x.src.trim() !== ''); } catch {}
+    if (!list.length) {
+      nowEl.textContent = 'nenhuma faixa disponível';
+      return;
+    }
+
+    let canal = localStorage.getItem('aurora_radio_canal') || 'genz';
+    if (canal !== 'genz' && canal !== 'millennials') canal = 'genz';
+
+    const getPlayList = () => {
+      const filtrada = list.filter((t) => (t.canal || 'genz') === canal);
+      return filtrada.length ? filtrada : list;
+    };
+    let playList = getPlayList();
+
+    const canalBtns = [...box.querySelectorAll('.amp-canais button')];
+    const renderCanais = () => {
+      canalBtns.forEach((b) => {
+        const ativo = b.dataset.canal === canal;
+        b.classList.toggle('ativo', ativo);
+        b.setAttribute('aria-pressed', String(ativo));
+      });
+    };
+    renderCanais();
+
     let curIdx = -1;
     let on = localStorage.getItem('aurora_radio_on') === '1';
     const vols = [1, 0.6, 0.25, 0];
     let vIdx = Math.max(0, vols.indexOf(parseFloat(localStorage.getItem('aurora_radio_vol') ?? '1')));
     const volBtn = document.getElementById('radio-vol');
+
     const applyVol = () => {
       const v = vols[vIdx];
       aud.volume = v;
@@ -323,12 +347,7 @@ const { title, desc } = Astro.props;
       });
     }
     applyVol();
-    const pular = (passo) => {
-      sessionStorage.removeItem('aurora_radio_pos');
-      loadTrack(curIdx + passo);
-    };
-    document.getElementById('radio-prev')?.addEventListener('click', () => pular(-1));
-    document.getElementById('radio-next')?.addEventListener('click', () => pular(1));
+
     const tempo = document.getElementById('radio-tempo');
     const prog = document.getElementById('radio-prog');
     const relogio = () => {
@@ -345,25 +364,6 @@ const { title, desc } = Astro.props;
         sessionStorage.setItem('aurora_radio_pos', JSON.stringify({ src: aud.getAttribute('src'), t: aud.currentTime }));
       }
     });
-    const allValid = list.filter((t) => t && typeof t.src === 'string' && t.src.trim() !== '');
-    let canal = localStorage.getItem('aurora_radio_canal') || 'genz';
-    if (canal !== 'genz' && canal !== 'millennials') canal = 'genz';
-
-    const getPlayList = () => {
-      const filtrada = allValid.filter((t) => (t.canal || 'genz') === canal);
-      return filtrada.length ? filtrada : allValid;
-    };
-    let playList = getPlayList();
-
-    const canalBtns = [...box.querySelectorAll('.amp-canais button')];
-    const renderCanais = () => {
-      canalBtns.forEach((b) => {
-        const ativo = b.dataset.canal === canal;
-        b.classList.toggle('ativo', ativo);
-        b.setAttribute('aria-pressed', String(ativo));
-      });
-    };
-    renderCanais();
 
     let savedIdx = parseInt(sessionStorage.getItem(`aurora_radio_idx_${canal}`) || '0', 10);
     if (isNaN(savedIdx) || savedIdx < 0 || savedIdx >= playList.length) savedIdx = 0;
@@ -390,6 +390,13 @@ const { title, desc } = Astro.props;
         aud.load();
       }
     };
+
+    const pular = (passo) => {
+      sessionStorage.removeItem('aurora_radio_pos');
+      loadTrack(curIdx + passo, on, 0);
+    };
+    document.getElementById('radio-prev')?.addEventListener('click', () => pular(-1));
+    document.getElementById('radio-next')?.addEventListener('click', () => pular(1));
 
     if (!aud.dataset.seqBound) {
       aud.dataset.seqBound = '1';
@@ -420,6 +427,7 @@ const { title, desc } = Astro.props;
       btn.textContent = on ? 'desligar som' : 'ligar som';
       btn.setAttribute('aria-pressed', String(on));
     };
+
     canalBtns.forEach((b) => {
       b.addEventListener('click', () => {
         const novoCanal = b.dataset.canal;
@@ -432,6 +440,7 @@ const { title, desc } = Astro.props;
         loadTrack(isNaN(idxCanal) ? 0 : idxCanal, on, 0);
       });
     });
+
     btn.addEventListener('click', () => {
       on = !on;
       localStorage.setItem('aurora_radio_on', on ? '1' : '0');
@@ -439,6 +448,7 @@ const { title, desc } = Astro.props;
       else aud.pause();
       sync();
     });
+
     sync();
     if (on && aud.src) aud.play().catch(() => {});
   };
