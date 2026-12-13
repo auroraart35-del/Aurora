@@ -20,15 +20,15 @@ const dl = datelines.find((d) => d.pagina === 'publicacoes') || { texto1: 'publi
   <div class="band"><span>edições</span><span class="n">em breve</span></div>
   <div class="issues">
     <div class="cell cellpad issue" style="grid-column:1/-1">
-      <h3 class="issue-t" style="margin:0 0 8px">{edicoes.titulo}</h3>
+      <h3 class="issue-t" style="margin:0 0 .5rem">{edicoes.titulo}</h3>
       <p style="font-weight:400;margin:0">{edicoes.texto}</p>
     </div>
   </div>
 
   <section class="subscribe rise" id="assinar">
     <h2>Assinar</h2>
-    <form action={`${site.substack}/subscribe`} method="GET" target="_blank" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:480px;margin:0 auto">
-      <label style="flex:1;min-width:220px"><span class="sr-only">Seu e-mail</span>
+    <form action={`${site.substack}/subscribe`} method="GET" target="_blank" style="display:flex;gap:.625rem;flex-wrap:wrap;justify-content:center;max-width:30rem;margin:0 auto">
+      <label style="flex:1;min-width:13.75rem"><span class="sr-only">Seu e-mail</span>
         <input class="input" type="email" name="email" required placeholder="seu e-mail" />
       </label>
       <button class="btn" type="submit">assinar</button>
@@ -46,7 +46,7 @@ const dl = datelines.find((d) => d.pagina === 'publicacoes') || { texto1: 'publi
     ))}
   </nav>
 
-  <section class="plate rise" style="margin-top:26px" aria-label="arte e futurismo">
+  <section class="plate rise" style="margin-top:1.625rem" aria-label="arte e futurismo">
     <img class="hero-img" src={imgMetodo.src} alt="Composição mecânico-orgânica, tratada em violeta de uma cor" />
     <div class="scrim">
       <div class="top-row"><span class="top">arte · futurismo</span></div>
