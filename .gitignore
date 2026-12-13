@@ -35,3 +35,6 @@ shots/
 audios_temp/
 scripts/*.ps1
 scripts/*.cjs
+
+# knowledge-graph working dir (artifacts live in .planning/graphs/)
+graphify-out/
