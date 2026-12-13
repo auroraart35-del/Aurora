@@ -100,9 +100,9 @@ const capa = (c) => c.startsWith('http') ? c : base + c.replace(/^\//, '');
     </div>
   </div>
 
-  <div class="band"><span>publicações em destaque</span><span class="n">{site.substackReal ? 'do Substack' : '[amostra] títulos sintéticos'}</span></div>
-  <nav class="ledger feed rise" aria-label="publicações em destaque">
-    {feed.filter(f => f !== destaque).map(f => (
+  <div class="band"><span>publicação em destaque</span><span class="n">{site.substackReal ? 'do Substack' : '[amostra] títulos sintéticos'}</span></div>
+  <nav class="ledger feed rise" aria-label="publicação em destaque">
+    {feed.filter(f => f !== destaque).slice(0, 1).map(f => (
       <a class={`row card${f.lead ? ' lead' : ''}`} href={`${base}publicacoes/${f.id}/`}>
         {f.lead && <span class="lead-fig"><img src={imgPress.src} alt="" /></span>}
         <span class="ck">
