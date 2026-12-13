@@ -296,7 +296,7 @@ const { title, desc } = Astro.props;
 </script>
 <script is:inline>
 (function() {
-  // radio aurora (canais gen z / millennials em loop infinito)
+  // radio aurora (canais gen z / millennials com fila aleatoria sem repeticao ate zerar)
   const initRadio = () => {
     const box = document.getElementById('radio-box');
     const nowEl = document.getElementById('radio-now');
@@ -331,7 +331,62 @@ const { title, desc } = Astro.props;
     };
     renderCanais();
 
-    let curIdx = -1;
+    // Gera uma ordem aleatoria de todos os indices do canal sem repeticao e evitando artista seguido
+    const criarFilaAleatoria = (items, evitarArtista = '') => {
+      const idxs = items.map((_, i) => i);
+      for (let i = idxs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [idxs[i], idxs[j]] = [idxs[j], idxs[i]];
+      }
+      if (idxs.length > 1 && evitarArtista) {
+        const firstArt = (items[idxs[0]]?.artista || '').trim().toLowerCase();
+        if (firstArt === evitarArtista) {
+          const alt = idxs.findIndex((ix) => (items[ix]?.artista || '').trim().toLowerCase() !== evitarArtista);
+          if (alt > 0) [idxs[0], idxs[alt]] = [idxs[alt], idxs[0]];
+        }
+      }
+      for (let i = 1; i < idxs.length; i++) {
+        const prevArt = (items[idxs[i - 1]]?.artista || '').trim().toLowerCase();
+        const curArt = (items[idxs[i]]?.artista || '').trim().toLowerCase();
+        if (prevArt && curArt === prevArt) {
+          for (let k = i + 1; k < idxs.length; k++) {
+            const candArt = (items[idxs[k]]?.artista || '').trim().toLowerCase();
+            if (candArt !== prevArt) {
+              [idxs[i], idxs[k]] = [idxs[k], idxs[i]];
+              break;
+            }
+          }
+        }
+      }
+      return idxs;
+    };
+
+    const getQueueState = (items, evitarArtista = '') => {
+      const key = `aurora_radio_q_${canal}`;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(key) || 'null');
+        if (
+          saved &&
+          Array.isArray(saved.order) &&
+          saved.order.length === items.length &&
+          typeof saved.pos === 'number' &&
+          saved.pos >= 0 &&
+          saved.pos < items.length
+        ) {
+          return saved;
+        }
+      } catch {}
+      const fresh = { order: criarFilaAleatoria(items, evitarArtista), pos: 0 };
+      sessionStorage.setItem(key, JSON.stringify(fresh));
+      return fresh;
+    };
+
+    const saveQueueState = (st) => {
+      sessionStorage.setItem(`aurora_radio_q_${canal}`, JSON.stringify(st));
+    };
+
+    let qState = getQueueState(playList);
+    let loadedOnce = false;
     let on = localStorage.getItem('aurora_radio_on') === '1';
     const vols = [1, 0.6, 0.25, 0];
     let vIdx = Math.max(0, vols.indexOf(parseFloat(localStorage.getItem('aurora_radio_vol') ?? '1')));
@@ -368,15 +423,16 @@ const { title, desc } = Astro.props;
       }
     });
 
-    const rawSaved = sessionStorage.getItem(`aurora_radio_idx_${canal}`); let savedIdx = rawSaved !== null ? parseInt(rawSaved, 10) : Math.floor(Math.random() * Math.max(1, playList.length));
-    if (isNaN(savedIdx) || savedIdx < 0 || savedIdx >= playList.length) savedIdx = 0;
-
-    const loadTrack = (idx, autoPlay = false, restoreTime = 0) => {
+    const loadCurrentFromQueue = (autoPlay = false, restoreTime = 0) => {
       playList = getPlayList();
       if (!playList.length) return;
-      curIdx = ((idx % playList.length) + playList.length) % playList.length;
-      sessionStorage.setItem(`aurora_radio_idx_${canal}`, String(curIdx));
-      const item = playList[curIdx];
+      if (!qState || qState.order.length !== playList.length) {
+        qState = getQueueState(playList);
+      }
+      saveQueueState(qState);
+      const trackIdx = qState.order[qState.pos] ?? 0;
+      const item = playList[trackIdx];
+      loadedOnce = true;
       nowEl.textContent = `${item.faixa} — ${item.artista}`;
       if (item.src) {
         if (aud.getAttribute('src') !== item.src) {
@@ -394,36 +450,55 @@ const { title, desc } = Astro.props;
       }
     };
 
-    const pular = (passo) => {
+    const avancar = (passo, autoPlay = on) => {
+      playList = getPlayList();
+      if (!playList.length) return;
       sessionStorage.removeItem('aurora_radio_pos');
-      loadTrack(curIdx + passo, on, 0);
+      if (passo > 0) {
+        if (qState.pos + 1 < qState.order.length) {
+          qState.pos += 1;
+        } else {
+          // Zerou toda a playlist do canal: gera nova ordem aleatoria sem repetir o ultimo artista
+          const ultimoIdx = qState.order[qState.pos];
+          const ultimoArt = (playList[ultimoIdx]?.artista || '').trim().toLowerCase();
+          qState = { order: criarFilaAleatoria(playList, ultimoArt), pos: 0 };
+        }
+      } else if (passo < 0) {
+        if (qState.pos > 0) {
+          qState.pos -= 1;
+        } else {
+          qState.pos = qState.order.length - 1;
+        }
+      }
+      loadCurrentFromQueue(autoPlay, 0);
     };
-    document.getElementById('radio-prev')?.addEventListener('click', () => pular(-1));
-    document.getElementById('radio-next')?.addEventListener('click', () => pular(1));
+
+    document.getElementById('radio-prev')?.addEventListener('click', () => avancar(-1, on));
+    document.getElementById('radio-next')?.addEventListener('click', () => avancar(1, on));
 
     if (!aud.dataset.seqBound) {
       aud.dataset.seqBound = '1';
       aud.addEventListener('ended', () => {
-        sessionStorage.removeItem('aurora_radio_pos');
-        loadTrack(curIdx + 1, true, 0);
+        avancar(1, true);
       });
       aud.addEventListener('error', () => {
         if (on && playList.length > 1) {
-          loadTrack(curIdx + 1, true, 0);
+          avancar(1, true);
         }
       });
     }
 
     const sync = (forcePlay = false) => {
-      if (curIdx === -1) {
+      if (!loadedOnce) {
         let restoreT = 0;
         try {
           const saved = JSON.parse(sessionStorage.getItem('aurora_radio_pos') || 'null');
-          if (saved && playList[savedIdx] && saved.src === playList[savedIdx].src && saved.t > 0) {
+          const curItem = playList[qState.order[qState.pos]];
+          if (saved && curItem && saved.src === curItem.src && saved.t > 0) {
             restoreT = saved.t;
           }
         } catch {}
-        loadTrack(savedIdx, on || forcePlay, restoreT);
+        loadCurrentFromQueue(on || forcePlay, restoreT);
       } else if (on || forcePlay) {
         aud.play().catch(() => {});
       }
@@ -439,8 +514,9 @@ const { title, desc } = Astro.props;
         localStorage.setItem('aurora_radio_canal', canal);
         sessionStorage.removeItem('aurora_radio_pos');
         renderCanais();
-        const idxCanal = parseInt(sessionStorage.getItem(`aurora_radio_idx_${canal}`) || '0', 10);
-        loadTrack(isNaN(idxCanal) ? 0 : idxCanal, on, 0);
+        playList = getPlayList();
+        qState = getQueueState(playList);
+        loadCurrentFromQueue(on, 0);
       });
     });
 
