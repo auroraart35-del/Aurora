@@ -180,9 +180,8 @@ last_mapped_at: 2026-12-12
 
 ## Missing Critical Features
 
-**CMS is live for weekly picks only (Phase 4 repurposed, owner-gated):**
-- Problem: `.pages.yml` is a **Pages CMS** config (hosted admin UI — no `/admin` route needed) that already manages `src/data/indicacoes.json` (weekly picks) + `public/uploads/` media; the owner edits via it (commits "via Pages CMS"). What's missing is extending Pages CMS beyond weekly picks to the full editorial surface (articles, site config, mortos). The former "build Sveltia at /admin" Phase 4 was **repurposed to Pages CMS** on 2026-12-12 and is owner-gated.
-- Blocks: Non-programmer editing of anything beyond the weekly picks; the `.pages.yml` field schema is exercised for `indicacoes` only.
+**CMS is live for weekly picks only (editorial-CMS phase dropped 2026-12-13):**
+- Problem: `.pages.yml` is a **Pages CMS** config (hosted admin UI — no `/admin` route needed) that manages `src/data/indicacoes.json` (weekly picks) + `public/uploads/` media; the owner edits via it (commits "via Pages CMS"). The former Sveltia editorial-CMS Phase 4 was **dropped by owner decision** on 2026-12-13 — no build to extend Pages CMS beyond weekly picks is planned.
 - Note: `src/data/indicacoes.json` is **not** hand-edited — it is CMS-managed.
 
 **No social/SEO metadata:**
