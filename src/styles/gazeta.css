@@ -122,7 +122,7 @@ img { display: block; max-width: 100%; }
 }
 .pill .burger i { display: block; width: 18px; height: 2px; background: var(--ink); }
 .pill .quiet {
-  border: 1px solid var(--hot); border-radius: 999px;
+  border: 1px solid var(--hot);
   padding: 6px 16px; text-decoration: none; font-size: 12px;
 }
 .pill .quiet:hover, .subscribe .go:hover, .plate .scrim .go:hover { background: var(--sol); color: var(--on-sol); border-color: var(--on-sol); }
@@ -310,7 +310,7 @@ img { display: block; max-width: 100%; }
 .inspo .meta a.jump { margin-top: 14px; align-self: flex-start; }
 .inspo .meta .rpause {
   margin-top: 12px; align-self: flex-start; cursor: pointer;
-  background: none; border: 1px solid var(--hot); border-radius: 999px;
+  background: none; border: 1px solid var(--hot);
   padding: 4px 14px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink);
 }
 .inspo .meta .rpause:hover { background: var(--band); color: var(--paper); }
