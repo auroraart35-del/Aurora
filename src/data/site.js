@@ -182,7 +182,7 @@ const reais = substack.map((p, i) => ({
   corpo: Array.isArray(p.corpo) ? p.corpo.map(dec) : dec(p.corpo),
   numero: String(substack.length - i).padStart(3, '0'),
   tag: 'texto',
-  autor: p.autor || extrairAutor(p.html) || siteConfig.nome,
+  autor: "Aurora Coletivo",
   edicao: p.edicao || p.dossie || edicaoPorPublicacao.get(p.id) || undefined,
   data: fmt(p.iso, { day: '2-digit', month: 'short', year: 'numeric' }),
   meta: fmt(p.iso, { day: '2-digit', month: '2-digit' }) + '.',
