@@ -178,7 +178,7 @@ for (const ed of Array.isArray(edicoesLista) ? edicoesLista : []) {
 const reais = substack.map((p, i) => ({
   ...p,
   titulo: dec(p.titulo),
-  resumo: dec(p.resumo),
+  resumo: dec(p.resumo).replace(/\be socais\b/gi, 'e sociais'),
   corpo: Array.isArray(p.corpo) ? p.corpo.map(dec) : dec(p.corpo),
   numero: String(substack.length - i).padStart(3, '0'),
   tag: 'texto',

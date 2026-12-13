@@ -23,6 +23,10 @@ import radioList from '../data/radio.json';
 import faixa from '../data/faixa.json';
 import Anos2000 from '../components/Anos2000.astro';
 import Cursor from '../components/Cursor.astro';
+const firstTrack =
+  radioList.find((x) => x && typeof x.src === 'string' && x.src.trim() !== '' && (x.canal || 'genz') === 'genz') ||
+  radioList.find((x) => x && typeof x.src === 'string' && x.src.trim() !== '');
+const faixaInicial = firstTrack ? `${firstTrack.faixa} — ${firstTrack.artista}` : 'nenhuma faixa disponível';
 const { title, desc } = Astro.props;
 ---<!doctype html>
 <html lang="pt-BR">
@@ -76,7 +80,7 @@ const { title, desc } = Astro.props;
     <div class="telemetria-track">
       {[0, 1].map((copia) => (
         <span aria-hidden={copia ? 'true' : undefined}>
-          AURORA COLETIVO // EDIÇÃO DIGITAL // BSB -03 // RÁDIO: <strong class="telemetria-faixa">carregando faixa...</strong> // {totalEnsaios} {totalEnsaios === 1 ? 'ENSAIO' : 'ENSAIOS'} · {totalIndicacoes} {totalIndicacoes === 1 ? 'INDICAÇÃO' : 'INDICAÇÕES'} &nbsp;•&nbsp;
+          AURORA COLETIVO // EDIÇÃO DIGITAL // BSB -03 // RÁDIO: <strong class="telemetria-faixa">{faixaInicial}</strong> // {totalEnsaios} {totalEnsaios === 1 ? 'ENSAIO' : 'ENSAIOS'} · {totalIndicacoes} {totalIndicacoes === 1 ? 'INDICAÇÃO' : 'INDICAÇÕES'} &nbsp;•&nbsp;
         </span>
       ))}
     </div>
@@ -110,7 +114,7 @@ const { title, desc } = Astro.props;
   <div class="amp-visor">
     <span id="radio-tempo">00:00 / 00:00</span>
     <span class="amp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-    <strong id="radio-now">carregando faixa...</strong>
+    <strong id="radio-now">{faixaInicial}</strong>
   </div>
   <div class="amp-prog" id="radio-prog-bar" role="slider" tabindex="0" aria-label="progresso da faixa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="00:00 de 00:00"><i id="radio-prog"></i></div>
   <div class="amp-canais" role="group" aria-label="canal da rádio">
@@ -442,7 +446,11 @@ const { title, desc } = Astro.props;
     let list = [];
     try { list = JSON.parse(box.dataset.list || '[]').filter(x => x && typeof x.src === 'string' && x.src.trim() !== ''); } catch {}
     if (!list.length) {
-      nowEl.textContent = 'nenhuma faixa disponível';
+      const msg = 'nenhuma faixa disponível';
+      nowEl.textContent = msg;
+      document.querySelectorAll('.telemetria-faixa').forEach((el) => {
+        el.textContent = msg;
+      });
       return;
     }
 
@@ -766,8 +774,19 @@ const { title, desc } = Astro.props;
 
     sync();
   };
+  const syncTickerFaixa = () => {
+    const nowEl = document.getElementById('radio-now');
+    if (!nowEl || !nowEl.textContent) return;
+    document.querySelectorAll('.telemetria-faixa').forEach((el) => {
+      el.textContent = nowEl.textContent;
+    });
+  };
   initRadio();
-  document.addEventListener("astro:page-load", initRadio);
+  syncTickerFaixa();
+  document.addEventListener("astro:page-load", () => {
+    initRadio();
+    syncTickerFaixa();
+  });
 })();
 </script>
 <script is:inline>

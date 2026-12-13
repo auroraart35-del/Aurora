@@ -6,7 +6,7 @@ export async function GET(context) {
   const base = import.meta.env.BASE_URL;
   const ensaios = await getCatalogoEnsaios(base);
 
-  const origin = context.site ?? 'https://auroraart35-del.github.io';
+  const origin = context.site ?? 'https://www.ligaurora.com.br';
   const siteUrl = new URL(base, origin).toString();
 
   return rss({
