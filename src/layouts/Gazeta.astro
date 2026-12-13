@@ -204,7 +204,7 @@ const { title, desc } = Astro.props;
     // dateline date: client-side so a static deploy never lies about "hoje" (F4)
     const hoje = document.getElementById('hoje');
     if (hoje) {
-      const d = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+      const d = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo',  day: '2-digit', month: 'long', year: 'numeric' });
       hoje.textContent = `aurora · ${d}`;
     }
 
@@ -426,6 +426,27 @@ const { title, desc } = Astro.props;
   });
   initRadioPersistence();
   initRotatorPause();
+})();
+</script>
+<script is:inline>
+(function () {
+  function syncBrasiliaDateline() {
+    const now = new Date();
+    const fmt = new Intl.DateTimeFormat('pt-BR', {
+      timeZone: 'America/Sao_Paulo',
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    }).format(now).toUpperCase();
+
+    document.querySelectorAll('.dateline, [data-dateline]').forEach((el) => {
+      if (el.textContent && el.textContent.includes('AURORA')) {
+        el.textContent = `AURORA · ${fmt}`;
+      }
+    });
+  }
+  document.addEventListener('astro:page-load', syncBrasiliaDateline);
+  syncBrasiliaDateline();
 })();
 </script>
 </body>

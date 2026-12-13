@@ -11,7 +11,7 @@ import imgJunger from '../assets/img/junger.jpg';
 import imgSloterdijk from '../assets/img/sloterdijk.jpg';
 import imgPress from '../assets/img/press.jpg';
 const base = import.meta.env.BASE_URL;
-const hoje = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+const hoje = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo',  day: '2-digit', month: 'short', year: 'numeric' });
 const mortos = [
   { name: 'Fernando Pessoa', years: '1888–1935', line: '“Ó mar salgado, quanto do teu sal são lágrimas de Portugal!”', url: 'https://pt.wikipedia.org/wiki/Fernando_Pessoa', img: imgPessoa.src },
   { name: 'Luís de Camões', years: 'c. 1524–1580', line: '“Por mares nunca dantes navegados.”', url: 'https://pt.wikipedia.org/wiki/Lu%C3%ADs_de_Cam%C3%B5es', img: imgCamoes.src },
