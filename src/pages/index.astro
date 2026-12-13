@@ -25,7 +25,7 @@ import Amanhecer from '../components/Amanhecer.astro';
 <Gazeta title="Aurora Coletivo — revista digital anônima" desc="Coletivo anônimo e revista digital. Publicação semanal às 05:00. Arquivo aberto, consulta livre.">
   <div class="dateline">
     <span id="hoje" data-prefixo={dl.texto1}>{dl.texto1} {hoje}</span>
-    <span>{dl.texto2}</span>
+    <button type="button" class="manif-jump" id="abrir-manifesto" aria-controls="manifesto">{dl.texto2}</button>
   </div>
 
   <Amanhecer />
@@ -125,4 +125,41 @@ import Amanhecer from '../components/Amanhecer.astro';
     <p>Assine nossa newsletter e acompanhe os nossos posts</p>
     <a class="go" href={`${site.substack}/subscribe`} target="_blank" rel="noopener noreferrer">assinar →</a>
   </section>
+<style>
+  .manif-jump {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>
+
+<script is:inline>
+(function () {
+  function ligarManifesto() {
+    var gatilho = document.getElementById('abrir-manifesto');
+    var manifesto = document.getElementById('manifesto');
+    if (!gatilho || !manifesto || gatilho.dataset.ligado === '1') return;
+    gatilho.dataset.ligado = '1';
+
+    gatilho.addEventListener('click', function () {
+      manifesto.open = true;
+      manifesto.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    ligarManifesto();
+  } else {
+    document.addEventListener('DOMContentLoaded', ligarManifesto);
+  }
+  document.addEventListener('astro:page-load', ligarManifesto);
+})();
+</script>
 </Gazeta>
