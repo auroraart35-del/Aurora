@@ -14,7 +14,7 @@ RENANISMOS
 
 10 OUT. 2026
 
-Capa artigo
+![Capa](/uploads/china-0.jpg)
 
 Se o país pratica virtude, criminosos são muitos. Se as penas são pesadas e as recompensas leves, o governante ama seu povo e eles morrerão por ele.”
 
@@ -36,9 +36,9 @@ A pergunta que puxa o restante do texto é direta: o que a operação chinesa em
 
 O fio antigo: legalismo como engenharia
 
-Estátua de Shang Yang, o legalista que reformou o Estado Qin e pavimentou a unificação da China imperial
+![Estátua de Shang Yang](/uploads/china-2.jpg)
 
-Estátua de Shang Yang, o legalista que reformou o Estado Qin e pavimentou a unificação da China imperial
+*Estátua de Shang Yang, o legalista que reformou o Estado Qin e pavimentou a unificação da China imperial*
 
 Para entender por que a China do PCCh, sob Xi Jinping, conversa com elementos da Extrema Direita européia e do direito nacional-socialista, é preciso voltar ao berço da técnica: o legalismo — uma das seis escolas dos períodos da Primavera e Outono e dos Reinos Combatentes.
 
@@ -64,9 +64,9 @@ Daí a comparação com a Alemanha nazista não soar gratuita: lá, como nos pri
 
 Singapura: o protótipo disciplinar
 
-Lee Kuan Yew
+![Lee Kuan Yew](/uploads/china-3.jpg)
 
-Lee Kuan Yew
+*Lee Kuan Yew*
 
 Antes de a China pós-Mao reabilitar seus clássicos, o estado multi-racial asiático de Singapura já operava um micro-legalismo moderno. Punições físicas (caning judicial), pena de morte para traficantes de drogas, vandalismo tratado como afronta pública — e, acima de tudo, tripartismo disciplinado: governo, sindicatos e empregadores negociando sob a tutela do Estado para maximizar produtividade e coesão.
 
@@ -74,23 +74,25 @@ Lee Kuan Yew, de etnia chinesa han e com formação clássica confuciana (embora
 
 No poder, adotou medidas descritas por alguns críticos como eugenistas: incentivos à natalidade entre mulheres instruídas e de alta renda e, em contrapartida, desestímulos entre camadas pobres. A lógica era sempre a mesma: pensar em termos de engenharia social, planejar em horizonte de gerações em vez de eleições, ordenar a sociedade de forma meritocrática, por disciplina e cálculo.
 
-Cesare Mori “il Prefetto di Ferro”
+![Cesare Mori il Prefetto](/uploads/china-4.jpg)
 
-Cesare Mori “il Prefetto di Ferro”
+*Cesare Mori “il Prefetto di Ferro”*
 
 Um paralelo interessante do mesmo ecossistema fascista europeu: na Itália, a lógica disciplinar “proto-bukelista” apareceu no plano policial com Cesare Mori, o “Prefeito de Ferro”: nomeado por Mussolini ele cercou cidades, realizou batidas casa a casa e prendeu mais de 11 mil suspeitos, virtualmente desmontando a máfia na Sicília até 1943 (quando o desembarque aliado voltou a usar chefes locais como intermediários).
 
-Logo do PAP, partido de Yew, e logo da BUF de Mosley, respectivamente.
+![Logo do PAP](/uploads/china-5.png)
 
-Logo do PAP, partido de Yew, e logo da BUF de Mosley, respectivamente.
+![Logo do PAP](/uploads/china-6.png)
+
+*Logo do PAP, partido de Yew, e logo da BUF de Mosley, respectivamente.*
 
 Em 1978, Deng Xiaoping visita a ilha e vê um atalho: disciplina gera ordem, ordem permite desenvolvimento. O que funcionou para seis milhões podia escalar para 1,4 bilhão, desde que houvesse liturgia estável e centro de comando. A China não copiou a vitrine de Singapura; copiou o método: punição exemplar, administração austera e corporativismo funcional como base do crescimento.
 
 Cinco anos depois, em setembro de 1983, vem o Strike Hard: campanha anticrime de três anos e cinco meses, resposta ao colapso deixado pela Revolução Cultural de Mao Zedong (que ocasionou a degradação generalizada da segurança pública além da desintegração do aparato policial e judicial em meio ao caos). Alvos definidos (homicídio, estupro, roubo armado, incêndio criminoso), prisões em massa (~1,8 milhão) e execuções contadas em dezenas de milhares. Objetivo: derrubar índices de crime rapidamente e reafirmar presença estatal. A memória recente das atrocidades maoístas, incluindo os casos de canibalismo documentados em Guangxi (1967–68), tornava o reset punitivo não só aceitável, mas esperado. Com o ambiente estabilizado, as reformas econômicas podiam andar.
 
-Castigo com cana em Singapura
+![Castigo com cana](/uploads/china-7.jpg)
 
-Castigo com cana em Singapura
+*Castigo com cana em Singapura*
 
 Carl Schmitt dá a linguagem do real: “soberano é quem decide sobre o estado de exceção”. Quando a normalidade falha, é a decisão — não o parágrafo — que salva a ordem. A distinção amigo/inimigo não é moralismo: é categoria operativa que define quem pertence ao projeto e quem ameaça o seu desenho. A exceção suspende garantias para que, depois, a normalidade possa existir de novo.
 
@@ -104,15 +106,17 @@ Muitos neoautoritaristas chineses rejeitam o individualismo e os princípios do 
 
 A infraestrutura intelectual schmittiana
 
+![A infraestrutura intelectual schmittiana](/uploads/china-8.jpg)
+
 A “febre Schmitt” na China não é modismo acadêmico; é infraestrutura intelectual de Estado. Em duas décadas, uma safra ampla de traduções de Schmitt entrou nas universidades de elite sob a batuta editorial de Liu Xiaofeng (doutor pela Basileia), que fez do jurista alemão um idioma de poder nas salas de aula. Em torno dele consolidou-se uma escola, a 施派 (Shī pài), eixo Schmitt/Leo Strauss, com ambição clara: fornecer ao Estado uma gramática não-liberal de ordem, decisão e longevidade.
 
-Liu Xiaofeng
+![Liu Xiaofeng](/uploads/china-9.jpg)
 
-Liu Xiaofeng
+*Liu Xiaofeng*
 
-Jiang Shigong
+![Jiang Shigong](/uploads/china-10.jpg)
 
-Jiang Shigong
+*Jiang Shigong*
 
 Jiang Shigong (Direito, Universidade de Pequim) ocupa o centro desse ecossistema, não só pela obra teórica, mas pelo alcance de facto sobre o aparelho de Estado. Em textos como “Philosophy and History” e “Empire and World Order”, Jiang interpreta a “era Xi” por três chaves schmittianas:
 
@@ -126,9 +130,9 @@ A análise se completa ao interpretar a competição global como disputa de “i
 
 Daí seu diagnóstico de Hong Kong (2020): a Lei de Segurança Nacional, aprovada em 30 de junho de 2020 pela Comissão Permanente do Congresso Nacional do Povo, tipifica secessão, subversão, terrorismo e “conluio” com forças externas, e positiva a exceção (com poderes de investigação e remoção de conteúdo) para recompor a normalidade do arranjo “um país, dois sistemas” quando o conflito se torna existencial. É Schmitt traduzido em técnica de Estado.
 
-Chen Duanhong
+![Chen Duanhong](/uploads/china-11.jpg)
 
-Chen Duanhong
+*Chen Duanhong*
 
 Chen Duanhong fornece a dogmática. Ele formula a ideia de “Constituição absoluta” (em sentido schmittiano: o modo concreto de existência da unidade política). Disso deriva seu corolário direto: “a liderança do Partido acima do povo” como encarnação da constituição viva. Para Chen, existem duas constituições, a do Estado e a do Partido, e a tarefa teórica é institucionalizar essa relação. Sua tríade resume a lógica soberana:
 
@@ -138,15 +142,15 @@ Constituição como lei de autopreservação
 
 Lealdade constitucional como força de estabilidade, com o juramento elevado a religião civil que vincula palavra e ação
 
-Gao Quanxi
+![Gao Quanxi](/uploads/china-12.jpg)
 
-Gao Quanxi
+*Gao Quanxi*
 
 Gao Quanxi oferece o método: seu “constitucionalismo político” desloca o foco do culto à norma para o ato constituinte: quem decide e quando decide. A Constituição de 1982 aparece como forma jurídica de uma decisão fundadora, escrita pela própria exceção revolucionária para normalizar a Revolução e estabilizar a ordem.
 
-Gan Yang
+![Gan Yang](/uploads/china-13.jpg)
 
-Gan Yang
+*Gan Yang*
 
 No pano de fundo, Gan Yang propõe “unificar três tradições” (Confúcio–Mao–Deng): moral comunitária, justiça social e eficiência de mercado. Uma ecologia cultural para um Estado coordenador e disciplinador.
 
@@ -164,17 +168,25 @@ O nome honesto do arranjo é capitalismo de Estado neocorporativista. Sindicatos
 
 Lembra o corporativismo clássico: patrões e trabalhadores em câmaras, cada qual um órgão de um corpo político único, mediados pelo Estado. A diferença decisiva é que o Partido é a constituição viva que comanda tudo. A lógica é organicista — trabalhadores, empresários e Estado não são partes em conflito, mas funções de um mesmo corpo. O resultado: previsibilidade de comando, estabilidade punitiva e ordem social garantindo crescimento.
 
+![Lembra o corporativismo clássico](/uploads/china-14.png)
+
+![Lembra o corporativismo clássico](/uploads/china-15.png)
+
 E a ordem não é estética: é dado. Num país-continente de 1,4 bilhão, a criminalidade violenta se mantém consistentemente baixa em comparação com sociedades permissivas. Singapura apresenta o mesmo padrão em escala miniatura. O denominador comum é simples: liturgia punitiva + centro político + coordenação corporativa.
 
 E há ainda um dado psicológico interessante: segundo estudo (When Left Is Right and Right Is Left: The Psychological Correlates of Political Ideology in China, Beattie, Chen, Bettache, 2020), o eixo ideológico chinês é invertido em relação ao Ocidente. O que se chama de “direita liberal” na China compartilha traços psicológicos do liberalismo ocidental; mas o que se chama de “esquerda conservadora” tem o mesmo perfil da direita ocidental — maior justificação do sistema, mais foco em ordem, segurança e estabilidade.
+
+![E há ainda um dado psicológico](/uploads/china-16.png)
+
+![E há ainda um dado psicológico](/uploads/china-17.png)
 
 Ou seja: a sociedade chinesa é psicologicamente pró-autoridade. A liturgia punitiva não é só imposta de cima; ressoa com disposições coletivas. É por isso que o modelo sobrevive e prospera: ele casa com o tecido psicológico da população.
 
 Baixa confiança × alta confiança — e por que surgem “governos paralelos”
 
-Vésperas Sicilianas (1282) - Revolta da população nativa contra os seus governantes Angevinos do Reino de Nápoles.
+![Vésperas Sicilianas (1282)](/uploads/china-18.jpg)
 
-Vésperas Sicilianas (1282) - Revolta da população nativa contra os seus governantes Angevinos do Reino de Nápoles.
+*Vésperas Sicilianas (1282) - Revolta da população nativa contra os seus governantes Angevinos do Reino de Nápoles.*
 
 Baixa confiança (Mezzogiorno, Grécia, Brasil): a fronteira entre público e privado se dissolve; direitos viram favores; o acesso ao Estado passa por intermediários (padrinhos, máfias, milícias, cartórios). A lei é seletiva, o enforcement errático; a confiança se limita ao círculo íntimo; o crime vende ordem onde o Estado não entrega.
 
