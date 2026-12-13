@@ -1,61 +1,58 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 04
-current_phase_name: 4 Editorial CMS (Sveltia)
-status: executing
-stopped_at: Phase 4 planned & checker-verified (4 plans, 36 gates); ready to execute; phases 2-3 still blocked on owner-supplied real data
-last_updated: "2026-12-12T18:51:44.752Z"
+current_phase: 03
+current_phase_name: 3 Production gate & re-map
+status: phase 1 done
+stopped_at: "Phase 1 hygiene residuals EXECUTED in the 2026-12-12 re-baseline (dateline derives from feed, contact email wired via site.email, false [amostra] disclaimers retired, Substack URLs routed via site.substack, dead fields + orphaned assets removed; build green + rendered output verified). Phase 2 done by owner. Next: Phase 3 production gate. Phase 4 (Pages CMS) owner-gated."
+last_updated: "2026-12-12T22:40:00.000Z"
 last_activity: 2026-12-12
-last_activity_desc: Phase 4 planned: research + pattern map + 4 PLAN.md (checker-verified, 36/36 gates paired); ready to execute via /gsd-execute-phase 4
+last_activity_desc: "Re-baseline + Phase 1 execution: rewrote ROADMAP/STATE/PROJECT/REQUIREMENTS to match the merged tree; repurposed Phase 4 for Pages CMS; executed Phase 1 hygiene residuals directly (build green, rendered output verified)."
 progress:
   total_phases: 4
-  completed_phases: 1
-  total_plans: 6
-  completed_plans: 2
-  percent: 25
+  completed_phases: 2
+  total_plans: 0
+  completed_plans: 0
+  percent: 50
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-12-12)
+See: .planning/PROJECT.md (re-baselined 2026-12-12)
 
-**Core value:** A publication-as-institution façade that can be populated with real Substack
-content and a real contact channel without changing its design, layout, or reading experience.
-**Current focus:** Phase 4 planned — 4 plans (Sveltia CMS at /admin, content collections, owner-executed GitHub App/Worker setup, E2E publish loop), checker-verified, ready to execute. Phases 2–3 remain blocked on owner-supplied real data; the CMS unlocks them (D-09 reorder).
+**Core value:** A publication-as-institution façade populated with real Substack content and a real
+contact channel, without changing its design, layout, or reading experience.
+**Current focus:** Phase 1 (hygiene residuals) is DONE. Remaining: Phase 3 production gate
+(build/crawl/a11y/visual/deploy) and Phase 4 (Pages CMS extension, owner-gated).
 
 ## Current Position
 
-Phase: 04 (4 Editorial CMS (Sveltia)) — READY TO EXECUTE
-Plan: 0 of 4 in phase 4 (planned, not yet executed)
-Status: Ready to execute
-Last activity: 2026-12-12 — Phase 4 PLANNED: 04-RESEARCH.md (Sveltia/Astro 7 docs-verified),
-04-PATTERNS.md (16-file map), 4 PLAN.md (tracer-first, 36 gates, checker-verified round 2).
-Next action: execute phase 4 (`/gsd-execute-phase 4`); waves 1→2→3, owner checkpoints in 04-04.
+Phase: 03 (Production gate & re-map) — NEXT (re-map half done; gate pending)
+Status: Phase 1 executed & verified; Phase 2 done by owner
+Last activity: 2026-12-12 — re-baseline + Phase 1 execution. Verified real code vs `.planning`;
+rewrote ROADMAP/STATE/PROJECT/REQUIREMENTS; repurposed Phase 4 for Pages CMS; executed Phase 1
+hygiene residuals (dateline derivation, email wiring, disclaimer retirement, URL routing, dead-field
+and orphaned-asset removal). `npm run build` green (6 pages); rendered output verified.
+Next action: run the Phase 3 production gate (`/gsd-plan-phase 3` or direct gate execution): build,
+internal-link crawl, a11y, visual review at 1440×900 + 390×844, live-deploy verification. Phase 4
+(Pages CMS) waits on owner go-ahead.
 
-Progress: [███░░░░░░░] 25%
+Progress: [█████░░░░░] 50% (Phases 1–2 done; Phases 3–4 open)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: ~37m
-- Total execution time: ~75m
+- This run: re-baseline + Phase 1 hygiene execution (no formal plans; executed directly per owner preference for trivial work).
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1. Data & coherence hygiene | 2 | ~75m | ~37m |
-| 2. Real channels & content | 0 | TBD | - |
+| 1. Hygiene residuals | executed directly | ~1 session | - |
+| 2. Real channels & content | — | done by owner | - |
 | 3. Production gate & re-map | 0 | TBD | - |
-
-**Recent Trend:**
-- Last 5 plans: none
-- Trend: n/a
-
-*Updated after each plan completion*
+| 4. Editorial CMS (Pages CMS) | 0 | TBD | - |
 
 ## Accumulated Context
 
@@ -63,37 +60,38 @@ Progress: [███░░░░░░░] 25%
 
 Decisions are logged in PROJECT.md Key Decisions. Recent decisions affecting current work:
 
-- Onboarding: map the codebase, then initialize the project. Map commit `7ead31f`; project docs
-  created 2026-12-12.
-- The design system is locked (owner world model, PRODUCT.md 2026-12-11 round); the next work is
-  hygiene, channel/content swaps, and verification — never a new visual direction.
-- `src/data/site.js` is the single swap point; real channels/content land by flipping its flags and
-  replacing its sample arrays, not by editing pages.
-- CMS choice (git-based vs headless) is deferred — owner raised it 2026-12-12, no decision yet.
+- **Post-merge re-baseline (2026-12-12, owner):** the `.planning` planning layer was stale vs the
+  merged code; rewrite ROADMAP/STATE/PROJECT/REQUIREMENTS to match the real tree and re-plan against it.
+- **Phase 2 is done by the owner** (real Substack feed + real email are live); no separate execution.
+- **Phase 4 repurposed (owner):** reuse the Sveltia CMS planning for the already-live Pages CMS instead
+  of building Sveltia; owner go-ahead still required before the feature build.
+- **Phase 1 executed directly** during the re-baseline (trivial hygiene work; owner prefers avoiding
+  heavy per-phase ceremony for small changes). Build + rendered output verified.
+- The design system is locked; remaining work is hygiene/wiring/verification, never new visual direction.
 
 ### Pending Todos
 
-None yet.
+- Phase 3 production gate (build/crawl/a11y/visual/deploy).
+- Phase 4 Pages CMS extension — awaiting owner scope confirmation.
+- Known bugs (documented in CONCERNS, not in Phase 1 scope): HTML entity leaks in feed `resumo`;
+  positional post numbering shifts on each new publication.
 
 ### Blockers/Concerns
 
-- Phase 2 needs owner input: real Substack URL, real contact email, real texts (or feed access).
-- Owner iterates outside GSD (in-app browser comment rounds, direct edits) — a re-map is expected
-  after those rounds (Phase 3, VERF-02).
-- No automated test suite; the build, impeccable gates, and manual visual review are the current
-  verification net.
+- Phase 4 is owner-gated (feature build, data-model change) — do not start without go-ahead.
+- No automated test suite; build + impeccable gates + manual visual review are the verification net.
 - Known defects catalogued with file:line in `.planning/codebase/CONCERNS.md`.
 
 ## Deferred Items
 
 | Category | Item | Status | Deferred At | Milestone |
 |----------|------|--------|-------------|-----------|
-| CMS | git-based CMS admin — Sveltia chosen | Decided 2026-12-12 → Phase 4 (`.planning/phases/04-4-editorial-cms-sveltia/04-CONTEXT.md`) | 2026-12-12 | v2 |
+| CMS | Editorial CMS — Pages CMS (repurposed from Sveltia) | Owner-gated; re-plan after go-ahead | 2026-12-12 | v2 |
 | Editions | magazine editions section content | Coming-soon state | 2026-12-12 | v2 |
-| Subscribe | real form/embed backend | Sample form honest | 2026-12-12 | v2 |
+| Subscribe | real form/embed backend | Substack link is the real channel now | 2026-12-12 | v2 |
 
 ## Session Continuity
 
-Last session: 2026-12-12T18:51:44Z
-Stopped at: Phase 4 planned & checker-verified (4 plans); ready to execute; phases 2-3 await owner real data
-Resume file: .planning/phases/04-4-editorial-cms-sveltia/04-01-PLAN.md
+Last session: 2026-12-12T22:40:00Z
+Stopped at: Re-baseline + Phase 1 complete; next is the Phase 3 production gate; Phase 4 owner-gated.
+Resume file: .planning/ROADMAP.md

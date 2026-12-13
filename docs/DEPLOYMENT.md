@@ -1,9 +1,9 @@
 <!-- generated-by: gsd-doc-writer -->
 # Deployment
 
-**Project:** Aurora Coletivo (repo codename `aurora-violeta`) · **Date:** 2026-12-12
+**Project:** Aurora · **Date:** 2026-12-12
 
-Aurora Coletivo is a pure Astro static site deployed **exclusively to GitHub Pages** through the GitHub Actions workflow `.github/workflows/deploy.yml`. There is no server, no runtime, and no manual deploy step: pushing to `main` (or a scheduled run) rebuilds the site and publishes the `dist/` output.
+Aurora Coletivo is a pure Astro static site deployed **exclusively to GitHub Pages** through the GitHub Actions workflow `.github/workflows/deploy.yml`. There is no server, no runtime, and no manual deploy step: pushing to `main` (or a scheduled run) rebuilds the site and publishes the `dist/` output. For how the build-time data flow works end-to-end, see [ARCHITECTURE.md](./ARCHITECTURE.md); for local development and the build commands used in CI, see [DEVELOPMENT.md](./DEVELOPMENT.md).
 
 ## Deployment targets
 

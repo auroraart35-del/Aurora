@@ -41,7 +41,7 @@ npm run preview        # astro preview
 
 It does **not** catch:
 
-- Runtime JavaScript errors inside the client `<script>` block of `src/layouts/Gazeta.astro`
+- Runtime JavaScript errors inside the client `<script>` block of `src/layouts/Gazeta.astro` (lines 100–238)
 - Visual regressions
 - Accessibility regressions
 

@@ -1,7 +1,7 @@
 <!-- generated-by: gsd-doc-writer -->
 # Configuration
 
-**Project:** Aurora Coletivo (repo codename `aurora-violeta`) · **Date:** 2026-12-12
+**Project:** Aurora · **Date:** 2026-12-12
 
 Aurora Coletivo is a pure Astro static site with a deliberately tiny configuration surface: exactly **one environment variable** is read at build time, there are **no `.env` files** in the repository, and all content configuration lives in code (`src/data/site.js`). Deployment configuration is split between `astro.config.mjs` (base path) and the GitHub Actions workflow.
 
