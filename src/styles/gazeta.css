@@ -350,11 +350,11 @@ img { display: block; max-width: 100%; }
   font: inherit; letter-spacing: 0.1em; color: var(--ink); text-transform: lowercase;
 }
 .marquee .track-wrap { overflow: hidden; flex: 1; display: flex; align-items: center; }
-.marquee .track { display: inline-flex; white-space: nowrap; animation: scroll-marquee 50s linear infinite; }
+.marquee .track { display: inline-flex; white-space: nowrap; animation: scroll-marquee 70s linear infinite; }
 .marquee .track span { padding: 10px 24px 10px 0; }
-.marquee.paused .track { animation-play-state: paused; }
+.marquee.paused .track, .marquee .track-wrap:hover .track, .marquee .track-wrap:focus-within .track { animation-play-state: paused; }
 @keyframes scroll-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .marquee .track { animation: none; } .ledger .row { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .marquee .track { animation: none; } .marquee .track-wrap { overflow-x: auto; } .ledger .row { transition: none; } }
 
 /* ---------- entrances: static (owner: keep it simple) ---------- */
 

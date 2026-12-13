@@ -1,0 +1,271 @@
+[
+ {
+  "nome": "Nabokov",
+  "livros": [
+   {
+    "titulo": "Lolita",
+    "link": "https://www.amazon.com.br/s?k=Lolita+Nabokov&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Flaubert",
+  "livros": [
+   {
+    "titulo": "Madame Bovary",
+    "link": "https://www.amazon.com.br/s?k=Madame+Bovary+Flaubert&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "James Joyce",
+  "livros": [
+   {
+    "titulo": "Ulysses",
+    "link": "https://www.amazon.com.br/s?k=Ulysses+James+Joyce&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Tolstói",
+  "livros": [
+   {
+    "titulo": "Guerra e Paz",
+    "link": "https://www.amazon.com.br/s?k=Guerra+e+Paz+Tolst%C3%B3i&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Faulkner",
+  "livros": [
+   {
+    "titulo": "O Som e a Fúria",
+    "link": "https://www.amazon.com.br/s?k=O+Som+e+a+F%C3%BAria+Faulkner&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Kadaré",
+  "livros": [
+   {
+    "titulo": "Abril Despedaçado",
+    "link": "https://www.amazon.com.br/s?k=Abril+Despeda%C3%A7ado+Kadar%C3%A9&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Conrad",
+  "livros": [
+   {
+    "titulo": "Lord Jim",
+    "link": "https://www.amazon.com.br/s?k=Lord+Jim+Conrad&i=stripbooks"
+   },
+   {
+    "titulo": "Nostromo",
+    "link": "https://www.amazon.com.br/s?k=Nostromo+Conrad&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Lagerkvist",
+  "livros": [
+   {
+    "titulo": "O Anão",
+    "link": "https://www.amazon.com.br/s?k=O+An%C3%A3o+Lagerkvist&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Mishima",
+  "livros": [
+   {
+    "titulo": "O Marinheiro que Perdeu as Graças do Mar",
+    "link": "https://www.amazon.com.br/s?k=O+Marinheiro+que+Perdeu+as+Gra%C3%A7as+do+Mar+Mishima&i=stripbooks"
+   },
+   {
+    "titulo": "Neve de Primavera",
+    "link": "https://www.amazon.com.br/s?k=Neve+de+Primavera+Mishima&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Céline",
+  "livros": [
+   {
+    "titulo": "Viagem ao Fim da Noite",
+    "link": "https://www.amazon.com.br/s?k=Viagem+ao+Fim+da+Noite+C%C3%A9line&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Stendhal",
+  "livros": [
+   {
+    "titulo": "O Vermelho e o Negro",
+    "link": "https://www.amazon.com.br/s?k=O+Vermelho+e+o+Negro+Stendhal&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Maupassant",
+  "livros": [
+   {
+    "titulo": "Bel-Ami",
+    "link": "https://www.amazon.com.br/s?k=Bel-Ami+Maupassant&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Musil",
+  "livros": [
+   {
+    "titulo": "O Homem sem Qualidades",
+    "link": "https://www.amazon.com.br/s?k=O+Homem+sem+Qualidades+Musil&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Hesse",
+  "livros": [
+   {
+    "titulo": "O Lobo da Estepe",
+    "link": "https://www.amazon.com.br/s?k=O+Lobo+da+Estepe+Hesse&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Jünger",
+  "livros": [
+   {
+    "titulo": "Tempestades de Aço",
+    "link": "https://www.amazon.com.br/s?k=Tempestades+de+A%C3%A7o+J%C3%BCnger&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Turguêniev",
+  "livros": [
+   {
+    "titulo": "Pais e Filhos",
+    "link": "https://www.amazon.com.br/s?k=Pais+e+Filhos+Turgu%C3%AAniev&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Maugham",
+  "livros": [
+   {
+    "titulo": "Servidão Humana",
+    "link": "https://www.amazon.com.br/s?k=Servid%C3%A3o+Humana+Maugham&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Suassuna",
+  "livros": [
+   {
+    "titulo": "Auto da Compadecida",
+    "link": "https://www.amazon.com.br/s?k=Auto+da+Compadecida+Suassuna&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Machado",
+  "livros": [
+   {
+    "titulo": "Memórias Póstumas de Brás Cubas",
+    "link": "https://www.amazon.com.br/s?k=Mem%C3%B3rias+P%C3%B3stumas+de+Br%C3%A1s+Cubas+Machado&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Graciliano",
+  "livros": [
+   {
+    "titulo": "Vidas Secas",
+    "link": "https://www.amazon.com.br/s?k=Vidas+Secas+Graciliano&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Guimarães Rosa",
+  "livros": [
+   {
+    "titulo": "Grande Sertão: Veredas",
+    "link": "https://www.amazon.com.br/s?k=Grande+Sert%C3%A3o%3A+Veredas+Guimar%C3%A3es+Rosa&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Osman Lins",
+  "livros": [
+   {
+    "titulo": "Avalovara",
+    "link": "https://www.amazon.com.br/s?k=Avalovara+Osman+Lins&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Gerardo Mello Mourão",
+  "livros": [
+   {
+    "titulo": "O Valete de Espadas",
+    "link": "https://www.amazon.com.br/s?k=O+Valete+de+Espadas+Gerardo+Mello+Mour%C3%A3o&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Raimundo Carrero",
+  "livros": [
+   {
+    "titulo": "Somos Pedras que se Consomem",
+    "link": "https://www.amazon.com.br/s?k=Somos+Pedras+que+se+Consomem+Raimundo+Carrero&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Érico Veríssimo",
+  "livros": [
+   {
+    "titulo": "O Continente",
+    "link": "https://www.amazon.com.br/s?k=O+Continente+%C3%89rico+Ver%C3%ADssimo&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Cornélio Penna",
+  "livros": [
+   {
+    "titulo": "A Menina Morta",
+    "link": "https://www.amazon.com.br/s?k=A+Menina+Morta+Corn%C3%A9lio+Penna&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Geraldo Vieira",
+  "livros": [
+   {
+    "titulo": "A Quadragésima Porta",
+    "link": "https://www.amazon.com.br/s?k=A+Quadrag%C3%A9sima+Porta+Geraldo+Vieira&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "John Williams",
+  "livros": [
+   {
+    "titulo": "Stoner",
+    "link": "https://www.amazon.com.br/s?k=Stoner+John+Williams&i=stripbooks"
+   }
+  ]
+ },
+ {
+  "nome": "Kerouac",
+  "livros": [
+   {
+    "titulo": "On the Road",
+    "link": "https://www.amazon.com.br/s?k=On+the+Road+Kerouac&i=stripbooks"
+   }
+  ]
+ }
+]

@@ -14,7 +14,7 @@
   // só com mouse; a seta do sistema continua visível
   if (matchMedia('(pointer: fine)').matches) {
     const calmo = matchMedia('(prefers-reduced-motion: reduce)');
-    const rotulos = [['#radio-box', 'ouvir'], ['.pick[href]', 'abrir'], ['.feed a.row', 'ler']];
+    const rotulos = [['#radio-box', 'ouvir'], ['.pick[href]', 'abrir'], ['.feed a.row', 'ler'], ['.track a', 'abrir']];
     let x = 0, y = 0, ax = 0, ay = 0, quadro = 0;
     const anel = () => document.getElementById('anel');
     const mover = () => {

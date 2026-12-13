@@ -3,7 +3,6 @@ import { ClientRouter } from 'astro:transitions';
 import '../styles/gazeta.css';
 import { site } from '../data/site.js';
 const year = new Date().getFullYear();
-const gazetaLines = ['arte', 'futurismo', 'arte · futurismo', 'Aurora é um coletivo artístico e revista digital, tecno-otimista', 'Acreditamos que o mundo da pós-singularidade precisa de artistas demasiadamente humanos', 'capazes de lhe dar um horizonte otimista e de enxergá-lo com olhos brasileiros, luso-brasileiros'];
 const base = import.meta.env.BASE_URL;
 const nav = [
   { href: base, label: 'início' },
@@ -13,6 +12,7 @@ const nav = [
 import radioList from '../data/radio.json';
 import Anos2000 from '../components/Anos2000.astro';
 import Cursor from '../components/Cursor.astro';
+import autores from '../data/autores.json';
 const { title, desc } = Astro.props;
 ---<!doctype html>
 <html lang="pt-BR">
@@ -101,14 +101,14 @@ const { title, desc } = Astro.props;
     <a class="cap" href={`${base}publicacoes/`}>index:</a>
     <button class="cap mpause" id="mpause" aria-pressed="false" aria-label="pausar faixa de índice">pausar</button>
     <div class="track-wrap">
-      <div class="track" id="track" aria-hidden="true">
-        {gazetaLines.map(l => <span>{l} ·</span>)}
-        {gazetaLines.map(l => <span>{l} ·</span>)}
+      <div class="track" id="track">
+        {[0, 1].map(copia => autores.map(({ nome, livros }) => (
+          <span aria-hidden={copia ? 'true' : undefined}>
+            <a href={livros[0].link} data-outro={livros[1]?.link} title={livros.map(l => l.titulo).join(' / ')} tabindex={copia ? -1 : undefined} target="_blank" rel="noopener noreferrer">{nome}</a> •
+          </span>
+        )))}
       </div>
     </div>
-    <ul class="sr-only">
-      {gazetaLines.map(l => <li>{l}</li>)}
-    </ul>
   </div>
 
   <script>
@@ -508,6 +508,15 @@ const { title, desc } = Astro.props;
   document.addEventListener('astro:page-load', syncBrasiliaDateline);
   syncBrasiliaDateline();
 })();
+</script>
+<script>
+  // autores com dois livros alternam o destino a cada clique
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-outro]');
+    if (!a) return;
+    const atual = a.href;
+    setTimeout(() => { a.href = a.dataset.outro!; a.dataset.outro = atual; }, 0);
+  });
 </script>
 </body>
 </html>
