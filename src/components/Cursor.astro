@@ -28,6 +28,18 @@
       if (s) s.style.translate = `${x}px ${y}px`;
       quadro = Math.abs(x - ax) + Math.abs(y - ay) > 0.5 ? requestAnimationFrame(mover) : 0;
     };
+    const atualizarAlvo = (alvo: Element | null) => {
+      const el = anel();
+      if (!el) return;
+      if (!alvo) {
+        el.querySelector('span')!.textContent = '';
+        el.classList.remove('ativo');
+        return;
+      }
+      el.classList.toggle('ativo', !!alvo.closest('a[href], button, summary'));
+      const customLabel = alvo.closest('[data-cursor-label]')?.getAttribute('data-cursor-label');
+      el.querySelector('span')!.textContent = customLabel ?? rotulos.find(([sel]) => alvo.closest(sel))?.[1] ?? '';
+    };
     document.addEventListener('pointermove', (e) => {
       const el = anel();
       if (!el || e.pointerType !== 'mouse') return;
@@ -35,10 +47,11 @@
       x = e.clientX;
       y = e.clientY;
       el.classList.add('visivel');
-      const alvo = e.target as Element;
-      el.classList.toggle('ativo', !!alvo.closest('a[href], button, summary'));
-      el.querySelector('span')!.textContent = rotulos.find(([sel]) => alvo.closest(sel))?.[1] ?? '';
+      atualizarAlvo(e.target as Element);
       if (!quadro) quadro = requestAnimationFrame(mover);
+    });
+    document.addEventListener('click', (e) => {
+      if (e.target instanceof Element) atualizarAlvo(e.target);
     });
     document.documentElement.addEventListener('pointerleave', () => anel()?.classList.remove('visivel'));
   }

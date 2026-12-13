@@ -96,9 +96,9 @@ const { title, desc } = Astro.props;
     <button type="button" data-canal="millennials" aria-pressed="false">millennials</button>
   </div>
   <div class="amp-botoes">
-    <button id="radio-prev" type="button" aria-label="faixa anterior">|◄◄</button>
-    <button id="radio-btn" type="button">ligar som</button>
-    <button id="radio-next" type="button" aria-label="próxima faixa">►►|</button>
+    <button id="radio-prev" type="button" aria-label="faixa anterior">|◀◀</button>
+    <button id="radio-btn" type="button" data-cursor-label="play" aria-pressed="false">▶ play</button>
+    <button id="radio-next" type="button" aria-label="próxima faixa">▶▶|</button>
     <button id="radio-vol" type="button">vol: 100%</button>
   </div>
   <audio id="radio-audio" preload="none"></audio>
@@ -495,10 +495,26 @@ const { title, desc } = Astro.props;
 
     let qState = getQueueState(playList);
     let loadedOnce = false;
-    let on = localStorage.getItem('aurora_radio_on') === '1';
+    let on = false;
+    let switchingTrack = false;
     const vols = [1, 0.6, 0.25, 0];
     let vIdx = Math.max(0, vols.indexOf(parseFloat(localStorage.getItem('aurora_radio_vol') ?? '1')));
     const volBtn = document.getElementById('radio-vol');
+
+    const renderPlayBtn = (playing = on) => {
+      btn.textContent = playing ? '❚❚ pause' : '▶ play';
+      btn.setAttribute('aria-pressed', String(playing));
+      btn.setAttribute('data-cursor-label', playing ? 'pause' : 'play');
+    };
+
+    const playAudio = () => {
+      if (!aud.src) return;
+      renderPlayBtn(true);
+      aud.play().catch(() => {
+        on = false;
+        renderPlayBtn(false);
+      });
+    };
 
     const applyVol = () => {
       const v = vols[vIdx];
@@ -523,8 +539,18 @@ const { title, desc } = Astro.props;
     };
     aud.addEventListener('timeupdate', relogio);
     aud.addEventListener('emptied', relogio);
-    aud.addEventListener('playing', () => box.classList.add('tocando'));
-    ['pause', 'emptied'].forEach((e) => aud.addEventListener(e, () => box.classList.remove('tocando')));
+    aud.addEventListener('play', () => renderPlayBtn(true));
+    aud.addEventListener('playing', () => {
+      box.classList.add('tocando');
+      renderPlayBtn(true);
+    });
+    ['pause', 'emptied'].forEach((e) => aud.addEventListener(e, () => {
+      box.classList.remove('tocando');
+      if (aud.paused && !switchingTrack && !aud.ended) {
+        on = false;
+        renderPlayBtn(false);
+      }
+    }));
     aud.addEventListener('timeupdate', () => {
       if (aud.src && !aud.paused) {
         sessionStorage.setItem('aurora_radio_pos', JSON.stringify({ src: aud.getAttribute('src'), t: aud.currentTime }));
@@ -542,6 +568,7 @@ const { title, desc } = Astro.props;
       const item = playList[trackIdx];
       loadedOnce = true;
       nowEl.textContent = `${item.faixa} — ${item.artista}`;
+      switchingTrack = true;
       if (item.src) {
         if (aud.getAttribute('src') !== item.src) {
           aud.src = item.src;
@@ -551,10 +578,19 @@ const { title, desc } = Astro.props;
             if (restoreTime < aud.duration) aud.currentTime = restoreTime;
           }, { once: true });
         }
-        if (on || autoPlay) aud.play().catch(() => {});
+        switchingTrack = false;
+        if (on || autoPlay) {
+          on = true;
+          playAudio();
+        } else {
+          renderPlayBtn(false);
+        }
       } else {
         aud.removeAttribute('src');
         aud.load();
+        switchingTrack = false;
+        on = false;
+        renderPlayBtn(false);
       }
     };
 
@@ -581,12 +617,19 @@ const { title, desc } = Astro.props;
       loadCurrentFromQueue(autoPlay, 0);
     };
 
-    document.getElementById('radio-prev')?.addEventListener('click', () => avancar(-1, on));
-    document.getElementById('radio-next')?.addEventListener('click', () => avancar(1, on));
+    document.getElementById('radio-prev')?.addEventListener('click', () => {
+      on = true;
+      avancar(-1, true);
+    });
+    document.getElementById('radio-next')?.addEventListener('click', () => {
+      on = true;
+      avancar(1, true);
+    });
 
     if (!aud.dataset.seqBound) {
       aud.dataset.seqBound = '1';
       aud.addEventListener('ended', () => {
+        on = true;
         avancar(1, true);
       });
       aud.addEventListener('error', () => {
@@ -608,10 +651,9 @@ const { title, desc } = Astro.props;
         } catch {}
         loadCurrentFromQueue(on || forcePlay, restoreT);
       } else if (on || forcePlay) {
-        aud.play().catch(() => {});
+        playAudio();
       }
-      btn.textContent = on ? 'desligar som' : 'ligar som';
-      btn.setAttribute('aria-pressed', String(on));
+      renderPlayBtn(on);
     };
 
     canalBtns.forEach((b) => {
@@ -629,15 +671,18 @@ const { title, desc } = Astro.props;
     });
 
     btn.addEventListener('click', () => {
-      on = !on;
-      localStorage.setItem('aurora_radio_on', on ? '1' : '0');
-      if (on && aud.src) aud.play().catch(() => {});
-      else aud.pause();
-      sync();
+      if (aud.paused) {
+        on = true;
+        if (!loadedOnce) loadCurrentFromQueue(true, 0);
+        else playAudio();
+      } else {
+        on = false;
+        aud.pause();
+        renderPlayBtn(false);
+      }
     });
 
     sync();
-    if (on && aud.src) aud.play().catch(() => {});
   };
   initRadio();
   document.addEventListener("astro:page-load", initRadio);
