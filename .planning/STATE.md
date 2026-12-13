@@ -3,10 +3,11 @@ gsd_state_version: "1.0"
 current_phase: 03
 current_phase_name: 3 Production gate & re-map
 status: phase 4 dropped; planning re-baselined against a439090
-stopped_at: "2026-12-13: Sveltia Phase 4 nuked (owner decision — Pages CMS stays for weekly picks only; planning directory deleted). Local main synced to origin a439090; out-of-GSD feature wave (Radio Aurora 99 tracks, Anos2000 footer + visitor counter, ring cursor, Amazon autores band) pulled in and documented in ROADMAP. Phase 1 re-scoped: the alignment carry superseded the src-side hygiene edits (owner's newer versions won); dead config in site.js + hardcoded URLs remain. Phase 3 gate + re-map pending. Build green (6 pages)."
-last_updated: "2026-12-13T03:20:00.000Z"
+stopped_at: "2026-12-13: Quick task 261213-60f complete — Pages CMS extended to full editing capacity (site config, sobre+manifesto, muertos, autores, contato); articles stay Substack+CI; radio.json editing deferred as follow-up. Next: Phase 3 gate + re-map. Build green (6 pages)."
+last_updated: "2026-12-13T04:50:53.000Z"
 last_activity: 2026-12-13
-last_activity_desc: "Nuked Sveltia Phase 4 + re-baselined ROADMAP/STATE/PROJECT/REQUIREMENTS/CONCERNS against the shipped tree a439090 (radio/Anos2000/cursor/autores documented; Phase 1 honestly re-scoped; CMS-01 moved out of scope)."
+last_activity_desc: "Completed quick task 261213-60f: full CMS editing capacity via five new Pages CMS collections (site, sobre, mortos, autores, contato) + seeded JSON data files + page rewiring; substack.json/radio.json/CI untouched; zero visual change verified against baseline dist."
+state_head: ead141367a3a2698d07c4816cd56ad8d5e6d6402
 progress:
   total_phases: 3
   completed_phases: 1
@@ -30,8 +31,9 @@ cursor/autores wave). Phase 1 residuals are small hygiene. Phase 4 (editorial CM
 
 Phase: 03 (Production gate & re-map) — NEXT
 Status: Phase 2 done by owner; Phase 1 re-scoped open; Phase 4 dropped
-Last activity: 2026-12-13 — Sveltia Phase 4 nuked; planning re-baselined against a439090 after
-syncing origin (out-of-GSD feature wave). Build verified green.
+Last activity: 2026-12-13 - Completed quick task 261213-60f: Full CMS editing capacity (site config,
+sobre+manifesto, muertos, autores, contato editable via Pages CMS); articles stay Substack+CI.
+Build verified green.
 Next action: run the Phase 3 gate + re-map (`/gsd-plan-phase 3`): re-map `.planning/codebase/`
 against the shipped tree, then build/crawl/a11y/visual/deploy verification.
 
@@ -57,8 +59,12 @@ Progress: [███░░░░░░░] 33% (Phase 2 done; Phases 1, 3 open)
 Decisions are logged in PROJECT.md Key Decisions. Recent decisions affecting current work:
 
 - **Phase 4 dropped (owner, 2026-12-13):** the Sveltia-era editorial-CMS phase is nuked — directory
-  deleted, references removed. Pages CMS stays live for weekly picks only; no editorial-CMS build
-  is planned. Sveltia/Keystatic/Decap out of scope.
+  deleted, references removed. Sveltia/Keystatic/Decap out of scope.
+- **Full editing capacity via Pages CMS (owner, 2026-12-13, quick task 261213-60f):** owner
+  superseded "weekly picks only" — site config, sobre+manifesto, muertos refs, autores and contato
+  copy are now CMS-editable through five new type:file collections; articles deliberately stay
+  Substack-written + CI RSS-pulled (substack.json NOT CMS-managed); radio.json editing deferred
+  pending a form-UX decision.
 - **Owner's newer src versions win (alignment PR #2, 2026-12-13):** local Phase 1 hygiene edits to
   site.js/Gazeta.astro/index/contato/publicacoes.astro were superseded, not re-applied; Phase 1 is
   re-scoped to the residuals that remain (dead config, hardcoded URLs, email wiring).
@@ -70,8 +76,10 @@ Decisions are logged in PROJECT.md Key Decisions. Recent decisions affecting cur
 ### Pending Todos
 
 - Phase 3: re-map `.planning/codebase/` (missing radio/Anos2000/cursor/autores) + production gate.
-- Phase 1 residuals: site.js dead config (emailReal/protocolo/placeholder email/tag/kws/dest),
-  hardcoded Substack URLs in index.astro, contato email wiring.
+- Phase 1 residuals: post-field hygiene only (tag/kws/dest on the amostras fallback) — dead config,
+  hardcoded Substack URLs and contato email wiring were absorbed by quick task 261213-60f.
+- Radio tracks (src/data/radio.json, 99 entries) not yet CMS-editable — follow-up quick task needs
+  an owner decision on form UX (single-file list vs folder collection) + the R2 upload workflow.
 - Known concerns (CONCERNS.md): HTML entity leaks in feed `resumo`; positional numbering shifts on
   each new publication; Anos2000 counter depends on a third-party endpoint
   (abacus.jasoncameron.dev) and a custom-domain hostname.
@@ -82,11 +90,17 @@ Decisions are logged in PROJECT.md Key Decisions. Recent decisions affecting cur
 - No automated test suite; build + impeccable gates + manual visual review are the verification net.
 - `.planning/codebase/` docs are stale vs the shipped tree (pre-radio); VERF-02 reopened.
 
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 261213-60f | Full CMS editing capacity: site config, sobre+manifesto, muertos, autores, contato editable via Pages CMS; articles stay Substack+CI | 2026-12-13 | ead1413 | [261213-60f-the-pages-cms-doesnt-have-all-we-need-i-](./quick/261213-60f-the-pages-cms-doesnt-have-all-we-need-i-/) |
+
 ## Deferred Items
 
 | Category | Item | Status | Deferred At | Milestone |
 |----------|------|--------|-------------|-----------|
-| CMS | Editorial CMS (Sveltia / Pages extension) | Dropped by owner 2026-12-13; Pages CMS = weekly picks only | 2026-12-13 | — |
+| CMS | Editorial CMS (Sveltia / Pages extension) | Sveltia phase dropped 2026-12-13; Pages CMS extended to full site editing same day (quick 261213-60f); radio.json editing deferred | 2026-12-13 | — |
 | Editions | magazine editions section content | Coming-soon state | 2026-12-12 | v2 |
 | Subscribe | real form/embed backend | Substack link is the real channel now | 2026-12-12 | v2 |
 
