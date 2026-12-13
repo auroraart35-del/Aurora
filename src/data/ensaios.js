@@ -14,7 +14,7 @@ export function slugifyEdicao(nome) {
 
 const fmtPt = (date) =>
   date.toLocaleDateString('pt-BR', {
-    timeZone: 'America/Sao_Paulo',
+    timeZone: 'UTC',
     day: '2-digit',
     month: 'short',
     year: 'numeric',
@@ -30,7 +30,7 @@ function parseDataPt(str) {
   const m = String(str).toLowerCase().match(/(\d{1,2})\s+([a-zç]{3})\s+(\d{4})/);
   if (!m) return new Date(0);
   const mes = MESES_PT[m[2]] ?? 0;
-  return new Date(Date.UTC(Number(m[3]), mes, Number(m[1]), 8, 0, 0));
+  return new Date(Date.UTC(Number(m[3]), mes, Number(m[1]), 12, 0, 0));
 }
 
 export async function getCatalogoEnsaios(base = import.meta.env.BASE_URL) {
@@ -42,7 +42,8 @@ export async function getCatalogoEnsaios(base = import.meta.env.BASE_URL) {
   }
 
   const deMd = mdEntries.map((entry) => {
-    const pubDate = entry.data.data instanceof Date ? entry.data.data : new Date(entry.data.data);
+    const rawDate = entry.data.data instanceof Date ? entry.data.data : new Date(entry.data.data);
+    const pubDate = new Date(Date.UTC(rawDate.getUTCFullYear(), rawDate.getUTCMonth(), rawDate.getUTCDate(), 12, 0, 0));
     const palavras = String(entry.body ?? '').trim().split(/\s+/).filter(Boolean).length;
     const edicao = entry.data.edicao?.trim() || entry.data.dossie?.trim() || undefined;
     return {
@@ -56,8 +57,8 @@ export async function getCatalogoEnsaios(base = import.meta.env.BASE_URL) {
       tag: entry.data.tag || 'ensaio',
       data: fmtPt(pubDate),
       pubDate,
-      tempo: `${Math.max(1, Math.round(palavras / 200))} min`,
-      url: `${base}ensaios/${entry.id}/`,
+      tempo: ${Math.max(1, Math.round(palavras / 200))} min,
+      url: ${base}ensaios//,
       entry,
     };
   });
@@ -77,12 +78,17 @@ export async function getCatalogoEnsaios(base = import.meta.env.BASE_URL) {
       data: p.data,
       pubDate,
       tempo: p.tempo || '3 min',
-      url: `${base}publicacoes/${p.id}/`,
+      url: ${base}publicacoes//,
       post: p,
     };
   });
 
-  return [...deMd, ...dePosts].sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());
+  return [...deMd, ...dePosts]
+    .sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime())
+    .map((item, idx) => ({
+      ...item,
+      numero: String(idx + 1).padStart(3, '0'),
+    }));
 }
 
 export async function getEdicoes(base = import.meta.env.BASE_URL) {
