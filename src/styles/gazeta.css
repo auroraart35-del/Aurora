@@ -532,6 +532,10 @@ img { display: block; max-width: 100%; }
 
 .y2k-visitas { margin: 4px 0 20px; }
 
+/* footer stack (radio / y2k / foot) shares the sheet column with main's boxes:
+   border edges align with the content column on desktop AND on phones (12px inset) */
+#radio-box, .y2k, .foot { width: min(736px, 100% - 24px); margin-inline: auto; }
+
 h1, h2, h3, .band, .pill .topnav a, .navpanel a { font-family: "Trebuchet MS", "Lucida Grande", sans-serif; }
 
 /* seletor de canal da radio (gen z / millennials) */
