@@ -216,26 +216,26 @@ const { title, desc } = Astro.props;
       }
       if (manif && location.hash === '#manifesto') manif.open = true;
 
-      // theme toggle (footer "modo"): auto -> claro -> escuro, persists (aurora_tema)
+      // theme toggle (footer): claro <-> escuro, reflects OS on first visit
       const temaBtn = document.getElementById('tema-toggle');
       if (temaBtn && temaBtn.dataset.ready !== '1') {
         temaBtn.dataset.ready = '1';
-        const ORDEM = ['auto', 'claro', 'escuro'];
-        const ATRIB = { auto: null, claro: 'light', escuro: 'dark' };
-        const aplicar = (modo) => {
-          const attr = ATRIB[modo];
-          if (attr) document.documentElement.setAttribute('data-theme', attr);
-          else document.documentElement.removeAttribute('data-theme');
-          temaBtn.textContent = `modo: ${modo}`;
-          temaBtn.setAttribute('aria-label', `modo de tema: ${modo} — clique para alternar (auto, claro, escuro)`);
-        };
+        const mqDark = matchMedia('(prefers-color-scheme: dark)');
         let modo = localStorage.getItem('aurora_tema');
-        if (ORDEM.indexOf(modo) === -1) modo = 'auto';
-        aplicar(modo);
+        if (modo !== 'claro' && modo !== 'escuro') {
+          modo = mqDark.matches ? 'escuro' : 'claro';
+          document.documentElement.setAttribute('data-theme', mqDark.matches ? 'dark' : 'light');
+        }
+        const aplicar = () => {
+          temaBtn.textContent = modo;
+          temaBtn.setAttribute('aria-label', `tema: ${modo} — clique para alternar`);
+        };
+        aplicar();
         temaBtn.addEventListener('click', () => {
-          modo = ORDEM[(ORDEM.indexOf(modo) + 1) % ORDEM.length];
+          modo = modo === 'claro' ? 'escuro' : 'claro';
           localStorage.setItem('aurora_tema', modo);
-          aplicar(modo);
+          document.documentElement.setAttribute('data-theme', modo === 'claro' ? 'light' : 'dark');
+          aplicar();
         });
       }
     };
