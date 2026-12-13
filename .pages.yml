@@ -245,7 +245,7 @@ content:
         type: text
       - name: body
         label: Corpo do ensaio
-        type: markdown
+        type: rich-text
   - name: edicoes_lista
     label: Edições — cadernos temáticos
     type: file
