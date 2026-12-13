@@ -524,3 +524,5 @@ a, button, summary { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A
 @media (prefers-reduced-motion: reduce) { .amp.tocando .amp-eq i { animation: none; height: 10px; } }
 #radio-box.amp { padding: 0; }
 .amp-barra span, #radio-now { color: var(--paper); }
+
+.y2k-visitas { margin: 4px 0 20px; }
