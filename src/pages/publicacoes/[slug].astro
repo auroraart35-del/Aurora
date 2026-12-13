@@ -17,7 +17,6 @@ const proxima = posts[i - 1]; // mais recente
   <div class="dateline">
     <span>nº {p.numero}</span>
     <span>{p.data} · {p.tempo}</span>
-    <span class="cd" id="cd">próxima edição em —</span>
   </div>
 
   <p style="max-width:760px;margin:20px auto 0;padding:0 24px">
@@ -38,10 +37,6 @@ const proxima = posts[i - 1]; // mais recente
     <div class="leitor-prosa">
       {p.html ? <Fragment set:html={p.html} /> : p.corpo.map((par) => <p>{par}</p>)}
     </div>
-
-    <p class="leitor-closing">
-      Esta escrita chegou por correio electrónico antes do sol nascer. É assim que se recebe o resto.
-    </p>
 
     <p class="leitor-fecho">
       publicada antes do sol · lida em voz alta na ata ·

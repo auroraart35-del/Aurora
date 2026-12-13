@@ -219,27 +219,6 @@ import { ClientRouter } from 'astro:transitions';
       }, true);
     }
 
-    // countdown: próxima publicação — sexta 08:00 UTC = 05:00 BRT
-    const cd = document.getElementById('cd');
-    if (cd) {
-      const nextEdition = () => {
-        const now = new Date();
-        const t = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 8, 0, 0));
-        t.setUTCDate(t.getUTCDate() + (5 - t.getUTCDay() + 7) % 7);
-        if (t <= now) t.setUTCDate(t.getUTCDate() + 7);
-        return t;
-      };
-      const pad = (n) => String(n).padStart(2, '0');
-      const render = () => {
-        const s = Math.max(0, Math.floor((nextEdition() - Date.now()) / 1000));
-        const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600),
-              m = Math.floor((s % 3600) / 60), c = s % 60;
-        cd.textContent = `próxima edição em ${d}d ${pad(h)}:${pad(m)}${reduce ? '' : ':' + pad(c)}`;
-      };
-      render();
-      setInterval(render, reduce ? 60000 : 1000);
-    }
-
   
   // efeitos sonoros retro (Web Audio API)
   (() => {
