@@ -1,6 +1,8 @@
 ---
 import Gazeta from '../layouts/Gazeta.astro';
 import imgRio from '../assets/img/rio-night.jpg';
+import { site } from '../data/site.js';
+import contatoData from '../data/contato.json';
 ---
 <Gazeta title="Contato — Aurora Coletivo" desc="Canal único do Aurora Coletivo: e-mail. Funcionamos o dia todo.">
   <div class="dateline">
@@ -11,10 +13,10 @@ import imgRio from '../assets/img/rio-night.jpg';
   <section class="cell welcome rise">
     <h1>Canal</h1>
     <p>
-      Mande um e-mail para nós, seja com textos, sugestões, vídeos ou indicações para a rodada da semana. Tudo passará por um crivo. Obrigado pela colaboração.
+      {contatoData.texto}
     </p>
     <p style="margin-top:18px">
-      <a href="mailto:orgaoaurora@gmail.com" style="font-size:16px;letter-spacing:.02em">orgaoaurora@gmail.com</a>
+      <a href={`mailto:${site.email}`} style="font-size:16px;letter-spacing:.02em">{site.email}</a>
     </p>
   </section>
 

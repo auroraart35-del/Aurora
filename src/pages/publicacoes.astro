@@ -1,7 +1,7 @@
 ---
 import Gazeta from '../layouts/Gazeta.astro';
 import imgMetodo from '../assets/img/metodo.jpg';
-import { posts } from '../data/site.js';
+import { site, posts } from '../data/site.js';
 const base = import.meta.env.BASE_URL;
 // índice = backend: mesmo módulo que alimenta o leitor (src/data/site.js)
 const publicacoes = posts;
@@ -11,7 +11,7 @@ const publicacoes = posts;
   <div class="dateline">
     <span>publicações · arquivo</span>
     <span>órgão aurora</span>
-    <span>mande seu texto em: orgaoaurora@gmail.com</span>
+    <span>mande seu texto em: {site.email}</span>
   </div>
 
   <div class="band"><span>edições</span><span class="n">em breve</span></div>
@@ -24,7 +24,7 @@ const publicacoes = posts;
 
   <section class="subscribe rise" id="assinar">
     <h2>Assinar</h2>
-    <form action="https://orgaoaurora.substack.com/subscribe" method="GET" target="_blank" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:480px;margin:0 auto">
+    <form action={`${site.substack}/subscribe`} method="GET" target="_blank" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:480px;margin:0 auto">
       <label style="flex:1;min-width:220px"><span class="sr-only">Seu e-mail</span>
         <input class="input" type="email" name="email" required placeholder="seu e-mail" />
       </label>
