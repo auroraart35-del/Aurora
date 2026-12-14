@@ -2,121 +2,137 @@
 gsd_state_version: "1.0"
 current_phase: 03
 current_phase_name: 3 Production gate & re-map
-status: phase 4 dropped; planning re-baselined against a439090
-stopped_at: "2026-12-13: Quick task 261213-8je complete + toggle follow-up — dark mode noturno via prefers-color-scheme (ground #120033, ink #edebe7) + footer manual toggle (auto/claro/escuro); light provably invariant; LIVE on GH Pages + Vercel. Next: Phase 3 gate + re-map. Build green (6 pages)."
-last_updated: "2026-12-13T06:36:25.000Z"
-last_activity: 2026-12-13
-last_activity_desc: "Completed quick task 261213-8je + toggle follow-up: dark mode noturno (prefers-color-scheme, #120033/#edebe7) + footer manual toggle (auto/claro/escuro, localStorage aurora_tema, data-theme forces over OS, head bootstrap no-flash); light verified invariant; pushed origin/main; live GH Pages + Vercel; deploy green."
-state_head: 45b11355a49253fd9fcfecf51484e48311b87ca9
+status: re-synced; re-map done; visual gate pending owner review
+stopped_at: "2026-12-14: Re-intel sequence complete through docs — codebase map, graph, 7 project docs regenerated @ 37ffb1b; STATE/ROADMAP re-baselined. Next: Phase 3 visual gate (1440x900 + 390x844) + Phase 1 residuals. Build green (12 HTML + rss.xml, 1.9s)."
+last_updated: "2026-12-14T02:32:47.783Z"
+last_activity: 2026-12-14
+state_head: 37ffb1bb6a10ec6f4c43afee5f2fbb3d8c4328bd
 progress:
   total_phases: 3
-  completed_phases: 1
-  total_plans: 0
-  completed_plans: 0
+  completed_phases: 2
+  total_plans: 2
+  completed_plans: 2
   percent: 33
 ---
 
 # Project State
 
+Re-baselined 2026-12-14 from the code at HEAD `37ffb1b` (76 commits since the previous baseline `a439090`).
+All counts below were measured on disk, not inherited from the previous STATE.md.
+
 ## Project Reference
 
-See: .planning/PROJECT.md (re-baselined 2026-12-13)
+See: .planning/PROJECT.md (re-baselined 2026-12-13; drift sweep pending)
 
 **Core value:** A publication-as-institution façade populated with real Substack content and a real
 contact channel, without changing its design, layout, or reading experience.
-**Current focus:** Phase 3 production gate + re-map (the codebase map predates the radio/Anos2000/
-cursor/autores wave). Phase 1 residuals are small hygiene. Phase 4 (editorial CMS) is dropped.
+**Current focus:** Phase 3 visual gate (owner review) + Phase 1 residuals. The re-map half of Phase 3
+is complete.
+
+## Measured Baseline (2026-12-14)
+
+| Metric | Value |
+|---|---|
+| HEAD | `37ffb1b` (main == origin/main) |
+| Commits since previous baseline `a439090` | 76 |
+| Build | `npm run build` green — 12 HTML + `dist/rss.xml`, 1.9 s |
+| `dist/` size | ~98 MB (`_astro/` 11 files, ~930 KB) |
+| Routes | 9 `.astro` pages + `rss.xml.js` endpoint |
+| Data layer | 12 JSON stores + `site.js` + `ensaios.js` |
+| Ensaios | 4 `.md` in `src/content/ensaios` (Zod schema, `body` rich-text) |
+| Radio | 144 tracks = 23 local MP3 (`public/audio/`, 85 MB) + 121 R2 URLs |
+| Uploads | 46 files (`public/uploads`, 9.6 MB) |
+| Shell / styles | `Gazeta.astro` 913 lines; `gazeta.css` 767 lines |
+| CMS | `.pages.yml` 277 lines, 10 collections (`body` type `rich-text` — `markdown` does not exist) |
+| Workflows | 3 (`deploy.yml` cron `17 */6 * * *`, `arquivar-indicacoes.yml` cron `0 8 * * 1`, `zerar-contador.yml` dispatch-only) |
+| Hosts | Vercel primary `https://www.ligaurora.com.br` (base `/`) + GitHub Pages via `public/CNAME` (same root, no `/Aurora/` prefix — deleted in `2ff2087`) |
+| Codebase map | `.planning/codebase/` 7 docs, stamped `3af28a7` (2026-12-14) |
+| Knowledge graph | `.planning/graphs/graph.json` — 615 nodes / 693 edges / 45 communities (created 2026-12-14, `auto_update: false`) |
+| Project docs | 7 files regenerated 2026-12-14 (README, ARCHITECTURE, CONFIGURATION, DEPLOYMENT, DEVELOPMENT, GETTING-STARTED, TESTING) |
 
 ## Current Position
 
-Phase: 03 (Production gate & re-map) — NEXT
-Status: Phase 2 done by owner; Phase 1 re-scoped open; Phase 4 dropped
-Last activity: 2026-12-13 - Completed quick task 261213-8je + toggle follow-up: dark mode
-noturno via prefers-color-scheme (ground #120033, ink #edebe7) + footer manual toggle
-(auto/claro/escuro, persists, no-flash); light provably invariant; pushed origin/main;
-LIVE on GH Pages + Vercel; deploy green.
-Next action: run the Phase 3 gate + re-map (`/gsd-plan-phase 3`): re-map `.planning/codebase/`
-against the shipped tree, then build/crawl/a11y/visual/deploy verification.
+Phase: 03 (Production gate & re-map) — re-map half DONE; gate half: build + link crawl + deploy
+verification DONE (measured, recorded in docs/TESTING.md); visual review (1440×900 and 390×844)
+pending owner pass.
+Status: Phase 1 open (residuals), Phase 2 done by owner out-of-GSD, Phase 3 in progress.
+Last activity: 2026-12-14
+Next action: owner visual pass over every route including radio and footer surfaces, then Phase 1
+residuals (tag/kws/dest on the amostras fallback in `src/data/site.js`).
 
-Progress: [███░░░░░░░] 33% (Phase 2 done; Phases 1, 3 open)
+Progress: [███░░░░░░░] 33% (Phases 2, 3 re-map done; Phases 1, 3-gate open)
 
 ## Performance Metrics
 
 **Velocity:**
-- This run: planning surgery only (no src changes); build verified green at a439090.
+- This run: re-intel only — no `src/` changes; map (4 mapper passes), graph, 7 docs (6 writers + verifier),
+  planning files re-baselined. Build re-verified green at `37ffb1b`.
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1. Hygiene residuals (re-scoped) | 0 | TBD | - |
+| 1. Data & coherence hygiene (01-01, 01-02) | 2 | 2 | done 2026-12-12 (carry superseded; residuals re-scoped) |
 | 2. Real channels & content | — | done by owner | - |
-| 3. Production gate & re-map | 0 | TBD | - |
+| 3. Production gate & re-map | 0 | re-map DONE 2026-12-14; gate partial | - |
 
 ## Accumulated Context
 
 ### Decisions
 
-Decisions are logged in PROJECT.md Key Decisions. Recent decisions affecting current work:
-
-- **Phase 4 dropped (owner, 2026-12-13):** the Sveltia-era editorial-CMS phase is nuked — directory
-  deleted, references removed. Sveltia/Keystatic/Decap out of scope.
-- **Full editing capacity via Pages CMS (owner, 2026-12-13, quick task 261213-60f):** owner
-  superseded "weekly picks only" — site config, sobre+manifesto, muertos refs, autores and contato
-  copy are now CMS-editable through five new type:file collections; articles deliberately stay
-  Substack-written + CI RSS-pulled (substack.json NOT CMS-managed); radio.json editing deferred
-  pending a form-UX decision.
-- **Owner's newer src versions win (alignment PR #2, 2026-12-13):** local Phase 1 hygiene edits to
-  site.js/Gazeta.astro/index/contato/publicacoes.astro were superseded, not re-applied; Phase 1 is
-  re-scoped to the residuals that remain (dead config, hardcoded URLs, email wiring).
-- **Out-of-GSD feature wave is reality:** radio, Anos2000 footer, cursor ring and autores band
-  shipped without planning records; the roadmap documents them and the re-map must catch up.
-- The design surface is owner-driven; GSD work is data/wiring/verification, never new visual
+- **Re-intel order after out-of-band work (2026-12-13, owner):** map → graph → docs → health →
+  learnings → progress, unattended, one writer per turn on the local model.
+- **Base-path ground truth (commit `2ff2087`):** `ASTRO_BASE=/Aurora/` was deleted; `astro.config.mjs`
+  sets only `site: https://www.ligaurora.com.br`; the Pages artifact ships `public/CNAME`, so Pages
+  serves the custom domain at the root like Vercel. All docs corrected to this; any surviving
+  `/Aurora/` claim in older artifacts is obsolete.
+- **Phase 4 dropped (owner, 2026-12-13):** Sveltia-era editorial CMS nuked; Pages CMS stays for site
+  editing; articles remain Substack + CI RSS-pulled.
+- **Full editing capacity via Pages CMS (owner, 2026-12-13, quick 261213-60f):** site config,
+  sobre+manifesto, muertos, autores, contato editable via `type: file` collections; `radio.json`
+  editing deferred pending form-UX decision.
+- **Pages CMS has no `markdown` body type (commit `e7b2ce0`):** ensaios `body` must be `rich-text`;
+  declaring `markdown` collapses the whole `.pages.yml` config.
+- **Owner's newer src versions win (alignment PR #2, 2026-12-13):** Phase 1 hygiene edits to
+  site.js/Gazeta.astro/index/contato/publicacoes superseded, not re-applied; Phase 1 re-scoped to
+  residuals.
+- **Dark mode = OS-driven default + footer toggle (owner, 2026-12-13, quick 261213-8je):** ground
+  `#120033`, ink `#edebe7`; three-state auto/claro/escuro cycle persisted in `localStorage.aurora_tema`;
+  head bootstrap, no flash; light invariant.
+- **The design surface is owner-driven;** GSD work is data/wiring/verification, never new visual
   direction.
-- **Dark mode = OS-driven default + footer toggle (owner, 2026-12-13, quick task 261213-8je +
-  follow-up):** nocturnal inversion via prefers-color-scheme (ground #120033, ink #edebe7);
-  violet fills + amber stay as "screens" (they back the screen-blend dithered media and must
-  stay dark); light mode provably invariant. Nav stays owner-pinned (no theme button in the
-  nav); the manual control lives in the Anos2000 footer band — three-state "modo:
-  auto/claro/escuro" cycle, persists in localStorage (`aurora_tema`), `data-theme` forces the
-  theme over the OS, head bootstrap = no flash. Shipped live (GH Pages + Vercel). Dark favicon
-  variants still deferred (see Deferred Items).
 
 ### Pending Todos
 
-- Phase 3: re-map `.planning/codebase/` (missing radio/Anos2000/cursor/autores) + production gate.
-- Phase 1 residuals: post-field hygiene only (tag/kws/dest on the amostras fallback) — dead config,
-  hardcoded Substack URLs and contato email wiring were absorbed by quick task 261213-60f.
-- Radio tracks (src/data/radio.json, 99 entries) not yet CMS-editable — follow-up quick task needs
-  an owner decision on form UX (single-file list vs folder collection) + the R2 upload workflow.
-- Known concerns (CONCERNS.md): HTML entity leaks in feed `resumo`; positional numbering shifts on
-  each new publication; Anos2000 counter depends on a third-party endpoint
-  (abacus.jasoncameron.dev) and a custom-domain hostname.
+- Phase 3: visual gate 1440×900 + 390×844 on every route incl. radio/footer (build, crawl, deploy
+  checks already measured and recorded in docs/TESTING.md).
+- Phase 1 residuals: `tag`/`kws`/`dest` keys on the amostras fallback in `src/data/site.js`.
+- `radio.json` (144 entries) not CMS-editable yet — owner decision on form UX + R2 upload workflow.
+- Knowledge graph snapshot is 2 commits behind HEAD (`auto_update: false`) — refresh before next phase.
 
 ### Blockers/Concerns
 
-- Phase 4 dropped — do not resurrect an editorial-CMS phase without an explicit owner request.
-- No automated test suite; build + impeccable gates + manual visual review are the verification net.
-- `.planning/codebase/` docs are stale vs the shipped tree (pre-radio); VERF-02 reopened.
+None open. (No automated test suite — build + content-schema gates + manual visual review remain the
+verification net, recorded in docs/TESTING.md.)
 
 ### Quick Tasks Completed
 
 | # | Description | Date | Commit | Directory |
 |---|-------------|------|--------|-----------|
-| 261213-60f | Full CMS editing capacity: site config, sobre+manifesto, muertos, autores, contato editable via Pages CMS; articles stay Substack+CI | 2026-12-13 | ead1413 | [261213-60f-the-pages-cms-doesnt-have-all-we-need-i-](./quick/261213-60f-the-pages-cms-doesnt-have-all-we-need-i-/) |
-| 261213-8je | Dark mode noturno via prefers-color-scheme (#120033/#edebe7, light invariante) + toggle manual no rodapé (auto/claro/escuro, localStorage, no-flash); violet fills + amber preservados como telas; varredura --on-sol; brasão em tokens; LIVE GH Pages + Vercel | 2026-12-13 | 45b1135 | [261213-8je-make-a-dark-mode-for-the-website-use-imp](./quick/261213-8je-make-a-dark-mode-for-the-website-use-imp/) |
+| 261213-60f | Full CMS editing capacity: site config, sobre+manifesto, muertos, autores, contato editable via Pages CMS; articles stay Substack+CI; `rich-text` body rule (`e7b2ce0`) | 2026-12-13 | ead1413 | [261213-60f-the-pages-cms-doesnt-have-all-we-need-i-](./quick/261213-60f-the-pages-cms-doesnt-have-all-we-need-i-/) |
+| 261213-8je | Dark mode noturno via prefers-color-scheme (#120033/#edebe7, light invariante) + toggle manual no rodapé (auto/claro/escuro, localStorage, no-flash); LIVE GH Pages + Vercel; follow-ups `cb6b174` (drop auto → claro/escuro cycle) + `b417922` (footer stack) | 2026-12-13 | 45b1135 | [261213-8je-make-a-dark-mode-for-the-website-use-imp](./quick/261213-8je-make-a-dark-mode-for-the-website-use-imp/) |
 
 ## Deferred Items
 
 | Category | Item | Status | Deferred At | Milestone |
 |----------|------|--------|-------------|-----------|
 | CMS | Editorial CMS (Sveltia / Pages extension) | Sveltia phase dropped 2026-12-13; Pages CMS extended to full site editing same day (quick 261213-60f); radio.json editing deferred | 2026-12-13 | — |
-| Editions | magazine editions section content | Coming-soon state | 2026-12-12 | v2 |
+| Editions | magazine editions section content | Coming-soon state (`edicoes_lista.json` = `[]`) | 2026-12-12 | v2 |
 | Subscribe | real form/embed backend | Substack link is the real channel now | 2026-12-12 | v2 |
-| Theme | dark favicon/botao-aurora variants (night tab bar) | manual toggle SHIPPED (quick 261213-8je follow-up, commit 45b1135, live); favicon variants remain — external SVGs, need `<link media>` | 2026-12-13 | — |
+| Theme | dark favicon/botao-aurora variants (night tab bar) | manual toggle SHIPPED; favicon variants remain — external SVGs, need `<link media>` | 2026-12-13 | — |
 
 ## Session Continuity
 
-Last session: 2026-12-13T03:20:00Z
-Stopped at: Phase 4 nuked + planning re-baselined against a439090; next is the Phase 3 gate + re-map.
+Last session: 2026-12-14T02:20:00Z
+Stopped at: Re-intel complete through docs + planning re-baseline; next is the Phase 3 visual gate + Phase 1 residuals.
 Resume file: .planning/ROADMAP.md

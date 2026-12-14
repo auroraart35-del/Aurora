@@ -22,7 +22,7 @@
   "next": {
     "command": "/gsd-progress --next",
     "label": "Advance to the next step",
-    "reason": "Phase 4 of 4 · 25% · executing"
+    "reason": "Phase 3 re-map complete 2026-12-14 · visual gate + Phase 1 residuals open"
   },
-  "updated_at": "2026-12-12T18:51:44.788Z"
+  "updated_at": "2026-12-14T02:25:00.000Z"
 }

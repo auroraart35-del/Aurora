@@ -11,6 +11,17 @@ Phase 4 (editorial CMS, Sveltia) is **dropped by owner decision** — Pages CMS 
 picks only; no editorial-CMS build is planned and its planning directory has been deleted. This
 roadmap is verified against HEAD `a439090` (origin/main); `npm run build` green (6 pages).
 
+**Re-sync #3 (2026-12-14).** The out-of-GSD window closed at 128 commits / 190 files; baseline moved
+to HEAD `37ffb1b` (76 commits past `a439090`). The re-intel pass regenerated every derived artifact:
+`.planning/codebase/` re-mapped (stamped `3af28a7`), knowledge graph created (`.planning/graphs/`,
+615 nodes / 693 edges / 45 communities), all 7 project docs rewritten against HEAD, STATE.md and
+state.json re-baselined. Base-path truth: `ASTRO_BASE=/Aurora/` was deleted in `2ff2087` — the Pages
+artifact ships `public/CNAME` (`www.ligaurora.com.br`), so Pages serves the custom domain at the root
+exactly like Vercel. Build is green at **12 HTML + rss.xml** (the "6 pages" line above is historical).
+Phase 3's re-map half is now **complete**; its gate half: build, internal-link crawl and live-deploy
+verification measured and recorded in docs/TESTING.md — visual review (1440×900 + 390×844) is the
+open owner item.
+
 ## Reality check (what is shipped at a439090)
 
 - **Real Substack feed:** `src/data/substack.json` (2 real posts; CI-ingested every 6 h by
@@ -42,10 +53,10 @@ roadmap is verified against HEAD `a439090` (origin/main); `npm run build` green 
   Zero visual change; small.
 - [x] **Phase 2: Real channels & content** — **DONE by owner out-of-GSD** (real Substack feed + real
   email are live). Retained as a record; no execution needed.
-- [ ] **Phase 3: Production gate & re-map** — the map is stale again: `.planning/codebase/` predates
-  radio, Anos2000, cursor and autores. Remaining: re-map, then the gate — build / internal-link
-  crawl / a11y / visual review (1440×900 + 390×844) on every route including the radio and footer
-  surfaces, and live-deploy verification.
+- [ ] **Phase 3: Production gate & re-map** — **re-map DONE 2026-12-14** (map stamped `3af28a7`,
+  graph created, 7 docs regenerated @ `37ffb1b`). Gate: build / internal-link crawl / live-deploy
+  verification DONE (measured, recorded in docs/TESTING.md). Remaining: a11y + visual review
+  (1440×900 + 390×844) on every route including the radio and footer surfaces — owner pass.
 
 ### Dropped (2026-12-13)
 
@@ -62,4 +73,4 @@ roadmap is verified against HEAD `a439090` (origin/main); `npm run build` green 
 |-------|----------------|--------|-----------|
 | 1. Hygiene residuals (re-scoped) | 0/TBD | Open — carry superseded the original execution; residuals listed above | - |
 | 2. Real channels & content | — | Done by owner (out-of-GSD) | 2026-12-12 |
-| 3. Production gate & re-map | 0/1 | Open — map stale again; gate pending | - |
+| 3. Production gate & re-map | 0/1 | In progress — re-map DONE 2026-12-14; build/crawl/deploy checks measured; visual review open | - |
