@@ -1,5 +1,5 @@
 ---
-titulo: "Wagner"
+titulo: "O feiticeiro de Bayreuth"
 resumo: "Do anacronismo neorromântico no Reich bismarckiano à crise da harmonia tonal em Tristão e Isolda: um retrato crítico da vida, do teatro e da música de Richard Wagner."
 autor: "Anônimo"
 data: "2026-12-14"
