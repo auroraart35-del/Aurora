@@ -28,7 +28,7 @@ Details:
 | `astro.config.mjs` | Entire Astro config: `site: 'https://www.ligaurora.com.br'` — that is all. No `base` (Astro default `/`), no integrations, no sitemap, no PWA, no `vite:` overrides, no `image:` service override (Astro 7's built-in image service applies). The canonical URL is consumed at build by `src/pages/rss.xml.js` (`context.site`). |
 | `tsconfig.json` | Extends `astro/tsconfigs/strict`; includes `.astro/types.d.ts` + `**/*`, excludes `dist`. The only `.ts` file in the repo is `src/content.config.ts`; `astro check` is not wired into scripts or CI. |
 | `package.json` | `private: true`, `type: "module"`, scripts `dev` / `build` / `preview` / `astro`, `engines.node: ">=22.23.4"`, and the four declared deps (`astro`, `@astrojs/rss`, `fast-xml-parser`, `sanitize-html`). See Dependencies below. |
-| `.pages.yml` | Pages CMS config (277 lines): media target, one editor action button, 10 collections. See Pages CMS below. |
+| `.pages.yml` | Pages CMS config (279 lines): media target + 10 collections (the old counter-reset action block was dropped by the CMS's first save). See Pages CMS below. |
 | `src/content.config.ts` | Astro content-layer schema for the `ensaios` collection (zod). See Ensaios schema below. |
 | `public/CNAME` | `www.ligaurora.com.br` — copied into `dist/` and read by GitHub Pages to bind the custom domain on the mirror. |
 | `.gitignore` | `dist/`, `.astro/`, `node_modules/`, `npm-debug.log*`/`yarn-*`/`pnpm-*`, `.env`, `.env.production`, `.DS_Store`, `.idea/`, `shots/`, `.impeccable/hook.cache.json`, `.wrangler/`, `audios_temp/`, `scripts/*.ps1`, `scripts/*.cjs`, plus a few auxiliary-tool working-scratch caches. |
@@ -56,7 +56,7 @@ Notes:
 Git-based editor config; the CMS itself is hosted externally and authenticates via GitHub OAuth (no admin route, token, or login code exists in `src/pages/`). <!-- VERIFY: the Pages CMS hosted editor is configured to point at this repository and reads .pages.yml -->
 
 - **Media:** `input: public/uploads` → `output: /uploads` (uploads land in git under `public/uploads/` and are served from `/uploads`).
-- **Action button:** `zerar-contador` ("Zerar contador de visitantes", with a PT-BR confirmation dialog) dispatches `.github/workflows/zerar-contador.yml`.
+- **Action button:** none since `8f17601` — the Pages CMS editor rewrites the whole file on save and dropped the un-modeled `actions:` block. `zerar-contador.yml` is now dispatched manually (`gh workflow run zerar-contador.yml` or the Actions UI). Seed JSON files with exactly the fielded keys: anything not modeled in `.pages.yml` is deleted on the owner's first save.
 - **10 collections** — 9 `type: file` collections in `format: json`, plus 1 `type: collection`:
 
 | Collection | Target | Notable fields (type) |

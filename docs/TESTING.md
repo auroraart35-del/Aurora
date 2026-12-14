@@ -53,7 +53,7 @@ Green run at HEAD: `12 page(s) built in ~1.9s` — 11 routes + `404.html`, plus 
 
 ### What it does not catch
 
-- runtime errors in client JS. Roughly 730 lines live in the script blocks of `src/layouts/Gazeta.astro` (lines 178–448, 449–805, 806–911), plus the 5 components (`LeitorTools.astro` 317 lines, `Anos2000.astro`, `Cursor.astro`, `Amanhecer.astro`, `AustroBoros.astro`). A green build says nothing about any of them.
+- runtime errors in client JS. Roughly 810 lines live in the script blocks of `src/layouts/Gazeta.astro` (lines 189–459, 460–816, 817–922), plus the 75-line `src/scripts/retro-audio.js` and the 5 components (`LeitorTools.astro` 317 lines, `Anos2000.astro`, `Cursor.astro`, `Amanhecer.astro`, `AustroBoros.astro`). A green build says nothing about any of them.
 - visual and accessibility regressions
 - data that is valid JSON but semantically wrong — a future publication date, a `capa` pointing at an upload that was never made, a week number that regresses
 - images over the mobile payload budget
@@ -85,7 +85,7 @@ Three workflows, all in `.github/workflows/`. None of them runs a test step; in 
 | --- | --- | --- |
 | `deploy.yml` | push to `main` · `workflow_dispatch` · cron `17 */6 * * *` | checkout → Node 22 → `npm ci` → `node scripts/substack.mjs` → commit `substack: textos novos` and push if `src/data/substack.json` changed → `npm run build` → `actions/upload-pages-artifact` (`dist`) → `actions/deploy-pages` |
 | `arquivar-indicacoes.yml` | cron `0 8 * * 1` (Mondays 08:00 UTC) · push touching `src/data/indicacoes.json` · `workflow_dispatch` | `node scripts/arquivar-indicacoes.mjs` → commit `acervo: arquiva semana anterior das indicações` to `src/data/indicacoes_acervo.json` |
-| `zerar-contador.yml` | `workflow_dispatch` only — the Pages CMS button defined in `.pages.yml:4-11` dispatches it | POST the Abacus reset with `secrets.ABACUS_ADMIN_KEY` → assert the value is `0` → independent GET re-check |
+| `zerar-contador.yml` | `workflow_dispatch` only — dispatch manually (`gh workflow run`); the former Pages CMS button was dropped by the CMS's first save (`8f17601`) | POST the Abacus reset with `secrets.ABACUS_ADMIN_KEY` → assert the value is `0` → independent GET re-check |
 
 Failure semantics:
 
@@ -205,7 +205,7 @@ Known exception: images arriving through the Substack feed keep only `src`/`alt`
 
 Nothing here is automated; run `npm run preview` (or the live site) on the real device. This is the layer a green build cannot reach.
 
-1. **Mobile Safari / WebKit blank render** — the bug class neutralized by the inline guard at `src/layouts/Gazeta.astro:52-65` (`if (appleWebKit) document.startViewTransition = undefined;`) plus `<ClientRouter fallback="swap" />` at `:66`. Open `/`, `/publicacoes/`, one `/publicacoes/<slug>/` and one `/ensaios/<slug>/`, click through internal links, reload mid-navigation: the page must never go blank. Confirm the guard is served ahead of the router chunk:
+1. **Mobile Safari / WebKit blank render** — the bug class neutralized by the inline guard at `src/layouts/Gazeta.astro:64-76` (`if (appleWebKit) document.startViewTransition = undefined;`) plus `<ClientRouter fallback="swap" />` at `:77`. Open `/`, `/publicacoes/`, one `/publicacoes/<slug>/` and one `/ensaios/<slug>/`, click through internal links, reload mid-navigation: the page must never go blank. Confirm the guard is served ahead of the router chunk:
    `curl -s https://www.ligaurora.com.br/ | grep -c appleWebKit` → non-zero (verified 2026-12-13). Never remove `fallback="swap"`.
 2. **Touch surfaces** — the `print-fx` filter on `.layer-wrap` is switched off under `(pointer: coarse), (max-width: 680px)` (`src/styles/gazeta.css:95`): text must read crisp, with no displacement texture. The custom cursor stays `(pointer: fine)`-gated and must not appear on touch.
 3. **Theme** — the footer toggle cycles `claro ↔ escuro`, writing `localStorage.aurora_tema` and the `data-theme` attribute (`src/layouts/Gazeta.astro:263-284`), and follows the OS on first visit. Reload and navigate: no white flash, choice persists, and the dark tokens apply from both dark blocks in `src/styles/gazeta.css`.

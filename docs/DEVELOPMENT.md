@@ -88,7 +88,7 @@ node scripts/md-img-lazy.mjs         # lazy + intrinsic dimensions for markdown 
 | :--- | :--- | :--- |
 | Pages | lowercase Portuguese route slugs | `src/pages/acervo.astro`, `contato.astro`, `publicacoes.astro` |
 | Dynamic routes | bracket files | `publicacoes/[slug].astro`, `edicoes/[slug].astro`, `ensaios/[...slug].astro` |
-| Layout | the one layout, PascalCase | `src/layouts/Gazeta.astro` (913 lines) — every page wraps in it |
+| Layout | the one layout, PascalCase | `src/layouts/Gazeta.astro` (925 lines) — every page wraps in it |
 | Components | PascalCase, small and single-purpose | `LeitorTools.astro`, `Amanhecer.astro`, `Anos2000.astro`, `Cursor.astro`, `AustroBoros.astro` |
 | RSS endpoint | `<name>.xml.js` | `src/pages/rss.xml.js` |
 | Data stores | Portuguese nouns in `src/data/*.json` | `indicacoes.json`, `faixa.json`, `edicoes_lista.json` |
@@ -129,8 +129,8 @@ External anchors always carry `target="_blank" rel="noopener noreferrer"`; inter
 
 ### Astro idioms
 
-- **`is:inline` for anything that must run before the router module.** Six inline script blocks exist: theme bootstrap (`src/layouts/Gazeta.astro:41`), the WebKit view-transition guard (`:58`), the radio/session blocks (`:449`, `:806`), plus `src/pages/index.astro:143` and `src/components/Amanhecer.astro:30`. A script in the `<head>` that must precede the router is `is:inline`, full stop.
-- **`<ClientRouter fallback="swap" />`** (`src/layouts/Gazeta.astro:66`) — load-bearing for iOS WebKit. Never drop the `fallback`.
+- **`is:inline` for anything that must run before the router module.** Four inline script blocks sit in the layout — theme bootstrap (`src/layouts/Gazeta.astro:52`), the WebKit view-transition guard (`:69`), the radio/session blocks (`:460`, `:817`) — plus `src/pages/index.astro:143` and `src/components/Amanhecer.astro:30`; the layout also loads one bundled module, `src/scripts/retro-audio.js` (`:923`, retro SFX via Web Audio). A script in the `<head>` that must precede the router is `is:inline`, full stop.
+- **`<ClientRouter fallback="swap" />`** (`src/layouts/Gazeta.astro:77`) — load-bearing for iOS WebKit. Never drop the `fallback`.
 - **`set:html` only for sanitized CMS bodies:** `{p.html ? <Fragment set:html={p.html} /> : p.corpo.map((par) => <p>{par}</p>)}` (`src/pages/publicacoes/[slug].astro:52`). The HTML reaching the page was sanitized by `scripts/substack.mjs`; never `set:html` an untrusted string.
 - **Images:** static-import the asset and render `<img>` with intrinsic `width`/`height` plus `loading="lazy" decoding="async"` (`src/pages/publicacoes.astro:53`); heroes stay eager and get `fetchpriority="high"` (`src/pages/index.astro:49`). The `<Image />` component of `astro:assets` is **not** used anywhere — keep the explicit-attributes pattern.
 - **Data degrade, never throw:** `indicacoes.itens ?? []` (`src/pages/index.astro:20`), `p.link || undefined`, `Array.isArray(x) ? … : 0` counters. Frontmatter code must survive empty or partial stores; scripts fail soft the same way (see Pipelines).
@@ -250,8 +250,8 @@ No formal process. In practice:
 
 Things already broken once, in the order a newcomer meets them:
 
-1. **Pages CMS has no `markdown` field type.** Declaring `type: markdown` (e.g. for the ensaios body) makes the editor **drop the whole config — every collection disappears**, not just that field. The ensaios body is `type: rich-text` (`.pages.yml:248`, fixed in `e7b2ce0`, issue `#3`). When editing `.pages.yml`, stick to the types listed above.
-2. **Head script ordering in the layout.** The theme bootstrap (`src/layouts/Gazeta.astro:41`) and the WebKit `startViewTransition` guard (`:58`) must stay `is:inline` **before** `<ClientRouter fallback="swap" />` (`:66`). iOS WebKit's `startViewTransition` swaps the DOM without compositing stylesheets (withastro/astro#15727, #16058) — the guard neutralizes the API so Apple-WebKit browsers take the plain swap path. A module script there (no `is:inline`) runs too late: blank/partial paint on phones. Never remove the `fallback="swap"`.
+1. **Pages CMS has no `markdown` field type.** Declaring `type: markdown` (e.g. for the ensaios body) makes the editor **drop the whole config — every collection disappears**, not just that field. The ensaios body is `type: rich-text` (`.pages.yml:249`, fixed in `e7b2ce0`, issue `#3`). When editing `.pages.yml`, stick to the types listed above.
+2. **Head script ordering in the layout.** The theme bootstrap (`src/layouts/Gazeta.astro:52`) and the WebKit `startViewTransition` guard (`:69`) must stay `is:inline` **before** `<ClientRouter fallback="swap" />` (`:77`). iOS WebKit's `startViewTransition` swaps the DOM without compositing stylesheets (withastro/astro#15727, #16058) — the guard neutralizes the API so Apple-WebKit browsers take the plain swap path. A module script there (no `is:inline`) runs too late: blank/partial paint on phones. Never remove the `fallback="swap"`.
 3. **Print texture stays off on touch.** `@media (pointer: coarse), (max-width: 680px) { .layer-wrap { filter: none; } }` (`src/styles/gazeta.css:95`) — WebKit rasterizes SVG filters in software over the whole filtered surface, which is the dominant paint cost on phones. Keep the rule; apply new texture effects to small elements (stamps, media dither), not to `<main>`.
 4. **Browser-storage keys are unversioned.** `aurora_tema`, `aurora_radio_canal`, `aurora_radio_vol`, `aurora_dev` (localStorage) and `aurora_sessao_inicio`, `aurora_radio_q_<canal>`, `aurora_radio_pos`, `aurora_radio_state`, `aurora_visita` (sessionStorage) have no schema, no version prefix and no migration code (only `aurora_radio_pos` is ever removed). Change what a key *stores* and returning visitors' state breaks silently — add a migration, or introduce a new key name.
 5. **`base` is `/` everywhere.** Build with no env vars; dev, preview, Vercel and the Pages mirror all serve at the root. Old instructions about `ASTRO_BASE=/Aurora/` are obsolete. Links still must derive from `import.meta.env.BASE_URL` so nothing hardcodes a root.
