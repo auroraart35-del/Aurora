@@ -2,8 +2,8 @@
 titulo: "O feiticeiro de Bayreuth"
 resumo: "Do anacronismo neorromântico no Reich bismarckiano à crise da harmonia tonal em Tristão e Isolda: um retrato crítico da vida, do teatro e da música de Richard Wagner."
 autor: "Otto Maria Carpeaux"
-data: "1999"
-pubDate: 1999-01-01
+data: "1958"
+pubDate: 1958-01-01
 tag: "ensaio"
 ---
 
