@@ -1,71 +1,164 @@
 <!-- generated-by: gsd-doc-writer -->
 # Configuration
 
-**Project:** Aurora · **Date:** 2026-12-12
+**Project:** Aurora · **Date:** 2026-12-13
 
-Aurora Coletivo is a pure Astro static site with a deliberately tiny configuration surface: exactly **one environment variable** is read at build time, there are **no `.env` files** in the repository, and all content configuration lives in code (`src/data/site.js`). Deployment configuration is split between `astro.config.mjs` (base path) and the GitHub Actions workflow.
+Aurora is a pure static Astro site (`astro ^7.5.0`, default `output: 'static'`) with a deliberately tiny configuration surface: the build reads **zero** custom environment variables, there are **no `.env` files**, and all content configuration lives in repo files — `src/data/*.json` (edited through the Pages CMS git editor), `src/content/ensaios/*.md`, and the merge module `src/data/site.js`. The former `ASTRO_BASE` / `ASTRO_SITE` env wiring no longer exists: `astro.config.mjs` hardcodes the canonical site URL and `base` is Astro's default `/`. Deployment runs on two hosts from one build: Vercel (primary, `https://www.ligaurora.com.br`) and a GitHub Pages mirror driven by GitHub Actions.
 
 ## Environment variables
 
-| Variable | Required | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `ASTRO_BASE` | No (optional) | `/Aurora/` | Astro `base` path for the GitHub Pages project site. Read in `astro.config.mjs`; every internal link is built from `import.meta.env.BASE_URL`, which derives from it. |
+| Variable | Scope | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `ABACUS_ADMIN_KEY` | GitHub Actions repository secret | Yes — only for the counter reset | — | Consumed as `secrets.ABACUS_ADMIN_KEY` → `ABACUS_TOKEN` in `.github/workflows/zerar-contador.yml:23`; sent as `Authorization: Bearer …` to the Abacus reset endpoint. Logs print only the key's length, never the value. |
+| `GITHUB_TOKEN` | CI, implicit | Yes (automatic) | provided by Actions | Granted by the `permissions:` blocks: `contents: write` + `pages: write` + `id-token: write` (`deploy.yml:10-13`), `contents: write` (`arquivar-indicacoes.yml:12-13`). Used by `github-actions[bot]` to commit refreshed data back to `main` and to publish the Pages artifact. |
+| — | Build / dev | No | — | **No build-time variables exist.** `process.env` appears nowhere in `src/`, `scripts/`, or `astro.config.mjs` (verified). `npm ci && npm run build` needs no configuration and no network credentials. |
+| R2/Wrangler credentials, Substack account access | Operator-side, outside the repo | No (repo never reads them) | — | Out-of-band operator env vars: uploading radio audio to the Cloudflare R2 bucket (`wrangler` CLI), and the Substack account itself. Nothing in the repo consumes them; the Substack feed is public. |
 
 Details:
 
-- `ASTRO_BASE` is the **only** environment variable the build consumes. It is read once, in `astro.config.mjs`:
-
-  ```js
-  export default defineConfig({
-    base: process.env.ASTRO_BASE ?? '/Aurora/',
-  });
-  ```
-
-- CI sets it explicitly in the Build step of `.github/workflows/deploy.yml` (`ASTRO_BASE: /Aurora/`), matching the `/Aurora/` prefix GitHub uses for project Pages sites.
-- **No `.env` files exist** in the repository. `.gitignore` reserves the patterns `.env` and `.env.production`, but neither file is present, and no startup path requires one.
-- In CI only, the workflow grants an implicit `GITHUB_TOKEN` via `permissions: contents: write` (used by the bot to commit updated `src/data/substack.json`). It is provided by GitHub Actions, never set by you.
+- **No `.env` files exist** in the repository. `.gitignore` reserves `.env` and `.env.production` (lines 17-18), and no code path reads either.
+- The Substack feed URL is **not** configurable via env: it is the constant `FEED = 'https://orgaoaurora.substack.com/feed'` in `scripts/substack.mjs:6`, with a CORS-proxy fallback source (`api.allorigins.win`) at line 9.
+- The R2 bucket has **no repo-side config**: no `wrangler.toml` is committed; the 121 bucket URLs live as plain strings in `src/data/radio.json`. <!-- VERIFY: the R2 bucket behind https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev is public-read (no signed URLs) and is maintained outside this repository -->
+- The reset workflow needs `ABACUS_ADMIN_KEY` to exist as a repository secret; without it the POST sends an empty bearer token and the run fails with a `::error::` annotation. <!-- VERIFY: the repository secret ABACUS_ADMIN_KEY is configured in the GitHub repository (auroraart35-del/Aurora) Settings → Secrets and variables → Actions --> <!-- VERIFY: the Abacus counter service at https://abacus.jasoncameron.dev is the live service the site hits (counter id ligaurora.com.br/visitantes2) — an external service not verifiable from repo contents -->
 
 ## Config files
 
-Configuration lives in a small set of root-level files:
-
 | File | Purpose |
 | :--- | :--- |
-| `astro.config.mjs` | Astro config — minimal: only the `base` key (driven by `ASTRO_BASE`). No integrations, no sitemap, no plugin config. |
-| `package.json` | npm scripts (`dev`, `build`, `preview`, `astro`) and the runtime requirement `engines.node: ">=22.23.4"`. |
-| `tsconfig.json` | Extends `astro/tsconfigs/strict`; excludes `dist`. There are no `.ts` source files, so type-checking is effectively a no-op. |
-| `.pages.yml` | Pages CMS–format config: media directory `public/uploads` served at `/uploads`; one file collection `indicacoes` mapped to `src/data/indicacoes.json` (fields: `semana`, `data`, `itens[]` with `tipo`, `titulo`, `autor`, `link`, `capa`). No admin UI route exists in the site source. |
-| `.gitignore` | Ignores `dist/`, `.astro/`, `node_modules/`, `.env*`, `shots/`, and tool caches. |
+| `astro.config.mjs` | Entire Astro config: `site: 'https://www.ligaurora.com.br'` — that is all. No `base` (Astro default `/`), no integrations, no sitemap, no PWA, no `vite:` overrides, no `image:` service override (Astro 7's built-in image service applies). The canonical URL is consumed at build by `src/pages/rss.xml.js` (`context.site`). |
+| `tsconfig.json` | Extends `astro/tsconfigs/strict`; includes `.astro/types.d.ts` + `**/*`, excludes `dist`. The only `.ts` file in the repo is `src/content.config.ts`; `astro check` is not wired into scripts or CI. |
+| `package.json` | `private: true`, `type: "module"`, scripts `dev` / `build` / `preview` / `astro`, `engines.node: ">=22.23.4"`, and the four declared deps (`astro`, `@astrojs/rss`, `fast-xml-parser`, `sanitize-html`). See Dependencies below. |
+| `.pages.yml` | Pages CMS config (277 lines): media target, one editor action button, 10 collections. See Pages CMS below. |
+| `src/content.config.ts` | Astro content-layer schema for the `ensaios` collection (zod). See Ensaios schema below. |
+| `public/CNAME` | `www.ligaurora.com.br` — copied into `dist/` and read by GitHub Pages to bind the custom domain on the mirror. |
+| `.gitignore` | `dist/`, `.astro/`, `node_modules/`, `npm-debug.log*`/`yarn-*`/`pnpm-*`, `.env`, `.env.production`, `.DS_Store`, `.idea/`, `shots/`, `.impeccable/hook.cache.json`, `.wrangler/`, `audios_temp/`, `scripts/*.ps1`, `scripts/*.cjs`, plus a few auxiliary-tool working-scratch caches. |
+| `.vscode/extensions.json` | Recommends `astro-build.astro-vscode`. |
+| `.vscode/launch.json` | "Development server" → `./node_modules/.bin/astro dev` (node-terminal launch). |
 
-Content configuration is code, not environment:
+Notes:
 
-- **`src/data/site.js`** is the single content/data swap point ("um ponto de troca"). It exports the `site` metadata (name, Substack URL, contact email, publication protocol) and the `posts` feed. Flags in this module control sample-vs-real behavior: `substackReal` is computed from whether `src/data/substack.json` is non-empty; `emailReal` is currently `false`.
-- **`src/data/substack.json`** — fetched Substack posts, committed to git by CI.
-- **`src/data/indicacoes.json`** — weekly picks, edited via the `.pages.yml` collection.
+- Dev-server convention (root `AGENTS.md`): start with **`astro dev --background`**, manage with `astro dev stop` / `astro dev status` / `astro dev logs`. No port is pinned anywhere (Astro default 4321).
+- No lint/format config exists — no ESLint, Prettier, Biome, EditorConfig. No `.nvmrc` / `.npmrc`. `package-lock.json` (lockfileVersion 3) is the install source of truth (`npm ci`).
+- `public/` is bulk media (23 tracked `.mp3` in `public/audio/`, CMS uploads in `public/uploads/`), served verbatim by the static hosts — configuration there is file placement, not settings.
 
-The Substack RSS URL (`https://orgaoaurora.substack.com/feed`) is hardcoded in `scripts/substack.mjs` (constant `FEED`), not configurable via env.
+## Dependencies (declared vs used)
+
+| Package | Version | Status |
+| :--- | :--- | :--- |
+| `astro` | `^7.5.0` | declared — the framework |
+| `@astrojs/rss` | `^4.0.20` | declared — used by `src/pages/rss.xml.js` |
+| `fast-xml-parser` | `^4.5.7` | declared — parses the Substack RSS (`scripts/substack.mjs`) |
+| `sanitize-html` | `^2.18.2` | declared — sanitizes fetched post HTML before it is committed to `src/data/substack.json` |
+| `sharp` | `0.35.x` | **not declared** — resolves transitively from Astro. Both `scripts/optimize-images.mjs` and `scripts/md-img-lazy.mjs` import it directly. Declare it explicitly before adding new image-pipeline code; if Astro ever stops shipping sharp, both scripts break. |
+
+## Pages CMS (`.pages.yml`)
+
+Git-based editor config; the CMS itself is hosted externally and authenticates via GitHub OAuth (no admin route, token, or login code exists in `src/pages/`). <!-- VERIFY: the Pages CMS hosted editor is configured to point at this repository and reads .pages.yml -->
+
+- **Media:** `input: public/uploads` → `output: /uploads` (uploads land in git under `public/uploads/` and are served from `/uploads`).
+- **Action button:** `zerar-contador` ("Zerar contador de visitantes", with a PT-BR confirmation dialog) dispatches `.github/workflows/zerar-contador.yml`.
+- **10 collections** — 9 `type: file` collections in `format: json`, plus 1 `type: collection`:
+
+| Collection | Target | Notable fields (type) |
+| :--- | :--- | :--- |
+| `indicacoes` | `src/data/indicacoes.json` | `semana` (string), `data` (string), `itens` (object, `list: true`: `tipo` select álbum/filme/série/livro/jogo, `titulo`, `autor`, `link`, `capa` image) |
+| `site` | `src/data/site.json` | `nome`, `substack`, `email`, `protocolo`, `x`, `rodape`, `rodape_fino` (strings) |
+| `sobre` | `src/data/sobre.json` | `sobre`, `manifesto` (text) |
+| `mortos` | `src/data/muertos.json` | list: `name`, `years`, `line` (text), `url`, `img` (image) |
+| `contato` | `src/data/contato.json` | `texto` (text) |
+| `datelines` | `src/data/datelines.json` | list: `pagina` select inicio/publicacoes/contato, `texto1`, `texto2`, `texto3` |
+| `edicoes` | `src/data/edicoes.json` | `titulo` (string), `texto` (text) |
+| `faixa` | `src/data/faixa.json` | list: `tipo` select texto/link, `texto`, `nome`, `url` |
+| `edicoes_lista` | `src/data/edicoes_lista.json` | list: `titulo`, `slug`, `data`, `descricao` (text), `publicacoes` (string, `list: true`) |
+| `ensaios` | `src/content/ensaios` (`format: yaml-frontmatter`, `filename: '{primary}.md'`) | `titulo`, `autor` (default `Aurora Coletivo`), `data` (date), `edicao`, `tag`, `resumo` (text), `body` (**rich-text**) |
+
+- **Field-type rule:** Pages CMS has **no `markdown` field type**. The ensaios body is configured as `type: rich-text`; a `type: markdown` entry is invalid and the editor drops the field. Field types actually in use here: `string`, `text`, `select`, `image`, `object` (`list: true`), `date`, `rich-text`.
+- **Data files not managed by the CMS:** `src/data/substack.json` (written by CI), `src/data/indicacoes_acervo.json` (generated by CI weekly), `src/data/radio.json` (edited by hand — 144 tracks: 121 R2 URLs, 23 `/audio/` files, channel field `canal` with values `genz`/`millennials`).
+
+## Ensaios schema (`src/content.config.ts`)
+
+`glob` loader over `**/*.md` with base `./src/content/ensaios` (4 files present). Zod schema — superset of the Pages CMS form:
+
+```ts
+titulo: z.string(),            // required
+resumo: z.string().optional(),
+autor: z.string().default('Aurora Coletivo'),
+data: z.coerce.date(),
+edicao: z.string().optional(), // groups essays into /edicoes
+dossie: z.string().optional(), // not exposed in .pages.yml
+tag: z.string().optional(),
+destaque: z.boolean().optional(), // not exposed in .pages.yml
+```
+
+The body is the markdown content itself (after the frontmatter), processed by Astro 7's default markdown processor (Sätteri), which passes raw HTML through unchanged — the behaviour `scripts/md-img-lazy.mjs` relies on.
+
+## GitHub Actions workflows (`.github/workflows/`)
+
+Three workflows, no lint/test/type-check steps in any of them:
+
+| Workflow | Triggers | Permissions | What it does |
+| :--- | :--- | :--- | :--- |
+| `deploy.yml` — *Deploy to GitHub Pages* | push to `main`; `workflow_dispatch`; schedule `cron: '17 */6 * * *'` (Substack re-poll every 6 h) | `contents: write`, `pages: write`, `id-token: write`; concurrency group `pages`, `cancel-in-progress: false` | checkout → setup-node (Node **22**) → `npm ci` → `node scripts/substack.mjs` → bot commit of `src/data/substack.json` (only if changed; author `github-actions[bot]`) → `npm run build` (no env overrides) → `upload-pages-artifact@v3` (`path: dist`) → `deploy` job `actions/deploy-pages@v4` against the `github-pages` environment. |
+| `arquivar-indicacoes.yml` — *Arquivar indicações da semana* | `cron: '0 8 * * 1'` (Mondays 08:00 UTC / 05:00 BRT); push filtered to `src/data/indicacoes.json`; `workflow_dispatch` | `contents: write` | checkout with `fetch-depth: 0` (the script reads file history via `git show`) → `node scripts/arquivar-indicacoes.mjs` → bot commit of `src/data/indicacoes_acervo.json` (with `git pull --rebase` before push). |
+| `zerar-contador.yml` — *Zerar contador de visitantes* | `workflow_dispatch` only (fired by the Pages CMS action button; accepts an unused `payload` input) | `contents: read` | POST `reset/ligaurora.com.br/visitantes2` to Abacus with `Bearer $ABACUS_TOKEN` (from secret `ABACUS_ADMIN_KEY`), echo of key **length** only, fail with `::error::` unless HTTP 200 and value `0`; independent verification via a second `get` call. |
+
+Resilience knob: `scripts/substack.mjs` exits **0** with a `::warning::` annotation when the feed is unreachable (GitHub IPs are often 403'd by Substack), so a failed fetch keeps the previously committed texts. Fetch timeout: `AbortSignal.timeout(30000)` with a browser-like `User-Agent: Mozilla/5.0` and `Accept: application/rss+xml`.
+
+## Client-persisted keys (browser storage)
+
+There is no server-side state; user/session settings are browser storage keys:
+
+| Key | Store | Values | Purpose |
+| :--- | :--- | :--- | :--- |
+| `aurora_tema` | localStorage | `'claro'` \| `'escuro'` | Manual theme toggle (footer). Absent key = follow OS (`prefers-color-scheme`); set on first toggle (`src/layouts/Gazeta.astro:44,268,280`). |
+| `aurora_radio_canal` | localStorage | `'genz'` \| `'millennials'` (default `'genz'`; invalid values reset to `'genz'`) | Radio channel selection (`src/layouts/Gazeta.astro:471,768`). |
+| `aurora_radio_vol` | localStorage | one of `1, 0.6, 0.25, 0` (default `1`) | Radio volume step (`src/layouts/Gazeta.astro:549,575`). |
+| `aurora_dev` | localStorage | `'1'` (set once by visiting any page with `?dev=1`) | Marks this browser as dev: it only reads the visitor counter, never hits it (`src/components/Anos2000.astro:23,27`). |
+| `aurora_visita` | sessionStorage | `'1'` | One counter hit per browser session, only on hostnames ending `ligaurora.com.br` (`src/components/Anos2000.astro:28-32`). |
+| `aurora_radio_pos` | sessionStorage | JSON `{ src, t }` | Resume position (track + time) of the radio across in-site navigation. |
+| `aurora_radio_state` | sessionStorage | JSON | Radio play state snapshot (`src/layouts/Gazeta.astro:819,830`). |
+| `aurora_radio_q_<canal>` | sessionStorage | JSON | Per-channel queue state; `<canal>` is dynamic (`genz`/`millennials`) (`src/layouts/Gazeta.astro:521,541`). |
+| `aurora_sessao_inicio` | sessionStorage | numeric string | Session start timestamp (`src/layouts/Gazeta.astro:884-887`). |
+
+## Image pipeline tunables (run by hand, not in CI)
+
+`scripts/optimize-images.mjs` — mobile payload guard. Tunables at the top of the file:
+
+- `const Q = 84` — default JPEG quality; individual jobs may override it (e.g. `quality: 86`).
+- Hard payload rule: no raster ships over **400 KB** (checked as `size < 400000` in the per-file report line).
+- Flatten background `#fff8f7` (the light canvas colour) when converting to JPEG; `withoutEnlargement: true` resize (heroes at `width: 1600`).
+- The `jobs` array is the config: `[src, out, { width, quality }]` triples. PNG uploads get a `.jpg` sibling — originals are kept, nothing is deleted. Run with `node scripts/optimize-images.mjs`, then commit.
+
+`scripts/md-img-lazy.mjs` — rewrites markdown image shorthand `![alt](/uploads/…)` (whole-line match) into explicit `<img src alt loading="lazy" decoding="async" width height />` tags, reading intrinsic dimensions through `sharp` from the matching file under `public/`. Walks all `.md` under `src/content`. Run after adding markdown images, then commit.
 
 ## Required vs optional
 
-Nothing in this project fails at startup for lack of configuration:
+**Nothing fails startup for lack of configuration.** There is no startup/env validation code (`if (!process.env.X) throw`) anywhere in the repo — the one runtime schema guard is the Zod collection schema in `src/content.config.ts` (ensaios frontmatter):
 
-- **`ASTRO_BASE` — optional.** It has a working default (`/Aurora/`) via `??` in `astro.config.mjs`, so both local dev and CI build without it. There is no validation code (`if (!process.env.X) throw` or schema checks) anywhere in the repo.
-- **No other required settings exist.** No secrets, API keys, database URLs, or deployment credentials are read from the environment by the site or its scripts. The only CI credential (`GITHUB_TOKEN`) is injected implicitly by GitHub Actions from the workflow's `permissions` block.
+- **Build/dev: zero required settings.** A fresh clone needs only Node `>=22.23.4` + `npm ci`.
+- **Deploy to GitHub Pages: zero required secrets** — `GITHUB_TOKEN` is implicit from the `permissions` blocks; the Pages environment `github-pages` is provided by GitHub.
+- **Counter reset: `ABACUS_ADMIN_KEY` is required** as a repository secret; missing ⇒ the workflow fails with `::error::reset falhou`.
+- **Vercel build: zero required env vars** — the preset runs `npm run build` with the repo's committed data.
 
 ## Defaults
 
 | Setting | Default | Where set |
 | :--- | :--- | :--- |
-| Astro `base` path | `/Aurora/` | `astro.config.mjs` — `process.env.ASTRO_BASE ?? '/Aurora/'` |
-| Post feed source | Sample posts (`amostras`) | `src/data/site.js` — `posts = temSubstack ? reais : amostras`; samples are shown while `src/data/substack.json` is empty |
-| Substack-real flag | `false` while the feed JSON is empty | `src/data/site.js` — `substackReal: temSubstack` |
-| Contact email marked as sample | `false` (sample) | `src/data/site.js` — `emailReal: false` |
-| Node.js runtime | `>= 22.23.4` required | `package.json` → `engines` (a requirement, not a default; CI uses Node 22) |
+| Astro `base` | `/` | Astro built-in (`astro.config.mjs` sets no `base`); all internal links derive from `import.meta.env.BASE_URL` (15+ call sites) |
+| Canonical site URL | `https://www.ligaurora.com.br` | `astro.config.mjs:5` (hardcoded, no env) |
+| Post feed source | Sample posts (`AMOSTRA`) while `src/data/substack.json` is empty | `src/data/site.js` — `posts = temSubstack ? reais : amostras`; `site.substackReal = temSubstack` |
+| Theme | OS `prefers-color-scheme` until the user toggles | absence of `aurora_tema` (`Gazeta.astro:44,268`) |
+| Radio channel | `'genz'` | `Gazeta.astro:471` fallback |
+| Radio volume | `1` | `vols = [1, 0.6, 0.25, 0]`, `Gazeta.astro:548` |
+| Node in CI | `22` (`node-version: 22`) | `deploy.yml:26`, `arquivar-indicacoes.yml:24` |
+| Local dev port | `4321` | Astro default; nothing pins a port |
+| Substack fetch | direct feed, then `api.allorigins.win` proxy; 30 s timeout; exit 0 on total failure | `scripts/substack.mjs:6-16,29-31` |
+| Image quality / cap | JPEG quality `84`, 400 KB per-file rule, flatten bg `#fff8f7` | `scripts/optimize-images.mjs:8,15,18` |
 
 ## Per-environment overrides
 
-- **No per-environment env files.** There are no `.env.development`, `.env.production`, or `.env.test` files, and no `NODE_ENV` conditionals in any repo code (`.astro`, `.js`, `.mjs`).
-- **Local development** uses the defaults: `npm run dev` (Astro dev server; nothing in the repo pins a port) and `npm run build` both run with `base: '/Aurora/'` unless you export `ASTRO_BASE` yourself.
-- **CI/production** overrides nothing implicitly — the only override is explicit: `.github/workflows/deploy.yml` passes `ASTRO_BASE: /Aurora/` in the Build step's `env:` block, and the `deploy` job targets the `github-pages` environment defined in that workflow.
-- **Platform mechanism:** environment-specific values, if ever needed, would be set through GitHub Actions (`env:` blocks / repository variables), since the repo has no other deployment or secret-management config.
-- The live site is served as a GitHub Pages project site from the `main` branch of `origin` (`https://github.com/auroraart35-del/Aurora.git`), at the `/Aurora/` base path. <!-- VERIFY: the deployed production URL (auroraart35-del.github.io/Aurora/) — inferable from the git remote and base path, but the live Pages deployment cannot be verified from the repo contents alone -->
+- **No env files, no `NODE_ENV` conditionals** — there are no `.env.development` / `.env.production` / `.env.test` files and no `NODE_ENV` branches in any `.astro` / `.js` / `.mjs` source.
+- **The build is environment-independent:** the same artifact serves both hosts (both at base `/`). The only runtime host-aware logic is client-side: the visitor counter hits Abacus only when `location.hostname.endsWith('ligaurora.com.br')` and no `aurora_dev` flag is set (`src/components/Anos2000.astro:26-32`), so preview/GitHub-Pages mirrors and dev browsers read the counter without polluting it.
+- **CI overrides:** none in `deploy.yml`'s build step (`npm run build` runs with plain CI env); the historical `ASTRO_BASE` override is gone.
+- **Vercel** builds the primary site with the Astro preset defaults — there is **no `vercel.json`** in the repo. <!-- VERIFY: the Vercel project is linked to auroraart35-del/Aurora (main branch), uses the Astro preset defaults, and www.ligaurora.com.br is configured as the production domain in the Vercel project settings -->
+- **GitHub Pages** serves the mirror via `deploy.yml`; the domain binds through `public/CNAME`. <!-- VERIFY: DNS for www.ligaurora.com.br points at both hosts (Vercel A/CNAME and the GitHub Pages domain) -->

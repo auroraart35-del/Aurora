@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Astro (user's answer — same stack as the incumbent `website aurora` repo), deployed to GitHub Pages at `auroraart35-del.github.io/Aurora/`.
+Astro (user's answer — same stack as the incumbent `website aurora` repo), deployed at the root of https://www.ligaurora.com.br — Vercel (primary) plus a GitHub Pages mirror that binds the same domain via `public/CNAME`.
 
 ## Users
 
@@ -24,15 +24,15 @@ A publication-as-institution, not a portfolio: the site behaves like a printed b
 
 ## Operating Context
 
-GitHub Pages static deploy (base path `/Aurora/`). Publications page wraps a Substack — the real Substack does not exist yet, so the build ships a clearly-labeled placeholder endpoint the owner swaps later. All present site copy is sample/fictional and replaceable.
+GitHub Pages static deploy at the domain root (no base path; `ASTRO_BASE=/Aurora/` was deleted in `2ff2087`). Publications page mirrors the live Substack (https://orgaoaurora.substack.com), imported at deploy time by `scripts/substack.mjs` into `src/data/substack.json`; sample `amostras` ship only while the feed is empty. Early sample copy has been progressively replaced by real content.
 
 ## Capabilities and Constraints
 
-- Exactly 3 pages: home, publicações, contato. "Maintain everything simple."
+- Three core surfaces — home, publicações, contato — extended by edicoes, ensaios, acervo, a 404 page and `rss.xml` (12 HTML files). "Maintain everything simple."
 - Contact page = email only. No form, no social embeds, nothing excessive.
-- Publications = simple wrapper for Substack posts (no custom CMS).
+- Publications = wrapper for Substack posts; site content edited in-browser through Pages CMS (`.pages.yml`, 10 collections).
 - Portuguese (BR) only. No language switcher.
-- Images: stock/footage or generated (threejs) — samples, replaceable.
+- Images: stock/footage or generated (canvas/CSS 1-bit dither) — samples, replaceable.
 
 ## Brand Commitments
 
@@ -43,9 +43,8 @@ GitHub Pages static deploy (base path `/Aurora/`). Publications page wraps a Sub
 ## Evidence on Hand
 
 - The group essay (provided by owner, quoted in full in `docs/ensaio.md`).
-- Inspiration dossier with full Remilia readout: `../website aurora/inspiration/` (notes, screenshots, source CSS).
-- Incumbent site (sample copy only): retolc.github.io/aurora-violeta.
-- Absences: no real Substack, no real email/address/photo archive → all such content is authored sample, labeled replaceable.
+- Incumbent prototype (retolc.github.io/aurora-violeta) — retired, now 404.
+- Live facts: the real Substack (https://orgaoaurora.substack.com), the real contact email (`orgaoaurora@gmail.com`), and a real media archive (46 files in `public/uploads`).
 
 ## Product Principles
 
