@@ -47,11 +47,11 @@ import AustroBoros from '../components/AustroBoros.astro';
           </div>
           {ed.itens.length > 0 && (
             <nav class="ledger" aria-label={`Ensaios da edição ${ed.titulo}`}>
-              {ed.itens.map((item, idx) => (
-                <a class="row" href={item.url}>
-                  <span class="num">{item.numero ? `nº ${item.numero}` : String(idx + 1).padStart(2, '0')}</span>
+              {ed.itens.map((item) => (
+                <a class="row" href={item.url} title={item.titulo}>
                   <span class="title">{item.titulo}</span>
-                  <span class="date">{item.data} · abrir →</span>
+                  <span class="date">{item.data}</span>
+                  <span class="autor">{item.autor}</span>
                 </a>
               ))}
             </nav>

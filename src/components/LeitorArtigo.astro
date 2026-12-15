@@ -18,7 +18,6 @@ import { slugifyEdicao } from "../data/ensaios.js";
 
 interface Vizinha {
   url: string;
-  numero: string;
   titulo: string;
 }
 
@@ -26,7 +25,6 @@ interface Props {
   titulo: string;
   resumo?: string;
   autor: string;
-  numero: string;
   data: string;
   tempo: string;
   posicao: string;
@@ -39,7 +37,7 @@ interface Props {
 }
 
 const {
-  titulo, resumo, autor, numero, data, tempo, posicao, edicao,
+  titulo, resumo, autor, data, tempo, posicao, edicao,
   html, anterior, proxima, amostra, substackUrl,
 } = Astro.props;
 
@@ -48,7 +46,6 @@ const edicaoHref = edicao ? `${base}edicoes/${slugifyEdicao(edicao)}/` : null;
 ---
 
 <div class="dateline">
-  <span>nº {numero}</span>
   <span>{data} · {tempo}</span>
 </div>
 
@@ -61,7 +58,7 @@ const edicaoHref = edicao ? `${base}edicoes/${slugifyEdicao(edicao)}/` : null;
 <article class="leitor" id="leitor-artigo" data-titulo={titulo} data-autor={autor}>
   <header class="leitor-cabeca">
     <div class="leitor-meta">
-      <span><b>nº {numero}</b> · {posicao}</span>
+      <span>{posicao}</span>
       <span>{data} · {tempo}</span>
       <span>{autor}</span>
       {edicao && edicaoHref && (
@@ -96,7 +93,7 @@ const edicaoHref = edicao ? `${base}edicoes/${slugifyEdicao(edicao)}/` : null;
   <div class="leitor-nav">
     {anterior ? (
       <a href={anterior.url}>
-        <span class="meta">← nº {anterior.numero}</span>
+        <span class="meta">← anterior</span>
         <span class="nav-t">{anterior.titulo}</span>
       </a>
     ) : (
@@ -107,7 +104,7 @@ const edicaoHref = edicao ? `${base}edicoes/${slugifyEdicao(edicao)}/` : null;
     )}
     {proxima ? (
       <a href={proxima.url}>
-        <span class="meta">nº {proxima.numero} →</span>
+        <span class="meta">próxima →</span>
         <span class="nav-t">{proxima.titulo}</span>
       </a>
     ) : (

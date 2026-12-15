@@ -246,7 +246,7 @@ content:
         label: Data de publicação
         type: date
         required: true
-        description: 'Define a ordem do acervo e o nº da publicação. Texto de anos antigos: use a data aproximada e deixe **Data de edição** para a referência completa.'
+        description: 'Define a ordem do acervo. Texto de anos antigos: use a data aproximada e deixe **Data de edição** para a referência completa.'
       - name: pubDate
         label: Data de edição (referência)
         type: string

@@ -28,7 +28,6 @@ export const site = {
 const amostras = [
   {
     id: 'forma-energetica-do-mundo',
-    numero: '007',
     tag: 'nota',
     data: '04 dez 2026',
     meta: 'turno 03:00 · 04.12.',
@@ -46,7 +45,6 @@ const amostras = [
   },
   {
     id: 'cartas-dos-navegadores',
-    numero: '006',
     tag: 'série',
     data: '27 nov 2026',
     meta: 'turno 04:00 · 27.11.',
@@ -63,7 +61,6 @@ const amostras = [
   },
   {
     id: 'veu-da-progresso',
-    numero: '005',
     tag: 'leitura',
     data: '20 nov 2026',
     meta: 'turno 03:00 · 20.11.',
@@ -79,7 +76,6 @@ const amostras = [
   },
   {
     id: 'turno-0300',
-    numero: '004',
     tag: 'registro',
     data: '13 nov 2026',
     meta: 'turno 03:00 · 13.11.',
@@ -94,7 +90,6 @@ const amostras = [
   },
   {
     id: 'nove-criterios',
-    numero: '003',
     tag: 'editoria',
     data: '06 nov 2026',
     meta: 'turno 04:00 · 06.11.',
@@ -109,7 +104,6 @@ const amostras = [
   },
   {
     id: 'ata-publica',
-    numero: '002',
     tag: 'ata',
     data: '30 out 2026',
     meta: 'turno 03:00 · 30.10.',
@@ -124,7 +118,6 @@ const amostras = [
   },
   {
     id: 'ata-1-horizontes',
-    numero: '001',
     tag: 'ata',
     data: '27 jul 2026',
     meta: 'turno 03:00 · 27.07.',
@@ -180,7 +173,6 @@ const reais = substack.map((p, i) => ({
   titulo: dec(p.titulo),
   resumo: dec(p.resumo).replace(/\be socais\b/gi, 'e sociais'),
   corpo: Array.isArray(p.corpo) ? p.corpo.map(dec) : dec(p.corpo),
-  numero: String(substack.length - i).padStart(3, '0'),
   tag: 'texto',
   autor: "Aurora Coletivo",
   edicao: p.edicao || p.dossie || edicaoPorPublicacao.get(p.id) || undefined,

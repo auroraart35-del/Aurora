@@ -50,7 +50,6 @@ export async function getCatalogoEnsaios(base = basePadrao) {
     return {
       origem: 'colecao',
       id: entry.id,
-      numero: '',
       titulo: entry.data.titulo,
       resumo: entry.data.resumo ?? '',
       autor: entry.data.autor || site.nome,
@@ -70,7 +69,6 @@ export async function getCatalogoEnsaios(base = basePadrao) {
     return {
       origem: 'publicacao',
       id: p.id,
-      numero: p.numero,
       titulo: p.titulo,
       resumo: p.resumo ?? '',
       autor: p.autor || site.nome,
@@ -85,12 +83,7 @@ export async function getCatalogoEnsaios(base = basePadrao) {
     };
   });
 
-  return [...deMd, ...dePosts]
-    .sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime())
-    .map((item, idx) => ({
-      ...item,
-      numero: String(idx + 1).padStart(3, '0'),
-    }));
+  return [...deMd, ...dePosts].sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());
 }
 
 export async function getEdicoes(base = basePadrao) {

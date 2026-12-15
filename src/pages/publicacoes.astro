@@ -30,23 +30,27 @@ import AustroBoros from '../components/AustroBoros.astro';
 
   <section class="subscribe rise" id="assinar">
     <h2>Assinar</h2>
-    <form action={`${site.substack}/subscribe`} method="GET" target="_blank" style="display:flex;gap:.625rem;flex-wrap:wrap;justify-content:center;max-width:30rem;margin:0 auto">
+    <form id="form-assinar" action={`${site.substack}/subscribe`} method="GET" target="_blank" novalidate style="display:flex;gap:.625rem;flex-wrap:wrap;justify-content:center;max-width:30rem;margin:0 auto">
       <label style="flex:1;min-width:13.75rem"><span class="sr-only">Seu e-mail</span>
         <input class="input" type="email" name="email" required placeholder="seu e-mail" />
       </label>
       <button class="btn" type="submit">assinar</button>
     </form>
+    <p class="assinar-estado" id="assinar-estado" role="alert" aria-live="polite" hidden></p>
   </section>
 
-  <div class="band" id="arquivo"><span>as publicações</span><span class="n">clique para abrir</span></div>
+  <div class="band" id="arquivo"><span>publicações</span><span class="n">clique para abrir</span></div>
   <nav class="ledger rise" aria-label="arquivo de publicações">
-    {publicacoes.map((p, idx) => (
-      <a class="row" href={p.url}>
-        <span class="num">{p.numero ? `nº ${p.numero}` : String(publicacoes.length - idx).padStart(3, '0')}</span>
-        <span class="title">{p.titulo}{p.edicao ? ` · [${p.edicao}]` : ''}</span>
-        <span class="date">{p.data} · abrir ↓</span>
-      </a>
-    ))}
+    {publicacoes.map((p) => {
+      const full = `${p.titulo}${p.edicao ? ` · [${p.edicao}]` : ''}`;
+      return (
+        <a class="row" href={p.url} title={full}>
+          <span class="title">{full}</span>
+          <span class="date">{p.data}</span>
+          <span class="autor">{p.autor}</span>
+        </a>
+      );
+    })}
   </nav>
 
   <section class="plate rise" style="margin-top:1.625rem" aria-label="arte e futurismo">
@@ -58,4 +62,24 @@ import AustroBoros from '../components/AustroBoros.astro';
       </div>
     </div>
   </section>
+
+  <script is:inline>
+  // confirmação de e-mail: só sai o que é e-mail de verdade — o resto fica
+  const ligarAssinar = () => {
+    const form = document.getElementById('form-assinar');
+    const estado = document.getElementById('assinar-estado');
+    if (!form || !estado || form.dataset.ligado === '1') return;
+    form.dataset.ligado = '1';
+    form.addEventListener('submit', (e) => {
+      const v = (form.elements.email.value || '').trim();
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { estado.hidden = true; return; }
+      e.preventDefault();
+      estado.textContent = v ? 'e-mail inválido — use o formato nome@dominio' : 'informe seu e-mail para assinar';
+      estado.hidden = false;
+      form.elements.email.focus();
+    });
+  };
+  ligarAssinar();
+  document.addEventListener('astro:page-load', ligarAssinar);
+  </script>
 </Gazeta>

@@ -14,9 +14,7 @@ const capa = (c) => c.startsWith('http') ? c : base + c.replace(/^\//, '');
 const mortos = mortosData.map((m) => ({ ...m, img: capa(m.img) }));
 // feed = backend: mesmo módulo que alimentam índice e leitor (src/data/site.js)
 const catalogo = await getCatalogoEnsaios(base);
-const numeros = new Map(catalogo.filter((c) => c.origem === 'publicacao').map((c) => [c.id, c.numero]));
-const feed = posts.map((p) => ({ ...p, numero: numeros.get(p.id) ?? p.numero }));
-const destaque = feed.find(f => f.lead);
+const destaque = posts.find((p) => p.lead);
 const picks = indicacoes.itens ?? [];
 const dl = datelines.find((d) => d.pagina === 'inicio') || { texto1: 'aurora ·', texto2: 'leia o nosso manifesto' };
 const manifestoParagrafos = sobreData.manifesto.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
@@ -47,9 +45,6 @@ import Amanhecer from '../components/Amanhecer.astro';
   <div class="ledger feed rise" aria-label="destaque da semana">
     <a class="row card lead" href={`${base}publicacoes/${destaque.id}/`}>
       <span class="lead-fig"><img src={imgPress.src} alt="" width="1600" height="900" decoding="async" fetchpriority="high" /></span>
-      <span class="ck">
-        <span class="num">nº {destaque.numero}</span>
-      </span>
       <span class="title">{destaque.titulo}</span>
       <span class="sum">{destaque.resumo}</span>
       <span class="meta">{destaque.meta}</span>
@@ -89,9 +84,6 @@ import Amanhecer from '../components/Amanhecer.astro';
   <nav class="ledger feed rise" aria-label="publicações em destaque">
     {catalogo.filter((c) => c.id !== destaque?.id).slice(0, 3).map((c) => (
       <a class="row card" href={c.url} style="grid-column:1/-1;border-left:0">
-        <span class="ck">
-          <span class="num">nº {c.numero}</span>
-        </span>
         <span class="title">{c.titulo}</span>
         {c.resumo && <span class="sum">{c.resumo}</span>}
         <span class="meta">{c.autor} · {c.data}</span>
