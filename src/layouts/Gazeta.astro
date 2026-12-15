@@ -147,9 +147,9 @@ const urlImagem = new URL(image || `${base}og-aurora.png`, Astro.site).href;
     <button type="button" data-canal="millennials" aria-pressed="false">millennials</button>
   </div>
   <div class="amp-botoes">
-    <button id="radio-prev" type="button" aria-label="faixa anterior">|◀◀</button>
-    <button id="radio-btn" type="button" data-cursor-label="play" aria-pressed="false">▶ play</button>
-    <button id="radio-next" type="button" aria-label="próxima faixa">▶▶|</button>
+    <button id="radio-prev" type="button" aria-label="faixa anterior">|◀&#xFE0E;◀&#xFE0E;</button>
+    <button id="radio-btn" type="button" data-cursor-label="play" aria-pressed="false">▶&#xFE0E; play</button>
+    <button id="radio-next" type="button" aria-label="próxima faixa">▶&#xFE0E;▶&#xFE0E;|</button>
     <button id="radio-vol" type="button">vol: 100%</button>
   </div>
   <audio id="radio-audio" preload="metadata"></audio>
@@ -577,7 +577,7 @@ const urlImagem = new URL(image || `${base}og-aurora.png`, Astro.site).href;
     const volBtn = document.getElementById('radio-vol');
 
     const renderPlayBtn = (playing = on) => {
-      btn.textContent = playing ? '❚❚ pause' : '▶ play';
+      btn.textContent = playing ? '❚❚ pause' : '▶\uFE0E play';
       btn.setAttribute('aria-pressed', String(playing));
       btn.setAttribute('data-cursor-label', playing ? 'pause' : 'play');
     };
