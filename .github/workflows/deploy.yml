@@ -24,6 +24,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
       - name: Install
         run: npm ci
       - name: Buscar textos do Substack
@@ -35,7 +38,7 @@ jobs:
           git add src/data/substack.json
           git diff --cached --quiet || (git commit -m "substack: textos novos" && git push)
       - name: Build
-        run: npm run build
+        run: npm run build -- --site "${{ steps.pages.outputs.origin }}" --base "${{ steps.pages.outputs.base_path }}"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
