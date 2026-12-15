@@ -37,3 +37,18 @@ const atualizado = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/S
   }
   document.addEventListener('astro:page-load', contar);
 </script>
+
+<script is:inline>
+  (function () {
+    function syncLeveBtn() {
+      var btn = document.getElementById('leve-toggle');
+      if (!btn) return;
+      var ativo = document.documentElement.getAttribute('data-leve') === '1';
+      btn.textContent = ativo ? 'leve: on' : 'leve: off';
+      btn.setAttribute('aria-pressed', String(ativo));
+    }
+    syncLeveBtn();
+    window.addEventListener('aurora:leve-change', syncLeveBtn);
+    document.addEventListener('astro:page-load', syncLeveBtn);
+  })();
+</script>
