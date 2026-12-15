@@ -402,7 +402,7 @@ const urlImagem = new URL(image || `${base}og-aurora.png`, Astro.site).href;
       };
       const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
       addEventListener('pointermove', (e) => {
-        if (e.pointerType && e.pointerType !== 'mouse') return;
+        if ((e.pointerType && e.pointerType !== 'mouse') || document.documentElement.getAttribute('data-leve') === '1') return;
         const sun = document.getElementById('sun');
         if (!sun) return;
         const r = sun.getBoundingClientRect();
