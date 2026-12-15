@@ -765,3 +765,33 @@ svg circle[fill="#fff8f7"] { fill: var(--canvas); }
     color: var(--ink);
   }
 }
+
+
+/* ---------- leitor: texto numa caixa, coluna mais larga e contorno nas imagens ---------- */
+/* Em monitor grande a coluna ficava uma linha fina (sidenotes comiam a largura).
+   Na página de leitura o <main> abre um pouco mais e o artigo vira uma caixa. */
+main.layer-wrap:has(.leitor) { max-width: 66rem; }
+
+.leitor {
+  max-width: 47.5rem;
+  margin: 1.25rem auto 0;
+  padding: 1.75rem 2rem 1.25rem;
+  border: 1px solid var(--hot);
+  background: var(--canvas-deep);
+}
+.leitor-back-wrap { max-width: 47.5rem; margin: 1.25rem auto 0; padding: 0 1.5rem; }
+
+@media (min-width: 1100px) {
+  .leitor.has-sidenotes { max-width: 64rem; padding-right: 16.5rem; }
+  .leitor.has-sidenotes .sidenotes-rail { right: 2rem; }
+  main.layer-wrap:has(.leitor.has-sidenotes) .leitor-back-wrap,
+  main.layer-wrap:has(.leitor.has-sidenotes) .leitor-nav-wrap { max-width: 64rem; }
+}
+@media (max-width: 680px) {
+  .leitor { margin-top: 0.75rem; padding: 1.125rem 1rem 0.75rem; }
+  .leitor-back-wrap { padding: 0 1rem; }
+}
+
+/* imagens dentro dos textos: contorno fino com respiro (não mexe no tamanho da imagem) */
+.leitor-prosa img { outline: 1px solid var(--hot); outline-offset: 4px; }
+.leitor-prosa .sidenote img { outline: 0; }
