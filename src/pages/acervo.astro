@@ -3,7 +3,7 @@ import Gazeta from '../layouts/Gazeta.astro';
 import acervoData from '../data/indicacoes_acervo.json';
 import indicacoesAtual from '../data/indicacoes.json';
 
-const base = import.meta.env.BASE_URL;
+import { base } from '../utils/base.js';
 const capa = (c) => (!c ? '' : c.startsWith('http') ? c : base + c.replace(/^\//, ''));
 const semanas = [...(Array.isArray(acervoData) ? acervoData : [])].sort((a, b) =>
   String(b?.semana ?? '').localeCompare(String(a?.semana ?? ''), 'pt-BR', { numeric: true })

@@ -1,9 +1,9 @@
 import rss from '@astrojs/rss';
 import { site } from '../data/site.js';
 import { getCatalogoEnsaios } from '../data/ensaios.js';
+import { base } from '../utils/base.js';
 
 export async function GET(context) {
-  const base = import.meta.env.BASE_URL;
   const ensaios = await getCatalogoEnsaios(base);
 
   const origin = context.site ?? 'https://www.ligaurora.com.br';

@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content';
 import { posts, site } from './site.js';
 import edicoesLista from './edicoes_lista.json';
+import { base as basePadrao } from '../utils/base.js';
 
 export function slugifyEdicao(nome) {
   return String(nome ?? '')
@@ -33,7 +34,7 @@ function parseDataPt(str) {
   return new Date(Date.UTC(Number(m[3]), mes, Number(m[1]), 12, 0, 0));
 }
 
-export async function getCatalogoEnsaios(base = import.meta.env.BASE_URL) {
+export async function getCatalogoEnsaios(base = basePadrao) {
   let mdEntries = [];
   try {
     mdEntries = await getCollection('ensaios');
@@ -92,7 +93,7 @@ export async function getCatalogoEnsaios(base = import.meta.env.BASE_URL) {
     }));
 }
 
-export async function getEdicoes(base = import.meta.env.BASE_URL) {
+export async function getEdicoes(base = basePadrao) {
   const catalogo = await getCatalogoEnsaios(base);
   const mapa = new Map();
 

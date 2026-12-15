@@ -6,7 +6,7 @@ import { getCatalogoEnsaios } from '../data/ensaios.js';
 import indicacoesAtual from '../data/indicacoes.json';
 import indicacoesAcervo from '../data/indicacoes_acervo.json';
 const year = new Date().getFullYear();
-const base = import.meta.env.BASE_URL;
+import { base } from '../utils/base.js';
 const nav = [
   { href: base, label: 'início' },
   { href: `${base}publicacoes/`, label: 'publicações' },
