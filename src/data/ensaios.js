@@ -75,7 +75,8 @@ export async function getCatalogoEnsaios(base = import.meta.env.BASE_URL) {
       autor: p.autor || site.nome,
       edicao,
       tag: p.tag || 'texto',
-      data: p.data,
+      // o feed traz iso; a data exibida é a mesma régua pt-BR dos ensaios
+      data: p.data || (Number.isNaN(pubDate.getTime()) ? '' : fmtPt(pubDate)),
       pubDate,
       tempo: p.tempo || '3 min',
       url: `${base}publicacoes/${p.id}/`,

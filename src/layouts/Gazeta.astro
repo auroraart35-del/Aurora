@@ -76,7 +76,7 @@ const urlImagem = new URL(image || `${base}og-aurora.png`, Astro.site).href;
   </script>
   <ClientRouter fallback="swap" />
 </head>
-<body>
+<body class:list={[tipo === 'article' ? 'page-leitura' : null]}>
   <!-- print texture: turbulence + displacement (print-fx) + 3-level dither -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
@@ -363,10 +363,26 @@ const urlImagem = new URL(image || `${base}og-aurora.png`, Astro.site).href;
       }, true);
     };
 
+    // barra de navegação: guarda ao descer a página, volta ao subir (comentário 4)
+    const initPill = () => {
+      const pill = document.getElementById('pill');
+      if (!pill || pill.dataset.pillReady === '1') return;
+      pill.dataset.pillReady = '1';
+      let last = scrollY;
+      addEventListener('scroll', () => {
+        if (document.getElementById('pill') !== pill) return;
+        const y = scrollY;
+        if (Math.abs(y - last) < 6) return;
+        pill.classList.toggle('guardada', y > last && y > 140);
+        last = y;
+      }, { passive: true });
+    };
+
     initChrome();
     initHoje();
     initForm();
-    document.addEventListener('astro:page-load', () => { initChrome(); initHoje(); initForm(); });
+    initPill();
+    document.addEventListener('astro:page-load', () => { initChrome(); initHoje(); initForm(); initPill(); });
 
     // emblema: o sol segue o cursor como um olho (tilt 3D suave; reduced motion desliga).
     // listener de documento (sobrevive a view transitions) re-consultando #sun a cada evento.

@@ -131,7 +131,7 @@ External anchors always carry `target="_blank" rel="noopener noreferrer"`; inter
 
 - **`is:inline` for anything that must run before the router module.** Four inline script blocks sit in the layout — theme bootstrap (`src/layouts/Gazeta.astro:52`), the WebKit view-transition guard (`:69`), the radio/session blocks (`:460`, `:817`) — plus `src/pages/index.astro:143` and `src/components/Amanhecer.astro:30`; the layout also loads one bundled module, `src/scripts/retro-audio.js` (`:923`, retro SFX via Web Audio). A script in the `<head>` that must precede the router is `is:inline`, full stop.
 - **`<ClientRouter fallback="swap" />`** (`src/layouts/Gazeta.astro:77`) — load-bearing for iOS WebKit. Never drop the `fallback`.
-- **`set:html` only for sanitized CMS bodies:** `{p.html ? <Fragment set:html={p.html} /> : p.corpo.map((par) => <p>{par}</p>)}` (`src/pages/publicacoes/[slug].astro:52`). The HTML reaching the page was sanitized by `scripts/substack.mjs`; never `set:html` an untrusted string.
+- **`set:html` only for canonicalized bodies:** `const html = normalizarProsa(p.html);` then `<Fragment set:html={html} />` inside `src/components/LeitorArtigo.astro`. The string is `scripts/substack.mjs` output run through the canonicalizer in `src/data/prosa.js`; markdown bodies go through the same canonicalizer. Never `set:html` an untrusted string.
 - **Images:** static-import the asset and render `<img>` with intrinsic `width`/`height` plus `loading="lazy" decoding="async"` (`src/pages/publicacoes.astro:53`); heroes stay eager and get `fetchpriority="high"` (`src/pages/index.astro:49`). The `<Image />` component of `astro:assets` is **not** used anywhere — keep the explicit-attributes pattern.
 - **Data degrade, never throw:** `indicacoes.itens ?? []` (`src/pages/index.astro:20`), `p.link || undefined`, `Array.isArray(x) ? … : 0` counters. Frontmatter code must survive empty or partial stores; scripts fail soft the same way (see Pipelines).
 - **Client JS is vanilla**, inside `<script>` blocks in `.astro` files — no client framework, no separate JS modules. Guard every DOM lookup (`if (!panel || !burger) return;`), make init idempotent with `dataset.ready`-style sentinels, and re-bind on `document.addEventListener('astro:page-load', initX)` — never assume a fresh document.
@@ -150,7 +150,9 @@ Theme state is exactly one attribute (`data-theme`: absent = auto, `light` = for
 
 Structured content lives in `src/data/*.json` (12 stores). `.pages.yml` configures the git-based **Pages CMS** editor: **10 collections** — 9 file collections that write JSON straight into `src/data/` (`site` → `site.json`, `sobre`, `contato`, `indicacoes`, `mortos` → `muertos.json`, `datelines`, `edicoes`, `faixa`, `edicoes_lista`) and 1 markdown collection (`ensaios` → `src/content/ensaios/`). Media target: `public/uploads` → served at `/uploads`. One editor action button ("Zerar contador de visitantes") triggers `zerar-contador.yml` with a confirmation dialog.
 
-Field types in use: `string`, `text`, `select`, `image`, `date`, `rich-text`, `object` with `list: true`. `.pages.yml` is also the human-readable spec of each store's shape — when you add a field to a JSON store, add it to `.pages.yml` in the same commit.
+Field types in use: `string`, `text`, `select`, `image`, `date`, `boolean`, `rich-text`, `object` with `list: true`. `.pages.yml` is also the human-readable spec of each store's shape — when you add a field to a JSON store, add it to `.pages.yml` in the same commit.
+
+`settings.content.merge: true` is load-bearing. Pages CMS writes the file from the form; keys the fields do not describe are **removed** on every structured save (upstream default). Our frontmatter carries keys no field edits (`pubDate`, anything a writer adds by hand), so merging stays on.
 
 Hand-editing JSON is safe and normal: change the file, commit to `main`, the pipeline rebuilds. Do **not** hand-edit the two machine-written stores: `src/data/substack.json` (rewritten by the import script) and `src/data/indicacoes_acervo.json` (appended by the archive workflow).
 
@@ -173,7 +175,20 @@ destaque: true                # optional boolean
 ---
 ```
 
-The body is markdown; raw HTML passes through the processor unchanged. There is no cover-image field — editorially the cover is the first image in the body (no code derives a cover from the body; home/acervo covers come from `indicacoes.capa`). Numbering, previous/next navigation, edition grouping and the RSS feed all come from the shared catalogue in `src/data/ensaios.js` (`getCatalogoEnsaios`), which merges the collection with the Substack posts, so ensaios need no registration anywhere else.
+The body is markdown; the rich-text field of the `ensaios` CMS collection writes exactly that (a Markdown string). Raw HTML passes through the processor unchanged. There is no cover-image field — editorially the cover is the first image in the body (no code derives a cover from the body; home/acervo covers come from `indicacoes.capa`). Numbering, previous/next navigation, edition grouping and the RSS feed all come from the shared catalogue in `src/data/ensaios.js` (`getCatalogoEnsaios`), which merges the collection with the Substack posts, so ensaios need no registration anywhere else.
+
+Writer-facing rules (footnotes, captions, headings, no inline styling) live in `docs/leitor.md`, in Portuguese, and are the same rules the Substack import produces.
+
+### One leaf for every text
+
+Every article — Substack post or ensaio — renders through **one** component, `src/components/LeitorArtigo.astro`, and **one** stylesheet block (`.leitor*` in `src/styles/gazeta.css`). There is one route per source (`src/pages/publicacoes/[slug].astro` for posts, `src/pages/ensaios/[...slug].astro` for the collection) and nothing else: no per-article template, no per-article class, no per-article CSS. Adding a text means adding data, never code.
+
+Both sources converge at the canonicalizer `src/data/prosa.js` (`normalizarProsa`), which rewrites whatever arrives into the hook classes the sheet styles: paragraphs stay plain `<p>` (styled by `.leitor-prosa p`), plus `prosa-titulo` (+`-h2/-h3/-h4`), `prosa-citacao` (+`--abertura`, `--autor`), `prosa-lista`, `prosa-divisor`, `prosa-codigo`, `prosa-tabela`, `prosa-figa` (+`--cheia/--media/--micada` by intrinsic width), `prosa-legenda`, `prosa-figa-link`, and the footnote contract `section[data-footnotes] > ol > li#user-content-fn-N` with `sup > a[data-footnote-ref]` / `a[data-footnote-backref]`. `src/components/LeitorTools.astro` reads that footnote contract to lift notes into the sidenote rail (≥1100 px) and hides the source footnote block — the canonicalizer, not the writer, guarantees the shape, so `LeitorTools` never hides the prose.
+
+Rules that fall out of this:
+- Markdown footnotes `[^1]` are the writer syntax; satteri emits the canonical shape. `^[1]` renders literally — it is not a footnote.
+- A markdown image's `alt` becomes the `<figcaption>` when the figure has no caption; the Substack pattern (caption paragraph after the image) is stitched into a `figcaption` by the canonicalizer.
+- Inline `style`/`class` from the feed is stripped; figure size comes from intrinsic `width`/`height`, never from the source markup.
 
 ### Images
 
@@ -194,12 +209,14 @@ The radio plays 144 tracks from `src/data/radio.json`: 121 public Cloudflare R2 
 `src/data/substack.json` is written by `scripts/substack.mjs`, run by CI on every deploy (`.github/workflows/deploy.yml`: push to `main`, `workflow_dispatch`, and cron `17 */6 * * *`):
 
 1. Fetch `https://orgaoaurora.substack.com/feed` with a browser User-Agent and a 30 s `AbortSignal.timeout`; on failure retry through the `api.allorigins.win` relay (Substack rejects GitHub's servers).
-2. Parse the RSS, sanitize `content:encoded` with `sanitize-html` (adds `img`/`figure`/`figcaption`; keeps `a[href]`, `img[src|alt]`; drops subscribe/share links).
-3. Merge by `id` into the existing file (existing posts are preserved), sort newest-first, write the file, log `N textos no arquivo.`
-4. If every source fails, print `::warning::Não foi possível ler o feed do Substack. O site mantém os textos anteriores.` and **exit 0** — deploys never break on a feed hiccup. A warning in the CI log is expected noise, not a failure.
-5. The workflow then commits the file as `substack: textos novos` (via `github-actions[bot]`) when it changed, and builds.
+2. Parse the RSS and sanitize `content:encoded` with `sanitize-html` against the reader contract: `sanitize.defaults.allowedTags` + `img` (the defaults already carry `section`/`sup`/`ol`/`li` — the footnote structure), attributes `a[href]`, `img[src|alt|width|height]`, `blockquote[cite]`. Subscribe/share anchors and the Substack chrome blocks (`cta-caption`, `button-wrapper`, `fake-input`, `email-input`, `paywall`, `post-footer`) are dropped, as is everything `<picture>`/`<source>`/`srcset` (the feed ships responsive wrappers the reader does not use).
+3. Rewrite every image to the token-free Substack CDN form `…/image/fetch/w_1456,c_limit,f_auto,q_auto:good,…/<encoded original>`: the `$s_!…!` token in the feed URL is session-scoped, and the token-free service answers 200 with the optimized file (measured: 27 KB against 128 KB for the S3 original). `width`/`height` come from the feed attrs, falling back to the `_WxH` filename token — the canonicalizer needs them for figure porte and the `aspect-ratio` placeholder.
+4. Record `link` (the canonical post URL) per post; the reader's closing line links to it.
+5. Merge by `id` into the existing file (existing posts are preserved), sort newest-first, write, log `N textos no arquivo (N novos, N atualizados, N ignorados).` A malformed item (no link, empty body after cleaning) is skipped with a `::warning::` and never kills the run.
+6. If every source fails, print `::warning::Não foi possível ler o feed do Substack. O site mantém os textos anteriores.` and **exit 0** — deploys never break on a feed hiccup. A warning in the CI log is expected noise, not a failure.
+7. The workflow then commits the file as `substack: textos novos` (via `github-actions[bot]`) when it changed, and builds.
 
-Posts with `html` (real Substack bodies) render through `set:html`; the `AMOSTRA` samples in `src/data/site.js` render from their `corpo` paragraph arrays. Switching from samples to real texts changes zero page code — `site.substackReal` is the only switch.
+Posts with `html` (real Substack bodies) go through `normalizarProsa` into `LeitorArtigo`; the `AMOSTRA` samples in `src/data/site.js` render from their `corpo` paragraph arrays. Switching from samples to real texts changes zero page code — `site.substackReal` is the only switch.
 
 ### Weekly indications archive
 

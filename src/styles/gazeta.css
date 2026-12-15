@@ -51,6 +51,10 @@
   --focus: #200069;
   --on-sol: #200069;        /* text/borders on amber fills — constant in both themes */
   --celula: #fff;           /* social-cell stock: pure white by day, ground by night */
+  --coluna-leitor: 52rem;   /* folha de leitura: coluna + régua de notas (1rem = 20px no papel) */
+  --medida-leitor: 30rem;   /* a linha de texto: a mesma para cabeçalho, corpo, ações, saída, vizinhas */
+  --regra: rgba(32, 0, 105, 0.3);      /* hairline leve: regras de notas, fecho, tabelas */
+  --tinta-fraca: rgba(32, 0, 105, 0.62); /* metadado, resumo, assinatura, legendas fracas */
   --crest-turn: 0deg;
   color-scheme: light;
 }
@@ -107,6 +111,11 @@ img { display: block; max-width: 100%; }
   display: inline-flex; white-space: nowrap;
   animation: scroll-marquee 45s linear infinite;
 }
+/* mesmas pontas esmaecidas da faixa de rodapé: a frase não corta na borda */
+.telemetria {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+}
 .telemetria:hover .telemetria-track,
 .telemetria:focus-within .telemetria-track { animation-play-state: paused; }
 .telemetria-track span {
@@ -129,7 +138,15 @@ img { display: block; max-width: 100%; }
   border: 0; border-bottom: 1px solid var(--hot); border-radius: 0;
   padding: 0 clamp(0.75rem, 3vw, 2rem);
   transform: none;
+  transition: transform 220ms ease;
 }
+/* descendo a página a barra se guarda; subindo, volta (comentário 4) */
+.pill.guardada { transform: translateY(-115%); }
+@media (prefers-reduced-motion: reduce) { .pill { transition: none; } }
+/* leitura: a telemetria sai da tela para não disputar o texto (comentário 5) */
+body.page-leitura .telemetria { display: none; }
+body.page-leitura .pill { top: 0; }
+body.page-leitura { padding-top: 4.25rem; }
 [hidden] { display: none !important; }
 
 .pill .brand {
@@ -291,31 +308,204 @@ img { display: block; max-width: 100%; }
 .ledger .body p { font-weight: 400; max-width: 72ch; text-wrap: pretty; }
 .ledger .body .k { color: var(--hot); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.625rem; margin-bottom: 0.5rem; }
 
-/* ---------- leitor (reading page — backend: src/data/site.js) ---------- */
+/* ---------- leitor (reading page — backend: src/data/site.js) ----------
+   Uma só folha para todo texto: publicações (feed) e ensaios (markdown)
+   chegam canonicizadas por src/data/prosa.js. A tipografia de leitura é
+   medida em px (jornal: corpo 19, legenda 12.5) e o ritmo em em, para
+   acompanhar o corpo. O cromo do site — dateline, etiquetas, rodapé —
+   continua em Verdana/rem; o corpo é serif. Ganchos de redator: docs/leitor.md */
 .leitor-back { font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--hot); text-decoration: none; }
 .leitor-back:hover { text-decoration: underline; }
-.leitor { max-width: 47.5rem; margin: 0 auto; padding: 1.375rem 1.5rem 0.5rem; }
+.leitor-salida { max-width: var(--coluna-leitor); margin: 1.25rem auto 0; padding: 0 1.5rem; }
+
+.leitor {
+  /* Uma só folha para todo texto. O HTML chega canonicizado por
+     src/data/prosa.js; o ritmo é em (acompanha o corpo) e os tamanhos são
+     em rem do papel — a raiz da gazeta é 20px a partir de 900px, então
+     1rem = 20px no texto e 16px no telemóvel. Não usar px aqui: o minificador
+     converte px em rem/16 e o papel amplia 25%. Ganchos de redator: docs/leitor.md */
+  --prosa-font: "Georgia", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  --prosa-corpo: 1rem;
+  --prosa-linha: 1.55;
+  --prosa-gap: 1.3em;
+  --prosa-secao: 2.2rem;
+  --prosa-medida: var(--medida-leitor);
+  --prosa-legenda: 0.625rem;
+  --prosa-nota: 0.6rem;
+  max-width: var(--coluna-leitor); margin: 1.25rem auto 0; padding: 0 1.5rem;
+}
 .leitor-meta {
-  display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center;
-  border-block: 1px solid var(--hot); padding: 0.625rem 0;
-  font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-dim);
+  font-size: 0.625rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--tinta-fraca); line-height: 2; margin: 0 0 0.55rem;
+  display: flex; flex-wrap: wrap; gap: 0.55em 1.1em; align-items: baseline;
 }
 .leitor-meta b { color: var(--hot); font-weight: 700; }
 .leitor h1 {
-  font-family: "Trebuchet MS", "Lucida Grande", sans-serif; font-weight: 700;
-  font-size: clamp(1.875rem, 4.4vw, 2.875rem); line-height: 1.06; letter-spacing: -0.015em;
-  max-width: 24ch; margin: 1.625rem 0 0.875rem; text-wrap: balance;
+  font-family: "Trebuchet MS", "Arimo", "Verdana", sans-serif;
+  font-size: clamp(1.6rem, 2.4vw + 0.4rem, 2.1rem);
+  max-width: 24ch; line-height: 1.1; letter-spacing: -0.02em;
+  margin: 0.4rem 0 0.8rem;
 }
-.leitor-resumo { font-size: 1.1875rem; line-height: 1.6; color: var(--ink-dim); max-width: 58ch; margin-bottom: 1.125rem; text-wrap: pretty; }
-.leitor-prosa { font-size: 1.1875rem; line-height: 1.74; max-width: 68ch; }
-.leitor-prosa p + p { margin-top: 1.05em; }
-.leitor-closing { margin: 2.25rem 0 0; font-size: 0.9375rem; line-height: 1.6; color: var(--ink-dim); max-width: 52ch; text-wrap: pretty; }
+.leitor-resumo {
+  font-family: var(--prosa-font); font-size: 1.125rem; line-height: 1.45;
+  font-style: italic; color: var(--tinta-fraca); max-width: 30rem; margin: 0 0 1.5rem;
+}
+.leitor-acoes { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 0 0 1.75rem; }
+.leitor-acoes button, .leitor-citar button {
+  font-family: "Verdana", "Geneva", Tahoma, sans-serif; font-size: 0.625rem;
+  letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700;
+  background: none; color: var(--hot); border: 1px solid var(--hot);
+  padding: 0.35rem 0.7rem; cursor: pointer;
+}
+.leitor-acoes button:hover, .leitor-citar button:hover { background: var(--sol); color: var(--on-sol); border-color: var(--sol); }
+.leitor-citar { border: 1px solid var(--hot); background: var(--canvas-deep); padding: 0.85rem 0.9rem; margin: 0 0 1.75rem; }
+.leitor-citar p { font-family: var(--prosa-font); font-size: 0.85rem; line-height: 1.5; margin: 0 0 0.6rem; }
+.leitor-citar .nota { color: var(--tinta-fraca); font-size: 0.75rem; }
+.leitor-amostra {
+  font-family: "Verdana", "Geneva", Tahoma, sans-serif; font-size: 0.75rem;
+  line-height: 1.5; text-align: center; padding: 1rem 1rem; margin-bottom: 1.75rem;
+  border-top: 1px solid var(--hot); border-bottom: 1px solid var(--hot);
+}
+
+/* corpo: o reset global (12px Verdana negrito) termina aqui */
+.leitor-prosa { max-width: var(--prosa-medida); margin-top: 1.5rem; }
+.leitor-prosa :is(p, li, blockquote, caption, figcaption, footer, dt, dd, section) {
+  font-family: var(--prosa-font); font-size: var(--prosa-corpo); font-weight: 400;
+  line-height: var(--prosa-linha); color: var(--ink); letter-spacing: 0; font-style: normal;
+}
+.leitor-prosa :is(a, strong, em, small, code, sup, sub, cite, abbr, q, time, span, mark, br) { font: inherit; }
+.leitor-prosa p { margin: 0 0 var(--prosa-gap); text-wrap: pretty; }
+.leitor-prosa > :last-child { margin-bottom: 0; }
+.leitor-prosa strong { font-weight: 700; }
+.leitor-prosa em { font-style: italic; }
+.leitor-prosa a { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+.leitor-prosa a:hover { background: var(--sol); color: var(--on-sol); text-decoration: none; }
+.leitor-prosa sup { font-size: 0.72em; }
+.leitor-prosa sup a { color: var(--hot); }
+.leitor-prosa small { font-size: 0.85em; }
+.leitor-prosa code, .leitor-prosa pre { font-family: monospace; font-size: 0.88em; }
+.leitor-prosa pre { background: var(--canvas-deep); border: 1px solid var(--hot); padding: 0.7rem 0.85rem; overflow-x: auto; margin: 0 0 var(--prosa-secao); }
+
+/* títulos de seção do texto (o da página é o h1 acima) */
+.leitor-prosa :is(h2, h3, h4, h5) {
+  font-family: "Trebuchet MS", "Arimo", "Verdana", sans-serif; font-weight: 700;
+  color: var(--ink); letter-spacing: -0.01em; font-style: normal;
+}
+.leitor-prosa h2 { font-size: 1.5em; line-height: 1.2; margin: var(--prosa-secao) 0 1rem; }
+.leitor-prosa h3 { font-size: 1.25em; line-height: 1.25; margin: 1.9rem 0 0.8rem; }
+.leitor-prosa h4, .leitor-prosa h5 { font-size: 1.0625em; line-height: 1.3; margin: 1.6rem 0 0.6rem; }
+.leitor-prosa > :first-child:is(h2, h3, h4, h5) { margin-top: 0; }
+
+/* listas */
+.leitor-prosa :is(ul, ol) { list-style: revert; margin: 0 0 var(--prosa-gap); padding-left: 1.6rem; max-width: calc(var(--prosa-medida) - 1.6rem); }
+.leitor-prosa li { margin-bottom: 0.45em; }
+.leitor-prosa li :is(ul, ol) { margin: 0.45em 0 0; }
+.leitor-prosa dl { margin: 0 0 var(--prosa-gap); }
+.leitor-prosa dt { font-weight: 700; }
+.leitor-prosa dd { margin: 0 0 0.6em 1.25rem; }
+/* tabelas (feed GFM ou HTML colado): a folha é uma só, a tabela entra nela */
+.leitor-prosa .prosa-tabela { width: 100%; border-collapse: collapse; margin: 0 0 var(--prosa-gap); font-size: 0.85em; }
+.leitor-prosa .prosa-tabela caption {
+  font-family: "Verdana", "Geneva", Tahoma, sans-serif; font-size: var(--prosa-legenda);
+  letter-spacing: 0.02em; color: var(--ink-dim); text-align: left; padding-bottom: 0.5rem;
+}
+.leitor-prosa .prosa-tabela th { text-align: left; font-weight: 700; padding: 0 0.75rem 0.4rem 0; border-bottom: 1px solid var(--hot); }
+.leitor-prosa .prosa-tabela td { padding: 0.45rem 0.75rem 0.45rem 0; border-bottom: 1px solid var(--ink-dim); vertical-align: top; }
+.leitor-prosa .prosa-tabela :is(p, ul, ol) { margin: 0 0 0.3em; }
+
+/* citação: filete + itálico, autor assinado em tipo de cabeçalho */
+.leitor-prosa .prosa-citacao {
+  margin: var(--prosa-secao) 0; padding: 0.15rem 0 0.15rem 1.2rem;
+  border-left: 4px solid var(--hot); font-style: italic;
+}
+.leitor-prosa .prosa-citacao p { margin-bottom: 0.7em; }
+.leitor-prosa .prosa-citacao > :last-child { margin-bottom: 0; }
+.leitor-prosa .prosa-citacao--abertura { margin-top: 0; font-size: 1.1em; }
+.leitor-prosa .prosa-citacao-autor {
+  font-family: "Verdana", "Geneva", Tahoma, sans-serif; font-size: var(--prosa-nota);
+  margin-top: 0.6rem; font-weight: 700; text-align: right; letter-spacing: 0.04em;
+}
+.leitor-prosa .prosa-citacao-autor :is(em, strong) { font: inherit; }
+
+/* figura: centrada, com respiro; legenda pequena centrada */
+.leitor-prosa .prosa-figa { margin: var(--prosa-secao) auto; text-align: center; }
+.leitor-prosa .prosa-figa > :last-child { margin-bottom: 0; }
+.leitor-prosa .prosa-figa img { display: block; margin: 0 auto; width: auto; height: auto; max-width: 100%; }
+.leitor-prosa .prosa-figa img[width] { width: auto; }
+.leitor-prosa .prosa-figa--cheia img { width: 100%; }
+.leitor-prosa .prosa-figa--media img { width: min(100%, 30rem); }
+.leitor-prosa .prosa-figa--micada img { width: min(100%, 15rem); }
+.leitor-prosa .prosa-legenda {
+  font-family: "Verdana", "Geneva", Tahoma, sans-serif; font-size: var(--prosa-legenda);
+  line-height: 1.5; text-align: center; color: var(--tinta-fraca);
+  margin-top: 0.5rem; max-width: 40ch; margin-inline: auto;
+}
+.leitor-prosa .prosa-legenda :is(em, strong, span, a) { font: inherit; }
+.leitor-prosa .prosa-figa-link { display: block; }
+/* a foto não herda o fundo âmbar do link (:hover global de âncora): no hover
+   ela ganha só o filete da régua — nada de moldura amarela em volta da imagem */
+.leitor-prosa .prosa-figa-link:hover { background: transparent; text-decoration: none; }
+.leitor-prosa .prosa-figa-link:hover img,
+.leitor-prosa .prosa-figa-link:focus-visible img { box-shadow: 0 0 0 1px var(--hot); }
+
+/* divisores, epígrafe, fecho, notas */
+.leitor-prosa .prosa-divisor { border: 0; border-top: 1px solid var(--hot); height: 0; margin: 1.6rem 0; width: 100%; }
+.leitor-prosa .prosa-abertura { font-weight: 400; }
+.leitor-prosa section[data-footnotes] {
+  border-top: 1px solid var(--hot); padding-top: 1rem; margin-top: 2.2rem;
+  font-size: 0.8rem; line-height: 1.5;
+}
+.leitor-prosa section[data-footnotes] h2 {
+  font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--hot);
+  line-height: 1.3; margin-top: 0; padding-bottom: 0.5rem; border-bottom: 1px solid var(--regra);
+}
+.leitor-prosa section[data-footnotes] :is(ol, li) { font-size: inherit; }
+.leitor-prosa section[data-footnotes] :is(a) { text-decoration: none; color: var(--hot); }
+@media (min-width: 1100px) { .leitor-prosa section[data-footnotes] { display: none; } }
+
+/* abaixo da régua lateral a folha é UMA coluna: cabeçalho, corpo, ações, fecho,
+   saída e vizinhas têm a mesma linha de texto, então todas começam e terminam
+   na mesma borda. A largura da linha acompanha o corpo (30 × tamanho da fonte),
+   que é o que enche o painel do app e o tablet sem virar coluna estreita.
+   Colado na esquerda parece desalinhado no tablet, no painel estreito do app e
+   no smartphone. Acima de 1100px a régua de notas ocupa a banda da direita e a
+   coluna fica encostada à esquerda de propósito. */
+@media (max-width: 1099.98px) {
+  .layer-wrap { max-width: calc(var(--medida-leitor) + 3rem); }
+  .leitor { max-width: calc(var(--medida-leitor) + 3rem); }
+  .leitor-cabeca, .leitor-prosa, .leitor-acoes, .leitor-fecho, .leitor-amostra {
+    width: min(100%, var(--medida-leitor)); max-width: none; margin-inline: auto;
+  }
+  /* saída e vizinhas são moldura, não texto: ocupam a largura da folha, como o
+     rodapé e o rádio, e o texto delas entra no mesmo recuo da coluna */
+  .leitor-salida { padding-inline: 1.5rem; margin-top: 1.5rem; }
+  .leitor-nav-wrap { margin: 1.25rem auto 1.25rem; }
+  /* no painel largo a moldura das vizinhas bate no prumo das outras caixas
+     (main tem respiro próprio de 0.75rem, as caixas do rodapé não) — a regra
+     definitiva está no bloco "prumo do chrome" no fim da folha */
+  /* o respiro no fim da página é do rodapé (margin-bottom), não do main:
+     ele não pode inflar o vão entre o artigo e as caixas abaixo dele */
+  main.layer-wrap { padding-bottom: 0; }
+  /* a barra fixa de navegação pousa na borda da folha, não na borda da tela */
+  .pill { padding-inline: clamp(1rem, calc((100vw - var(--medida-leitor) - 3rem) / 2 + 1.5rem), 12rem); }
+  .leitor h1, .leitor-resumo { max-width: none; }
+  .leitor-meta { line-height: 1.8; }
+  .leitor-acoes { margin-bottom: 1.25rem; }
+  .leitor-fecho { margin-top: 1.5rem; margin-bottom: 1.75rem; }
+  .leitor-cabeca { padding-top: 1.25rem; }
+  /* notas abaixo da régua: o último parágrafo não cola na régua e o título
+     das notas tem ar antes da lista (comentário 6: espaçamento de telemóvel) */
+  .leitor-prosa section[data-footnotes] { margin-top: 2.75rem; padding-top: 1.25rem; }
+  .leitor-prosa section[data-footnotes] h2 { padding-bottom: 0.75rem; margin-bottom: 1.125rem; }
+  .leitor-prosa section[data-footnotes] li { margin-bottom: 0.5rem; }
+}
 .leitor-fecho {
-  margin: 1.875rem 0 0; padding-top: 0.875rem; border-top: 1px solid var(--hot);
-  font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-dim);
+  font-size: 1.05rem; line-height: 1.6; padding: 1rem 0 0;
+  border-top: 1px solid var(--regra); margin-top: 2.2rem; max-width: var(--prosa-medida);
 }
-.leitor-fecho a { color: var(--hot); }
-.leitor-nav-wrap { max-width: 47.5rem; margin: 2.5rem auto 0; padding: 0 1.5rem; }
+.leitor-fecho p { margin: 0 0 0.6em; }
+.leitor-fecho a { color: var(--hot); text-decoration: underline; text-underline-offset: 0.18em; }
+.leitor-fecho .leitor-assinatura { color: var(--tinta-fraca); font-size: 0.9em; }
 .leitor-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--hot); border: 1px solid var(--hot); }
 .leitor-nav a, .leitor-nav .vazio { background: var(--canvas); padding: 1rem 1.125rem; text-decoration: none; display: block; }
 .leitor-nav .meta { display: block; font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 0.375rem; }
@@ -324,11 +514,12 @@ img { display: block; max-width: 100%; }
 .leitor-nav a:hover { background: var(--band); }
 .leitor-nav a:hover * { color: var(--paper); }
 .leitor-amostra {
-  max-width: 47.5rem; margin: 1.625rem auto 0; padding: 0.875rem 1.125rem;
+  max-width: var(--coluna-leitor); margin: 1.625rem auto 0; padding: 0.875rem 1.125rem;
   border: 1px dashed var(--hot); font-size: 0.6875rem; letter-spacing: 0.06em; color: var(--ink-dim);
 }
 .leitor-amostra b { color: var(--hot); text-transform: uppercase; letter-spacing: 0.14em; }
 .leitor-amostra .mono { font-family: monospace; }
+
 
 /* ---------- references rotator ---------- */
 .inspo { display: grid; grid-template-columns: 9.375rem 1fr; }
@@ -362,7 +553,7 @@ img { display: block; max-width: 100%; }
 
 /* ---------- footer ---------- */
 .foot {
-  margin-top: 1.625rem; margin-bottom: 3rem; border: 1px solid var(--hot); background: var(--canvas-deep);
+  margin-top: 1.25rem; margin-bottom: 3rem; border: 1px solid var(--hot); background: var(--canvas-deep);
   padding: 1rem 1.25rem 3.5rem; display: flex; gap: 1rem 1.375rem; flex-wrap: wrap; justify-content: space-between;
 }
 .foot .fine { font-size: 0.625rem; font-weight: 400; letter-spacing: 0.1em; opacity: 0.85; max-width: 22.5rem; text-align: right; }
@@ -377,29 +568,38 @@ img { display: block; max-width: 100%; }
 .foot-recibo span { font-family: inherit; font-size: inherit; font-weight: 400; letter-spacing: inherit; color: inherit; }
 
 /* ---------- pinned marquee ---------- */
+/* faixa de rodapé discreta: régua fina, tinta apagada, corpo pequeno — ela
+   acompanha a leitura, não disputa atenção com ela (desktop e telemóvel) */
 .marquee {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 38;
   display: flex; align-items: stretch;
-  border-top: 1px solid var(--hot);
+  border-top: 1px solid var(--regra);
   background: var(--canvas-deep);
+  color: var(--ink-dim);
 }
 .marquee:before {
-  content: ""; background: linear-gradient(90deg, var(--ink), var(--coral), var(--sol));
-  height: 3px; position: absolute; top: 0; left: 0; right: 0;
+  content: ""; background: var(--regra);
+  height: 1px; position: absolute; top: 0; left: 0; right: 0;
 }
 .marquee .cap {
   display: flex; align-items: center;
   padding: 0.375rem 0.75rem; white-space: nowrap;
   text-transform: lowercase; letter-spacing: 0.1em; text-decoration: none;
+  font-size: 0.72rem; color: var(--ink-dim);
 }
-.marquee .cap:hover { background: var(--band); color: var(--paper); }
+.marquee .cap:hover, .marquee .mpause:hover { background: var(--band); color: var(--paper); }
 .marquee .mpause {
   background: none; border: 0; cursor: pointer;
-  font: inherit; letter-spacing: 0.1em; color: var(--ink); text-transform: lowercase;
+  font: inherit; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--ink-dim); text-transform: lowercase;
 }
 .marquee .track-wrap { overflow: hidden; flex: 1; display: flex; align-items: center; }
-.marquee .track { display: inline-flex; white-space: nowrap; animation: scroll-marquee 70s linear infinite; }
-.marquee .track span { padding: 0.625rem 1.5rem 0.625rem 0; }
+/* a frase não deve cortar no meio da palavra na borda da tela: as pontas esmaecem */
+.marquee .track-wrap {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+}
+.marquee .track { display: inline-flex; white-space: nowrap; animation: scroll-marquee 120s linear infinite; }
+.marquee .track span { font-size: 0.72rem; letter-spacing: 0.05em; padding: 0.45rem 1.5rem 0.45rem 0; }
 .marquee.paused .track, .marquee .track-wrap:hover .track, .marquee .track-wrap:focus-within .track { animation-play-state: paused; }
 @keyframes scroll-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee .track { animation: none; } .marquee .track-wrap { overflow-x: auto; } .ledger .row { transition: none; } }
@@ -452,7 +652,27 @@ img { display: block; max-width: 100%; }
   .leitor { padding: 1.125rem 1rem 0.5rem; }
   .leitor-nav-wrap { padding: 0 1rem; }
   .leitor-nav { grid-template-columns: 1fr; }
+  .leitor-nav a { padding: 1.125rem 1rem; }
+  .leitor-nav .meta { margin-bottom: 0.5rem; }
+  .leitor-nav .nav-t { font-size: 0.9375rem; }
+  /* dateline da masthead: uma faixa só, nº à esquerda / data+tempo à direita,
+     igual ao desktop — no telemóvel não empilha em duas linhas */
+  /* (a regra definitiva está no bloco "v3 responsive overrides", mais abaixo) */
+  /* faixa do rodapé no telemóvel: baixa e lenta, não rouba a tela */
+  .marquee .track span { font-size: 0.65rem; padding: 0.3rem 1rem 0.3rem 0; }
+  .marquee .cap, .marquee .mpause { font-size: 0.62rem; padding: 0.3rem 0.5rem; }
   .leitor-amostra { margin-left: 1rem; margin-right: 1rem; }
+  /* tipografia de leitura no celular: metadado legível, subtítulo leve, alvo de toque */
+  .leitor-meta { font-size: 0.72rem; line-height: 1.75; gap: 0.35rem 1em; }
+  .leitor h1 { font-size: 1.5rem; line-height: 1.15; letter-spacing: 0; }
+  .leitor-resumo { font-weight: 400; font-size: 1.0625rem; line-height: 1.5; color: var(--ink-dim); }
+  .prosa-legenda { font-size: 0.7rem; max-width: 34ch; }
+  .leitor-prosa .prosa-tabela { display: block; overflow-x: auto; font-size: 0.8em; }
+  .leitor-prosa .prosa-tabela th, .leitor-prosa .prosa-tabela td { padding-right: 0.75rem; }
+  .leitor-acoes { flex-wrap: wrap; gap: 0.5rem; }
+  .leitor-citar-campo { flex-direction: column; align-items: stretch; }
+  .leitor-citar-campo input { flex: 1 1 auto; width: 100%; min-height: 2.5rem; }
+  .leitor-citar-btn, .leitor-citar-ok { min-height: 2.5rem; padding: 0.5rem 0.875rem; }
 }
 
 /* ---------- countdown (próxima edição) ---------- */
@@ -581,18 +801,20 @@ img { display: block; max-width: 100%; }
   .lead-fig { aspect-ratio: 1 / 1; }
   .lead-fig img { object-position: center 20%; }
   .inspo .face { aspect-ratio: 1 / 1; min-height: 0; } .inspo .face img { object-position: center 15%; }
-  .dateline { flex-direction: column; gap: 0.25rem; }
+  /* dateline da masthead no telemóvel: a MESMA faixa do desktop (nº à esquerda,
+     data+tempo à direita), uma linha só — não empilha em duas. Quem tem texto
+     comprido ("mande seu texto") continua dobrando em vez de estourar a tela. */
+  .dateline { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.35rem 0.75rem; font-size: 0.68rem; }
 }
 
-.leitor-prosa img { max-width: 100%; height: auto; }
-.leitor-prosa figure { margin: 1.5em 0; }
+/* (img e figure da prosa: regras no bloco do leitor, acima) */
 
 /* destaque: card unico ocupa o retangulo inteiro */
 .ledger.feed .card:only-child { grid-column: 1 / -1; }
 .ledger.feed .card:only-child .title { font-size: 1.75rem; }
 .ledger.feed .card:only-child .sum { max-width: none; font-size: 1.125rem; }
 /* ---------- anos 2000 ---------- */
-.amp { margin: 1.5rem auto 1rem; border: 1px solid var(--hot); font-family: monospace; }
+.amp { margin: 1.25rem auto 1rem; border: 1px solid var(--hot); font-family: monospace; }
 .amp-barra { display: flex; justify-content: space-between; padding: 0.25rem 0.625rem; background: var(--band); color: var(--paper); text-transform: uppercase; letter-spacing: .1em; }
 .amp-visor { display: flex; align-items: center; gap: 0.75rem; margin: 0.5rem; padding: 0.625rem; background: var(--band); color: var(--paper); }
 #radio-tempo { font-size: clamp(0.875rem, 2.8vw, 1.125rem); color: var(--sol); white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -604,10 +826,10 @@ img { display: block; max-width: 100%; }
 @keyframes eq { to { height: 1.25rem; } }
 .amp-prog { margin: 0 0.5rem 0.5rem; height: 0.625rem; border: 1px solid var(--hot); cursor: pointer; touch-action: none; position: relative; }
 .amp-prog i { display: block; width: 0; height: 100%; background: var(--sol); pointer-events: none; }
-.amp-botoes { display: flex; flex-wrap: wrap; gap: 0.375rem; padding: 0.5rem; }
-.amp-botoes button { font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--hot); padding: 0.3125rem 0.625rem; }
+.amp-botoes { display: flex; flex-wrap: wrap; gap: 0.625rem; padding: 0.625rem; }
+.amp-botoes button { font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--hot); padding: 0.5rem 0.75rem; }
 #radio-vol { margin-left: auto; }
-.y2k { text-align: center; margin: 1.5rem auto; border: 1px solid var(--hot); padding: 0.875rem; font-family: monospace; }
+.y2k { text-align: center; margin: 1.25rem auto 1rem; border: 1px solid var(--hot); padding: 0.875rem; font-family: monospace; }
 .odometro { display: inline-flex; gap: 2px; vertical-align: middle; }
 .odometro b { background: var(--band); color: var(--sol); padding: 0.1875rem 0.3125rem; font-size: 1rem; }
 .y2k-botao { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
@@ -626,14 +848,14 @@ img { display: block; max-width: 100%; }
 
 /* footer stack (radio / y2k / foot) shares the sheet column with main's boxes:
    border edges align with the content column on desktop AND on phones (12px inset) */
-#radio-box, .y2k, .foot { width: min(46rem, 100% - 1.5rem); margin-inline: auto; }
+#radio-box, .y2k, .foot { width: min(var(--coluna-leitor), 100% - 1.5rem); margin-inline: auto; }
 
 h1, h2, h3, .band, .pill .topnav a, .navpanel a { font-family: "Trebuchet MS", "Lucida Grande", sans-serif; }
 
 /* seletor de canal da radio (gen z / millennials) */
-.amp-canais { display: flex; gap: 0.375rem; padding: 0 0.5rem 0.375rem; }
+.amp-canais { display: flex; gap: 0.625rem; padding: 0 0.625rem 0.625rem; }
 .amp-canais button {
-  flex: 1; padding: 0.1875rem 0.5rem; border: 1px solid var(--hot);
+  flex: 1; padding: 0.5rem 0.625rem; min-height: 2.75rem; border: 1px solid var(--hot);
   background: transparent; color: var(--ink); font: inherit;
   font-size: 0.6875rem; text-transform: uppercase; letter-spacing: .08em; cursor: pointer;
 }
@@ -663,6 +885,8 @@ svg circle[fill="#fff8f7"] { fill: var(--canvas); }
     --hot: #edebe7;           /* hairlines + labels, inverted */
     --focus: #edebe7;
     --celula: #120033;
+    --regra: rgba(237, 235, 231, 0.28);
+    --tinta-fraca: rgba(237, 235, 231, 0.62);
     color-scheme: dark;
   }
 }
@@ -675,6 +899,8 @@ svg circle[fill="#fff8f7"] { fill: var(--canvas); }
   --hot: #edebe7;
   --focus: #edebe7;
   --celula: #120033;
+  --regra: rgba(237, 235, 231, 0.28);
+  --tinta-fraca: rgba(237, 235, 231, 0.62);
   color-scheme: dark;
 }
 
@@ -729,14 +955,16 @@ svg circle[fill="#fff8f7"] { fill: var(--canvas); }
 @media (min-width: 1100px) {
   .leitor.has-sidenotes {
     position: relative;
-    max-width: 55rem;
-    padding-right: 16.5rem;
+    max-width: 52rem;
+    padding-right: 15rem;
   }
+  /* a medida de leitura é UMA (30rem = 600px) para artigo com e sem notas:
+     a régua (12rem) ocupa a banda da direita da mesma folha, nunca troca a coluna */
   .sidenotes-rail {
     position: absolute;
     top: 0;
     right: 1.5rem;
-    width: 13.5rem;
+    width: 12rem;
   }
   .sidenote {
     position: absolute;
@@ -748,6 +976,11 @@ svg circle[fill="#fff8f7"] { fill: var(--canvas); }
     line-height: 1.45;
     color: var(--ink-dim);
     transition: border-color 0.15s, background-color 0.15s;
+  }
+  .sidenotes-titulo {
+    position: absolute; top: 0; left: 0; right: 0;
+    font-size: 0.625rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--hot);
+    line-height: 1.2; border-bottom: 1px solid var(--regra); padding-bottom: 0.4rem;
   }
   .sidenote-num {
     display: inline-block;
@@ -764,4 +997,43 @@ svg circle[fill="#fff8f7"] { fill: var(--canvas); }
     background: var(--canvas-deep);
     color: var(--ink);
   }
+}
+
+/* abaixo da régua (tablet/celular): as notas viram bloco de fim de texto */
+.leitor-prosa section[data-footnotes] {
+  margin-top: var(--prosa-secao); padding-top: 0.875rem;
+  border-top: 1px solid var(--hot);
+}
+.leitor-prosa section[data-footnotes] > :first-child { margin-top: 0; }
+.leitor-prosa section[data-footnotes] ol { list-style: decimal; padding-left: 1.75rem; margin-bottom: 0; }
+.leitor-prosa section[data-footnotes] li { font-size: 0.875rem; line-height: 1.5; color: var(--ink-dim); margin-bottom: 0.6em; }
+.leitor-prosa section[data-footnotes] li * { font-size: inherit; line-height: inherit; color: inherit; font-weight: 400; }
+.leitor-prosa section[data-footnotes] p { display: inline; }
+.leitor-prosa [data-footnote-backref] { display: inline-block; margin-left: 0.375rem; color: var(--hot); text-decoration: none; }
+.leitor-prosa [data-footnote-ref] { color: var(--hot); }
+
+/* telemóvel/tablet: as notas precisam de ar próprio (comentário 6 — "near 0
+   spacing between the div and the notes above"). Esta regra vem DEPOIS do
+   bloco acima, na mesma especificidade, então é ela que vale abaixo da régua. */
+@media (max-width: 1099.98px) {
+  .leitor-prosa section[data-footnotes] { margin-top: 2.75rem; padding-top: 1.25rem; }
+  .leitor-prosa section[data-footnotes] > :first-child { margin-top: 0; }
+  .leitor-prosa section[data-footnotes] h2 { padding-bottom: 0.75rem; margin-bottom: 1.125rem; }
+  .leitor-prosa section[data-footnotes] ol { padding-left: 1.25rem; margin-bottom: 0; }
+  .leitor-prosa section[data-footnotes] li { margin-bottom: 0.625rem; }
+}
+
+/* ---------- prumo do chrome (uma linha só, em toda largura) ----------
+   As caixas de fora do main (#radio-box, .y2k, .foot) são .layer-wrap: batem
+   na borda da folha. A navegação das vizinhas é filha direta do main e herdava
+   o respiro de 0.75rem dele, ficando 12px para dentro — duas linhas verticais
+   na mesma página. Acima de 552px (34.5rem = a folha de 33rem + 1.5rem de
+   respiro de cada lado) as caixas param de encolher e passam a borda da folha;
+   é aí que o escape liga. Abaixo disso o main é largura total e as caixas já
+   insetam 12px, então escapá-las estouraria a tela. O portão antigo (681px)
+   deixava o painel do autor, 590px, de fora.
+   A fila de citação FICA com a coluna de texto de propósito: ela vive dentro
+   do cartão do artigo (`.leitor`, com respiro próprio) e é texto, não caixa. */
+@media (min-width: 552px) {
+  .leitor-nav-wrap { width: calc(100% + 1.5rem); margin-inline: -0.75rem; }
 }

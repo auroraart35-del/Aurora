@@ -2,6 +2,10 @@ media:
   input: public/uploads
   output: /uploads
 
+settings:
+  content:
+    merge: true
+
 content:
   - name: indicacoes
     label: Indicações da semana
@@ -219,12 +223,20 @@ content:
     path: src/content/ensaios
     format: yaml-frontmatter
     filename: '{primary}.md'
+    view:
+      primary: titulo
+      fields: [titulo, autor, data, tag]
+      sort: [data, titulo, autor]
+      search: [titulo, autor, tag]
+      default: { sort: data, order: desc }
+    create:
+      label: Novo ensaio
     fields:
       - name: titulo
         label: Título
         type: string
         required: true
-        description: 'Título do ensaio.'
+        description: 'Título do ensaio. O arquivo é nomeado por ele: `{primary}.md`.'
       - name: autor
         label: Autor / Heterónimo
         type: string
@@ -234,19 +246,35 @@ content:
         label: Data de publicação
         type: date
         required: true
+        description: 'Define a ordem do acervo e o nº da publicação. Texto de anos antigos: use a data aproximada e deixe **Data de edição** para a referência completa.'
+      - name: pubDate
+        label: Data de edição (referência)
+        type: string
+        description: 'Livre. Não altera a ordem; fica guardada no arquivo. Ex.: `1958`.'
       - name: edicao
         label: Edição
         type: string
         description: 'Edição temática opcional (agrupa ensaios em /edicoes).'
+      - name: dossie
+        label: Dossiê
+        type: string
+        description: 'Sinônimo antigo de edição: usado quando o campo Edição está vazio.'
       - name: tag
         label: Tag
         type: string
+        default: ensaio
+      - name: destaque
+        label: Destaque
+        type: boolean
+        description: 'Marca o texto para vitrines; hoje nenhuma página lê esta marca.'
       - name: resumo
         label: Resumo
         type: text
+        description: 'Uma ou duas frases. Sai abaixo do título e no índice.'
       - name: body
         label: Corpo do ensaio
         type: rich-text
+        description: 'O corpo vai para a folha única de artigo (docs/leitor.md). Regras: parágrafo = parágrafo; título de seção = H2; citação = citação bloco; nota de rodapé = `[^1]` com as notas no fim; imagem = imagem simples, a legenda vem da linha subentendida. Não use HTML de estilo, cores nem fontes.'
 
   - name: edicoes_lista
     label: Edições — cadernos temáticos

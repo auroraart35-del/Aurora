@@ -1,8 +1,10 @@
 ---
+// Publicação (feed do Substack) — folha única de artigo (LeitorArtigo).
 import Gazeta from '../../layouts/Gazeta.astro';
-import LeitorTools from '../../components/LeitorTools.astro';
+import LeitorArtigo from '../../components/LeitorArtigo.astro';
 import { site, posts } from '../../data/site.js';
-import { getCatalogoEnsaios, slugifyEdicao } from '../../data/ensaios.js';
+import { getCatalogoEnsaios } from '../../data/ensaios.js';
+import { normalizarProsa } from '../../data/prosa.js';
 
 export function getStaticPaths() {
   return posts.map((p) => ({ params: { slug: p.id }, props: { p } }));
@@ -17,84 +19,26 @@ const anterior = i >= 0 ? catalogo[i + 1] ?? null : null;
 const proxima = i > 0 ? catalogo[i - 1] ?? null : null;
 const autor = p.autor || site.nome;
 const edicao = p.edicao?.trim() || p.dossie?.trim();
-import AustroBoros from '../../components/AustroBoros.astro';
+
+const bruto = p.html || (p.corpo || []).map((par) => `<p>${par}</p>`).join('');
+const html = normalizarProsa(bruto);
+const imagem = p.html?.match(/<img[^>]*src="([^"]+)"/)?.[1];
 ---
 
-<Gazeta title={`${p.titulo} — Aurora Coletivo`} desc={p.resumo || p.titulo} image={p.html?.match(/<img[^>]*src="([^"]+)"/)?.[1]} tipo="article">
-  <div class="dateline">
-    <span>nº {atual.numero}</span>
-    <span>{p.data} · {p.tempo}</span>
-  </div>
-
-  <AustroBoros />
-
-  <p style="max-width:47.5rem;margin:1.25rem auto 0;padding:0 1.5rem">
-    <a class="leitor-back" href={`${base}publicacoes/`}>← índice · arquivo</a>
-  </p>
-
-  <article class="leitor" id="leitor-artigo" data-titulo={p.titulo} data-autor={autor}>
-    <header>
-      <div class="leitor-meta">
-        <span><b>nº {atual.numero}</b> · publicação {i + 1} de {catalogo.length}</span>
-        <span>{p.data} · {p.tempo}</span>
-        <span>{autor}</span>
-        {edicao && (
-          <a class="leitor-edicao" href={`${base}edicoes/${slugifyEdicao(edicao)}/`}>
-            edição: {edicao}
-          </a>
-        )}
-      </div>
-      <h1>{p.titulo}</h1>
-      <p class="leitor-resumo">{p.resumo}</p>
-    </header>
-
-    <div class="leitor-prosa">
-      {p.html ? <Fragment set:html={p.html} /> : p.corpo.map((par) => <p>{par}</p>)}
-    </div>
-
-    <div class="leitor-acoes">
-      <button type="button" class="leitor-citar-btn" id="copiar-citacao">copiar citação</button>
-    </div>
-
-    <p class="leitor-fecho">
-      publicada antes do sol · lida em voz alta na ata ·
-      <a href={site.substack} rel="noopener noreferrer" target="_blank">assinar a lista ↗</a>
-    </p>
-  </article>
-
-  <LeitorTools />
-
-  <nav class="leitor-nav-wrap" aria-label="publicações vizinhas">
-    <div class="leitor-nav">
-      {anterior ? (
-        <a href={anterior.url}>
-          <span class="meta">← nº {anterior.numero}</span>
-          <span class="nav-t">{anterior.titulo}</span>
-        </a>
-      ) : (
-        <span class="vazio">
-          <span class="meta">← publicação</span>
-          <span class="nav-t">esta é a mais antiga no arquivo</span>
-        </span>
-      )}
-      {proxima ? (
-        <a href={proxima.url}>
-          <span class="meta">nº {proxima.numero} →</span>
-          <span class="nav-t">{proxima.titulo}</span>
-        </a>
-      ) : (
-        <span class="vazio">
-          <span class="meta">publicação →</span>
-          <span class="nav-t">a próxima chega antes do sol</span>
-        </span>
-      )}
-    </div>
-  </nav>
-
-  {!site.substackReal && (
-    <p class="leitor-amostra">
-      <b>amostra</b> — texto de demonstração: o leitor e o índice passam a ler o feed do Substack
-      quando ele existir — a troca é feita em <span class="mono">src/data/site.js</span>
-    </p>
-  )}
+<Gazeta title={`${p.titulo} — Aurora Coletivo`} desc={p.resumo || p.titulo} image={imagem} tipo="article">
+  <LeitorArtigo
+    titulo={p.titulo}
+    resumo={p.resumo}
+    autor={autor}
+    numero={atual.numero}
+    data={atual.data}
+    tempo={p.tempo}
+    posicao={`publicação ${i + 1} de ${catalogo.length}`}
+    edicao={edicao}
+    html={html}
+    anterior={anterior}
+    proxima={proxima}
+    substackUrl={p.link}
+    amostra={!site.substackReal}
+  />
 </Gazeta>

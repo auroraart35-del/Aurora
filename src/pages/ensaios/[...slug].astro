@@ -1,19 +1,20 @@
 ---
-import { render } from 'astro:content';
+// Ensaio (markdown do acervo) — mesma folha única de artigo (LeitorArtigo).
+// O markdown passa pelo mesmo canonicalizador da prosa do feed: uma só
+// tipografia para todo texto, vindo ele do Substack, do .md ou de um CMS.
 import Gazeta from '../../layouts/Gazeta.astro';
-import LeitorTools from '../../components/LeitorTools.astro';
+import LeitorArtigo from '../../components/LeitorArtigo.astro';
 import { site } from '../../data/site.js';
-import { getCatalogoEnsaios, slugifyEdicao } from '../../data/ensaios.js';
+import { getCatalogoEnsaios } from '../../data/ensaios.js';
+import { normalizarProsa } from '../../data/prosa.js';
+import { markdownToHtml } from 'satteri';
 
 export async function getStaticPaths() {
   const base = import.meta.env.BASE_URL;
   const catalogo = await getCatalogoEnsaios(base);
   return catalogo
     .filter((item) => item.origem === 'colecao' && item.entry)
-    .map((item) => ({
-      params: { slug: item.id },
-      props: { item },
-    }));
+    .map((item) => ({ params: { slug: item.id }, props: { item } }));
 }
 
 const { item } = Astro.props;
@@ -23,81 +24,27 @@ const i = catalogo.findIndex((x) => x.origem === 'colecao' && x.id === item.id);
 const atual = i >= 0 ? catalogo[i] : item;
 const anterior = i >= 0 ? catalogo[i + 1] ?? null : null;
 const proxima = i > 0 ? catalogo[i - 1] ?? null : null;
-
-const { Content } = await render(atual.entry);
 const autor = atual.autor || site.nome;
 const edicao = atual.edicao;
-const imagem = atual.entry.body?.match(/<img[^>]*src="([^"]+)"|!\[[^\]]*\]\(([^)\s]+)/)?.slice(1).find(Boolean);
-import AustroBoros from '../../components/AustroBoros.astro';
+
+const corpo = (atual.entry.body || '').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
+const { html: renderizado } = markdownToHtml(corpo, { gfm: true, smartPunctuation: true });
+const html = normalizarProsa(renderizado);
+const imagem = atual.entry.body?.match(/<img[^>]*src="([^"]+)"/)?.[1];
 ---
+
 <Gazeta title={`${atual.titulo} — Aurora Coletivo`} desc={atual.resumo || atual.titulo} image={imagem} tipo="article">
-  <div class="dateline">
-    <span>nº {atual.numero}</span>
-    <span>{atual.data} · {atual.tempo}</span>
-  </div>
-
-  <AustroBoros />
-
-  <p style="max-width:47.5rem;margin:1.25rem auto 0;padding:0 1.5rem">
-    <a class="leitor-back" href={`${base}publicacoes/`}>← índice · arquivo</a>
-  </p>
-
-  <article class="leitor" id="leitor-artigo" data-titulo={atual.titulo} data-autor={autor}>
-    <header>
-      <div class="leitor-meta">
-        <span><b>nº {atual.numero}</b> · publicação {i + 1} de {catalogo.length}</span>
-        <span>{atual.data} · {atual.tempo}</span>
-        <span>{autor}</span>
-        {edicao && (
-          <a class="leitor-edicao" href={`${base}edicoes/${slugifyEdicao(edicao)}/`}>
-            edição: {edicao}
-          </a>
-        )}
-      </div>
-      <h1>{atual.titulo}</h1>
-      {atual.resumo && <p class="leitor-resumo">{atual.resumo}</p>}
-    </header>
-
-    <div class="leitor-prosa">
-      <Content />
-    </div>
-
-    <div class="leitor-acoes">
-      <button type="button" class="leitor-citar-btn" id="copiar-citacao">copiar citação</button>
-    </div>
-
-    <p class="leitor-fecho">
-      publicada antes do sol · lida em voz alta na ata ·
-      <a href={site.substack} rel="noopener noreferrer" target="_blank">assinar a lista ↗</a>
-    </p>
-  </article>
-
-  <LeitorTools />
-
-  <nav class="leitor-nav-wrap" aria-label="publicações vizinhas">
-    <div class="leitor-nav">
-      {anterior ? (
-        <a href={anterior.url}>
-          <span class="meta">← nº {anterior.numero}</span>
-          <span class="nav-t">{anterior.titulo}</span>
-        </a>
-      ) : (
-        <span class="vazio">
-          <span class="meta">← publicação</span>
-          <span class="nav-t">esta é a mais antiga no arquivo</span>
-        </span>
-      )}
-      {proxima ? (
-        <a href={proxima.url}>
-          <span class="meta">nº {proxima.numero} →</span>
-          <span class="nav-t">{proxima.titulo}</span>
-        </a>
-      ) : (
-        <span class="vazio">
-          <span class="meta">publicação →</span>
-          <span class="nav-t">a próxima chega antes do sol</span>
-        </span>
-      )}
-    </div>
-  </nav>
+  <LeitorArtigo
+    titulo={atual.titulo}
+    resumo={atual.resumo}
+    autor={autor}
+    numero={atual.numero}
+    data={atual.data}
+    tempo={atual.tempo}
+    posicao={`publicação ${i + 1} de ${catalogo.length}`}
+    edicao={edicao}
+    html={html}
+    anterior={anterior}
+    proxima={proxima}
+  />
 </Gazeta>

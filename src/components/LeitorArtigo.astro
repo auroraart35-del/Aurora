@@ -1,0 +1,127 @@
+---
+/**
+ * LeitorArtigo — a folha única de artigo do site (publicações e ensaios).
+ *
+ * Mesma dateline, mesmo cabeçalho, mesma prosa canônica, mesmo fecho, mesma
+ * régua de publicações vizinhas. Quem escreve entrega texto (docs/leitor.md);
+ * a tipografia é decidida aqui e em gazeta.css. Nada de estilo por artigo.
+ *
+ * Ganchos que outros módulos lêem — não renomear:
+ *   #leitor-artigo [data-titulo] [data-autor]  (citação do LeitorTools)
+ *   .leitor-prosa (notas na lateral, citar trecho)
+ *   #copiar-citacao, #citar-trecho, #citacao-estado
+ */
+import AustroBoros from "./AustroBoros.astro";
+import LeitorTools from "./LeitorTools.astro";
+import { site } from "../data/site.js";
+import { slugifyEdicao } from "../data/ensaios.js";
+
+interface Vizinha {
+  url: string;
+  numero: string;
+  titulo: string;
+}
+
+interface Props {
+  titulo: string;
+  resumo?: string;
+  autor: string;
+  numero: string;
+  data: string;
+  tempo: string;
+  posicao: string;
+  edicao?: string;
+  html: string;
+  anterior?: Vizinha | null;
+  proxima?: Vizinha | null;
+  amostra?: boolean;
+  substackUrl?: string;
+}
+
+const {
+  titulo, resumo, autor, numero, data, tempo, posicao, edicao,
+  html, anterior, proxima, amostra, substackUrl,
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+const edicaoHref = edicao ? `${base}edicoes/${slugifyEdicao(edicao)}/` : null;
+---
+
+<div class="dateline">
+  <span>nº {numero}</span>
+  <span>{data} · {tempo}</span>
+</div>
+
+<AustroBoros />
+
+<p class="leitor-salida">
+  <a class="leitor-back" href={`${base}publicacoes/`}>← índice · arquivo</a>
+</p>
+
+<article class="leitor" id="leitor-artigo" data-titulo={titulo} data-autor={autor}>
+  <header class="leitor-cabeca">
+    <div class="leitor-meta">
+      <span><b>nº {numero}</b> · {posicao}</span>
+      <span>{data} · {tempo}</span>
+      <span>{autor}</span>
+      {edicao && edicaoHref && (
+        <a class="leitor-edicao" href={edicaoHref}>edição: {edicao}</a>
+      )}
+    </div>
+    <h1>{titulo}</h1>
+    {resumo && <p class="leitor-resumo">{resumo}</p>}
+  </header>
+
+  <div class="leitor-prosa">
+    <Fragment set:html={html} />
+  </div>
+
+  <div class="leitor-acoes">
+    <button type="button" class="leitor-citar-btn" id="copiar-citacao">copiar citação</button>
+  </div>
+
+  <p class="leitor-fecho">
+    publicada antes do sol · lida em voz alta na ata ·
+    {substackUrl ? (
+      <a href={substackUrl} rel="noopener noreferrer" target="_blank">ler no Substack ↗</a>
+    ) : (
+      <a href={site.substack} rel="noopener noreferrer" target="_blank">assinar a lista ↗</a>
+    )}
+  </p>
+</article>
+
+<LeitorTools />
+
+<nav class="leitor-nav-wrap" aria-label="publicações vizinhas">
+  <div class="leitor-nav">
+    {anterior ? (
+      <a href={anterior.url}>
+        <span class="meta">← nº {anterior.numero}</span>
+        <span class="nav-t">{anterior.titulo}</span>
+      </a>
+    ) : (
+      <span class="vazio">
+        <span class="meta">← publicação</span>
+        <span class="nav-t">esta é a mais antiga no arquivo</span>
+      </span>
+    )}
+    {proxima ? (
+      <a href={proxima.url}>
+        <span class="meta">nº {proxima.numero} →</span>
+        <span class="nav-t">{proxima.titulo}</span>
+      </a>
+    ) : (
+      <span class="vazio">
+        <span class="meta">publicação →</span>
+        <span class="nav-t">a próxima chega antes do sol</span>
+      </span>
+    )}
+  </div>
+</nav>
+
+{amostra && (
+  <p class="leitor-amostra">
+    <b>amostra</b> — texto de demonstração: o leitor e o índice passam a ler o feed do Substack
+    quando ele existir — a troca é feita em <span class="mono">src/data/site.js</span>
+  </p>
+)}

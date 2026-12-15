@@ -107,6 +107,7 @@
         article.classList.add('has-sidenotes');
         hiddenBlocks.forEach((el) => el.setAttribute('hidden', ''));
 
+        if (!rail) rail = article.querySelector(':scope > .sidenotes-rail');
         if (!rail) {
           rail = document.createElement('aside');
           rail.className = 'sidenotes-rail';
@@ -115,11 +116,16 @@
         } else {
           rail.textContent = '';
         }
+        // rótulo da régua: o "notas" fica no topo da banda, acima da primeira nota
+        const titulo = document.createElement('h2');
+        titulo.className = 'sidenotes-titulo';
+        titulo.textContent = 'notas';
+        rail.appendChild(titulo);
 
         noteEls = [];
-        const articleTop = article.getBoundingClientRect().top + window.scrollY;
-        let lastBottom = 0;
         const gap = 10;
+        const articleTop = article.getBoundingClientRect().top + window.scrollY;
+        let lastBottom = titulo.offsetTop + titulo.offsetHeight + gap;
 
         collected.forEach((item, i) => {
           const note = document.createElement('div');
