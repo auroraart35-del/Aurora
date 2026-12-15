@@ -49,7 +49,7 @@ Run `npm run build` after any change to `src/`, `astro.config.mjs`, `tsconfig.js
 - malformed JSON in any imported `src/data/*.json`
 - CSS that Vite rejects
 
-Green run at HEAD: `12 page(s) built in ~1.9s` — 11 routes + `404.html`, plus `dist/rss.xml`.
+Green run at HEAD: `15 page(s) built in ~2.3s` — 14 routes + `404.html`, plus `dist/rss.xml`.
 
 ### What it does not catch
 
@@ -105,7 +105,7 @@ Secrets never enter the repo: `ABACUS_ADMIN_KEY` and the Cloudflare/R2 tokens li
 
 ### CMS config gate
 
-`.pages.yml` registers 10 Pages CMS collections (`indicacoes`, `site`, `sobre`, `mortos`, `contato`, `datelines`, `edicoes`, `faixa`, `ensaios`, `edicoes_lista`) over the JSON stores plus the `ensaios` markdown collection, with media at `public/uploads` served from `/uploads`. The config must parse in the CMS admin: Pages CMS has no `markdown` field type, and using one invalidates the whole `.pages.yml` and breaks every collection. The ensaio body is `type: rich-text` (`.pages.yml:246-248`) — keep new fields to types Pages CMS supports.
+`.pages.yml` registers 10 Pages CMS collections (`indicacoes`, `site`, `sobre`, `mortos`, `contato`, `datelines`, `edicoes`, `faixa`, `ensaios`, `edicoes_lista`) over the JSON stores plus the `ensaios` markdown collection, with media at `public/uploads` served from `/uploads`. The config must parse in the CMS admin: Pages CMS has no `markdown` field type, and using one invalidates the whole `.pages.yml` and breaks every collection. The ensaio body is `type: rich-text` (`.pages.yml:249`) — keep new fields to types Pages CMS supports.
 
 ## Content and data coherence checks
 
@@ -113,7 +113,7 @@ The content stores are plain JSON files written by the CMS. Nothing machine-chec
 
 - every `/audio/...` and `/uploads/...` reference under `src/` resolves to a real file in `public/` — measured 2026-12-13: **61 unique references, 0 missing**
 - **placeholder pairs stay in agreement.** `edicoes_lista.json` is `[]` while `edicoes.json` carries the "Ainda não há edições da revista." notice. `indicacoes.json` is week `001` with 5 items while `indicacoes_acervo.json` is `[]` (the Monday archiver has not rolled a week yet). Publishing real editions or rolling real weeks means updating each pair together, not one file alone.
-- publication dates are never in the future: the `iso` field of `src/data/substack.json` and the 4 ensaios frontmatter dates
+- publication dates are never in the future: the `iso` field of `src/data/substack.json` and the 7 ensaios frontmatter dates
 - `indicacoes.json` → `itens[].capa` files exist, and the `muertos.json` portraits exist under `public/uploads/muertos/`
 - `datelines.json` has exactly one entry per page (`inicio`, `publicacoes`, `contato`)
 - `radio.json` has no duplicate `src` — **144 tracks**: 23 local `/audio/*.mp3`, 121 hosted on R2
@@ -245,13 +245,13 @@ curl -s -o /dev/null -w '%{size_download}B\n' -L https://www.ligaurora.com.br/_a
 ls -l dist/_astro/metodo.DAxkQmew.jpg
 ```
 
-Measured 2026-12-13: all 11 routes + `rss.xml` return 200 and a bogus path returns 404; article prose counts match dist (`23/23`, `98/98` — a served page may add one `<p>` from the marginal-notes rail); every `/uploads` reference returns 200; media bytes match exactly (`metodo` 259,495 B served == dist). Served HTML is a few hundred bytes above dist (hosting injection) — a large delta means the deploy is not serving this build.
+Measured 2026-12-14: all 14 routes + `rss.xml` return 200 and a bogus path returns 404; article prose counts match dist (`23/23`, `98/98` — a served page may add one `<p>` from the marginal-notes rail); every `/uploads` reference returns 200; media bytes match exactly (`metodo` 259,495 B served == dist). Served HTML is a few hundred bytes above dist (hosting injection) — a large delta means the deploy is not serving this build.
 
 <!-- VERIFY: production hosting facts — Vercel serving www.ligaurora.com.br at base "/" and the GitHub Pages deployment from deploy.yml (artifact ships public/CNAME, serving at the root), plus the availability of abacus.jasoncameron.dev and api.allorigins.win — are external services. Only the canonical URL (astro.config.mjs:5) and the domain (public/CNAME) are verifiable from the repository. -->
 
 ## Known gaps
 
-Plainly: no test covers the ~730 lines of client JS in `src/layouts/Gazeta.astro` or the five interactive components (radio queue, theme, session timer, cursor, reader tools). Client regressions — the mobile Safari blank render is the reference case — have been caught by humans on real devices and by byte-level comparisons against production. The cheapest gates that fit the project's constraints are a `node --test` file over the pure helpers, a build-time Zod pass over `src/data/*.json`, and a Playwright crawl of the 11 routes + `404.html`; the second is a build change, the third requires browser infrastructure the project does not have.
+Plainly: no test covers the ~810 lines of client JS in `src/layouts/Gazeta.astro` (+ `retro-audio.js`) or the five interactive components (radio queue, theme, session timer, cursor, reader tools). Client regressions — the mobile Safari blank render is the reference case — have been caught by humans on real devices and by byte-level comparisons against production. The cheapest gates that fit the project's constraints are a `node --test` file over the pure helpers, a build-time Zod pass over `src/data/*.json`, and a Playwright crawl of the 14 routes + `404.html`; the second is a build change, the third requires browser infrastructure the project does not have.
 
 ## Related docs
 

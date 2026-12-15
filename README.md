@@ -32,7 +32,7 @@ npm ci
 1. Instalar dependências: `npm ci`
 2. Subir o dev server: `npm run dev`
 3. Abrir a URL que o Astro imprime (padrão: `http://localhost:4321`)
-4. Build de produção: `npm run build` → saída 100% estática em `dist/` (12 HTML + `rss.xml`)
+4. Build de produção: `npm run build` → saída 100% estática em `dist/` (15 HTML + `rss.xml`)
 
 > Convenção de dev do repo (`AGENTS.md`): server em background com `astro dev --background`, gerenciado com `astro dev stop` / `astro dev status` / `astro dev logs`.
 
@@ -53,7 +53,7 @@ Três fontes alimentam o site:
 
 1. **Substack** — `scripts/substack.mjs` roda no CI a cada 6 h (cron `17 */6 * * *` do `deploy.yml`), lê o RSS de `https://orgaoaurora.substack.com/feed` (com fallback via proxy público `api.allorigins.win`), sanea o HTML com `sanitize-html`, faz merge por id e escreve `src/data/substack.json`; o workflow commita o arquivo quando há textos novos. Se o feed falhar, o script emite `::warning::` e sai `0` — o deploy continua com os textos anteriores.
 2. **Pages CMS** — editor em navegador, git-based, configurado por `.pages.yml`: 10 coleções, sendo 9 que escrevem JSON direto em `src/data/` (`site`, `sobre`, `contato`, `indicacoes`, `muertos`, `datelines`, `faixa`, `edicoes`, `edicoes_lista`) e 1 de markdown (`ensaios` → `src/content/ensaios/`). Uploads de mídia vão para `public/uploads/` e são servidos em `/uploads`. Toda edição chega como commit em `main` e dispara o rebuild.
-3. **Coleção `ensaios`** — markdown com frontmatter YAML em `src/content/ensaios/` (4 entradas hoje), schema Zod em `src/content.config.ts`. No `.pages.yml`, campos de corpo usam `type: rich-text` — o tipo `markdown` não existe no Pages CMS e invalida a configuração inteira.
+3. **Coleção `ensaios`** — markdown com frontmatter YAML em `src/content/ensaios/` (7 entradas hoje), schema Zod em `src/content.config.ts`. No `.pages.yml`, campos de corpo usam `type: rich-text` — o tipo `markdown` não existe no Pages CMS e invalida a configuração inteira.
 
 As indicações semanais também têm pipeline próprio: `arquivar-indicacoes.yml` roda `scripts/arquivar-indicacoes.mjs` (segundas 08:00 UTC + push em `src/data/indicacoes.json`) e arquiva a semana anterior em `src/data/indicacoes_acervo.json`.
 
@@ -99,14 +99,14 @@ Regras fixas do projeto: os filtros SVG de textura de jornal (`#print-fx`) são 
 ├── scripts/                      # 4 scripts Node de conteúdo/payload (substack · arquivar-indicacoes · optimize-images · md-img-lazy)
 ├── src/
 │   ├── content.config.ts         # schema Zod da coleção ensaios
-│   ├── content/ensaios/          # 4 ensaios em markdown (frontmatter YAML)
+│   ├── content/ensaios/          # 7 ensaios em markdown (frontmatter YAML)
 │   ├── data/                     # 12 JSON stores + site.js (ponto de troca) + ensaios.js (catálogo)
 │   ├── layouts/Gazeta.astro      # layout único: nav, rádio, marquee, rodapé, tema, transitions
 │   ├── components/               # LeitorTools · Amanhecer · Anos2000 · Cursor · AustroBoros
 │   ├── pages/                    # 9 rotas .astro + rss.xml.js (index, publicacoes, ensaios, edicoes, acervo, contato, 404)
 │   ├── assets/img/               # 3 JPEGs de capa processados pelo Astro
 │   └── styles/                   # gazeta.css (único) + fonts/ (4 woff2 self-hosted)
-├── public/                       # copiado verbatim para dist/: audio/ (23 MP3), uploads/ (46 arquivos), CNAME, favicons
+├── public/                       # copiado verbatim para dist/: audio/ (23 MP3), uploads/ (52 arquivos), CNAME, favicons
 └── docs/                         # docs do projeto + ensaio editorial do dono
 ```
 

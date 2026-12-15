@@ -3,10 +3,10 @@ gsd_state_version: "1.0"
 current_phase: 03
 current_phase_name: 3 Production gate & re-map
 status: re-synced; re-map done; visual gate pending owner review
-stopped_at: "2026-12-14: Re-intel sequence complete through docs — codebase map, graph, 7 project docs regenerated @ 96c1c4f; STATE/ROADMAP re-baselined. Next: Phase 3 visual gate (1440x900 + 390x844) + Phase 1 residuals. Build green (12 HTML + rss.xml, 1.9s)."
+stopped_at: "2026-12-14: Re-intel sequence complete through docs — codebase map, graph, 7 project docs regenerated @ 457ca1c; STATE/ROADMAP re-baselined. Next: Phase 3 visual gate (1440x900 + 390x844) + Phase 1 residuals. Build green (12 HTML + rss.xml, 1.9s)."
 last_updated: "2026-12-14T02:32:47.783Z"
 last_activity: 2026-12-14
-state_head: 96c1c4ff0663f9982b879bd4260423ccfeb55698
+state_head: 457ca1cd6e789db0f8697f54e480e2af15b26d14
 progress:
   total_phases: 3
   completed_phases: 2
@@ -17,9 +17,11 @@ progress:
 
 # Project State
 
-Re-baselined 2026-12-14 from the code at HEAD `96c1c4f` (76 commits since the previous baseline `a439090`).
+Re-baselined 2026-12-14 from the code at HEAD `457ca1c` (76 commits since the previous baseline `a439090`).
 
 **Delta folded 2026-12-14 (owner wave `0f8b154..07786d5`, 7 commits):** retro SFX module `src/scripts/retro-audio.js` (75 lines, Web Audio) + floating SFX button removed; og/twitter preview meta with `public/og-aurora.png` default cover; authorship set (Aurora Coletivo / Anônimo); real indicacoes authors; **Pages CMS first save `8f17601` rewrote `.pages.yml` and deleted the un-modeled `actions:` block — the zerar-contador CMS button is gone, the workflow is now dispatched manually** (the seed-keys risk, realized). Gazeta.astro 913→925 lines; 21 doc patches re-measured to the new line map; build re-verified green (12 pages, 1.80s).
+
+**Delta 2 (ensaios wave `831b6ba..457ca1c`):** +3 ensaios (Wagner/feiticeiro, egregora, indesejaveis) → 7 entradas; +6 imagens → uploads 52 files/10.3 MB; build 15 pages (14 rotas + 404), dist ~97 MB; docs re-measured (21 patches).
 All counts below were measured on disk, not inherited from the previous STATE.md.
 
 ## Project Reference
@@ -35,7 +37,7 @@ is complete.
 
 | Metric | Value |
 |---|---|
-| HEAD | `96c1c4f` (main == origin/main) |
+| HEAD | `457ca1c` (main == origin/main) |
 | Commits since previous baseline `a439090` | 76 |
 | Build | `npm run build` green — 12 HTML + `dist/rss.xml`, 1.9 s |
 | `dist/` size | ~98 MB (`_astro/` 11 files, ~930 KB) |
@@ -68,7 +70,7 @@ Progress: [███░░░░░░░] 33% (Phases 2, 3 re-map done; Phases 
 
 **Velocity:**
 - This run: re-intel only — no `src/` changes; map (4 mapper passes), graph, 7 docs (6 writers + verifier),
-  planning files re-baselined. Build re-verified green at `96c1c4f`.
+  planning files re-baselined. Build re-verified green at `457ca1c`.
 
 **By Phase:**
 

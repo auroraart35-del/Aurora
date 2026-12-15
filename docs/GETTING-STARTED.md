@@ -60,7 +60,7 @@ npm run build      # astro build → dist/
 npm run preview    # astro preview → serves dist/ on http://localhost:4321/
 ```
 
-`npm run build` emits **12 HTML documents plus `dist/rss.xml`**, plus hashed assets under `dist/_astro/` and a copy of everything in `public/` (favicon, `CNAME`, uploads, local audio). There is **no test framework** in this repository — the build succeeding *is* the automated correctness gate.
+`npm run build` emits **15 HTML documents plus `dist/rss.xml`**, plus hashed assets under `dist/_astro/` and a copy of everything in `public/` (favicon, `CNAME`, uploads, local audio). There is **no test framework** in this repository — the build succeeding *is* the automated correctness gate.
 
 To refresh the real Substack feed locally (optional — `src/data/site.js` falls back to labeled `AMOSTRA` sample posts while `src/data/substack.json` is empty):
 

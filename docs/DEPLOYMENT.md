@@ -3,7 +3,7 @@
 
 **Project:** Aurora · **Date:** 2026-12-13
 
-Aurora Coletivo is a pure Astro static site: `npm run build` produces a self-contained `dist/` (12 HTML pages + `rss.xml` + all media) with no server, no runtime and no API. The artifact is published to **two static hosts of the same site** — Vercel (primary) and a GitHub Pages mirror built by `.github/workflows/deploy.yml`. Pushing to `main` rebuilds and republishes it; a scheduled run re-polls the Substack feed. For the build-time data flow see [ARCHITECTURE.md](./ARCHITECTURE.md); for local commands see [DEVELOPMENT.md](./DEVELOPMENT.md); for the live-site checks after a deploy see [TESTING.md](./TESTING.md).
+Aurora Coletivo is a pure Astro static site: `npm run build` produces a self-contained `dist/` (15 HTML pages + `rss.xml` + all media) with no server, no runtime and no API. The artifact is published to **two static hosts of the same site** — Vercel (primary) and a GitHub Pages mirror built by `.github/workflows/deploy.yml`. Pushing to `main` rebuilds and republishes it; a scheduled run re-polls the Substack feed. For the build-time data flow see [ARCHITECTURE.md](./ARCHITECTURE.md); for local commands see [DEVELOPMENT.md](./DEVELOPMENT.md); for the live-site checks after a deploy see [TESTING.md](./TESTING.md).
 
 ## Deployment targets
 
@@ -85,7 +85,7 @@ The production build needs **no secrets and no configuration at all**: `process.
 
 Deploy-relevant sizes measured on today's tree:
 
-- Tracked media ≈ **95 MB**: `public/audio/` 85 MB (23 `.mp3`, legacy tracks) + `public/uploads/` 9.6 MB (46 files, the Pages CMS media target served at `/uploads`).
+- Tracked media ≈ **96 MB**: `public/audio/` 85 MB (23 `.mp3`, legacy tracks) + `public/uploads/` 10.3 MB (52 files, the Pages CMS media target served at `/uploads`).
 - Build output `dist/` ≈ **97 MB** — that is the Pages artifact and the Vercel deployment payload; every byte is copied verbatim from `public/` plus Astro-hashed assets in `_astro/`.
 - Radio Aurora streams **121 of its 144 tracks** from Cloudflare R2 as plain `<audio>` src strings in `src/data/radio.json`; only the 23 legacy tracks ship in the artifact. New radio audio belongs in R2, not in `public/` — the git tree must not grow past the current 85 MB.
 - Image cap: `scripts/optimize-images.mjs` re-encodes referenced raster to a 400 KB ceiling (heroes downsized to 1600 px, heavy uploads get a `.jpg` sibling, originals kept) and `scripts/md-img-lazy.mjs` rewrites markdown image tags. **Neither runs in CI** — run them by hand after adding images and commit the result. `optimize-images.mjs` imports `sharp`, which is not in `package.json` but resolves through the lockfile via Astro's `optionalDependencies` (`sharp ^0.35.4` → 0.35.6).

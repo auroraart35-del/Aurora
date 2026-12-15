@@ -28,7 +28,7 @@ GitHub Pages static deploy at the domain root (no base path; `ASTRO_BASE=/Aurora
 
 ## Capabilities and Constraints
 
-- Three core surfaces — home, publicações, contato — extended by edicoes, ensaios, acervo, a 404 page and `rss.xml` (12 HTML files). "Maintain everything simple."
+- Three core surfaces — home, publicações, contato — extended by edicoes, ensaios, acervo, a 404 page and `rss.xml` (15 HTML files). "Maintain everything simple."
 - Contact page = email only. No form, no social embeds, nothing excessive.
 - Publications = wrapper for Substack posts; site content edited in-browser through Pages CMS (`.pages.yml`, 10 collections).
 - Portuguese (BR) only. No language switcher.
@@ -44,7 +44,7 @@ GitHub Pages static deploy at the domain root (no base path; `ASTRO_BASE=/Aurora
 
 - The group essay (provided by owner, quoted in full in `docs/ensaio.md`).
 - Incumbent prototype (retolc.github.io/aurora-violeta) — retired, now 404.
-- Live facts: the real Substack (https://orgaoaurora.substack.com), the real contact email (`orgaoaurora@gmail.com`), and a real media archive (46 files in `public/uploads`).
+- Live facts: the real Substack (https://orgaoaurora.substack.com), the real contact email (`orgaoaurora@gmail.com`), and a real media archive (52 files in `public/uploads`).
 
 ## Product Principles
 
