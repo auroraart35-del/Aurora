@@ -1,17 +1,31 @@
 ---
-titulo: "E a verdade vos libertará"
-resumo: "Evangélicos - Sobre suas causas e consequências políticas, econômicas e sociais"
-autor: "Aurora Coletivo"
+titulo: E a verdade vos libertará
+autor: Aurora Coletivo - Lucas Shalom
 data: 2026-10-15
 tag: texto
-notas: |
-  **Rudi Rocha (com Francisco Costa e Angelo Marcantonio)** **Artigo:** *“Stop Suffering! Economic Downturns and Pentecostal Upsurge”* (Documento de Trabalho / Working Paper, 2023)
-  **Juliano Spyer** **Livro/Pesquisa:** *“Povo de Deus: Quem são os evangélicos e por que eles importam”* (Geração Editorial, 2020)
-  **CERP / FEA-USP (Raphael Corbi e Fábio Miessi Sanches)** **Artigo:** *“The Political Economy of Church Growth”* (A Economia Política do Crescimento das Igrejas - Working Paper).
-  **José Eustáquio Diniz Alves** **Artigo:** *“A transição religiosa brasileira e o processo de secularização”* (Publicado em revistas de demografia e no portal Ecodebate, consolidando os dados sobre 2032).
-  **Victor Araújo** **Livro/Tese:** *“A Religião Distrai os Pobres? O voto econômico de joelhos para a moral e os bons costumes”* (Edições 70, 2022).
----
+destaque: false
+resumo: >-
+  Evangélicos - Sobre suas causas e consequências políticas, econômicas e
+  sociais
+notas: >
+  **Rudi Rocha (com Francisco Costa e Angelo Marcantonio)** **Artigo:** *“Stop
+  Suffering! Economic Downturns and Pentecostal Upsurge”* (Documento de Trabalho
+  / Working Paper, 2023)
 
+  **Juliano Spyer** **Livro/Pesquisa:** *“Povo de Deus: Quem são os evangélicos
+  e por que eles importam”* (Geração Editorial, 2020)
+
+  **CERP / FEA-USP (Raphael Corbi e Fábio Miessi Sanches)** **Artigo:** *“The
+  Political Economy of Church Growth”* (A Economia Política do Crescimento das
+  Igrejas - Working Paper).
+
+  **José Eustáquio Diniz Alves** **Artigo:** *“A transição religiosa brasileira
+  e o processo de secularização”* (Publicado em revistas de demografia e no
+  portal Ecodebate, consolidando os dados sobre 2032).
+
+  **Victor Araújo** **Livro/Tese:** *“A Religião Distrai os Pobres? O voto
+  econômico de joelhos para a moral e os bons costumes”* (Edições 70, 2022).
+---
 Um povo que crê em si mesmo, afinal. Há um pecado na voz da multidão, porém. Malícia que desagua nos ouvidos da casta e os faz abrir a boca o mais rápido possível para expelir esse mal. “Evangélico”, nome novo para pobre. A massa que avança sobre o pasto inóspito chamado cultura nacional. E como, me diga, esses cavaleiros cavalgam sobre a terra arrasada, pregando e falando em línguas por Vera Cruz? Lutero teria vencido? Lutero teria a ver com isso?
 
 Os bobos falam da CIA, essa entidade demiúrgica por trás de toda a decadência ocidental. Não, a CIA não é a mandante do crime. Ele está na origem do homem brasileiro, o cordial. Esse homem nunca soube separar a própria casa da casa da república; era tudo a mesma coisa. Havia, no fundo, uma ojeriza pelo Estado e por sua face sem rosto. Numa terra tão vasta, onde se fizeram caminhadas longas demais, o germe do Estado nunca apareceu e, quando veio, já havia senhor. O mesmo que se pronuncia com desprezo: Co-Ro-Né. O guardião da verdadeira segurança, do amor, dos acordos e da liberdade. Divididos em clãs, assim foram os homens cordiais, separados pela insolidariedade social. De senhor a coronel, de coronel a chefe. O líder que era a única ponte sobre a falta de chão (*Bodenlosigkeit*) do brasileiro
