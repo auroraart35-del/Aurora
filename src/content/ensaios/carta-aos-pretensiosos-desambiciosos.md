@@ -1,7 +1,7 @@
 ---
 titulo: Carta Aos Pretensiosos Desambiciosos
 autor: Aurora Coletivo - Ethos
-data: 2025-11-03
+data: 2026-12-16
 tag: ensaio
 destaque: false
 resumo: Mantenham-se firmes
