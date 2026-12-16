@@ -1,8 +1,8 @@
 {
   "titulo": "pré-lista",
-  "intro": "Estamos a trabalhar em um canal de envio próprio. guardamos o seu e-mail para as primeiros textos e artigos quando ele existir. ",
+  "intro": "Estamos a trabalhar em um canal de envio próprio. guardamos o seu e-mail para os primeiros artigos a serem enviados",
   "placeholder": "seu@email.com",
-  "consentimento_texto": "Autorizo o Aurora Coletivo a guardar o meu e-mail e a enviar-me emails.",
+  "consentimento_texto": "Autorizo o Aurora Coletivo a guardar o meu e-mail e a enviar-me emails",
   "consentimento_versao": "2",
   "botao": "assinar pré-lista"
 }
