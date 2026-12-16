@@ -1,7 +1,7 @@
 ---
 titulo: Organicismo Político.1
 autor: Aurora Coletivo - Higéia
-data: 2026-12-16
+data: 2026-12-17
 tag: texto
 destaque: true
 resumo: >-
