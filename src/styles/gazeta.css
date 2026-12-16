@@ -143,8 +143,14 @@ img { display: block; max-width: 100%; }
   transform: none;
   transition: transform 220ms ease;
 }
-/* descendo a página a barra se guarda; subindo, volta (comentário 4) */
-.pill.guardada { transform: translateY(-115%); }
+/* descendo a página a barra se guarda; subindo, volta (comentário 4).
+   -115% assumia top:0 — a pílula mora 1.75rem abaixo do topo (sob a
+   telemetria), então 115% deixava ~20px de barra (fundo + borda + a linha
+   gradiente do :after) dentro da faixa da telemetria, que vazava pelas pontas
+   esmaecidas do mask (dono: "overlapping the item above... just the gradient
+   line part"). calc(-100% - 2rem) sobe pela altura + o offset + folga: some
+   de verdade em qualquer rem. */
+.pill.guardada { transform: translateY(calc(-100% - 2rem)); }
 @media (prefers-reduced-motion: reduce) { .pill { transition: none; } }
 /* leitura: a telemetria sai da tela para não disputar o texto (comentário 5) */
 body.page-leitura .telemetria { display: none; }
