@@ -1,7 +1,7 @@
 ---
 titulo: Pare de mentir às crianças
 autor: "Aurora Coletivo -  Lucas Shalom "
-data: 2026-09-04
+data: 2026-12-16
 tag: ensaio
 destaque: false
 resumo: Sobre a mentira com que acalmamos os bebês, e o que ela esconde.
