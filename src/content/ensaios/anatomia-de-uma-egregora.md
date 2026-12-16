@@ -1,7 +1,7 @@
 ---
 titulo: A Anatomia de uma Egrégora
 autor: Aurora Coletivo - Arete
-data: 2026-08-31
+data: 2026-12-16
 tag: ensaio
 destaque: false
 resumo: >-
