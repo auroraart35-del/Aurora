@@ -1,7 +1,8 @@
 ---
 // Ensaio (markdown do acervo) — mesma folha única de artigo (LeitorArtigo).
 // O markdown passa pelo mesmo canonicalizador da prosa do feed: uma só
-// tipografia para todo texto, vindo ele do Substack, do .md ou de um CMS.
+// tipografia para todo texto do acervo: o .md da coleção ensaios (CMS ou
+// arquivo) passa pelo mesmo canonicalizador que já formatava o HTML importado.
 import Gazeta from '../../layouts/Gazeta.astro';
 import LeitorArtigo from '../../components/LeitorArtigo.astro';
 import { site } from '../../data/site.js';

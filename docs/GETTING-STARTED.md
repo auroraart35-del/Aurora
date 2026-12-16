@@ -28,7 +28,7 @@ A fresh clone builds with zero configuration: the build reads **no** custom envi
    npm ci
    ```
 
-   This is the same command CI runs. The dependency tree is tiny: `astro ^7.5.0`, `@astrojs/rss`, `fast-xml-parser`, `sanitize-html` (the last two are used only by `scripts/substack.mjs`). `npm install` works for day-to-day dev; `npm ci` is canonical for a clean, reproducible tree.
+   This is the same command CI runs. The dependency tree is tiny: `astro ^7.5.0` and `@astrojs/rss`. `npm install` works for day-to-day dev; `npm ci` is canonical for a clean, reproducible tree.
 
 There is nothing to configure. `astro.config.mjs` is six lines — it only sets `site: 'https://www.ligaurora.com.br'`; `base` is Astro's default `/`.
 
@@ -60,19 +60,11 @@ npm run build      # astro build → dist/
 npm run preview    # astro preview → serves dist/ on http://localhost:4321/
 ```
 
-`npm run build` emits **15 HTML documents plus `dist/rss.xml`**, plus hashed assets under `dist/_astro/` and a copy of everything in `public/` (favicon, `CNAME`, uploads, local audio). There is **no test framework** in this repository — the build succeeding *is* the automated correctness gate.
-
-To refresh the real Substack feed locally (optional — `src/data/site.js` falls back to labeled `AMOSTRA` sample posts while `src/data/substack.json` is empty):
-
-```bash
-node scripts/substack.mjs
-```
-
-The script needs **no environment variables and no credentials**: it fetches the hardcoded feed URL (`https://orgaoaurora.substack.com/feed`, with a public CORS-proxy fallback) using native `fetch`, sanitizes the post HTML, and rewrites `src/data/substack.json`. CI runs the same command every six hours (`.github/workflows/deploy.yml` cron `17 */6 * * *`) and commits the result back to `main`.
+`npm run build` emits **16 HTML pages plus `dist/rss.xml`** (plus two static redirect stubs under `/publicacoes/` for retired article URLs), plus hashed assets under `dist/_astro/` and a copy of everything in `public/` (favicon, `CNAME`, uploads, local audio). There is **no test framework** in this repository — the build succeeding *is* the automated correctness gate.
 
 ## Content quickstart
 
-**Edit a JSON store.** The structured content lives in `src/data/*.json` — 12 stores (`site.json`, `sobre.json`, `contato.json`, `indicacoes.json`, `indicacoes_acervo.json`, `muertos.json`, `datelines.json`, `faixa.json`, `radio.json`, `edicoes.json`, `edicoes_lista.json`, `substack.json`). Each is a plain JSON array/object read at build time by `src/data/site.js` (the declared "UM PONTO DE TROCA") and the pages. Hand-editing is safe: change the JSON, commit to `main`, and the deploy pipeline rebuilds. The expected shape of each store is documented field-by-field in `.pages.yml`.
+**Edit a JSON store.** The structured content lives in `src/data/*.json` — 11 stores (`site.json`, `sobre.json`, `contato.json`, `indicacoes.json`, `indicacoes_acervo.json`, `muertos.json`, `datelines.json`, `faixa.json`, `radio.json`, `edicoes.json`, `edicoes_lista.json`). Each is a plain JSON array/object read at build time by the data modules (`src/data/site.js`, `src/data/ensaios.js`) and the pages. Hand-editing is safe: change the JSON, commit to `main`, and the deploy pipeline rebuilds. The expected shape of each store is documented field-by-field in `.pages.yml`.
 
 **Add an ensaio.** Create `src/content/ensaios/<seu-slug>.md`. The filename *is* the entry id and the URL (`/ensaios/<seu-slug>/`). Frontmatter follows the Zod schema in `src/content.config.ts`:
 
@@ -102,10 +94,9 @@ Field-type gotcha: Pages CMS has **no `markdown` field type** — the ensaios bo
 - **Node too old.** `npm ci` warns or fails on Node below `22.23.4` (`engines`). Install Node 22.x+ and re-run.
 - **Port `4321` taken.** Nothing pins the port; Astro binds the next free one and prints the URL. For `preview`, stop the dev server first so the two servers don't compete for `4321`.
 - **No `/Aurora/` prefix.** The site is built at base `/` on every host — dev, preview, Vercel (`https://www.ligaurora.com.br`, primary) and the GitHub Pages mirror. Older notes about a `/Aurora/` base path and an `ASTRO_BASE` env var are obsolete; that wiring was removed. All internal links derive from `import.meta.env.BASE_URL` — never hardcode root-relative paths, and build links the same way in new pages.
-- **`substack.mjs` "fails" but the build keeps going.** By design: on network errors it prints a `::warning::` annotation and exits `0`, keeping the previous `src/data/substack.json`. A warning there is not a setup problem.
 - **Image scripts break with "Cannot find module 'sharp'".** `scripts/optimize-images.mjs` (400 KB per-image cap, JPEG quality 84) and `scripts/md-img-lazy.mjs` import `sharp`, which is **not declared** in `package.json` — it resolves transitively from Astro's own dependency. Reinstalling Astro (`npm ci`) restores it; declaring `sharp` explicitly is a separate task.
 - **Whole-file CRLF diffs on Windows.** The repo stores LF and has no `.gitattributes`; with `core.autocrlf=true` your working tree checks out CRLF. Stage only the lines you really changed and avoid whole-file line-ending rewrites.
-- **Nothing deploys from your machine.** Pushes to `main` (and the 6-hourly cron) run `.github/workflows/deploy.yml`; the GitHub Pages deploy step needs the repo's Pages feature enabled, and the counter-reset workflow needs the `ABACUS_ADMIN_KEY` repository secret — both are repo-admin concerns, not contributor setup. <!-- VERIFY: Vercel builds this repo (Astro preset, no vercel.json) as the primary host of https://www.ligaurora.com.br -->
+- **Nothing deploys from your machine.** Pushes to `main` run `.github/workflows/deploy.yml`; the GitHub Pages deploy step needs the repo's Pages feature enabled, and the counter-reset workflow needs the `ABACUS_ADMIN_KEY` repository secret — both are repo-admin concerns, not contributor setup. <!-- VERIFY: Vercel builds this repo (Astro preset, no vercel.json) as the primary host of https://www.ligaurora.com.br -->
 
 ## Next steps
 

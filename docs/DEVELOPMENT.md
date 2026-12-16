@@ -3,7 +3,7 @@
 
 **Project:** Aurora Coletivo (`aurora`, Astro 7.5) · **Date:** 2026-12-13
 
-Day-to-day guide for working on the site: local setup, the dev-server convention, the conventions the codebase actually uses, how content gets added, the two automated content pipelines, and the landmines already paid for in git history. Prerequisites and first run live in [Getting Started](GETTING-STARTED.md); this file assumes you have a clone that builds.
+Day-to-day guide for working on the site: local setup, the dev-server convention, the conventions the codebase actually uses, how content gets added, the automated content pipelines, and the landmines already paid for in git history. Prerequisites and first run live in [Getting Started](GETTING-STARTED.md); this file assumes you have a clone that builds.
 
 ## Local setup
 
@@ -18,7 +18,7 @@ Day-to-day guide for working on the site: local setup, the dev-server convention
    Node.js `>= 22.23.4` (`package.json` → `engines`); CI builds with Node 22.
 
 2. Nothing to configure. There are **no `.env` files** and no `.env.example`; the build reads **zero** custom environment variables. `astro.config.mjs` is six lines and only sets `site: 'https://www.ligaurora.com.br'`; `base` is Astro's default `/`. The historical `ASTRO_BASE` / `ASTRO_SITE` wiring was removed — any note about a `/Aurora/` base path is obsolete.
-3. **No pre-dev-server build step.** `npm run dev` works on a fresh install, with empty `src/data/substack.json`: `src/data/site.js` falls back to the labeled `AMOSTRA` sample posts and the pages show the sample notice.
+3. **No pre-dev-server build step.** `npm run dev` works on a fresh install: the ensaios collection and the JSON stores ship with the repo. There is no sample/amostra fallback any more — the Substack feed, its `substack.json` store and the `substackReal` switch were removed on 2026-12-16.
 
 Editor: `.vscode/extensions.json` recommends `astro-build.astro-vscode`; `.vscode/launch.json` has a "Development server" task running `./node_modules/.bin/astro dev`.
 
@@ -65,7 +65,6 @@ There are **no `lint`, `format`, or `test` scripts**. `npm run build` is the gat
 Content scripts (run by hand, not npm scripts):
 
 ```bash
-node scripts/substack.mjs            # refresh src/data/substack.json from the feed
 node scripts/arquivar-indicacoes.mjs # archive the previous week into the acervo
 node scripts/optimize-images.mjs     # 400 KB per-image cap
 node scripts/bake-media.mjs          # bake duotone into static assets
@@ -88,19 +87,19 @@ node scripts/md-img-lazy.mjs         # lazy + intrinsic dimensions for markdown 
 | Thing | Convention | Examples |
 | :--- | :--- | :--- |
 | Pages | lowercase Portuguese route slugs | `src/pages/acervo.astro`, `contato.astro`, `publicacoes.astro` |
-| Dynamic routes | bracket files | `publicacoes/[slug].astro`, `edicoes/[slug].astro`, `ensaios/[...slug].astro` |
+| Dynamic routes | bracket files | `edicoes/[slug].astro`, `ensaios/[...slug].astro` |
 | Layout | the one layout, PascalCase | `src/layouts/Gazeta.astro` (925 lines) — every page wraps in it |
 | Components | PascalCase, small and single-purpose | `LeitorTools.astro`, `Amanhecer.astro`, `Anos2000.astro`, `Cursor.astro`, `AustroBoros.astro` |
 | RSS endpoint | `<name>.xml.js` | `src/pages/rss.xml.js` |
 | Data stores | Portuguese nouns in `src/data/*.json` | `indicacoes.json`, `faixa.json`, `edicoes_lista.json` |
-| Scripts | `.mjs`, Portuguese verb names | `scripts/substack.mjs`, `scripts/arquivar-indicacoes.mjs` |
-| Functions | camelCase, Portuguese verbs where semantic | `slugifyEdicao()`, `getCatalogoEnsaios()`, `criarFilaAleatoria()`, `parseDataPt()` |
+| Scripts | `.mjs`, Portuguese verb names | `scripts/arquivar-indicacoes.mjs`, `scripts/bake-media.mjs` |
+| Functions | camelCase, Portuguese verbs where semantic | `slugifyEdicao()`, `getCatalogoEnsaios()`, `getEdicoes()`, `criarFilaAleatoria()` |
 | Client features | `initX()` closures | `initChrome()`, `initRadio()`, `initRot()`, `initForm()` in `Gazeta.astro` |
-| Constants | UPPER_SNAKE at module top | `FEED`, `OUT`, `fontes` (`substack.mjs`), `MESES_PT` (`ensaios.js`), `Q` (`optimize-images.mjs`) |
+| Constants | UPPER_SNAKE at module top | `Q` (`optimize-images.mjs`), `MEDIA`, `BLOCO` (`prosa.js`) |
 | Browser keys | `aurora_`-prefixed | `aurora_tema`, `aurora_radio_canal`, `aurora_sessao_inicio` |
 | CSS classes | kebab-case, semantic | `leitor-prosa`, `stamp-row`, `navpanel`, `amp-barra` |
 
-JSON keys are Portuguese (`titulo`, `autor`, `semana`, `pagina`, `rodape_fino`), user-facing copy is pt-BR, and `data-*` attributes carry Portuguese names (`data-titulo`, `data-canal`, `data-prefixo`). Comments follow the same split: Portuguese for content/data intent (`src/data/site.js`, `scripts/substack.mjs`), English for layout/style engineering notes (`Gazeta.astro`, `gazeta.css`). Write comments that record **why** and who decided, with issue references — not mechanics.
+JSON keys are Portuguese (`titulo`, `autor`, `semana`, `pagina`, `rodape_fino`), user-facing copy is pt-BR, and `data-*` attributes carry Portuguese names (`data-titulo`, `data-canal`, `data-prefixo`). Comments follow the same split: Portuguese for content/data intent (`src/data/site.js`, `src/data/prosa.js`), English for layout/style engineering notes (`Gazeta.astro`, `gazeta.css`). Write comments that record **why** and who decided, with issue references — not mechanics.
 
 ### Imports
 
@@ -109,7 +108,7 @@ Relative paths only — no aliases are configured (`tsconfig.json` defines no `p
 ```astro
 ---
 import Gazeta from '../layouts/Gazeta.astro';       // layout first
-import { site, posts } from '../data/site.js';      // data modules
+import { site } from '../data/site.js';             // data modules
 import indicacoes from '../data/indicacoes.json';   // JSON stores (default import)
 import imgPress from '../assets/img/press.jpg';     // asset imports
 const base = import.meta.env.BASE_URL;              // base first, then derived data
@@ -132,7 +131,7 @@ External anchors always carry `target="_blank" rel="noopener noreferrer"`; inter
 
 - **`is:inline` for anything that must run before the router module.** Four inline script blocks sit in the layout — theme bootstrap (`src/layouts/Gazeta.astro:52`), the WebKit view-transition guard (`:69`), the radio/session blocks (`:460`, `:817`) — plus `src/pages/index.astro:143` and `src/components/Amanhecer.astro:30`; the layout also loads one bundled module, `src/scripts/retro-audio.js` (`:923`, retro SFX via Web Audio). A script in the `<head>` that must precede the router is `is:inline`, full stop.
 - **`<ClientRouter fallback="swap" />`** (`src/layouts/Gazeta.astro:77`) — load-bearing for iOS WebKit. Never drop the `fallback`.
-- **`set:html` only for canonicalized bodies:** `const html = normalizarProsa(p.html);` then `<Fragment set:html={html} />` inside `src/components/LeitorArtigo.astro`. The string is `scripts/substack.mjs` output run through the canonicalizer in `src/data/prosa.js`; markdown bodies go through the same canonicalizer. Never `set:html` an untrusted string.
+- **`set:html` only for canonicalized bodies:** `const html = normalizarProsa(p.html);` then `<Fragment set:html={html} />` inside `src/components/LeitorArtigo.astro`. The string is markdown (or canonical HTML) run through the canonicalizer in `src/data/prosa.js`. Never `set:html` an untrusted string.
 - **Images:** static-import the asset and render `<img>` with intrinsic `width`/`height` plus `loading="lazy" decoding="async"` (`src/pages/publicacoes.astro:53`); heroes stay eager and get `fetchpriority="high"` (`src/pages/index.astro:49`). The `<Image />` component of `astro:assets` is **not** used anywhere — keep the explicit-attributes pattern.
 - **Data degrade, never throw:** `indicacoes.itens ?? []` (`src/pages/index.astro:20`), `p.link || undefined`, `Array.isArray(x) ? … : 0` counters. Frontmatter code must survive empty or partial stores; scripts fail soft the same way (see Pipelines).
 - **Client JS is vanilla**, inside `<script>` blocks in `.astro` files — no client framework, no separate JS modules. Guard every DOM lookup (`if (!panel || !burger) return;`), make init idempotent with `dataset.ready`-style sentinels, and re-bind on `document.addEventListener('astro:page-load', initX)` — never assume a fresh document.
@@ -149,13 +148,13 @@ Theme state is exactly one attribute (`data-theme`: absent = auto, `light` = for
 
 ### JSON stores and Pages CMS
 
-Structured content lives in `src/data/*.json` (12 stores). `.pages.yml` configures the git-based **Pages CMS** editor: **11 collections** — 10 file collections that write JSON straight into `src/data/` (`site` → `site.json`, `sobre`, `contato`, `indicacoes`, `mortos` → `muertos.json`, `datelines`, `edicoes`, `faixa`, `edicoes_lista`, `radio`) and 1 markdown collection (`ensaios` → `src/content/ensaios/`). Media target: `public/uploads` → served at `/uploads`. One editor action button ("Zerar contador de visitantes") triggers `zerar-contador.yml` with a confirmation dialog.
+Structured content lives in `src/data/*.json` (11 stores). `.pages.yml` configures the git-based **Pages CMS** editor: **11 collections** — 10 file collections that write JSON straight into `src/data/` (`site` → `site.json`, `sobre`, `contato`, `indicacoes`, `mortos` → `muertos.json`, `datelines`, `edicoes`, `faixa`, `edicoes_lista`, `radio`) and 1 markdown collection (`ensaios` → `src/content/ensaios/`). Media target: `public/uploads` → served at `/uploads`. One editor action button ("Zerar contador de visitantes") triggers `zerar-contador.yml` with a confirmation dialog.
 
 Field types in use: `string`, `text`, `select`, `image`, `date`, `boolean`, `rich-text`, `object` with `list: true`. `.pages.yml` is also the human-readable spec of each store's shape — when you add a field to a JSON store, add it to `.pages.yml` in the same commit.
 
 `settings.content.merge: true` is load-bearing. Pages CMS writes the file from the form; keys the fields do not describe are **removed** on every structured save (upstream default). Our frontmatter carries keys no field edits (anything a writer adds by hand), so merging stays on.
 
-Hand-editing JSON is safe and normal: change the file, commit to `main`, the pipeline rebuilds. Do **not** hand-edit the two machine-written stores: `src/data/substack.json` (rewritten by the import script) and `src/data/indicacoes_acervo.json` (appended by the archive workflow).
+Hand-editing JSON is safe and normal: change the file, commit to `main`, the pipeline rebuilds. Do **not** hand-edit the machine-written store: `src/data/indicacoes_acervo.json` (appended by the archive workflow).
 
 The CMS itself is external: it authenticates through GitHub OAuth and commits to `main`. There is no `/admin` route in the built output. <!-- VERIFY: the hosted Pages CMS editor is configured to point at auroraart35-del/Aurora and reads .pages.yml -->
 
@@ -176,19 +175,19 @@ destaque: true                # optional boolean
 ---
 ```
 
-The body is markdown; the rich-text field of the `ensaios` CMS collection writes exactly that (a Markdown string). Raw HTML passes through the processor unchanged. There is no cover-image field — editorially the cover is the first image in the body (no code derives a cover from the body; home/acervo covers come from `indicacoes.capa`). Numbering, previous/next navigation, edition grouping and the RSS feed all come from the shared catalogue in `src/data/ensaios.js` (`getCatalogoEnsaios`), which merges the collection with the Substack posts, so ensaios need no registration anywhere else.
+The body is markdown; the rich-text field of the `ensaios` CMS collection writes exactly that (a Markdown string). Raw HTML passes through the processor unchanged. There is no cover-image field — editorially the cover is the first image in the body (no code derives a cover from the body; home/acervo covers come from `indicacoes.capa`). Numbering, previous/next navigation, edition grouping and the RSS feed all come from the shared catalogue in `src/data/ensaios.js` (`getCatalogoEnsaios`), which reads the collection, so ensaios need no registration anywhere else.
 
-Writer-facing rules (footnotes, captions, headings, no inline styling) live in `docs/leitor.md`, in Portuguese, and are the same rules the Substack import produces.
+Writer-facing rules (footnotes, captions, headings, no inline styling) live in `docs/leitor.md`, in Portuguese.
 
 ### One leaf for every text
 
-Every article — Substack post or ensaio — renders through **one** component, `src/components/LeitorArtigo.astro`, and **one** stylesheet block (`.leitor*` in `src/styles/gazeta.css`). There is one route per source (`src/pages/publicacoes/[slug].astro` for posts, `src/pages/ensaios/[...slug].astro` for the collection) and nothing else: no per-article template, no per-article class, no per-article CSS. Adding a text means adding data, never code.
+Every article renders through **one** component, `src/components/LeitorArtigo.astro`, and **one** stylesheet block (`.leitor*` in `src/styles/gazeta.css`). There is one route (`src/pages/ensaios/[...slug].astro`) and nothing else: no per-article template, no per-article class, no per-article CSS. Adding a text means adding data, never code.
 
-Both sources converge at the canonicalizer `src/data/prosa.js` (`normalizarProsa`), which rewrites whatever arrives into the hook classes the sheet styles: paragraphs stay plain `<p>` (styled by `.leitor-prosa p`), plus `prosa-titulo` (+`-h2/-h3/-h4`), `prosa-citacao` (+`--abertura`, `--autor`), `prosa-lista`, `prosa-divisor`, `prosa-codigo`, `prosa-tabela`, `prosa-figa` (+`--cheia/--media/--micada` by intrinsic width), `prosa-legenda`, `prosa-figa-link`, and the footnote contract `section[data-footnotes] > ol > li#user-content-fn-N` with `sup > a[data-footnote-ref]` / `a[data-footnote-backref]`. `src/components/LeitorTools.astro` reads that footnote contract to lift notes into the sidenote rail (≥1100 px) and hides the source footnote block — the canonicalizer, not the writer, guarantees the shape, so `LeitorTools` never hides the prose.
+All prose converges at the canonicalizer `src/data/prosa.js` (`normalizarProsa`), which rewrites whatever arrives into the hook classes the sheet styles: paragraphs stay plain `<p>` (styled by `.leitor-prosa p`), plus `prosa-titulo` (+`-h2/-h3/-h4`), `prosa-citacao` (+`--abertura`, `--autor`), `prosa-lista`, `prosa-divisor`, `prosa-codigo`, `prosa-tabela`, `prosa-figa` (+`--cheia/--media/--micada` by intrinsic width), `prosa-legenda`, `prosa-figa-link`, and the footnote contract `section[data-footnotes] > ol > li#user-content-fn-N` with `sup > a[data-footnote-ref]` / `a[data-footnote-backref]`. `src/components/LeitorTools.astro` reads that footnote contract to lift notes into the sidenote rail (≥1100 px) and hides the source footnote block — the canonicalizer, not the writer, guarantees the shape, so `LeitorTools` never hides the prose.
 
 Rules that fall out of this:
 - Markdown footnotes `[^1]` are the writer syntax; satteri emits the canonical shape. `^[1]` renders literally — it is not a footnote.
-- A markdown image's `alt` becomes the `<figcaption>` when the figure has no caption; the Substack pattern (caption paragraph after the image) is stitched into a `figcaption` by the canonicalizer.
+- A markdown image's `alt` becomes the `<figcaption>` when the figure has no caption; a caption paragraph after the image is also stitched into a `figcaption` by the canonicalizer.
 - Inline `style`/`class` from the feed is stripped; figure size comes from intrinsic `width`/`height`, never from the source markup.
 
 ### Images
@@ -206,20 +205,9 @@ The radio plays 144 tracks from `src/data/radio.json` (editable through the `rad
 
 ## Pipelines
 
-### Substack import
+### Articles — ensaios collection (Substack import removed)
 
-`src/data/substack.json` is written by `scripts/substack.mjs`, run by CI on every deploy (`.github/workflows/deploy.yml`: push to `main`, `workflow_dispatch`, and cron `17 */6 * * *`):
-
-1. Fetch `https://orgaoaurora.substack.com/feed` with a browser User-Agent and a 30 s `AbortSignal.timeout`; on failure retry through the `api.allorigins.win` relay (Substack rejects GitHub's servers).
-2. Parse the RSS and sanitize `content:encoded` with `sanitize-html` against the reader contract: `sanitize.defaults.allowedTags` + `img` (the defaults already carry `section`/`sup`/`ol`/`li` — the footnote structure), attributes `a[href]`, `img[src|alt|width|height]`, `blockquote[cite]`. Subscribe/share anchors and the Substack chrome blocks (`cta-caption`, `button-wrapper`, `fake-input`, `email-input`, `paywall`, `post-footer`) are dropped, as is everything `<picture>`/`<source>`/`srcset` (the feed ships responsive wrappers the reader does not use).
-3. Rewrite every image to the token-free Substack CDN form `…/image/fetch/w_1456,c_limit,f_auto,q_auto:good,…/<encoded original>`: the `$s_!…!` token in the feed URL is session-scoped, and the token-free service answers 200 with the optimized file (measured: 27 KB against 128 KB for the S3 original). `width`/`height` come from the feed attrs, falling back to the `_WxH` filename token — the canonicalizer needs them for figure porte and the `aspect-ratio` placeholder.
-4. Record `link` (the canonical post URL) per post; the reader's closing line links to it.
-5. Merge by `id` into the existing file (existing posts are preserved), sort newest-first, write, log `N textos no arquivo (N novos, N atualizados, N ignorados).` A malformed item (no link, empty body after cleaning) is skipped with a `::warning::` and never kills the run.
-6. If every source fails, print `::warning::Não foi possível ler o feed do Substack. O site mantém os textos anteriores.` and **exit 0** — deploys never break on a feed hiccup. A warning in the CI log is expected noise, not a failure.
-7. The workflow then commits the file as `substack: textos novos` (via `github-actions[bot]`) when it changed, and builds.
-
-Posts with `html` (real Substack bodies) go through `normalizarProsa` into `LeitorArtigo`; the `AMOSTRA` samples in `src/data/site.js` render from their `corpo` paragraph arrays. Switching from samples to real texts changes zero page code — `site.substackReal` is the only switch.
-
+Articles come only from the `ensaios` collection (`src/content/ensaios/*.md`, edited in Pages CMS or committed by hand). The Substack import (`scripts/substack.mjs` + the bot commit in `deploy.yml`) was removed on owner request 2026-12-16 — the site pulls no text from any platform. The two feed posts were migrated into the collection as `organicismo-politico1.md` and `e-a-verdade-vos-libertara.md` (images downloaded to `public/uploads/`; footnotes, quotes and figures verified 1:1 against the old render), and `src/data/substack.json` is gone. The old `/publicacoes/<slug>/` URLs keep working via static redirect stubs in `public/publicacoes/`.
 ### Weekly indications archive
 
 `src/data/indicacoes.json` holds the current week's picks (the `indicacoes` CMS collection). `.github/workflows/arquivar-indicacoes.yml` runs `scripts/arquivar-indicacoes.mjs` on Mondays at 08:00 UTC (cron `0 8 * * 1`), on any push touching `src/data/indicacoes.json`, and on `workflow_dispatch`:
@@ -246,7 +234,7 @@ docs(debug): resolve mobile-safari-blank-render session
 - Types in use: `feat`, `fix`, `perf`, `chore`, `docs`, `style`, and `diag` for throwaway probes.
 - Scopes in use: `(radio)`, `(cms)`, `(mobile)`, `(home)`, `(pages)`, `(leitor)`, `(ensaios)`, `(indicacoes)`, `(layout)`, `(amanhecer)`, `(tema)`, `(footer)`, `(emblema)`, `(contador)`, `(ci)`, `(publicacoes)`, `(date)`, `(favicon)`, `(chrome)`.
 - Issue references go at the end: `(#3)`.
-- Machine commits have their own prefixes and are not hand-written: `substack: textos novos`, `acervo: arquiva semana anterior das indicações`, and Pages CMS commits (`Update src/data/indicacoes.json (via Pages CMS)`, `Create public/uploads/imagem_…png (via Pages CMS)`).
+- Machine commits have their own prefixes and are not hand-written: `acervo: arquiva semana anterior das indicações`, and Pages CMS commits (`Update src/data/indicacoes.json (via Pages CMS)`, `Create public/uploads/imagem_…png (via Pages CMS)`).
 - Keep messages short and imperative; say what changed and why.
 
 ## Branch conventions
@@ -276,7 +264,7 @@ Things already broken once, in the order a newcomer meets them:
 5. **`base` is `/` everywhere.** Build with no env vars; dev, preview, Vercel and the Pages mirror all serve at the root. Old instructions about `ASTRO_BASE=/Aurora/` are obsolete. Links still must derive from `import.meta.env.BASE_URL` so nothing hardcodes a root.
 6. **`sharp` is undeclared** (see Images above) — the two payload scripts depend on a transitive dependency.
 7. **CRLF churn on Windows** — see Local setup. Whole-file rewrites pollute every diff.
-8. **Do not hand-edit `substack.json` / `indicacoes_acervo.json`** — the bots rewrite them; your edits are overwritten, and they collide with the archive workflow's `git pull --rebase`.
+8. **Do not hand-edit `indicacoes_acervo.json`** — the archive bot rewrites it; your edits are overwritten, and they collide with the archive workflow's `git pull --rebase`.
 9. **No type checker in CI.** `.ts`-flavoured lines inside `.astro` scripts (`const a = anchor as HTMLElement;`) are compiled, not checked. Run the build and look at the page.
 
 ## Related docs

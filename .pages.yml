@@ -292,11 +292,6 @@ content:
         label: Descrição
         type: text
         description: 'Nota editorial da edição.'
-      - name: publicacoes
-        label: IDs das publicações
-        type: string
-        list: true
-        description: 'Slugs dos textos (ex.: organicismo-politico1) vinculados a esta edição.'
 
   - name: radio
     label: 'Rádio — playlist'

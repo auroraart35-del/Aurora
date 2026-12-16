@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { posts, site } from './site.js';
+import { site } from './site.js';
 import edicoesLista from './edicoes_lista.json';
 import { base as basePadrao } from '../utils/base.js';
 
@@ -20,19 +20,6 @@ const fmtPt = (date) =>
     month: 'short',
     year: 'numeric',
   });
-
-const MESES_PT = {
-  jan: 0, fev: 1, mar: 2, abr: 3, mai: 4, jun: 5,
-  jul: 6, ago: 7, set: 8, out: 9, nov: 10, dez: 11,
-};
-
-function parseDataPt(str) {
-  if (!str) return new Date(0);
-  const m = String(str).toLowerCase().match(/(\d{1,2})\s+([a-zç]{3})\s+(\d{4})/);
-  if (!m) return new Date(0);
-  const mes = MESES_PT[m[2]] ?? 0;
-  return new Date(Date.UTC(Number(m[3]), mes, Number(m[1]), 12, 0, 0));
-}
 
 export async function getCatalogoEnsaios(base = basePadrao) {
   let mdEntries = [];
@@ -63,27 +50,7 @@ export async function getCatalogoEnsaios(base = basePadrao) {
     };
   });
 
-  const dePosts = posts.map((p) => {
-    const pubDate = p.iso ? new Date(p.iso) : parseDataPt(p.data);
-    const edicao = p.edicao?.trim() || p.dossie?.trim() || undefined;
-    return {
-      origem: 'publicacao',
-      id: p.id,
-      titulo: p.titulo,
-      resumo: p.resumo ?? '',
-      autor: p.autor || site.nome,
-      edicao,
-      tag: p.tag || 'texto',
-      // o feed traz iso; a data exibida é a mesma régua pt-BR dos ensaios
-      data: p.data || (Number.isNaN(pubDate.getTime()) ? '' : fmtPt(pubDate)),
-      pubDate,
-      tempo: p.tempo || '3 min',
-      url: `${base}publicacoes/${p.id}/`,
-      post: p,
-    };
-  });
-
-  return [...deMd, ...dePosts].sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());
+  return [...deMd].sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());
 }
 
 export async function getEdicoes(base = basePadrao) {

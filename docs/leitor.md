@@ -6,24 +6,27 @@ o site tem **uma** página de artigo (`src/components/LeitorArtigo.astro`) e
 existe modelo por artigo, cor por artigo, fonte por artigo. O que o redator
 escreve é texto; o site cuida do resto.
 
-Todo texto — vindo do Substack ou escrito aqui — passa pelo mesmo
+Todo texto escrito aqui passa pelo mesmo
 canonicalizador (`src/data/prosa.js`). Ele converte o que chega nas formas
 que o estilo conhece. Se o redator respeitar as formas abaixo, o texto sai
 certo sem ninguém tocar em código.
 
 ## De onde o texto vem
 
-- **Substack** (`orgaoaurora.substack.com`): a publicação sai lá e chega
-  aqui sozinha. O import (`scripts/substack.mjs`, a cada 6 horas) traz o
-  corpo, o título, o resumo, a data, o tempo de leitura e o endereço do
-  post. Nada se registra, nada se cola, nada se revisa no site.
-- **Aqui** (arquivo em `src/content/ensaios/` ou o campo **Corpo do ensaio**
-  do Pages CMS): texto que não vai ao Substack — acervo, texto de
-  colaborador, nota própria. O arquivo recebe nome a partir do título
-  (`{primary}.md`) e vira `/ensaios/<slug>/`.
+- **Pages CMS** (coleção **Ensaios e textos**) é o único caminho de
+  publicação: o rich-text do corpo vira um arquivo em
+  `src/content/ensaios/` (nome a partir do título, `{primary}.md`) e o texto
+  vira `/ensaios/<slug>/`.
+- Quem prefere arquivo, edita o `.md` direto e commite em `main` — o build
+  roda sozinho em cada push.
 
-Os dois caminhos chegam na mesma folha. O CMS não publica no Substack, e o
-Substack não passa pelo CMS: cada texto tem uma origem só.
+O import do Substack (`scripts/substack.mjs`, a cada 6 horas no CI) foi
+removido a pedido do dono em 2026-12-16: o site não puxa texto de plataforma
+nenhuma. Os dois textos que vinham do feed foram migrados para a coleção
+(`organicismo-politico1`, `e-a-verdade-vos-libertara`) e as URLs antigas
+`/publicacoes/<slug>/` redirecionam para `/ensaios/<slug>/` via stubs
+estáticos. O link da newsletter (`site.substack`) continua valendo — só o
+import de texto é que acabou.
 
 ## O que o redator usa
 
@@ -39,8 +42,8 @@ Substack não passa pelo CMS: cada texto tem uma origem só.
 | Nota de rodapé | `[^1]` no lugar da chamada e a nota escrita no fim do texto |
 | Negrito / itálico | `**negrito**`, `*itálico*` |
 
-Markdown que o editor rico não tiver: escreva no arquivo. Tudo o que está
-acima é aceito pelos dois caminhos.
+Markdown que o editor rico não tiver: escreva no arquivo. Tudo o que está acima
+é aceito.
 
 ## Notas
 
@@ -78,8 +81,8 @@ o número vem da ordem das chamadas.
 - H1 no corpo, dois títulos de seção no mesmo nível seguidos, parágrafo em
   CAIXA ALTA, emoji como marcador de seção.
 - IFrame, vídeo, áudio embutido no corpo do texto.
-- Botão de assinatura, campo de e-mail, “compartilhe isto”: o import já
-  descarta essas caixas do Substack. Não as reescreva à mão.
+- Botão de assinatura, campo de e-mail, “compartilhe isto”: o site já tem a
+  caixa de assinatura no topo e no rodapé. Não as reescreva no corpo do texto.
 - Legenda com estilo próprio, nota no meio do parágrafo, nota como
   parêntese.
 
@@ -88,8 +91,7 @@ o número vem da ordem das chamadas.
 1. Salve (CMS) ou commite em `main` (arquivo). O build roda sozinho.
 2. Leia a página gerada: `/ensaios/<slug>/`. Confere título, data, resumo,
    assinatura, legenda das imagens e o salto das notas.
-3. Não edite `src/data/substack.json`: quem escreve ali é o import.
-4. Datas definem a ordem do acervo e o número da publicação. Texto antigo:
+3. Datas definem a ordem do acervo. Texto antigo:
    data aproximada no campo **Data de publicação**; a referência completa
    pode ficar em **Data de edição (referência)**, que o site não usa para
    ordenar.

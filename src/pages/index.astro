@@ -1,6 +1,6 @@
 ---
 import Gazeta from '../layouts/Gazeta.astro';
-import { site, posts } from '../data/site.js';
+import { site } from '../data/site.js';
 import { getCatalogoEnsaios } from '../data/ensaios.js';
 import indicacoes from '../data/indicacoes.json';
 import sobreData from '../data/sobre.json';
@@ -12,9 +12,9 @@ import { base } from '../utils/base.js';
 const hoje = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo',  day: '2-digit', month: 'short', year: 'numeric' });
 const capa = (c) => c.startsWith('http') ? c : base + c.replace(/^\//, '');
 const mortos = mortosData.map((m) => ({ ...m, img: capa(m.img) }));
-// feed = backend: mesmo módulo que alimentam índice e leitor (src/data/site.js)
+// textos = coleção ensaios (CMS): mesmo catálogo que alimentam índice e leitor
 const catalogo = await getCatalogoEnsaios(base);
-const destaque = posts.find((p) => p.lead);
+const destaque = catalogo[0] ?? null;
 const picks = indicacoes.itens ?? [];
 const dl = datelines.find((d) => d.pagina === 'inicio') || { texto1: 'aurora ·', texto2: 'leia o nosso manifesto' };
 const manifestoParagrafos = sobreData.manifesto.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
@@ -43,11 +43,11 @@ import Amanhecer from '../components/Amanhecer.astro';
   </div>
 
   <div class="ledger feed rise" aria-label="destaque da semana">
-    <a class="row card lead" href={`${base}publicacoes/${destaque.id}/`}>
+    <a class="row card lead" href={destaque.url}>
       <span class="lead-fig"><img src={imgPress.src} alt="" width="1600" height="900" decoding="async" fetchpriority="high" /></span>
       <span class="title">{destaque.titulo}</span>
       <span class="sum">{destaque.resumo}</span>
-      <span class="meta">{destaque.meta}</span>
+      <span class="meta">{destaque.data}</span>
     </a>
   </div>
 

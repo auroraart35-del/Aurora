@@ -30,7 +30,6 @@ npm run build                      # THE gate — compiles every page, validates
 npm run dev                        # local server (Astro default http://localhost:4321 — no port pinned)
 npm run preview                    # serve the built dist/
 
-node scripts/substack.mjs          # Substack RSS -> src/data/substack.json (fails soft)
 node scripts/arquivar-indicacoes.mjs  # archive last week -> indicacoes_acervo.json (fails soft)
 node scripts/optimize-images.mjs   # re-encode images, report the 400 KB cap
 node scripts/md-img-lazy.mjs       # add width/height + lazy attrs to markdown images
@@ -44,7 +43,7 @@ Run `npm run build` after any change to `src/`, `astro.config.mjs`, `tsconfig.js
 
 - broken imports between modules and pages
 - ensaio frontmatter that violates the Zod schema in `src/content.config.ts:5-17` (`titulo` required, `data` date-coerced, `autor` defaulting to `Aurora Coletivo`) — drop `titulo` from any file in `src/content/ensaios/*.md` and the build fails. This is the closest thing the project has to a unit test.
-- `getStaticPaths` errors in `src/pages/publicacoes/[slug].astro`, `src/pages/edicoes/[slug].astro`, `src/pages/ensaios/[...slug].astro`
+- `getStaticPaths` errors in `src/pages/edicoes/[slug].astro`, `src/pages/ensaios/[...slug].astro`
 - failures in the `GET` handler of `src/pages/rss.xml.js` — the RSS body is generated at build time, so a broken catalog breaks the feed at build, not at request time
 - malformed JSON in any imported `src/data/*.json`
 - CSS that Vite rejects
@@ -64,9 +63,8 @@ The last two are covered by the coherence checks and the budget checks below; th
 
 No naming convention exists because no test files exist. If a suite is ever added, the project's constraints (four runtime dependencies and nothing else, free hosting, no browser infrastructure) point to a single `node --test` file in `scripts/` exercising pure helpers: `slugifyEdicao` (`src/data/ensaios.js:5`), `parseDataPt` (`:28`), and the ordering/renumbering inside `getCatalogoEnsaios` (`:36`). No framework, no browser.
 
-Two cautions:
+One caution:
 
-- the "AMOSTRA" posts in `src/data/site.js:28-140` are the site's demo content, not fixtures — they render in production whenever `src/data/substack.json` is empty.
 - the cheapest guard for the data layer is a build-time Zod pass over `src/data/*.json` (Astro ships Zod). It rides the existing gate and needs no runner.
 
 ## Coverage requirements
@@ -83,13 +81,13 @@ Three workflows, all in `.github/workflows/`. None of them runs a test step; in 
 
 | Workflow | Triggers | What it does |
 | --- | --- | --- |
-| `deploy.yml` | push to `main` · `workflow_dispatch` · cron `17 */6 * * *` | checkout → Node 22 → `npm ci` → `node scripts/substack.mjs` → commit `substack: textos novos` and push if `src/data/substack.json` changed → `npm run build` → `actions/upload-pages-artifact` (`dist`) → `actions/deploy-pages` |
+| `deploy.yml` | push to `main` · `workflow_dispatch` | checkout → Node 22 → `npm ci` → `npm run build` → `actions/upload-pages-artifact` (`dist`) → `actions/deploy-pages` |
 | `arquivar-indicacoes.yml` | cron `0 8 * * 1` (Mondays 08:00 UTC) · push touching `src/data/indicacoes.json` · `workflow_dispatch` | `node scripts/arquivar-indicacoes.mjs` → commit `acervo: arquiva semana anterior das indicações` to `src/data/indicacoes_acervo.json` |
 | `zerar-contador.yml` | `workflow_dispatch` only — dispatch manually (`gh workflow run`); the former Pages CMS button was dropped by the CMS's first save (`8f17601`) | POST the Abacus reset with `secrets.ABACUS_ADMIN_KEY` → assert the value is `0` → independent GET re-check |
 
 Failure semantics:
 
-- **deploy.yml** — a failed build blocks the `deploy` job entirely, so CI is a hard gate on the same `astro build` you run locally. The Substack fetch is deliberately **fail-soft**: direct fetch of `https://orgaoaurora.substack.com/feed`, then an `api.allorigins.win` relay (`scripts/substack.mjs:9`); if both fail it prints `::warning::` and `process.exit(0)` (`:28-31`), keeping the previous `src/data/substack.json`. A feed outage never breaks the deploy.
+- **deploy.yml** — a failed build blocks the `deploy` job entirely, so CI is a hard gate on the same `astro build` you run locally. The 6-hour Substack refresh cron was removed with the importer on 2026-12-16: the workflow now runs only on push/dispatch.
 - **arquivar-indicacoes.yml** — also fail-soft: `parseJsonSafe()` returns `null` on unreadable data and the script exits 0 with a message, so a malformed `indicacoes.json` leaves the archive untouched instead of failing the run.
 - **zerar-contador.yml** — the only scripted assertion in the repo: it fails with `::error::reset falhou` and `exit 1` if the reset response is not HTTP 200 with `value: 0` (`:31-34`), and fails again on the follow-up GET if the counter is not `0` (`:36-45`).
 
@@ -113,12 +111,12 @@ The content stores are plain JSON files written by the CMS. Nothing machine-chec
 
 - every `/audio/...` and `/uploads/...` reference under `src/` resolves to a real file in `public/` — measured 2026-12-13: **61 unique references, 0 missing**
 - **placeholder pairs stay in agreement.** `edicoes_lista.json` is `[]` while `edicoes.json` carries the "Ainda não há edições da revista." notice. `indicacoes.json` is week `001` with 5 items while `indicacoes_acervo.json` is `[]` (the Monday archiver has not rolled a week yet). Publishing real editions or rolling real weeks means updating each pair together, not one file alone.
-- publication dates are never in the future: the `iso` field of `src/data/substack.json` and the 7 ensaios frontmatter dates
+- publication dates are never in the future: the 10 ensaios frontmatter dates
 - `indicacoes.json` → `itens[].capa` files exist, and the `muertos.json` portraits exist under `public/uploads/muertos/`
 - `datelines.json` has exactly one entry per page (`inicio`, `publicacoes`, `contato`)
 - `radio.json` has no duplicate `src` — **144 tracks**: 23 local `/audio/*.mp3`, 121 hosted on R2
 - the single source of truth stays single: pages render `site.email` / `site.substack` from `src/data/site.json`, never hardcoded copies
-- Substack posts carry a non-empty `html` body (`scripts/substack.mjs:45-52` defines the shape: `id`, `titulo`, `resumo`, `iso`, `tempo`, `html`)
+- every ensaios entry has a non-empty body and a valid `data` date — the Zod schema in `src/content.config.ts` enforces it at build time
 
 Run this as a scratch file from the repo root (`node coerencia.mjs`) — it is the check used on 2026-12-13:
 
@@ -151,8 +149,6 @@ console.log(`indicacoes: semana=${ind.semana} itens=${ind.itens.length} · acerv
 const capas = ind.itens.map((i) => i.capa).filter(Boolean);
 console.log(`capas: ${capas.length} · missing: ${capas.filter((c) => !existsSync(join(root, 'public', c))).length}`);
 
-const sub = j('substack.json');
-console.log(`substack: ${sub.length} posts · future dates: ${sub.filter((p) => new Date(p.iso) > new Date()).length} · empty bodies: ${sub.filter((p) => !p.html?.trim()).length}`);
 
 const radio = j('radio.json'), ids = radio.map((t) => t.src);
 console.log(`radio: ${radio.length} tracks · dupes: ${ids.length - new Set(ids).size}`);
@@ -168,16 +164,15 @@ media refs: 61 unique · missing: 0 []
 edicoes: aviso=present · edicoes_lista=0
 indicacoes: semana=001 itens=5 · acervo=0 semanas
 capas: 5 · missing: 0
-substack: 2 posts · future dates: 0 · empty bodies: 0
 radio: 144 tracks · dupes: 0
 datelines: 3 · dupes: 0
 ```
 
-### Verify both rendering modes
+### Verify the article rendering
 
-`src/data/site.js:15-19` derives `site.substackReal` from `substack.json.length > 0`, and `:194` exports `posts` as the real feed **or** the samples. Toggle `src/data/substack.json` locally to `[]` to exercise amostra mode (the disclaimer renders at `src/pages/publicacoes/[slug].astro:94-99`), then restore it. Any change to the post shape must be re-checked against every consumer: `src/pages/index.astro`, `src/pages/publicacoes.astro`, `src/pages/publicacoes/[slug].astro`, `src/pages/edicoes/[slug].astro`, `src/pages/acervo.astro`, `src/data/ensaios.js`, `src/pages/rss.xml.js`, and the mapping in `scripts/substack.mjs`.
+All articles render through one leaf: `src/pages/ensaios/[...slug].astro` → `LeitorArtigo.astro` → `normalizarProsa`. Any change to the catalogue shape must be re-checked against every consumer: `src/pages/index.astro`, `src/pages/publicacoes.astro`, `src/pages/edicoes/[slug].astro`, `src/pages/acervo.astro`, `src/data/ensaios.js`, `src/pages/rss.xml.js`. The old amostra mode (demo posts + disclaimer) was removed with the Substack import on 2026-12-16; there is only one rendering mode.
 
-The defensive fallbacks are part of the contract and should be exercised with empty/malformed data — the build and the home page must survive `indicacoes.json` being empty (`indicacoes.itens ?? []`, `src/pages/index.astro:20`) and a post without `html` (the reader falls back to the `corpo` paragraph array, `src/pages/publicacoes/[slug].astro:52`).
+The defensive fallbacks are part of the contract and should be exercised with empty/malformed data — the build and the home page must survive `indicacoes.json` being empty (`indicacoes.itens ?? []`, `src/pages/index.astro:20`).
 
 ## Image budget checks
 
