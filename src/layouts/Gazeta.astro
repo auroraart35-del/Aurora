@@ -340,19 +340,22 @@ const urlImagem = new URL(image || `${base}og-aurora.png`, Astro.site).href;
 
     // deep links: #assinar anchor scrolls natively; no ledger details remain
 
-    // barra de navegação: guarda ao descer a página, volta ao subir (comentário 4)
+    // barra de navegação: o recolher acompanha o scroll (dono, comentário 13) —
+    // desce e a barra sobe proporcional à rolagem (t = scrollY/140, limitado a
+    // [0,1]), volta quando o leitor sobe. Sem o colapso animado de 220ms que
+    // parecia um salto após o scroll: o transform é aplicado na posição, então
+    // o recolher acontece enquanto o dono rola.
     const initPill = () => {
       const pill = document.getElementById('pill');
       if (!pill || pill.dataset.pillReady === '1') return;
       pill.dataset.pillReady = '1';
-      let last = scrollY;
-      addEventListener('scroll', () => {
+      const recolher = () => {
         if (document.getElementById('pill') !== pill) return;
-        const y = scrollY;
-        if (Math.abs(y - last) < 6) return;
-        pill.classList.toggle('guardada', y > last && y > 140);
-        last = y;
-      }, { passive: true });
+        const t = Math.min(1, Math.max(0, scrollY) / 140);
+        pill.style.transform = `translateY(calc((-100% - 2rem) * ${t.toFixed(4)}))`;
+      };
+      recolher();
+      addEventListener('scroll', recolher, { passive: true });
     };
 
     // ticker/marquee idle (perf phase): pause the strip while it is off-screen —

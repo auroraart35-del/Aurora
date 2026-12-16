@@ -6,8 +6,6 @@ data: 2026-12-09
 tag: texto
 ---
 
----
-
 <p><a href="/uploads/organicismo-1.jpg"><img src="/uploads/organicismo-1.jpg" alt="" loading="lazy" decoding="async" width="763" height="529" /></a></p>
 
 > ***Os dois futuros possíveis da humanidade:***

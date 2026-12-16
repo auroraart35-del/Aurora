@@ -160,17 +160,14 @@ img { display: block; max-width: 100%; }
   border: 0; border-bottom: 1px solid var(--hot); border-radius: 0;
   padding: 0 clamp(0.75rem, 3vw, 2rem);
   transform: none;
-  transition: transform 220ms ease;
 }
-/* descendo a página a barra se guarda; subindo, volta (comentário 4).
-   -115% assumia top:0 — a pílula mora 1.75rem abaixo do topo (sob a
-   telemetria), então 115% deixava ~20px de barra (fundo + borda + a linha
-   gradiente do :after) dentro da faixa da telemetria, que vazava pelas pontas
-   esmaecidas do mask (dono: "overlapping the item above... just the gradient
-   line part"). calc(-100% - 2rem) sobe pela altura + o offset + folga: some
-   de verdade em qualquer rem. */
-.pill.guardada { transform: translateY(calc(-100% - 2rem)); }
-@media (prefers-reduced-motion: reduce) { .pill { transition: none; } }
+/* o recolher é proporcional ao scroll (dono, comentário 13): o JS em
+   Gazeta.astro aplica translateY(calc((-100% - 2rem) * t)), com t = scrollY/140
+   limitado a [0,1] — a barra sobe na medida em que o dono desce e volta quando
+   ele sobe, sem o colapso animado de 220ms que parecia um salto após o scroll.
+   -115% assumia top:0 — a pílula mora 1.75rem abaixo do topo (sob a telemetria);
+   calc(-100% - 2rem) sobe pela altura + o offset + folga e some de verdade em
+   qualquer rem. */
 /* leitura: a telemetria sai da tela para não disputar o texto (comentário 5) */
 body.page-leitura .telemetria { display: none; }
 body.page-leitura .pill { top: 0; }
@@ -411,7 +408,7 @@ body.page-leitura { padding-top: 4.25rem; }
 }
 
 /* corpo: o reset global (12px Verdana negrito) termina aqui */
-.leitor-prosa { max-width: var(--prosa-medida); margin-top: 1.5rem; }
+.leitor-prosa { max-width: var(--prosa-medida); margin-top: 1.5rem; border-top: 1px solid var(--ink); padding-top: 1.5rem; }
 .leitor-prosa :is(p, li, blockquote, caption, figcaption, footer, dt, dd, section) {
   font-family: var(--prosa-font); font-size: var(--prosa-corpo); font-weight: 400;
   line-height: var(--prosa-linha); color: var(--ink); letter-spacing: 0; font-style: normal;
