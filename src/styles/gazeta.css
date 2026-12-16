@@ -71,7 +71,11 @@
   color: var(--ink);
   letter-spacing: 0.01em;
 }
-html { background: var(--canvas); font-size: 100%; }
+/* text-size-adjust 100%: o Safari do iPhone infla texto miúdo por conta própria
+   — a faixa de baixo aparecia grossa e enorme só no telemóvel, miúda e limpa no
+   navegador desktop (dono, comentário 2). 100% trava o tamanho desenhado em
+   qualquer tela, em vez de o iOS reescalar por trás. */
+html { background: var(--canvas); font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   background: var(--canvas);
   min-height: 100vh;
@@ -114,10 +118,21 @@ img { display: block; max-width: 100%; }
   display: inline-flex; white-space: nowrap;
   animation: scroll-marquee 45s linear infinite;
 }
-/* mesmas pontas esmaecidas da faixa de rodapé: a frase não corta na borda */
-.telemetria {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+/* mesmas pontas esmaecidas da faixa de rodapé: a frase não corta na borda.
+   O fade vivia num mask-image no próprio .telemetria — só que o mask também
+   deixava o FUNDO transparente nas pontas, e o conteúdo que rolava por trás
+   da barra fixa vazava por ali (dono, no telemóvel: "the fading effect make
+   it overlap with the content below"). A faixa de baixo não tem esse defeito:
+   o mask dela mora no .track-wrap, um filho transparente, não na caixa com
+   fundo. Aqui o fundo fica sólido e o esmaecido é pintado por cima — um ::after
+   na cor do papel cobre o texto nas bordas, sem abrir janela para o miolo. */
+.telemetria::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--canvas-deep), transparent 2rem, transparent calc(100% - 2rem), var(--canvas-deep));
 }
 .telemetria:hover .telemetria-track,
 .telemetria:focus-within .telemetria-track { animation-play-state: paused; }

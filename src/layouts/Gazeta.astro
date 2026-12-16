@@ -160,7 +160,7 @@ const urlImagem = new URL(image || `${base}og-aurora.png`, Astro.site).href;
     </div>
   </footer>
 
-  <div class="marquee" id="marquee" aria-label="sobre nós">
+  <div class="marquee" id="marquee" transition:persist="marquee" aria-label="sobre nós">
     <a class="cap" href={base}>sobre nós:</a>
     <button class="cap mpause" id="mpause" aria-pressed="false" aria-label="pausar faixa">pausar</button>
     <div class="track-wrap">
