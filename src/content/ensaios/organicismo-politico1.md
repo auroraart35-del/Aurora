@@ -1,11 +1,13 @@
 ---
-titulo: "Organicismo Político.1"
-resumo: "A vontade consciente e autodirigida da vida na guerra cósmica ohrmazdiano-ahrimânica entre a Ordem e o Caos"
-autor: "Aurora Coletivo"
+titulo: Organicismo Político.1
+autor: Aurora Coletivo - Higéia
 data: 2026-12-09
 tag: texto
+destaque: false
+resumo: >-
+  A vontade consciente e autodirigida da vida na guerra cósmica
+  ohrmazdiano-ahrimânica entre a Ordem e o Caos
 ---
-
 <p><a href="/uploads/organicismo-1.jpg"><img src="/uploads/organicismo-1.jpg" alt="" loading="lazy" decoding="async" width="763" height="529" /></a></p>
 
 > ***Os dois futuros possíveis da humanidade:***
