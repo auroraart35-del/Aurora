@@ -72,7 +72,10 @@ chamada; em tela estreita ela volta para o fim do texto, sob o título
 - Arquivo vai em `public/uploads/` (o CMS sobe por lá). Peso: nada acima de
   400 KB (`node scripts/optimize-images.mjs` tem a lista dos arquivos).
   Depois de acrescentar imagem em ensaio, rode `node scripts/md-img-lazy.mjs`.
-- Nada de HTML de imagem (`<img width=… style=…>`): o site é quem dá medida.
+- A medida vem da largura da imagem. No atalho `![alt](/arquivo)` vale a
+  largura do arquivo; para ajustar o tamanho na escrita, declare `width` e
+  `height` no `<img>` — o site honra a largura e só aplica o teto do porte.
+  Estética segue vetada: nada de `style`/`class`.
 
 ## O que não vai
 

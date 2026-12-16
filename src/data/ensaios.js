@@ -32,7 +32,6 @@ export async function getCatalogoEnsaios(base = basePadrao) {
   const deMd = mdEntries.map((entry) => {
     const rawDate = entry.data.data instanceof Date ? entry.data.data : new Date(entry.data.data);
     const pubDate = new Date(Date.UTC(rawDate.getUTCFullYear(), rawDate.getUTCMonth(), rawDate.getUTCDate(), 12, 0, 0));
-    const palavras = String(entry.body ?? '').trim().split(/\s+/).filter(Boolean).length;
     const edicao = entry.data.edicao?.trim() || entry.data.dossie?.trim() || undefined;
     return {
       origem: 'colecao',
@@ -44,7 +43,6 @@ export async function getCatalogoEnsaios(base = basePadrao) {
       tag: entry.data.tag || 'ensaio',
       data: fmtPt(pubDate),
       pubDate,
-      tempo: `${Math.max(1, Math.round(palavras / 200))} min`,
       url: `${base}ensaios/${entry.id}/`,
       entry,
     };

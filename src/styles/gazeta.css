@@ -473,10 +473,10 @@ body.page-leitura { padding-top: 4.25rem; }
 /* figura: centrada, com respiro; legenda pequena centrada */
 .leitor-prosa .prosa-figa { margin: var(--prosa-secao) auto; text-align: center; }
 .leitor-prosa .prosa-figa > :last-child { margin-bottom: 0; }
-.leitor-prosa .prosa-figa img { display: block; margin: 0 auto; width: auto; height: auto; max-width: 100%; }
+.leitor-prosa .prosa-figa img { display: block; margin: 0 auto; height: auto; max-width: 100%; }
 .leitor-prosa .prosa-figa--cheia img { width: 100%; }
 .leitor-prosa .prosa-figa--media img { width: min(100%, 30rem); }
-.leitor-prosa .prosa-figa--micada img { width: min(100%, 15rem); }
+.leitor-prosa .prosa-figa--micada img { max-width: min(100%, 15rem); }
 .leitor-prosa .prosa-legenda {
   font-family: "Verdana", "Geneva", Tahoma, sans-serif; font-size: var(--prosa-legenda);
   line-height: 1.5; text-align: center; color: var(--tinta-fraca);

@@ -25,7 +25,6 @@ interface Props {
   resumo?: string;
   autor: string;
   data: string;
-  tempo: string;
   posicao: string;
   edicao?: string;
   html: string;
@@ -34,7 +33,7 @@ interface Props {
 }
 
 const {
-  titulo, resumo, autor, data, tempo, posicao, edicao,
+  titulo, resumo, autor, data, posicao, edicao,
   html, anterior, proxima,
 } = Astro.props;
 
@@ -43,7 +42,7 @@ const edicaoHref = edicao ? `${base}edicoes/${slugifyEdicao(edicao)}/` : null;
 ---
 
 <div class="dateline">
-  <span>{data} · {tempo}</span>
+  <span>{data}</span>
 </div>
 
 <AustroBoros />
@@ -56,7 +55,7 @@ const edicaoHref = edicao ? `${base}edicoes/${slugifyEdicao(edicao)}/` : null;
   <header class="leitor-cabeca">
     <div class="leitor-meta">
       <span>{posicao}</span>
-      <span>{data} · {tempo}</span>
+      <span>{data}</span>
       <span>{autor}</span>
       {edicao && edicaoHref && (
         <a class="leitor-edicao" href={edicaoHref}>edição: {edicao}</a>

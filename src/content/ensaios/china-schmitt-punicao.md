@@ -72,9 +72,9 @@ No poder, adotou medidas descritas por alguns críticos como eugenistas: incenti
 
 Um paralelo interessante do mesmo ecossistema fascista europeu: na Itália, a lógica disciplinar “proto-bukelista” apareceu no plano policial com Cesare Mori, o “Prefeito de Ferro”: nomeado por Mussolini ele cercou cidades, realizou batidas casa a casa e prendeu mais de 11 mil suspeitos, virtualmente desmontando a máfia na Sicília até 1943 (quando o desembarque aliado voltou a usar chefes locais como intermediários).
 
-<img src="/uploads/china-5.png" alt="Logo do PAP, partido de Lee Kuan Yew" loading="lazy" decoding="async" width="200" height="291" />
+<img src="/uploads/china-5.png" alt="Logo do PAP, partido de Lee Kuan Yew" loading="lazy" decoding="async" width="120" height="175" />
 
-<img src="/uploads/china-6.png" alt="Logo da BUF, de Mosley" loading="lazy" decoding="async" width="240" height="240" />
+<img src="/uploads/china-6.png" alt="Logo da BUF, de Mosley" loading="lazy" decoding="async" width="120" height="120" />
 
 Em 1978, Deng Xiaoping visita a ilha e vê um atalho: disciplina gera ordem, ordem permite desenvolvimento. O que funcionou para seis milhões podia escalar para 1,4 bilhão, desde que houvesse liturgia estável e centro de comando. A China não copiou a vitrine de Singapura; copiou o método: punição exemplar, administração austera e corporativismo funcional como base do crescimento.
 
