@@ -1,11 +1,11 @@
 ---
-titulo: "China, Schmitt e a liturgia da punição"
-resumo: "Lei como desejo, punição como instrumento, exceção como válvula de segurança."
-autor: "Anônimo"
+titulo: China, Schmitt e a liturgia da punição
+autor: "Aurora Coletivo - "
 data: 2026-10-10
 tag: ensaio
+destaque: false
+resumo: Lei como desejo, punição como instrumento, exceção como válvula de segurança.
 ---
-
 <img src="/uploads/china-0.jpg" alt="Capa" loading="lazy" decoding="async" width="500" height="280" />
 
 Se o país pratica virtude, criminosos são muitos. Se as penas são pesadas e as recompensas leves, o governante ama seu povo e eles morrerão por ele.”
