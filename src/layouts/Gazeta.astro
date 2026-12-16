@@ -245,8 +245,7 @@ const urlImagem = new URL(image || `${base}og-aurora.png`, Astro.site).href;
           turns += 1;
           sun.style.setProperty('--crest-turn', turns * 360 + 'deg');
         });
-        // o sol é protocolo: uma volta ao chegar (exceto reduced motion)
-        if (!reduce) setTimeout(() => sun.click(), 600);
+        // dono: o sol gira só no clique — nada de volta automática ao chegar
       }
 
       // manifesto: "ler manifesto" abre o texto (modelo)
@@ -382,12 +381,43 @@ const urlImagem = new URL(image || `${base}og-aurora.png`, Astro.site).href;
       }
     };
 
+    // marquee fill (owner comment, pane ~2592px): the -50% loop only stays
+    // seamless while ONE copy covers the pane; on wide screens the track ran out
+    // mid-cycle and exposed blank bar (telemetria: 2023px of track in a 2577px
+    // pane — blank growing to ~40% of the bar). Duplicate the hidden copy until
+    // the track covers 2x the pane (+ half a copy of headroom for ticker-text
+    // drift) and scale the duration so the visual speed (px/s) stays the one
+    // the CSS set. Re-runs on resize; guarded per element across swaps.
+    const fillTrack = (track, baseS) => {
+      if (reduce || !track || !track.children.length) return;
+      const w = track.children[0].getBoundingClientRect().width;
+      if (!w) return;
+      const bar = track.closest('.telemetria, .marquee') || track.parentElement;
+      const b = (bar && bar.getBoundingClientRect().width) || innerWidth;
+      let n = 2;
+      while (n * w < 2 * b + w / 2) n += 2;
+      if (track.dataset.n !== String(n)) {
+        const template = track.children[1] || track.children[0];
+        while (track.children.length > 1) track.removeChild(track.lastChild);
+        for (let i = 1; i < n; i++) track.appendChild(template.cloneNode(true));
+        track.dataset.n = String(n);
+      }
+      track.style.animationDuration = (baseS * n / 2) + 's';
+    };
+    const initMarqueeFill = () => {
+      fillTrack(document.querySelector('.telemetria-track'), 45);
+      fillTrack(document.querySelector('#marquee .track'), 120);
+    };
+    let fillT;
+    addEventListener('resize', () => { clearTimeout(fillT); fillT = setTimeout(initMarqueeFill, 150); });
+
     initChrome();
     initHoje();
     initForm();
     initPill();
     initMarqueeIdle();
-    document.addEventListener('astro:page-load', () => { initChrome(); initHoje(); initForm(); initPill(); initMarqueeIdle(); });
+    initMarqueeFill();
+    document.addEventListener('astro:page-load', () => { initChrome(); initHoje(); initForm(); initPill(); initMarqueeIdle(); initMarqueeFill(); });
 
     // emblema: o sol segue o cursor como um olho (tilt 3D suave; reduced motion desliga).
     // listener de documento (sobrevive a view transitions) re-consultando #sun a cada evento.
