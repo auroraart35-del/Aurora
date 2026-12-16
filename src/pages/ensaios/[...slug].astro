@@ -27,7 +27,16 @@ const proxima = i > 0 ? catalogo[i - 1] ?? null : null;
 const autor = atual.autor || site.nome;
 const edicao = atual.edicao;
 
-const corpo = (atual.entry.body || '').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
+const corpoBruto = (atual.entry.body || '').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
+// Caixa "Notas" do CMS: uma nota por linha vira definição [^n] no fim do corpo.
+// O chamador no texto é [^1], [^2]… na ordem das linhas da caixa.
+const notas = String(atual.entry.data?.notas ?? '')
+  .split(/\r?\n/)
+  .map((s) => s.trim())
+  .filter(Boolean);
+const corpo = notas.length
+  ? `${corpoBruto}\n\n${notas.map((n, k) => `[^${k + 1}]: ${n}`).join('\n')}`
+  : corpoBruto;
 const { html: renderizado } = markdownToHtml(corpo, { gfm: true, smartPunctuation: true });
 const html = normalizarProsa(renderizado);
 const imagem = atual.entry.body?.match(/<img[^>]*src="([^"]+)"/)?.[1];

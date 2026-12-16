@@ -13,6 +13,7 @@ const ensaios = defineCollection({
     dossie: z.string().optional(),
     tag: z.string().optional(),
     destaque: z.boolean().optional(),
+    notas: z.string().optional(),
   }),
 });
 

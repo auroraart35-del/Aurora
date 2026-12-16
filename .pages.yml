@@ -264,9 +264,32 @@ content:
         type: text
         description: 'Uma ou duas frases. Sai abaixo do título e no índice.'
       - name: body
-        label: Corpo do ensaio
+        label: Corpo do texto
         type: rich-text
-        description: 'O corpo vai para a folha única de artigo (docs/leitor.md). Regras: parágrafo = parágrafo; título de seção = H2; citação = citação bloco; nota de rodapé = `[^1]` com as notas no fim; imagem = imagem simples, a legenda vem da linha subentendida. Não use HTML de estilo, cores nem fontes.'
+        description: 'Escreva como texto normal: parágrafo = parágrafo; título de seção = **H2** (nunca H1 — o título já vem do campo acima). Digite **`/`** para inserir pronto: citação, nota de rodapé, imagem, divisor. Notas de rodapé: chame com `[^1]` no texto e escreva a nota na caixa **Notas** (embaixo). Imagem: insira pela biblioteca — a legenda vem do texto alternativo. Nada de HTML de estilo, cor ou fonte: a tipografia é do site (docs/leitor.md).'
+        options:
+          snippets:
+            - label: Citação
+              source: |
+                > Texto da citação.
+            - label: Citação assinada
+              source: |
+                > Texto da citação.
+                >
+                > — Autor
+            - label: Nota de rodapé
+              source: |
+                [^1]
+            - label: Imagem com legenda
+              source: |
+                ![Legenda da imagem](/uploads/arquivo.jpg)
+            - label: Divisor
+              source: |
+                ---
+      - name: notas
+        label: Notas de rodapé
+        type: text
+        description: 'Caixa própria das notas: **uma nota por linha**. O número vem da ordem das linhas — no corpo, chame com `[^1]`, `[^2]`… Em tela larga a nota sobe para a régua lateral; em tela estreita, aparece sob o título **Notas**. Use esta caixa OU definições no fim do corpo (em arquivo) — nunca as duas.'
 
   - name: edicoes_lista
     label: Edições — cadernos temáticos

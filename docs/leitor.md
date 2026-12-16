@@ -34,12 +34,12 @@ import de texto é que acabou.
 |---|---|
 | Parágrafo | texto normal, uma quebra de linha em branco entre parágrafos |
 | Título de seção | H2. H3 para subseção. **Não use H1** — o H1 é o título do artigo |
-| Citação em bloco | citação de bloco (blockquote), sem HTML |
+| Citação em bloco | no CMS, digite `/` e escolha **Citação** (ou **Citação assinada**); em arquivo, `>` — sem HTML |
 | Lista | lista com marcadores ou numerada |
 | Tabela | tabela de markdown (`| col | col |`) — cabeçalho na primeira linha. Markdown não tem legenda de tabela; se for preciso nomear a tabela, escreva uma frase antes dela |
 | Divisor de cena | linha horizontal (`---` sozinho numa linha), com parcimônia |
 | Imagem | imagem simples com a legenda no texto alternativo: `![legenda](/uploads/arquivo.jpg)` |
-| Nota de rodapé | `[^1]` no lugar da chamada e a nota escrita no fim do texto |
+| Nota de rodapé | `[^1]` no lugar da chamada; a nota vai na caixa **Notas de rodapé** do CMS (uma por linha) ou no fim do texto, em arquivo |
 | Negrito / itálico | `**negrito**`, `*itálico*` |
 
 Markdown que o editor rico não tiver: escreva no arquivo. Tudo o que está acima
@@ -47,8 +47,10 @@ Markdown que o editor rico não tiver: escreva no arquivo. Tudo o que está acim
 
 ## Notas
 
-`[^1]` funciona; `^[1]` sai como texto literal. As notas vão no fim do texto,
-uma por linha:
+`[^1]` funciona; `^[1]` sai como texto literal. No CMS, as notas têm caixa
+própria — **Notas de rodapé**, embaixo do corpo: **uma nota por linha**, e o
+número vem da ordem das linhas. No corpo, chame com `[^1]`, `[^2]`… Em arquivo,
+as definições podem ficar no fim do texto, uma por linha:
 
 ```md
 O argumento cresceu³ durante a década.
@@ -59,8 +61,7 @@ O argumento cresceu³ durante a década.
 
 Em tela larga a nota sobe para a régua lateral, ao lado da linha em que foi
 chamada; em tela estreita ela volta para o fim do texto, sob o título
-**Notas**. O redator não decide isso, e não precisa numerar por conta:
-o número vem da ordem das chamadas.
+**Notas**. Use a caixa **OU** as definições no fim do corpo — nunca as duas.
 
 ## Imagens
 

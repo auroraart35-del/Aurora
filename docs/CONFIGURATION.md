@@ -74,7 +74,7 @@ Git-based editor config; the CMS itself is hosted externally and authenticates v
 
 ## Ensaios schema (`src/content.config.ts`)
 
-`glob` loader over `**/*.md` with base `./src/content/ensaios` (4 files present). Zod schema — superset of the Pages CMS form:
+`glob` loader over `**/*.md` with base `./src/content/ensaios` (10 files present). Zod schema — superset of the Pages CMS form:
 
 ```ts
 titulo: z.string(),            // required
@@ -82,12 +82,13 @@ resumo: z.string().optional(),
 autor: z.string().default('Aurora Coletivo'),
 data: z.coerce.date(),
 edicao: z.string().optional(), // groups essays into /edicoes
-dossie: z.string().optional(), // not exposed in .pages.yml
+dossie: z.string().optional(), // legacy synonym of edicao
 tag: z.string().optional(),
-destaque: z.boolean().optional(), // not exposed in .pages.yml
+destaque: z.boolean().optional(),
+notas: z.string().optional(),  // CMS "Notas de rodapé" box: one note per line
 ```
 
-The body is the markdown content itself (after the frontmatter), processed by Astro 7's default markdown processor (Sätteri), which passes raw HTML through unchanged — the behaviour `scripts/md-img-lazy.mjs` relies on.
+The body is the markdown content itself (after the frontmatter), processed by Astro 7's default markdown processor (Sätteri), which passes raw HTML through unchanged — the behaviour `scripts/md-img-lazy.mjs` relies on. A `notas` frontmatter key is injected by `src/pages/ensaios/[...slug].astro` as `[^n]` definitions appended to the body (line order = reference number); use the box OR inline definitions at the end of the body, never both.
 
 ## GitHub Actions workflows (`.github/workflows/`)
 

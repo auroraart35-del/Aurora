@@ -4,6 +4,12 @@ resumo: "Evangélicos - Sobre suas causas e consequências políticas, econômic
 autor: "Aurora Coletivo"
 data: 2026-10-15
 tag: texto
+notas: |
+  **Rudi Rocha (com Francisco Costa e Angelo Marcantonio)** **Artigo:** *“Stop Suffering! Economic Downturns and Pentecostal Upsurge”* (Documento de Trabalho / Working Paper, 2023)
+  **Juliano Spyer** **Livro/Pesquisa:** *“Povo de Deus: Quem são os evangélicos e por que eles importam”* (Geração Editorial, 2020)
+  **CERP / FEA-USP (Raphael Corbi e Fábio Miessi Sanches)** **Artigo:** *“The Political Economy of Church Growth”* (A Economia Política do Crescimento das Igrejas - Working Paper).
+  **José Eustáquio Diniz Alves** **Artigo:** *“A transição religiosa brasileira e o processo de secularização”* (Publicado em revistas de demografia e no portal Ecodebate, consolidando os dados sobre 2032).
+  **Victor Araújo** **Livro/Tese:** *“A Religião Distrai os Pobres? O voto econômico de joelhos para a moral e os bons costumes”* (Edições 70, 2022).
 ---
 
 Um povo que crê em si mesmo, afinal. Há um pecado na voz da multidão, porém. Malícia que desagua nos ouvidos da casta e os faz abrir a boca o mais rápido possível para expelir esse mal. “Evangélico”, nome novo para pobre. A massa que avança sobre o pasto inóspito chamado cultura nacional. E como, me diga, esses cavaleiros cavalgam sobre a terra arrasada, pregando e falando em línguas por Vera Cruz? Lutero teria vencido? Lutero teria a ver com isso?
@@ -49,13 +55,3 @@ Ao abolir as restrições de comportamento e priorizar a prosperidade material, 
 Quem se opunha à forma tradicional e reformada dessa comunidade, quem tentava modernizá-la ou desterritorializá-la, era visto como inimigo. A oposição política (a esquerda, os progressistas) deixou de ser tratada como adversária administrativa e passou a ser pintada como agente de forças demoníacas. E, se buscavam um senhor, um *ultimate* coroné, a facada de 2018 elevou Jair Bolsonaro a esse posto. Nas igrejas, ela foi lida como milagre. Político de baixo clero, ele passou a ser tido nos cultos como “escolhido por Deus”, com a missão de salvar o país, e a lealdade da base ficou selada. Alguém que transcende a própria carne e se torna, acima de tudo, símbolo de um rei sofredor e mártir.
 
 Bolsonaro, enquanto força, essa mesma que alcança influenciadores e parlamentares, não precisa fazer nada de política formal. Não se lembra do homem cordial? Só lhes cabe salvaguardar a comunidade do mal vermelho.
-
-[^1]: **Rudi Rocha (com Francisco Costa e Angelo Marcantonio)** **Artigo:** *“Stop Suffering! Economic Downturns and Pentecostal Upsurge”* (Documento de Trabalho / Working Paper, 2023)
-
-[^2]: **Juliano Spyer** **Livro/Pesquisa:** *“Povo de Deus: Quem são os evangélicos e por que eles importam”* (Geração Editorial, 2020)
-
-[^3]: **CERP / FEA-USP (Raphael Corbi e Fábio Miessi Sanches)** **Artigo:** *“The Political Economy of Church Growth”* (A Economia Política do Crescimento das Igrejas - Working Paper).
-
-[^4]: **José Eustáquio Diniz Alves** **Artigo:** *“A transição religiosa brasileira e o processo de secularização”* (Publicado em revistas de demografia e no portal Ecodebate, consolidando os dados sobre 2032).
-
-[^5]: **Victor Araújo** **Livro/Tese:** *“A Religião Distrai os Pobres? O voto econômico de joelhos para a moral e os bons costumes”* (Edições 70, 2022).
