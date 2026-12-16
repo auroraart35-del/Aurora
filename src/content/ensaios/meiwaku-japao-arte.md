@@ -1,11 +1,15 @@
 ---
-titulo: "Do silêncio ao choque: Japão e a expressão política na arte sob a luz do 'meiwaku'."
-resumo: "Como artistas japoneses se rebelam sob o meiwaku, o receio de incomodar o próximo."
-autor: "Anônimo"
+titulo: >-
+  Do silêncio ao choque: Japão e a expressão política na arte sob a luz do
+  'meiwaku'.
+autor: Aurora Coletivo - Hoshi e Kazuya
 data: 2026-05-16
 tag: ensaio
+destaque: false
+resumo: >-
+  Como artistas japoneses se rebelam sob o meiwaku, o receio de incomodar o
+  próximo.
 ---
-
 Meiwaku, do japonês, significa “inconveniência” ou “incômodo”. Trata-se de um conceito profundamente presente na vivência japonesa, funcionando como instrumento de normalização social baseado na ideia de não incomodar o próximo. Presente há eras na formação do éthos japonês, ele ajuda a explicar certa preferência cultural pela discrição, pela contenção e pela neutralidade pública.
 
 <img src="/uploads/meiwaku-1.jpg" alt="Ringo Sheena e seu Mercedes" loading="lazy" decoding="async" width="736" height="620" />
