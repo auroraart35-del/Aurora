@@ -88,15 +88,26 @@ img { display: block; max-width: 100%; }
   max-width: 47.5rem;
   margin: 0 auto;
   padding: 0 0.75rem 2.5rem;
-  filter: url(#print-fx);
+  position: relative;
 }
-@media (prefers-reduced-motion: reduce) { .layer-wrap { filter: none; } }
-/* mobile-first (debug mobile-safari-blank-render): WebKit rasterizes SVG
-   filters in software over the whole filtered surface — on a phone the sheet
-   warp on <main> is the dominant paint cost (partial/blank paint, multi-second
-   theme flip). The print texture survives on desktop and on the small elements
-   where it is cheap (stamps, media dither). */
-@media (pointer: coarse), (max-width: 680px) { .layer-wrap { filter: none; } }
+/* print texture, baked (perf phase 2026-12-16 — owner: keep every feature):
+   the old runtime filter — 2x feTurbulence + 2x feDisplacementMap re-run over
+   the whole sheet on every repaint, the dominant paint cost on software
+   rendering — had fixed seeds, so scripts/bake-media.mjs renders its character
+   into a tileable neutral-grey grain laid over the sheet. Same print identity,
+   ~zero runtime cost, nothing stripped. The phone/reduced-motion exclusions
+   stay: the sheet never carried the texture there (they shipped with the
+   filter, not with the look). */
+.layer-wrap::after {
+  content: ""; position: absolute; inset: 0;
+  background: url("./print-grain.png") repeat;
+  opacity: 0.06;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) { .layer-wrap::after { display: none; } }
+/* mobile-first (debug mobile-safari-blank-render): the sheet texture stays
+   desktop-only, exactly where the old filter was switched off. */
+@media (pointer: coarse), (max-width: 680px) { .layer-wrap::after { display: none; } }
 
 /* ---------- telemetry ticker ---------- */
 .telemetria {
@@ -237,11 +248,12 @@ body.page-leitura { padding-top: 4.25rem; }
 .social .social-cell:hover { background: var(--sol); color: var(--on-sol); }
 
 /* ---------- media plate ---------- */
-.plate { position: relative; overflow: hidden; border: 1px solid var(--hot); background: var(--band); aspect-ratio: 16 / 9; }
+/* isolation caps the .plate:after screen blend to this box (perf phase) */
+.plate { position: relative; overflow: hidden; border: 1px solid var(--hot); background: var(--band); aspect-ratio: 16 / 9; isolation: isolate; }
+/* duotone baked into the file (scripts/bake-media.mjs): the screen composite
+   over the violet backing lives in the pixels — no runtime filter/blend */
 .plate img.hero-img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  filter: saturate(0) brightness(1.05) contrast(1.35) url(#dither-3);
-  mix-blend-mode: screen; opacity: 0.9;
 }
 .plate .scrim {
   position: absolute; inset: 0;
@@ -533,11 +545,10 @@ body.page-leitura { padding-top: 4.25rem; }
 
 /* ---------- references rotator ---------- */
 .inspo { display: grid; grid-template-columns: 9.375rem 1fr; }
-.inspo .face { border: 1px solid var(--hot); min-height: 11.125rem; background: var(--band-deep); position: relative; }
+.inspo .face { border: 1px solid var(--hot); min-height: 11.125rem; background: var(--band-deep); position: relative; isolation: isolate; }
+/* duotone baked into the file (scripts/bake-media.mjs) */
 .inspo .face img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top;
-  filter: saturate(0) brightness(1.05) contrast(1.3) url(#dither-3);
-  mix-blend-mode: screen; opacity: 0.92;
 }
 .inspo .meta { border: 1px solid var(--hot); border-left: 0; padding: 1.125rem 1.375rem; display: flex; flex-direction: column; justify-content: space-between; }
 .inspo .meta h3 { font-size: 1rem; letter-spacing: 0.04em; }
@@ -612,6 +623,10 @@ body.page-leitura { padding-top: 4.25rem; }
 .marquee .track { display: inline-flex; white-space: nowrap; animation: scroll-marquee 120s linear infinite; }
 .marquee .track span { font-size: 0.72rem; letter-spacing: 0.05em; padding: 0.45rem 1.5rem 0.45rem 0; }
 .marquee.paused .track, .marquee .track-wrap:hover .track, .marquee .track-wrap:focus-within .track { animation-play-state: paused; }
+/* off-screen strips must not burn compositor frames (perf phase): the fixed
+   bars are on-screen by design; .fora catches display:none routes (reading
+   pages hide the ticker). Toggled by the layout's IntersectionObserver. */
+.marquee.fora .track, .telemetria.fora .telemetria-track { animation-play-state: paused; }
 @keyframes scroll-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee .track { animation: none; } .marquee .track-wrap { overflow-x: auto; } .ledger .row { transition: none; } }
 
@@ -731,11 +746,11 @@ body.page-leitura { padding-top: 4.25rem; }
 .ledger.feed .meta { letter-spacing: .08em; color: var(--ink-dim); font-size: 0.625rem; font-weight: 400; }
 .lead-fig {
   aspect-ratio: 16 / 7; border: 1px solid var(--hot); background: var(--band-deep);
-  width: 100%; margin-bottom: 0.5rem; display: block; position: relative; overflow: hidden;
+  width: 100%; margin-bottom: 0.5rem; display: block; position: relative; overflow: hidden; isolation: isolate;
 }
+/* duotone baked into the file (scripts/bake-media.mjs) */
 .lead-fig img {
-  object-fit: cover; filter: saturate(0) brightness(1.05) contrast(1.35) url(#dither-3);
-  mix-blend-mode: screen; opacity: .9; width: 100%; height: 100%; position: absolute; inset: 0;
+  object-fit: cover; width: 100%; height: 100%; position: absolute; inset: 0;
 }
 .ledger a.row:hover .lead-fig { border-color: var(--paper); }
 
@@ -763,14 +778,15 @@ body.page-leitura { padding-top: 4.25rem; }
 .acervo-busca-wrap { flex: 1; min-width: 12rem; max-width: 18rem; margin-left: auto; }
 .acervo-busca { padding: 0.375rem 0.625rem; font-size: 0.75rem; font-weight: 400; }
 .pick .pn { font-size: 0.6875rem; font-weight: 400; color: var(--ink-dim); margin-top: 0.125rem; }
-.acervo-lista .picks { border-top: 0; }
+/* the acervo grows every week: each week block skips off-screen paint (perf phase) */
+.acervo-lista .picks { border-top: 0; content-visibility: auto; contain-intrinsic-size: auto 26rem; }
 .acervo-lista .picks + .picks { margin-top: -1px; }
 .picks-grid { grid-template-columns: repeat(5, 1fr); align-items: start; gap: 1rem 0.875rem; display: grid; }
 .pick { flex-direction: column; gap: 0.25rem; margin: -0.375rem; padding: 0.375rem; text-decoration: none; display: flex; }
 .pick:hover { background: var(--sol); color: var(--on-sol); }
 .cover {
   border: 1px solid var(--hot); background: var(--band); width: 100%; margin-bottom: 0.375rem;
-  display: block; position: relative; overflow: hidden;
+  display: block; position: relative; overflow: hidden; isolation: isolate; /* caps the ::after dot multiply (perf phase) */
   transition: border-color 0.22s ease, box-shadow 0.22s ease;
 }
 .cover::after {

@@ -77,26 +77,13 @@ const urlImagem = new URL(image || `${base}og-aurora.png`, Astro.site).href;
   <ClientRouter fallback="swap" />
 </head>
 <body class:list={[tipo === 'article' ? 'page-leitura' : null]}>
-  <!-- print texture: turbulence + displacement (print-fx) + 3-level dither -->
+  <!-- stamp roughness only: the sheet print texture and the media dither are
+       baked into static assets (scripts/bake-media.mjs), not runtime filters -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
-      <filter id="print-fx" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.013" numOctaves="1" seed="0" result="sheet" />
-        <feDisplacementMap in="SourceGraphic" in2="sheet" scale="0.7" result="sh1" />
-        <feTurbulence type="fractalNoise" baseFrequency="0.008" numOctaves="2" seed="7" result="drift" />
-        <feDisplacementMap in="sh1" in2="drift" scale="1.1" />
-      </filter>
       <filter id="stamp-fx" x="-8%" y="-8%" width="116%" height="116%">
         <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="rough" />
         <feDisplacementMap in="SourceGraphic" in2="rough" scale="3.2" />
-      </filter>
-      <filter id="dither-3">
-        <feColorMatrix type="saturate" values="0" />
-        <feComponentTransfer>
-          <feFuncR type="discrete" tableValues="0.1 0.55 1" />
-          <feFuncG type="discrete" tableValues="0.1 0.55 1" />
-          <feFuncB type="discrete" tableValues="0.1 0.55 1" />
-        </feComponentTransfer>
       </filter>
     </defs>
   </svg>
@@ -378,11 +365,29 @@ const urlImagem = new URL(image || `${base}og-aurora.png`, Astro.site).href;
       }, { passive: true });
     };
 
+    // ticker/marquee idle (perf phase): pause the strip while it is off-screen —
+    // the fixed bars are on-screen by design, so this catches the display:none
+    // routes (reading pages hide the ticker) and never burns compositor frames
+    // off-stage. The per-element guard re-arms after view-transition swaps.
+    const idleIO = 'IntersectionObserver' in window
+      ? new IntersectionObserver((entries) => {
+          for (const e of entries) e.target.classList.toggle('fora', !e.isIntersecting);
+        })
+      : null;
+    const initMarqueeIdle = () => {
+      if (!idleIO) return;
+      for (const id of ['marquee', 'telemetria']) {
+        const el = document.getElementById(id);
+        if (el && el.dataset.idle !== '1') { el.dataset.idle = '1'; idleIO.observe(el); }
+      }
+    };
+
     initChrome();
     initHoje();
     initForm();
     initPill();
-    document.addEventListener('astro:page-load', () => { initChrome(); initHoje(); initForm(); initPill(); });
+    initMarqueeIdle();
+    document.addEventListener('astro:page-load', () => { initChrome(); initHoje(); initForm(); initPill(); initMarqueeIdle(); });
 
     // emblema: o sol segue o cursor como um olho (tilt 3D suave; reduced motion desliga).
     // listener de documento (sobrevive a view transitions) re-consultando #sun a cada evento.

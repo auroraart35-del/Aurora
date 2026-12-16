@@ -68,6 +68,7 @@ Content scripts (run by hand, not npm scripts):
 node scripts/substack.mjs            # refresh src/data/substack.json from the feed
 node scripts/arquivar-indicacoes.mjs # archive the previous week into the acervo
 node scripts/optimize-images.mjs     # 400 KB per-image cap
+node scripts/bake-media.mjs          # bake duotone + print grain into static assets
 node scripts/md-img-lazy.mjs         # lazy + intrinsic dimensions for markdown images
 ```
 
@@ -192,11 +193,12 @@ Rules that fall out of this:
 
 ### Images
 
-Three rules, all paid for in a mobile-safari debugging session:
+Rules, all paid for in debugging sessions:
 
 1. **Nothing ships over 400 KB.** `node scripts/optimize-images.mjs` encodes the list in its `jobs` array to JPEG at quality 84 (two jobs override to 86; heroes resized to 1600 w), flattening onto the paper colour, and prints `… (cap 400KB: OK|OVER)` per file. It is **not a scanner** — adding a raster means adding a job entry, then running it and committing the result. PNG uploads get a `.jpg` sibling; originals are kept. Exits with code 1 if a job fails.
 2. **Markdown article images get explicit attributes.** `node scripts/md-img-lazy.mjs` walks `src/content`, rewrites any line that is exactly `![alt](/uploads/arquivo.jpg)` into `<img src="…" alt="…" loading="lazy" decoding="async" width="…" height="…" />`, reading intrinsic dimensions from `public/` with sharp. Run it after adding images.
 3. Both scripts use `sharp`, which is **not declared** in `package.json` — it resolves transitively from Astro. If a script throws "Cannot find module 'sharp'", reinstall dependencies.
+4. **The duotone and the print grain are baked, not runtime.** The media duotone (`saturate(0) brightness(1.05) contrast(k)` + `#dither-3` + screen blend) and the sheet texture (`#print-fx`) were deterministic, so `node scripts/bake-media.mjs` renders them into `*-duotone.png` siblings (`press`, `rio-night`, `metodo`, the `muertos` rotator) and a tileable grain (`src/styles/print-grain.png`, overlaid by `.layer-wrap::after`). The CSS for those images carries no filter/blend, and the baked files are smaller than the originals. The script reads the ORIGINAL file (never a `-duotone` sibling) and rewires `muertos.json` — re-run it after swapping a source image, then commit the result.
 
 ### Audio
 
@@ -269,7 +271,7 @@ Things already broken once, in the order a newcomer meets them:
 
 1. **Pages CMS has no `markdown` field type.** Declaring `type: markdown` (e.g. for the ensaios body) makes the editor **drop the whole config — every collection disappears**, not just that field. The ensaios body is `type: rich-text` (`.pages.yml:249`, fixed in `e7b2ce0`, issue `#3`). When editing `.pages.yml`, stick to the types listed above.
 2. **Head script ordering in the layout.** The theme bootstrap (`src/layouts/Gazeta.astro:52`) and the WebKit `startViewTransition` guard (`:69`) must stay `is:inline` **before** `<ClientRouter fallback="swap" />` (`:77`). iOS WebKit's `startViewTransition` swaps the DOM without compositing stylesheets (withastro/astro#15727, #16058) — the guard neutralizes the API so Apple-WebKit browsers take the plain swap path. A module script there (no `is:inline`) runs too late: blank/partial paint on phones. Never remove the `fallback="swap"`.
-3. **Print texture stays off on touch.** `@media (pointer: coarse), (max-width: 680px) { .layer-wrap { filter: none; } }` (`src/styles/gazeta.css:95`) — WebKit rasterizes SVG filters in software over the whole filtered surface, which is the dominant paint cost on phones. Keep the rule; apply new texture effects to small elements (stamps, media dither), not to `<main>`.
+3. **Print texture stays off on touch.** The baked grain (`.layer-wrap::after` + `src/styles/print-grain.png`) stays hidden under `@media (pointer: coarse), (max-width: 680px)` and `prefers-reduced-motion` — the sheet never carried the texture on phones (the exclusion predates the bake; the old SVG filter there was the dominant paint cost). Keep the exclusion; apply new texture effects to small elements (stamps), not to `<main>`.
 4. **Browser-storage keys are unversioned.** `aurora_tema`, `aurora_radio_canal`, `aurora_radio_vol`, `aurora_dev` (localStorage) and `aurora_sessao_inicio`, `aurora_radio_q_<canal>`, `aurora_radio_pos`, `aurora_radio_state`, `aurora_visita` (sessionStorage) have no schema, no version prefix and no migration code (only `aurora_radio_pos` is ever removed). Change what a key *stores* and returning visitors' state breaks silently — add a migration, or introduce a new key name.
 5. **`base` is `/` everywhere.** Build with no env vars; dev, preview, Vercel and the Pages mirror all serve at the root. Old instructions about `ASTRO_BASE=/Aurora/` are obsolete. Links still must derive from `import.meta.env.BASE_URL` so nothing hardcodes a root.
 6. **`sharp` is undeclared** (see Images above) — the two payload scripts depend on a transitive dependency.
