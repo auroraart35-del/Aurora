@@ -1,7 +1,7 @@
 ---
 titulo: A Questão dos Indesejáveis
 autor: Aurora Coletivo -  Arete
-data: 2026-09-14
+data: 2026-12-16
 tag: ensaio
 destaque: false
 resumo: Álcool na gravidez, pobreza e o que o Estado só enxerga depois do dano.
