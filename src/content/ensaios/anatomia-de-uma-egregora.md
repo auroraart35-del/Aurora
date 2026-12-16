@@ -1,11 +1,13 @@
 ---
-titulo: "A Anatomia de uma Egrégora"
-resumo: "Um barrete frígio na foto de perfil e como um símbolo ajuda a fabricar um grupo."
-autor: "Anônimo"
+titulo: A Anatomia de uma Egrégora
+autor: Aurora Coletivo - Arete
 data: 2026-08-31
 tag: ensaio
+destaque: false
+resumo: >-
+  Um barrete frígio na foto de perfil e como um símbolo ajuda a fabricar um
+  grupo.
 ---
-
 ![Capa](/uploads/egregora-1.jpg)
 
 “Em consequência dessa luta pela existência, qualquer variação, por menor que seja e qualquer que seja a causa de que proceda, se for em algum grau vantajosa para um indivíduo de qualquer espécie, em suas relações infinitamente complexas com os demais seres orgânicos e com a natureza exterior, tenderá à preservação desse indivíduo e será, em geral, herdada por sua descendência.”
