@@ -2,12 +2,13 @@
 
 # Aurora Coletivo
 
-Site institucional do **Aurora Coletivo** — coletivo de arte anônimo, digital, publicado como jornal semanal (textos em português BR). É um site estático puro em [Astro](https://astro.build) 7 (nenhum framework de cliente; todo script é JavaScript vanilla). O build gera 12 páginas HTML + `dist/rss.xml` + assets em `/_astro/`. Hospedagem primária: Vercel em `https://www.ligaurora.com.br` (base `/`); espelho no GitHub Pages via GitHub Actions.
+Site institucional do **Aurora Coletivo** — coletivo de arte anônimo, digital, publicado como jornal semanal (textos em português BR). É um site estático puro em [Astro](https://astro.build) 7 (nenhum framework de cliente; todo script é JavaScript vanilla). O build gera as páginas HTML + `dist/rss.xml` + assets em `/_astro/` (hoje 19 `.html` no `dist` — 17 rotas Astro + 2 stubs de redirect). Hospedagem primária: Vercel em `https://www.ligaurora.com.br` (base `/`); espelho no GitHub Pages via GitHub Actions.
 
 ## O que o site tem
 
-- **Publicações** (`/publicacoes/` + leitor `/publicacoes/<slug>/`) — textos vindos do Substack, importados no deploy
+- **Publicações** (`/publicacoes/`) — arquivo público do coletivo com leitura direta no sítio; os textos são a coleção `ensaios` (markdown editado no Pages CMS). Os dois URLs antigos `/publicacoes/<slug>/` viram stubs que redirecionam para `/ensaios/<slug>/`
 - **Ensaios** (`/ensaios/<slug>/`) — coleção de markdown editada no CMS
+- **Pré-lista** (`/assine/`) — captação de e-mail + consentimento (registro gravável) para o canal de envio próprio futuro
 - **Edições** (`/edicoes/` + `/edicoes/<slug>/`) — cadernos temáticos que agrupam textos
 - **Acervo** (`/acervo/`) — semanas de indicações arquivadas
 - **Rádio Aurora** — player fixo no shell: 144 faixas, canais gen z / millennials
@@ -32,7 +33,7 @@ npm ci
 1. Instalar dependências: `npm ci`
 2. Subir o dev server: `npm run dev`
 3. Abrir a URL que o Astro imprime (padrão: `http://localhost:4321`)
-4. Build de produção: `npm run build` → saída 100% estática em `dist/` (15 HTML + `rss.xml`)
+4. Build de produção: `npm run build` → saída 100% estática em `dist/` (19 HTML + `rss.xml`)
 
 > Convenção de dev do repo (`AGENTS.md`): server em background com `astro dev --background`, gerenciado com `astro dev stop` / `astro dev status` / `astro dev logs`.
 
@@ -49,17 +50,18 @@ Não há script de teste, lint ou format — a verificação do projeto é o bui
 
 ## Where content comes from
 
-Três fontes alimentam o site:
+O site não importa texto de plataforma externa nenhuma — o **Pages CMS é a única fonte**. Duas frentes de edição, ambas git-based; cada commit em `main` dispara o rebuild:
 
-1. **Substack** — `scripts/substack.mjs` roda no CI a cada 6 h (cron `17 */6 * * *` do `deploy.yml`), lê o RSS de `https://orgaoaurora.substack.com/feed` (com fallback via proxy público `api.allorigins.win`), sanea o HTML com `sanitize-html`, faz merge por id e escreve `src/data/substack.json`; o workflow commita o arquivo quando há textos novos. Se o feed falhar, o script emite `::warning::` e sai `0` — o deploy continua com os textos anteriores.
-2. **Pages CMS** — editor em navegador, git-based, configurado por `.pages.yml`: 10 coleções, sendo 9 que escrevem JSON direto em `src/data/` (`site`, `sobre`, `contato`, `indicacoes`, `muertos`, `datelines`, `faixa`, `edicoes`, `edicoes_lista`) e 1 de markdown (`ensaios` → `src/content/ensaios/`). Uploads de mídia vão para `public/uploads/` e são servidos em `/uploads`. Toda edição chega como commit em `main` e dispara o rebuild.
-3. **Coleção `ensaios`** — markdown com frontmatter YAML em `src/content/ensaios/` (7 entradas hoje), schema Zod em `src/content.config.ts`. No `.pages.yml`, campos de corpo usam `type: rich-text` — o tipo `markdown` não existe no Pages CMS e invalida a configuração inteira.
+1. **Coleções JSON** — `.pages.yml` configura 11 coleções; dez escrevem JSON direto em `src/data/` (`indicacoes`, `site`, `sobre`, `mortos`, `contato`, `datelines`, `edicoes`, `faixa`, `edicoes_lista`, `radio`). Uploads de mídia vão para `public/uploads/` e são servidos em `/uploads`.
+2. **Coleção `ensaios`** — markdown com frontmatter YAML em `src/content/ensaios/` (10 entradas hoje), schema Zod em `src/content.config.ts`. No `.pages.yml`, o corpo usa `type: rich-text` — o tipo `markdown` não existe no Pages CMS e invalida a configuração inteira.
+
+> A importação do Substack (`scripts/substack.mjs` + cron de 6 h) foi removida em 2026-12-16: o site não puxa texto de plataforma alguma. Os dois textos do feed migraram para `ensaios`, e a assinatura virou a pré-lista própria em `/assine`.
 
 As indicações semanais também têm pipeline próprio: `arquivar-indicacoes.yml` roda `scripts/arquivar-indicacoes.mjs` (segundas 08:00 UTC + push em `src/data/indicacoes.json`) e arquiva a semana anterior em `src/data/indicacoes_acervo.json`.
 
 ### Data layer
 
-Todo conteúdo passa por um único ponto de troca, `src/data/site.js`: faz merge de `site.json` + `substack.json` + `edicoes_lista.json` e exporta `site` e `posts`. Enquanto `src/data/substack.json` está vazio, `posts` são as amostras etiquetadas **AMOSTRA** definidas no próprio módulo (e as páginas exibem o aviso de amostra); quando o feed enche, viram os textos reais normalizados — as páginas não mudam. `src/data/ensaios.js` (`getCatalogoEnsaios`, `getEdicoes`, `slugifyEdicao`) unifica a coleção + os posts num catálogo numerado, consumido pela home, pelos índices, pelos leitores e pelo RSS.
+A config do site (`site.json` — nome, e-mail, x, rodapé) é re-exportada por `src/data/site.js`, um ponto de troca fino, sem merge de feed externo. O catálogo de textos vem de `src/data/ensaios.js` (`getCatalogoEnsaios`, `getEdicoes`, `slugifyEdicao`), que lê a coleção `ensaios` e a unifica num catálogo numerado, consumido pela home, pelos índices, pelos leitores e pelo RSS. Não há mais modo amostra: existe um único modo de render, os textos reais do CMS.
 
 Para criar uma página nova, crie `src/pages/<nome>.astro` e envolva o conteúdo no layout único:
 
@@ -94,25 +96,25 @@ Regras fixas do projeto: os filtros SVG de textura de jornal (`#print-fx`) são 
 ```text
 .
 ├── astro.config.mjs              # só o site canônico (https://www.ligaurora.com.br); base vem da hospedagem
-├── .pages.yml                    # Pages CMS: mídia, ação zerar-contador, 10 coleções
+├── .pages.yml                    # Pages CMS: mídia + 11 coleções
 ├── .github/workflows/            # deploy.yml · arquivar-indicacoes.yml · zerar-contador.yml
-├── scripts/                      # 4 scripts Node de conteúdo/payload (substack · arquivar-indicacoes · optimize-images · md-img-lazy)
+├── scripts/                      # 4 scripts Node (arquivar-indicacoes · bake-media · optimize-images · md-img-lazy)
 ├── src/
 │   ├── content.config.ts         # schema Zod da coleção ensaios
-│   ├── content/ensaios/          # 7 ensaios em markdown (frontmatter YAML)
+│   ├── content/ensaios/          # 10 ensaios em markdown (frontmatter YAML)
 │   ├── data/                     # 12 JSON stores + site.js (ponto de troca) + ensaios.js (catálogo)
 │   ├── layouts/Gazeta.astro      # layout único: nav, rádio, marquee, rodapé, tema, transitions
 │   ├── components/               # LeitorTools · Amanhecer · Anos2000 · Cursor · AustroBoros
-│   ├── pages/                    # 9 rotas .astro + rss.xml.js (index, publicacoes, ensaios, edicoes, acervo, contato, 404)
+│   ├── pages/                    # rotas .astro + rss.xml.js (index, publicacoes, ensaios, edicoes, acervo, contato, assine, 404)
 │   ├── assets/img/               # 3 JPEGs de capa processados pelo Astro
 │   └── styles/                   # gazeta.css (único) + fonts/ (4 woff2 self-hosted)
-├── public/                       # copiado verbatim para dist/: audio/ (23 MP3), uploads/ (52 arquivos), CNAME, favicons
+├── public/                       # copiado verbatim para dist/: audio/ (23 MP3), uploads/ (64 arquivos), CNAME, favicons
 └── docs/                         # docs do projeto + ensaio editorial do dono
 ```
 
 ## Deployment
 
-1. **GitHub Actions** (`.github/workflows/deploy.yml`): em push à `main`, `workflow_dispatch` e a cada 6 h — `npm ci` → `node scripts/substack.mjs` → commit bot dos textos novos → `npm run build` (Node 22, sem override de env) → `actions/upload-pages-artifact` → `actions/deploy-pages` no GitHub Pages. `public/CNAME` (`www.ligaurora.com.br`) vai junto no artefato.
+1. **GitHub Actions** (`.github/workflows/deploy.yml`): em push à `main` e `workflow_dispatch` — `npm ci` → `npm run build` (Node 22, sem override de env) → `actions/upload-pages-artifact` → `actions/deploy-pages` no GitHub Pages. `public/CNAME` (`www.ligaurora.com.br`) vai junto no artefato. O cron de 6 h, o passo de importação do Substack e o commit bot foram removidos em 2026-12-16.
 2. **Vercel**: hospedagem primária em `https://www.ligaurora.com.br`, base `/`, preset padrão do Astro (não há `vercel.json` no repo); a URL canônica vem de `astro.config.mjs`.
 3. **Outros workflows**: `arquivar-indicacoes.yml` (segundas 08:00 UTC + push em `src/data/indicacoes.json`) arquiva a semana anterior em `src/data/indicacoes_acervo.json`, consumido por `/acervo/`; `zerar-contador.yml` zera o contador Abacus sob o secret `ABACUS_ADMIN_KEY`.
 
@@ -128,4 +130,4 @@ O site publicado em `https://www.ligaurora.com.br` (Vercel) e no espelho do GitH
 
 Projeto privado — sem arquivo de licença.
 
-*Atualizado em 2026-12-13 (HEAD `37ffb1b`).*
+*Atualizado em 2026-12-16 — nuke do Substack + pré-lista própria em `/assine`.*

@@ -11,7 +11,7 @@ The shortest path from an empty folder to a running Aurora site — and from a r
 - **npm** — the project ships `package-lock.json` (lockfileVersion 3). npm is the only package manager in use.
 - **Git** — to clone the repository.
 
-A fresh clone builds with zero configuration: the build reads **no** custom environment variables, and Substack, the R2 audio bucket, and the visitor counter are CI-time / browser-time concerns, not build-time requirements.
+A fresh clone builds with zero configuration: the build reads **no** custom environment variables, and the R2 audio bucket and the visitor counter are CI-time / browser-time concerns, not build-time requirements.
 
 ## Installation steps
 

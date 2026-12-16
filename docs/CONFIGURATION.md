@@ -12,7 +12,7 @@ Aurora is a pure static Astro site (`astro ^7.5.0`, default `output: 'static'`) 
 | `ABACUS_ADMIN_KEY` | GitHub Actions repository secret | Yes — only for the counter reset | — | Consumed as `secrets.ABACUS_ADMIN_KEY` → `ABACUS_TOKEN` in `.github/workflows/zerar-contador.yml:23`; sent as `Authorization: Bearer …` to the Abacus reset endpoint. Logs print only the key's length, never the value. |
 | `GITHUB_TOKEN` | CI, implicit | Yes (automatic) | provided by Actions | Granted by the `permissions:` blocks: `contents: write` + `pages: write` + `id-token: write` (`deploy.yml:10-13`), `contents: write` (`arquivar-indicacoes.yml:12-13`). Used by `github-actions[bot]` to commit refreshed data back to `main` and to publish the Pages artifact. |
 | — | Build / dev | No | — | **No build-time variables exist.** `process.env` appears nowhere in `src/`, `scripts/`, or `astro.config.mjs` (verified). `npm ci && npm run build` needs no configuration and no network credentials. |
-| R2/Wrangler credentials, Substack account access | Operator-side, outside the repo | No (repo never reads them) | — | Out-of-band operator env vars: uploading radio audio to the Cloudflare R2 bucket (`wrangler` CLI), and the Substack account itself. Nothing in the repo consumes them; the Substack feed is public. |
+| R2/Wrangler credentials | Operator-side, outside the repo | No (repo never reads them) | — | Out-of-band operator env vars: uploading radio audio to the Cloudflare R2 bucket (`wrangler` CLI). Nothing in the repo consumes them. |
 
 Details:
 
@@ -59,7 +59,7 @@ Git-based editor config; the CMS itself is hosted externally and authenticates v
 | Collection | Target | Notable fields (type) |
 | :--- | :--- | :--- |
 | `indicacoes` | `src/data/indicacoes.json` | `semana` (string), `data` (string), `itens` (object, `list: true`: `tipo` select álbum/filme/série/livro/jogo, `titulo`, `autor`, `link`, `capa` image) |
-| `site` | `src/data/site.json` | `nome`, `substack`, `email`, `protocolo`, `x`, `rodape`, `rodape_fino` (strings) |
+| `site` | `src/data/site.json` | `nome`, `email`, `x`, `rodape`, `rodape_fino` (strings) |
 | `sobre` | `src/data/sobre.json` | `sobre`, `manifesto` (text) |
 | `mortos` | `src/data/muertos.json` | list: `name`, `years`, `line` (text), `url`, `img` (image) |
 | `contato` | `src/data/contato.json` | `texto` (text) |

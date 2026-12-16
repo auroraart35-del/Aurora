@@ -25,8 +25,7 @@ removido a pedido do dono em 2026-12-16: o site não puxa texto de plataforma
 nenhuma. Os dois textos que vinham do feed foram migrados para a coleção
 (`organicismo-politico1`, `e-a-verdade-vos-libertara`) e as URLs antigas
 `/publicacoes/<slug>/` redirecionam para `/ensaios/<slug>/` via stubs
-estáticos. O link da newsletter (`site.substack`) continua valendo — só o
-import de texto é que acabou.
+estáticos. O link de assinatura também saiu — o site não manda mais para plataforma alguma: quem quiser acompanhar entra na pré-lista própria em `/assine`, que guarda e-mail + consentimento.
 
 ## O que o redator usa
 

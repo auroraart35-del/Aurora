@@ -3,7 +3,7 @@
 
 **Project:** Aurora · **Date:** 2026-12-13
 
-Aurora Coletivo is a pure Astro static site: `npm run build` produces a self-contained `dist/` (15 HTML pages + `rss.xml` + all media) with no server, no runtime and no API. The artifact is published to **two static hosts of the same site** — Vercel (primary) and a GitHub Pages mirror built by `.github/workflows/deploy.yml`. Pushing to `main` rebuilds and republishes it; a scheduled run re-polls the Substack feed. For the build-time data flow see [ARCHITECTURE.md](./ARCHITECTURE.md); for local commands see [DEVELOPMENT.md](./DEVELOPMENT.md); for the live-site checks after a deploy see [TESTING.md](./TESTING.md).
+Aurora Coletivo is a pure Astro static site: `npm run build` produces a self-contained `dist/` (19 HTML pages + `rss.xml` + all media) with no server, no runtime and no API. The artifact is published to **two static hosts of the same site** — Vercel (primary) and a GitHub Pages mirror built by `.github/workflows/deploy.yml`. Pushing to `main` rebuilds and republishes it. For the build-time data flow see [ARCHITECTURE.md](./ARCHITECTURE.md); for local commands see [DEVELOPMENT.md](./DEVELOPMENT.md); for the live-site checks after a deploy see [TESTING.md](./TESTING.md).
 
 ## Deployment targets
 
@@ -32,7 +32,7 @@ Workflow `Deploy to GitHub Pages` (`.github/workflows/deploy.yml`, 51 lines), tw
 
 1. `push` to `main`
 2. `workflow_dispatch` (manual run from the Actions tab)
-3. `schedule: cron: '17 */6 * * *'` — every 6 hours, which re-polls the Substack feed on a timer (a scheduled run with no new posts redeploys identical content)
+3. No scheduled runs — the former 6-hour cron (`17 */6 * * *`) that re-polled the Substack feed was removed on 2026-12-16 with the importer; `deploy.yml` fires only on push to `main` and `workflow_dispatch`
 
 **Workflow-level settings:**
 
@@ -55,7 +55,7 @@ There are no lint, format, `astro check` or test steps in CI — the build itsel
 
 ## Articles (Substack import removed 2026-12-16)
 
-Articles are edited only through Pages CMS (ensaios collection → `src/content/ensaios/*.md`) or by committing those files by hand. The deploy-time import — `node scripts/substack.mjs` fetching `https://orgaoaurora.substack.com/feed` (fast-xml-parser + sanitize-html), merging into `src/data/substack.json`, and the `github-actions[bot]` commit "substack: textos novos" that re-triggered the workflow — was removed on owner request: the site pulls no text from any platform. The two feed posts were migrated into the collection, `src/data/substack.json` is deleted, and the old `/publicacoes/<slug>/` URLs redirect via static stubs in `public/publicacoes/`. The 6-hour cron trigger went with the importer. The newsletter link (`site.substack`) stays in the footer/header.
+Articles are edited only through Pages CMS (ensaios collection → `src/content/ensaios/*.md`) or by committing those files by hand. The deploy-time import — `node scripts/substack.mjs` fetching `https://orgaoaurora.substack.com/feed` (fast-xml-parser + sanitize-html), merging into `src/data/substack.json`, and the `github-actions[bot]` commit "substack: textos novos" that re-triggered the workflow — was removed on owner request: the site pulls no text from any platform. The two feed posts were migrated into the collection, `src/data/substack.json` is deleted, and the old `/publicacoes/<slug>/` URLs redirect via static stubs in `public/publicacoes/`. The 6-hour cron trigger went with the importer. The subscription link is gone as well — readers are pointed to the site's own `/assine` pre-lista (email + consent capture), not any external platform.
 
 ## Auxiliary workflows
 
@@ -72,8 +72,8 @@ The production build needs **no secrets and no configuration at all**: `process.
 
 - `GITHUB_TOKEN` — implicit, granted by the `permissions:` blocks; used by `github-actions[bot]` for the feed/acervo commits and by the Pages deploy action. Never set manually.
 - `ABACUS_ADMIN_KEY` — the only repository secret, consumed solely by `zerar-contador.yml`.
-- No `.env` files exist and none are tracked (`.gitignore` reserves `.env` / `.env.production`). The Substack feed is public and unauthenticated.
-- Operator-side, outside the repo: Wrangler/R2 credentials (uploading radio audio) and Substack account access. Nothing in the repo reads them. <!-- VERIFY: the Cloudflare R2 bucket behind https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev (public-read, maintained out-of-band; no wrangler.toml in the repo) -->
+- No `.env` files exist and none are tracked (`.gitignore` reserves `.env` / `.env.production`).
+- Operator-side, outside the repo: Wrangler/R2 credentials (uploading radio audio). Nothing in the repo reads them. <!-- VERIFY: the Cloudflare R2 bucket behind https://pub-b5366b5f197840a1a820017935eb6c0f.r2.dev (public-read, maintained out-of-band; no wrangler.toml in the repo) -->
 
 ## Media and asset budget
 
