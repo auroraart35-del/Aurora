@@ -34,12 +34,12 @@ import AustroBoros from '../components/AustroBoros.astro';
     <a class="go" href={`${base}assine/`}>entrar na pré-lista →</a>
   </section>
 
-  <div class="band" id="arquivo"><span>publicações</span><span class="n">clique para abrir</span></div>
+  <div class="band" id="arquivo"><span>publicações</span><button class="n" id="ordenar" type="button" aria-pressed="false" aria-label="ordenar o arquivo por data de publicação">ordem ↓</button></div>
   <nav class="ledger rise" aria-label="arquivo de publicações">
     {publicacoes.map((p) => {
       const full = `${p.titulo}${p.edicao ? ` · [${p.edicao}]` : ''}`;
       return (
-        <a class="row" href={p.url} title={full}>
+        <a class="row" href={p.url} title={full} data-ordem={p.pubDate.getTime()}>
           <span class="title">{full}</span>
           <span class="date">{p.data}</span>
           <span class="autor">{p.autor}</span>
@@ -57,4 +57,25 @@ import AustroBoros from '../components/AustroBoros.astro';
       </div>
     </div>
   </section>
+  <script>
+    // ordenação do arquivo por data de publicação (dono, comentário 3): alterna
+    // recente→antigo e antigo→recente reordenando as linhas já renderizadas
+    const ordenar = document.getElementById('ordenar');
+    const arquivo = document.querySelector('.ledger');
+    let desc = true;
+    ordenar.addEventListener('click', () => {
+      desc = !desc;
+      const rows = [...arquivo.querySelectorAll('.row')];
+      rows.sort((a, b) => {
+        const da = Number(a.dataset.ordem);
+        const db = Number(b.dataset.ordem);
+        return desc ? db - da : da - db;
+      });
+      const frag = document.createDocumentFragment();
+      rows.forEach((r) => frag.appendChild(r));
+      arquivo.appendChild(frag);
+      ordenar.textContent = desc ? 'ordem ↓' : 'ordem ↑';
+      ordenar.setAttribute('aria-pressed', String(!desc));
+    });
+  </script>
 </Gazeta>

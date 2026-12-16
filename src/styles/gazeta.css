@@ -75,7 +75,11 @@
    — a faixa de baixo aparecia grossa e enorme só no telemóvel, miúda e limpa no
    navegador desktop (dono, comentário 2). 100% trava o tamanho desenhado em
    qualquer tela, em vez de o iOS reescalar por trás. */
-html { background: var(--canvas); font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* font-variant-emoji: text — nenhum glifo pode virar emoji no iOS/Android (dono,
+   comentário 4): força apresentação de texto no sítio inteiro, sempre que alguém
+   adicionar um glifo assim. O U+FE0E no próprio caractere (prosa.js) é o fallback
+   caractere a caractere para navegadores sem a property. */
+html { background: var(--canvas); font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-variant-emoji: text; }
 body {
   background: var(--canvas);
   min-height: 100vh;
@@ -314,6 +318,10 @@ body.page-leitura { padding-top: 4.25rem; }
 .band, .band * { color: var(--paper); }
 .band a:hover { background: var(--sol); color: var(--on-sol); }
 .band .n { font-size: 0.625rem; letter-spacing: 0.1em; opacity: 0.85; text-transform: none; font-weight: 400; }
+/* o seletor de ordem (dono, comentário 3) é um <button> dentro da band: tira a casca
+   UA para herdar a tipografia e a cor da band */
+.band button.n { appearance: none; background: none; border: 0; padding: 0; color: inherit; font-family: inherit; cursor: pointer; }
+.band button.n:hover { opacity: 1; }
 
 /* ---------- ledger + in-site reader ---------- */
 .ledger { border: 1px solid var(--hot); border-top: 0; }
@@ -697,7 +705,9 @@ body.page-leitura { padding-top: 4.25rem; }
   .foot .fine { text-align: left; }
   .plate { aspect-ratio: 4 / 5; }
   .plate .scrim h2 { font-size: 1.75rem; }
-  .leitor { padding: 1.125rem 1rem 0.5rem; }
+  /* comentário 5: topo a 0 no telemóvel — o respiro extra (1.125rem) deixava o vão
+     abaixo do "← índice · arquivo" mais largo que no desktop, incoerente com o resto */
+  .leitor { padding: 0 1rem 0.5rem; }
   /* a saída acompanha o recuo da coluna no telemóvel (a folha recua a 1rem junto) */
   .leitor-salida { padding-inline: 1rem; }
   .leitor-nav-wrap { padding: 0 1rem; }
@@ -899,6 +909,10 @@ body.page-leitura { padding-top: 4.25rem; }
 /* footer stack (radio / y2k / foot) shares the sheet column with main's boxes:
    border edges align with the content column on desktop AND on phones (12px inset) */
 #radio-box, .y2k, .foot { width: min(var(--coluna-leitor), 100% - 1.5rem); margin-inline: auto; }
+/* comentário 7: abaixo de 980px a coluna de conteúdo mede 31.5rem (a folha de 33rem
+   menos o respiro de 12px de cada lado); trava as três caixas nela para as bordas
+   baterem com article/saída/nav em vez de saltarem 6px para fora de cada lado */
+@media (max-width: 980px) { #radio-box, .y2k, .foot { max-width: calc(var(--medida-leitor) + 1.5rem); } }
 
 h1, h2, h3, .band, .pill .topnav a, .navpanel a { font-family: "Trebuchet MS", "Lucida Grande", sans-serif; }
 

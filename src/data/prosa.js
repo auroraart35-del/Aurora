@@ -145,7 +145,8 @@ function normalizarNotas(doc) {
       volta.parent = paragrafo;
       paragrafo.children.push(volta);
     }
-    volta.children.push(new Text("↩"));
+    // U+FE0E força apresentação de texto (nunca emoji) neste glifo — dono, comentário 4
+    volta.children.push(new Text("↩\uFE0E"));
   }
 
   for (const a of refs) {
