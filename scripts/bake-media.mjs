@@ -6,12 +6,13 @@
 //      feDisplacementMap over the whole sheet on every repaint.
 //   2. duotone media — saturate(0) brightness(1.05) contrast(k) url(#dither-3)
 //      + mix-blend-mode: screen painted over big image surfaces.
-// Both are deterministic (fixed seeds / fixed tables), so they are baked here:
-//   - duotone: the exact CSS chain is applied per pixel and composited with
-//     the surface's violet backing at the element opacity -> *-duotone.* files;
-//     the CSS for those images drops filter/blend/opacity (same look).
-//   - print grain: the turbulence character becomes a tileable neutral-grey
-//     mottle (src/styles/print-grain.png) overlaid on .layer-wrap.
+// Both are deterministic (fixed seeds / fixed tables). The duotone is baked
+// here: the exact CSS chain is applied per pixel and composited with the
+// surface's violet backing at the element opacity -> *-duotone.* files; the
+// CSS for those images drops filter/blend/opacity (same look).
+// The print-fx sheet texture has NO baked successor: the grain tile that
+// replaced it was removed outright on owner request (2026-12-16 — it read as
+// "smoke" on every page: "nuke it completely"). The sheet is flat canvas.
 // stamp-fx stays a runtime filter on purpose (small elements, cheap).
 //
 // Idempotent: duotone always reads the ORIGINAL file, never a *-duotone one.
@@ -64,48 +65,6 @@ async function bakeDuotone(src, out, { contrast, backing, opacity }) {
   console.log(`duotone ${src} -> ${out} (${info.width}x${info.height}, ${kb}KB)`);
 }
 
-// ---- tileable print grain (the baked print-fx texture) ----
-// periodic value noise: the lattice wraps at `period`, so the tile seams.
-// wavelengths echo print-fx: sheet ~77px (baseFrequency 0.013), drift ~125px
-// + ~62px (baseFrequency 0.008, numOctaves 2).
-function lattice(seed, period) {
-  const rnd = (x, y) => {
-    let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(seed, 987642073)) | 0;
-    h = Math.imul(h ^ (h >>> 13), 1274126177);
-    h ^= h >>> 16;
-    return (h >>> 0) / 4294967296;
-  };
-  const w = (x, y) => rnd(((x % period) + period) % period, ((y % period) + period) % period);
-  return (x, y) => {
-    const xi = Math.floor(x), yi = Math.floor(y);
-    const xf = x - xi, yf = y - yi;
-    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
-    const n00 = w(xi, yi), n10 = w(xi + 1, yi), n01 = w(xi, yi + 1), n11 = w(xi + 1, yi + 1);
-    const top = n00 + (n10 - n00) * u;
-    return top + (n01 + (n11 - n01) * u - top) * v;
-  };
-}
-
-async function bakeGrain() {
-  const S = 256;
-  const sheet = lattice(0, 7);  // ~73px cells
-  const drift1 = lattice(7, 4); // ~128px cells
-  const drift2 = lattice(7, 8); // ~64px cells
-  const buf = Buffer.alloc(S * S * 4);
-  for (let y = 0; y < S; y++) {
-    for (let x = 0; x < S; x++) {
-      const u = x / S, v = y / S;
-      const n = 0.55 * sheet(u * 7, v * 7) + 0.45 * (0.66 * drift1(u * 4, v * 4) + 0.34 * drift2(u * 8, v * 8));
-      const grain = Math.abs(n - 0.5) * 2; // mottle, zero-mean-ish
-      const i = (y * S + x) * 4;
-      buf[i] = buf[i + 1] = buf[i + 2] = 128; // neutral grey: works on cream AND on night violet
-      buf[i + 3] = Math.round(grain * 255);
-    }
-  }
-  await sharp(buf, { raw: { width: S, height: S, channels: 4 } }).png().toFile('src/styles/print-grain.png');
-  console.log(`grain tile -> src/styles/print-grain.png (${Math.round(statSync('src/styles/print-grain.png').size / 1024)}KB)`);
-}
-
 // ---- jobs ----
 const DUOTONE_JOBS = [
   // .lead-fig (home) — band-deep backing, contrast(1.35), opacity .9
@@ -134,5 +93,4 @@ for (const m of JSON.parse(raw)) {
 }
 writeFileSync(MUERTOS, raw);
 
-await bakeGrain();
 console.log('done — commit the baked files + the muertos.json/import rewiring together');

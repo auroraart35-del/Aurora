@@ -96,24 +96,10 @@ img { display: block; max-width: 100%; }
    "the length size of the one below is fine"). Below the sheet the inset stays,
    protecting the edges. */
 @media (max-width: 980px) { .layer-wrap { padding-left: 0.75rem; padding-right: 0.75rem; } }
-/* print texture, baked (perf phase 2026-12-16 — owner: keep every feature):
-   the old runtime filter — 2x feTurbulence + 2x feDisplacementMap re-run over
-   the whole sheet on every repaint, the dominant paint cost on software
-   rendering — had fixed seeds, so scripts/bake-media.mjs renders its character
-   into a tileable neutral-grey grain laid over the sheet. Same print identity,
-   ~zero runtime cost, nothing stripped. The phone/reduced-motion exclusions
-   stay: the sheet never carried the texture there (they shipped with the
-   filter, not with the look). */
-.layer-wrap::after {
-  content: ""; position: absolute; inset: 0;
-  background: url("./print-grain.png") repeat;
-  opacity: 0.06;
-  pointer-events: none;
-}
-@media (prefers-reduced-motion: reduce) { .layer-wrap::after { display: none; } }
-/* mobile-first (debug mobile-safari-blank-render): the sheet texture stays
-   desktop-only, exactly where the old filter was switched off. */
-@media (pointer: coarse), (max-width: 680px) { .layer-wrap::after { display: none; } }
+/* sheet texture removed on owner request 2026-12-16 ("nuke it completely"):
+   the baked grey mottle read as "smoke" on every page. #print-fx stays dead
+   with no baked successor — the sheet is flat canvas now. Do not re-add a
+   full-sheet overlay; texture belongs on small elements (stamps) at most. */
 
 /* ---------- telemetry ticker ---------- */
 .telemetria {
