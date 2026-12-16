@@ -7,7 +7,7 @@ const ensaios = defineCollection({
   schema: z.object({
     titulo: z.string(),
     resumo: z.string().optional(),
-    autor: z.string().default('Anônimo'),
+    autor: z.string().optional(),
     data: z.coerce.date(),
     edicao: z.string().optional(),
     dossie: z.string().optional(),

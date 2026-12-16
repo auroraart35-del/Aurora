@@ -14,5 +14,15 @@
     "pagina": "contato",
     "texto1": "contato · canal único",
     "texto2": "funcionamos o dia todo"
+  },
+  {
+    "pagina": "edicoes",
+    "texto1": "edições · cadernos temáticos",
+    "texto2": "arquivo editorial"
+  },
+  {
+    "pagina": "acervo",
+    "texto1": "acervo · indicações",
+    "texto2": "arquivo semanal"
   }
 ]

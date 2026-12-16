@@ -2,6 +2,7 @@
 import Gazeta from '../layouts/Gazeta.astro';
 import acervoData from '../data/indicacoes_acervo.json';
 import indicacoesAtual from '../data/indicacoes.json';
+import datelines from '../data/datelines.json';
 
 import { base } from '../utils/base.js';
 const capa = (c) => (!c ? '' : c.startsWith('http') ? c : base + c.replace(/^\//, ''));
@@ -9,13 +10,14 @@ const semanas = [...(Array.isArray(acervoData) ? acervoData : [])].sort((a, b) =
   String(b?.semana ?? '').localeCompare(String(a?.semana ?? ''), 'pt-BR', { numeric: true })
 );
 const tipos = ['todos', 'livro', 'filme', 'série', 'álbum', 'jogo'];
+const dl = datelines.find((d) => d.pagina === 'acervo') || { texto1: 'acervo · indicações', texto2: 'arquivo semanal' };
 import AustroBoros from '../components/AustroBoros.astro';
 ---
 <Gazeta title="Acervo de Indicações — Aurora Coletivo" desc="Histórico semanal de indicações culturais do Aurora Coletivo.">
   <h1 class="sr-only">Acervo de indicações</h1>
   <div class="dateline">
-    <span>acervo · indicações</span>
-    <span>arquivo semanal</span>
+    <span>{dl.texto1}</span>
+    <span>{dl.texto2}</span>
   </div>
 
   <AustroBoros />

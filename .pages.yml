@@ -70,10 +70,6 @@ content:
         type: string
         required: true
         description: 'E-mail **universal**: rodapé, contato e publicações. Muda aqui, muda em tudo.'
-      - name: protocolo
-        label: Protocolo do turno
-        type: string
-        description: 'Fechamento e publicação do turno.'
       - name: x
         label: Perfil no X
         type: string
@@ -157,7 +153,7 @@ content:
         type: select
         required: true
         options:
-          values: [inicio, publicacoes, contato]
+          values: [inicio, publicacoes, contato, edicoes, acervo]
         description: 'A página desta dateline; **uma entrada por página**.'
       - name: texto1
         label: Texto 1
@@ -246,11 +242,7 @@ content:
         label: Data de publicação
         type: date
         required: true
-        description: 'Define a ordem do acervo. Texto de anos antigos: use a data aproximada e deixe **Data de edição** para a referência completa.'
-      - name: pubDate
-        label: Data de edição (referência)
-        type: string
-        description: 'Livre. Não altera a ordem; fica guardada no arquivo. Ex.: `1958`.'
+        description: 'Define a ordem do acervo. Texto de anos antigos: use a data aproximada (ex.: só o ano, `1958`).'
       - name: edicao
         label: Edição
         type: string
@@ -305,4 +297,38 @@ content:
         type: string
         list: true
         description: 'Slugs dos textos (ex.: organicismo-politico1) vinculados a esta edição.'
+
+  - name: radio
+    label: 'Rádio — playlist'
+    type: file
+    path: src/data/radio.json
+    format: json
+    list: true
+    fields:
+      - name: faixa
+        label: Faixa
+        type: string
+        required: true
+        description: 'Título da faixa.'
+      - name: artista
+        label: Artista
+        type: string
+        required: true
+        description: 'Nome do artista.'
+      - name: spotifyId
+        label: ID no Spotify
+        type: string
+        description: 'ID da faixa no Spotify; alimenta o embed do player.'
+      - name: src
+        label: URL do áudio
+        type: string
+        required: true
+        description: 'MP3 público (bucket R2). Faixas novas: suba ao R2, nunca a `public/`.'
+      - name: canal
+        label: Canal
+        type: select
+        required: true
+        options:
+          values: [genz, millennials]
+        description: 'Canal que exibe a faixa no player.'
         

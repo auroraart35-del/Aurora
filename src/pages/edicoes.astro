@@ -1,17 +1,19 @@
 ---
 import Gazeta from '../layouts/Gazeta.astro';
 import edicoesAviso from '../data/edicoes.json';
+import datelines from '../data/datelines.json';
 import { getEdicoes } from '../data/ensaios.js';
 
 import { base } from '../utils/base.js';
 const edicoes = await getEdicoes(base);
+const dl = datelines.find((d) => d.pagina === 'edicoes') || { texto1: 'edições · cadernos temáticos', texto2: 'arquivo editorial' };
 import AustroBoros from '../components/AustroBoros.astro';
 ---
 <Gazeta title="Edições — Aurora Coletivo" desc="Cadernos temáticos e edições organizadas do Aurora Coletivo.">
   <h1 class="sr-only">Edições</h1>
   <div class="dateline">
-    <span>edições · cadernos temáticos</span>
-    <span>arquivo editorial</span>
+    <span>{dl.texto1}</span>
+    <span>{dl.texto2}</span>
   </div>
 
   <AustroBoros />

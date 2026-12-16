@@ -149,11 +149,11 @@ Theme state is exactly one attribute (`data-theme`: absent = auto, `light` = for
 
 ### JSON stores and Pages CMS
 
-Structured content lives in `src/data/*.json` (12 stores). `.pages.yml` configures the git-based **Pages CMS** editor: **10 collections** — 9 file collections that write JSON straight into `src/data/` (`site` → `site.json`, `sobre`, `contato`, `indicacoes`, `mortos` → `muertos.json`, `datelines`, `edicoes`, `faixa`, `edicoes_lista`) and 1 markdown collection (`ensaios` → `src/content/ensaios/`). Media target: `public/uploads` → served at `/uploads`. One editor action button ("Zerar contador de visitantes") triggers `zerar-contador.yml` with a confirmation dialog.
+Structured content lives in `src/data/*.json` (12 stores). `.pages.yml` configures the git-based **Pages CMS** editor: **11 collections** — 10 file collections that write JSON straight into `src/data/` (`site` → `site.json`, `sobre`, `contato`, `indicacoes`, `mortos` → `muertos.json`, `datelines`, `edicoes`, `faixa`, `edicoes_lista`, `radio`) and 1 markdown collection (`ensaios` → `src/content/ensaios/`). Media target: `public/uploads` → served at `/uploads`. One editor action button ("Zerar contador de visitantes") triggers `zerar-contador.yml` with a confirmation dialog.
 
 Field types in use: `string`, `text`, `select`, `image`, `date`, `boolean`, `rich-text`, `object` with `list: true`. `.pages.yml` is also the human-readable spec of each store's shape — when you add a field to a JSON store, add it to `.pages.yml` in the same commit.
 
-`settings.content.merge: true` is load-bearing. Pages CMS writes the file from the form; keys the fields do not describe are **removed** on every structured save (upstream default). Our frontmatter carries keys no field edits (`pubDate`, anything a writer adds by hand), so merging stays on.
+`settings.content.merge: true` is load-bearing. Pages CMS writes the file from the form; keys the fields do not describe are **removed** on every structured save (upstream default). Our frontmatter carries keys no field edits (anything a writer adds by hand), so merging stays on.
 
 Hand-editing JSON is safe and normal: change the file, commit to `main`, the pipeline rebuilds. Do **not** hand-edit the two machine-written stores: `src/data/substack.json` (rewritten by the import script) and `src/data/indicacoes_acervo.json` (appended by the archive workflow).
 
@@ -202,7 +202,7 @@ Rules, all paid for in debugging sessions:
 
 ### Audio
 
-The radio plays 144 tracks from `src/data/radio.json`: 121 public Cloudflare R2 URLs (`https://pub-…r2.dev/*.mp3`) and 23 legacy MP3s in `public/audio/` (85 MB already in git). New tracks go to the R2 bucket, never to `public/`. Upload credentials (Wrangler/R2) exist only in the operator's environment — never in the repo. <!-- VERIFY: the Cloudflare R2 public bucket serving the 121 radio URLs is live and stays enabled -->
+The radio plays 144 tracks from `src/data/radio.json` (editable through the `radio` CMS collection: faixa, artista, spotifyId, src, canal): 121 public Cloudflare R2 URLs (`https://pub-…r2.dev/*.mp3`) and 23 legacy MP3s in `public/audio/` (85 MB already in git). New tracks go to the R2 bucket, never to `public/`. Upload credentials (Wrangler/R2) exist only in the operator's environment — never in the repo. <!-- VERIFY: the Cloudflare R2 public bucket serving the 121 radio URLs is live and stays enabled -->
 
 ## Pipelines
 
