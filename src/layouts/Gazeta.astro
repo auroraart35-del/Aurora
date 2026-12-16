@@ -51,10 +51,16 @@ const urlImagem = new URL(image || `${base}og-aurora.png`, Astro.site).href;
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#120033" />
   <script is:inline>
     (function () {
-      try {
-        var t = localStorage.getItem('aurora_tema');
-        if (t === 'claro' || t === 'escuro') document.documentElement.setAttribute('data-theme', t === 'claro' ? 'light' : 'dark');
-      } catch (e) {}
+      // tema escolhido pela pessoa (claro/escuro). O ClientRouter troca os atributos do <html>
+      // a cada navegação e apagava o data-theme; por isso reaplica no carregamento e a cada troca.
+      function aplicarTema() {
+        try {
+          var t = localStorage.getItem('aurora_tema');
+          if (t === 'claro' || t === 'escuro') document.documentElement.setAttribute('data-theme', t === 'claro' ? 'light' : 'dark');
+        } catch (e) {}
+      }
+      aplicarTema();
+      document.addEventListener('astro:after-swap', aplicarTema);
     })();
   </script>
   <link rel="alternate icon" href={`${base}favicon.ico`} />
