@@ -1,8 +1,8 @@
 {
   "titulo": "pré-lista",
-  "intro": "O Aurora vai abrir um canal de envio próprio. A pré-lista guarda o seu e-mail — e o consentimento que você autoriza abaixo — para as primeiras comunicações quando ele existir. Sem intermediários.",
+  "intro": "Estamos a trabalhar em um canal de envio próprio. guardamos o seu e-mail para as primeiros textos e artigos quando ele existir. ",
   "placeholder": "seu@email.com",
-  "consentimento_texto": "Autorizo o Aurora Coletivo a guardar o meu e-mail e a enviar-me comunicações sobre o projeto. Posso revogar este consentimento a qualquer momento.",
-  "consentimento_versao": "1.0",
-  "botao": "entrar na pré-lista"
+  "consentimento_texto": "Autorizo o Aurora Coletivo a guardar o meu e-mail e a enviar-me emails.",
+  "consentimento_versao": "2",
+  "botao": "assinar pré-lista"
 }
