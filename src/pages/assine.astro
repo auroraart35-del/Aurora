@@ -8,12 +8,8 @@ import { PRELISTA } from '../data/prelista.js';
   desc="Pré-lista do Aurora: guardamos o seu e-mail e o consentimento que você autoriza, para quando o canal de envio dedicado existir."
 >
   <section class="subscribe prelista" id="assinar">
-    <h2>pré-lista</h2>
-    <p>
-      O Aurora vai abrir um canal de envio próprio. A pré-lista guarda o seu e-mail —
-      e o consentimento que você autoriza abaixo — para as primeiras comunicações
-      quando ele existir. Sem intermediários.
-    </p>
+    <h2>{PRELISTA.titulo}</h2>
+    <p>{PRELISTA.intro}</p>
 
     <form
       id="prelista-form"
@@ -26,7 +22,7 @@ import { PRELISTA } from '../data/prelista.js';
         class="input"
         type="email"
         name="email"
-        placeholder="seu@email.com"
+        placeholder={PRELISTA.placeholder}
         autocomplete="email"
         required
         aria-label="Seu e-mail"
@@ -45,7 +41,7 @@ import { PRELISTA } from '../data/prelista.js';
         <label>Não preencha: <input type="text" name="site" tabindex="-1" autocomplete="off" /></label>
       </div>
 
-      <button class="btn" type="submit">entrar na pré-lista</button>
+      <button class="btn" type="submit">{PRELISTA.botao}</button>
     </form>
 
     <span class="assinar-estado" id="prelista-estado" role="status" aria-live="polite"></span>
@@ -110,6 +106,7 @@ import { PRELISTA } from '../data/prelista.js';
       }
 
       const btn = form.querySelector('button[type="submit"]');
+      const rotulo = btn ? btn.textContent : '';
       if (btn) {
         btn.disabled = true;
         btn.textContent = 'enviando…';
@@ -132,7 +129,7 @@ import { PRELISTA } from '../data/prelista.js';
       } finally {
         if (btn) {
           btn.disabled = false;
-          btn.textContent = 'entrar na pré-lista';
+          btn.textContent = rotulo;
         }
       }
     });

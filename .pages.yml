@@ -87,6 +87,42 @@ content:
         type: string
         description: 'Lado direito do rodapé; o ano entra automático no fim.'
 
+  - name: prelista
+    label: 'Pré-lista (/assine)'
+    type: file
+    path: src/data/prelista.json
+    format: json
+    fields:
+      - name: titulo
+        label: Título da seção
+        type: string
+        required: true
+        description: 'O h2 no topo de /assine.'
+      - name: intro
+        label: Parágrafo de introdução
+        type: text
+        required: true
+        description: 'O parágrafo abaixo do título em /assine.'
+      - name: placeholder
+        label: Placeholder do e-mail
+        type: string
+        description: 'Texto que aparece dentro do campo de e-mail.'
+      - name: consentimento_texto
+        label: Texto de consentimento
+        type: text
+        required: true
+        description: 'A autorização que a pessoa marca ao entrar na pré-lista.'
+      - name: consentimento_versao
+        label: Versão do consentimento
+        type: string
+        required: true
+        description: 'Ex.: 1.0. Suba quando mudar o texto de consentimento — cada registro guarda a versão.'
+      - name: botao
+        label: Texto do botão
+        type: string
+        required: true
+        description: 'O botão de enviar na pré-lista.'
+
   - name: sobre
     label: 'Sobre & manifesto'
     type: file
