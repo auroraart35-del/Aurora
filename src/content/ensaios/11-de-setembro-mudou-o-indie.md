@@ -1,7 +1,7 @@
 ---
 titulo: O 11 de setembro mudou o indie
 autor: Aurora Coletivo - Iohannes
-data: 2026-12-06
+data: 2026-12-16
 tag: ensaio
 destaque: false
 resumo: A maior banda indie moderna nasceu das cinzas das torres gêmeas.
