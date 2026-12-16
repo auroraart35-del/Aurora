@@ -72,11 +72,9 @@ No poder, adotou medidas descritas por alguns críticos como eugenistas: incenti
 
 Um paralelo interessante do mesmo ecossistema fascista europeu: na Itália, a lógica disciplinar “proto-bukelista” apareceu no plano policial com Cesare Mori, o “Prefeito de Ferro”: nomeado por Mussolini ele cercou cidades, realizou batidas casa a casa e prendeu mais de 11 mil suspeitos, virtualmente desmontando a máfia na Sicília até 1943 (quando o desembarque aliado voltou a usar chefes locais como intermediários).
 
-<img src="/uploads/china-5.png" alt="Logo do PAP" loading="lazy" decoding="async" width="800" height="1164" />
+<img src="/uploads/china-5.png" alt="Logo do PAP, partido de Lee Kuan Yew" loading="lazy" decoding="async" width="200" height="291" />
 
-<img src="/uploads/china-6.png" alt="Logo do PAP" loading="lazy" decoding="async" width="1024" height="1024" />
-
-*Logo do PAP, partido de Yew, e logo da BUF de Mosley, respectivamente.*
+<img src="/uploads/china-6.png" alt="Logo da BUF, de Mosley" loading="lazy" decoding="async" width="240" height="240" />
 
 Em 1978, Deng Xiaoping visita a ilha e vê um atalho: disciplina gera ordem, ordem permite desenvolvimento. O que funcionou para seis milhões podia escalar para 1,4 bilhão, desde que houvesse liturgia estável e centro de comando. A China não copiou a vitrine de Singapura; copiou o método: punição exemplar, administração austera e corporativismo funcional como base do crescimento.
 
@@ -98,7 +96,7 @@ Muitos neoautoritaristas chineses rejeitam o individualismo e os princípios do 
 
 A infraestrutura intelectual schmittiana
 
-<img src="/uploads/china-8.jpg" alt="A infraestrutura intelectual schmittiana" loading="lazy" decoding="async" width="300" height="425" />
+<img src="/uploads/china-8.jpg" alt="Carl Schmitt and Political Law, organizado por Liu Xiaofeng" loading="lazy" decoding="async" width="300" height="425" />
 
 A “febre Schmitt” na China não é modismo acadêmico; é infraestrutura intelectual de Estado. Em duas décadas, uma safra ampla de traduções de Schmitt entrou nas universidades de elite sob a batuta editorial de Liu Xiaofeng (doutor pela Basileia), que fez do jurista alemão um idioma de poder nas salas de aula. Em torno dele consolidou-se uma escola, a 施派 (Shī pài), eixo Schmitt/Leo Strauss, com ambição clara: fornecer ao Estado uma gramática não-liberal de ordem, decisão e longevidade.
 
@@ -160,17 +158,17 @@ O nome honesto do arranjo é capitalismo de Estado neocorporativista. Sindicatos
 
 Lembra o corporativismo clássico: patrões e trabalhadores em câmaras, cada qual um órgão de um corpo político único, mediados pelo Estado. A diferença decisiva é que o Partido é a constituição viva que comanda tudo. A lógica é organicista — trabalhadores, empresários e Estado não são partes em conflito, mas funções de um mesmo corpo. O resultado: previsibilidade de comando, estabilidade punitiva e ordem social garantindo crescimento.
 
-<img src="/uploads/china-14.jpg" alt="Lembra o corporativismo clássico" loading="lazy" decoding="async" width="1169" height="1148" />
+<img src="/uploads/china-14.jpg" alt="O modelo corporativista italiano sob o fascismo" loading="lazy" decoding="async" width="1169" height="1148" />
 
-<img src="/uploads/china-15.jpg" alt="Lembra o corporativismo clássico" loading="lazy" decoding="async" width="1200" height="763" />
+<img src="/uploads/china-15.jpg" alt="O modelo corporativista chinês sob o P.C.C." loading="lazy" decoding="async" width="1200" height="763" />
 
 E a ordem não é estética: é dado. Num país-continente de 1,4 bilhão, a criminalidade violenta se mantém consistentemente baixa em comparação com sociedades permissivas. Singapura apresenta o mesmo padrão em escala miniatura. O denominador comum é simples: liturgia punitiva + centro político + coordenação corporativa.
 
 E há ainda um dado psicológico interessante: segundo estudo (When Left Is Right and Right Is Left: The Psychological Correlates of Political Ideology in China, Beattie, Chen, Bettache, 2020), o eixo ideológico chinês é invertido em relação ao Ocidente. O que se chama de “direita liberal” na China compartilha traços psicológicos do liberalismo ocidental; mas o que se chama de “esquerda conservadora” tem o mesmo perfil da direita ocidental — maior justificação do sistema, mais foco em ordem, segurança e estabilidade.
 
-<img src="/uploads/china-16.jpg" alt="E há ainda um dado psicológico" loading="lazy" decoding="async" width="1200" height="988" />
+<img src="/uploads/china-16.jpg" alt="When Left Is Right and Right Is Left (Beattie, Chen, Bettache, 2020)" loading="lazy" decoding="async" width="1200" height="988" />
 
-<img src="/uploads/china-17.jpg" alt="E há ainda um dado psicológico" loading="lazy" decoding="async" width="1200" height="1437" />
+<img src="/uploads/china-17.jpg" alt="Tabela 1 do estudo: correlações entre traços psicológicos e ideologia política" loading="lazy" decoding="async" width="1200" height="1437" />
 
 Ou seja: a sociedade chinesa é psicologicamente pró-autoridade. A liturgia punitiva não é só imposta de cima; ressoa com disposições coletivas. É por isso que o modelo sobrevive e prospera: ele casa com o tecido psicológico da população.
 
