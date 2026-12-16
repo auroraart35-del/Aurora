@@ -858,10 +858,13 @@ body.page-leitura { padding-top: 4.25rem; }
   .lead-fig { aspect-ratio: 1 / 1; }
   .lead-fig img { object-position: center 20%; }
   .inspo .face { aspect-ratio: 1 / 1; min-height: 0; } .inspo .face img { object-position: center 15%; }
-  /* dateline da masthead no telemóvel: a MESMA faixa do desktop (nº à esquerda,
-     data+tempo à direita), uma linha só — não empilha em duas. Quem tem texto
-     comprido ("mande seu texto") continua dobrando em vez de estourar a tela. */
-  .dateline { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.35rem 0.75rem; font-size: 0.68rem; }
+  /* dateline no telemóvel: SEMPRE uma linha só (comentário 16) — nunca dobra em
+     duas. O reset global (*) crava os spans em 12px, então o clamp vai nos filhos
+     (.dateline > *); o botão do manifesto (.manif-jump, font: inherit) herda do
+     .dateline, então o clamp vai também aí. nowrap impede a quebra. Vale para
+     todos os datelines do site. */
+  .dateline { flex-direction: row; flex-wrap: nowrap; justify-content: space-between; align-items: baseline; gap: 0.25rem; font-size: clamp(0.42rem, 2.05vw, 0.68rem); }
+  .dateline > * { white-space: nowrap; font-size: clamp(0.42rem, 2.05vw, 0.68rem); }
 }
 
 /* (img e figure da prosa: regras no bloco do leitor, acima) */
