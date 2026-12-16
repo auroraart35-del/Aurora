@@ -1054,3 +1054,21 @@ svg circle[fill="#fff8f7"] { fill: var(--canvas); }
 @media (min-width: 552px) {
   .leitor-nav-wrap { width: calc(100% + 1.5rem); margin-inline: -0.75rem; }
 }
+
+/* ---------- modo leve (0 GPU / renderizacao por software ou escolha manual) ---------- */
+:root[data-leve="1"] .layer-wrap,
+:root[data-leve="1"] .stamp,
+:root[data-leve="1"] .plate img.hero-img,
+:root[data-leve="1"] .inspo .face img,
+:root[data-leve="1"] .lead-fig img {
+  filter: none !important;
+  mix-blend-mode: normal !important;
+}
+:root[data-leve="1"] .telemetria-track,
+:root[data-leve="1"] .marquee .track {
+  animation: none !important;
+}
+:root[data-leve="1"] #sun {
+  transform: none !important;
+  transition: none !important;
+}

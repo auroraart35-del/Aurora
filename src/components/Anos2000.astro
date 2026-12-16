@@ -6,7 +6,7 @@ const atualizado = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/S
   <p class="y2k-visitas">você é o visitante nº <span id="contador" class="odometro">------</span></p>
   <div class="y2k-botao">
     <img src={`${base}botao-aurora.svg`} width="88" height="31" alt="botão da Aurora" />
-    <button id="tema-toggle" class="y2k-modo" type="button">auto</button>
+    <button id="tema-toggle" class="y2k-modo" type="button">auto</button> <button id="leve-toggle" class="y2k-modo" type="button" aria-pressed="false">leve: off</button>
   </div>
   <ul class="y2k-selos">
     <li>última atualização: {atualizado}</li>
@@ -36,4 +36,19 @@ const atualizado = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/S
     } catch {}
   }
   document.addEventListener('astro:page-load', contar);
+</script>
+
+<script is:inline>
+  (function () {
+    function syncLeveBtn() {
+      var btn = document.getElementById('leve-toggle');
+      if (!btn) return;
+      var ativo = document.documentElement.getAttribute('data-leve') === '1';
+      btn.textContent = ativo ? 'leve: on' : 'leve: off';
+      btn.setAttribute('aria-pressed', String(ativo));
+    }
+    syncLeveBtn();
+    window.addEventListener('aurora:leve-change', syncLeveBtn);
+    document.addEventListener('astro:page-load', syncLeveBtn);
+  })();
 </script>
