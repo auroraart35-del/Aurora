@@ -256,8 +256,8 @@ body.page-leitura { padding-top: 4.25rem; }
 .stamp-shadow { text-shadow: 2px 2px 0 rgba(32, 0, 105, 0.35); }
 
 /* ---------- social stamp-row (home) ---------- */
-.stamp-row.social { grid-template-columns: 1fr 1fr; }
-.social .social-cell { color: var(--ink); background: var(--celula); min-height: 6rem; text-decoration: none; }
+.stamp-row.social { grid-template-columns: repeat(2, 4.5rem); justify-content: center; }
+.social .social-cell { color: var(--ink); background: var(--celula); min-height: 4.5rem; text-decoration: none; }
 .social .social-cell svg { display: block; }
 .social .social-cell:first-child svg { width: 2.5rem; height: 2.5rem; }
 .social .social-cell:last-child svg { width: 2.25rem; height: 2.25rem; }
