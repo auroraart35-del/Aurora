@@ -2,6 +2,15 @@ media:
   input: public/uploads
   output: /uploads
 
+actions:
+  - name: zerar-contador
+    label: Zerar contador de visitantes
+    workflow: zerar-contador.yml
+    confirm:
+      title: Zerar o contador de visitantes?
+      message: 'ATENÇÃO: ao confirmar, o contador volta a 000000 na hora. Não dá para desfazer — os números atuais são perdidos.'
+      button: Zerar
+
 settings:
   content:
     merge: true
