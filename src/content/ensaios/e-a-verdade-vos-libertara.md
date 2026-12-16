@@ -1,7 +1,7 @@
 ---
 titulo: E a verdade vos libertará
 autor: Aurora Coletivo - Lucas Shalom
-data: 2026-10-15
+data: 2026-12-16
 tag: texto
 destaque: false
 resumo: >-
