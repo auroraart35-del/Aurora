@@ -3,7 +3,7 @@ titulo: Organicismo Político.1
 autor: Aurora Coletivo - Higéia
 data: 2026-12-16
 tag: texto
-destaque: false
+destaque: true
 resumo: >-
   A vontade consciente e autodirigida da vida na guerra cósmica
   ohrmazdiano-ahrimânica entre a Ordem e o Caos
