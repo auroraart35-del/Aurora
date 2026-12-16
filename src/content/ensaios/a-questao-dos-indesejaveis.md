@@ -1,11 +1,11 @@
 ---
-titulo: "A Questão dos Indesejáveis"
-resumo: "Álcool na gravidez, pobreza e o que o Estado só enxerga depois do dano."
-autor: "Anônimo"
+titulo: A Questão dos Indesejáveis
+autor: Aurora Coletivo -  Arete
 data: 2026-09-14
 tag: ensaio
+destaque: false
+resumo: Álcool na gravidez, pobreza e o que o Estado só enxerga depois do dano.
 ---
-
 ![Capa](/uploads/indesejaveis-1.jpg)
 
 Há certa serenidade em observar uma catástrofe depois que ela foi convertida em dados.
