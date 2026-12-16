@@ -1,6 +1,6 @@
 ---
 titulo: China, Schmitt e a liturgia da punição
-autor: "Aurora Coletivo - "
+autor: Aurora Coletivo - Higéia
 data: 2026-10-10
 tag: ensaio
 destaque: false
