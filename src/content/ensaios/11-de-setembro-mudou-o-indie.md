@@ -1,11 +1,11 @@
 ---
-titulo: "O 11 de setembro mudou o indie"
-resumo: "A maior banda indie moderna nasceu das cinzas das torres gêmeas."
-autor: "Anônimo"
+titulo: O 11 de setembro mudou o indie
+autor: Aurora Coletivo - Iohannes
 data: 2026-12-06
 tag: ensaio
+destaque: false
+resumo: A maior banda indie moderna nasceu das cinzas das torres gêmeas.
 ---
-
 ![Capa](/uploads/interpol-capa.jpg)
 
 De primeira, o leitor desse artigo que seja mais familiarizado com música, pode até pensar que estou falando do My Chemical Romance, banda que foi impactada diretamente pelo ataque às torres gêmeas, mas esse assunto é de alguma forma, tão batido, que ficou chato de se comentar. Portanto, não é o assunto aqui.
