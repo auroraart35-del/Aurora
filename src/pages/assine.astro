@@ -1,0 +1,142 @@
+---
+import Gazeta from '../layouts/Gazeta.astro';
+import { PRELISTA } from '../data/prelista.js';
+---
+
+<Gazeta
+  title="assine — aurora"
+  desc="Pré-lista do Aurora: guardamos o seu e-mail e o consentimento que você autoriza, para quando o canal de envio dedicado existir."
+>
+  <section class="subscribe prelista" id="assinar">
+    <h2>pré-lista</h2>
+    <p>
+      O Aurora vai abrir um canal de envio próprio. A pré-lista guarda o seu e-mail —
+      e o consentimento que você autoriza abaixo — para as primeiras comunicações
+      quando ele existir. Sem intermediários.
+    </p>
+
+    <form
+      id="prelista-form"
+      class="prelista-form"
+      data-endpoint={PRELISTA.endpoint}
+      data-chave={PRELISTA.chave}
+      novalidate
+    >
+      <input
+        class="input"
+        type="email"
+        name="email"
+        placeholder="seu@email.com"
+        autocomplete="email"
+        required
+        aria-label="Seu e-mail"
+      />
+
+      <label class="prelista-consent">
+        <input type="checkbox" name="consentimento" required />
+        <span>{PRELISTA.consentimento_texto}</span>
+      </label>
+
+      <input type="hidden" name="consentimento_texto" value={PRELISTA.consentimento_texto} />
+      <input type="hidden" name="consentimento_versao" value={PRELISTA.consentimento_versao} />
+      <input type="hidden" name="origem" value={Astro.url.pathname} />
+
+      <div class="prelista-hp" aria-hidden="true">
+        <label>Não preencha: <input type="text" name="site" tabindex="-1" autocomplete="off" /></label>
+      </div>
+
+      <button class="btn" type="submit">entrar na pré-lista</button>
+    </form>
+
+    <span class="assinar-estado" id="prelista-estado" role="status" aria-live="polite"></span>
+  </section>
+</Gazeta>
+
+<style>
+  .prelista-form .input { display: block; max-width: 22rem; margin: 0 auto 0.75rem; }
+  .prelista-consent {
+    display: flex;
+    gap: 0.625rem;
+    align-items: flex-start;
+    text-align: left;
+    max-width: 24rem;
+    margin: 0 auto 1rem;
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    color: var(--ink-dim);
+  }
+  .prelista-consent input { margin-top: 0.1875rem; flex: 0 0 auto; }
+  .prelista-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+</style>
+
+<script>
+  const initPreLista = () => {
+    const form = document.getElementById('prelista-form');
+    if (!form || form.dataset.ready === '1') return;
+    form.dataset.ready = '1';
+    const estado = document.getElementById('prelista-estado');
+    const endpoint = form.dataset.endpoint || '';
+    const chave = form.dataset.chave || '';
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const email = String(fd.get('email') || '').trim();
+      const consentimento = fd.get('consentimento');
+      const honeypot = String(fd.get('site') || '');
+      if (honeypot) return; // bot — silencioso de propósito
+
+      if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        estado.textContent = 'informe um e-mail válido.';
+        return;
+      }
+      if (!consentimento) {
+        estado.textContent = 'o consentimento é preciso para entrar na pré-lista.';
+        return;
+      }
+
+      const registro = {
+        email,
+        consentimento: true,
+        consentimento_texto: String(fd.get('consentimento_texto') || ''),
+        consentimento_versao: String(fd.get('consentimento_versao') || ''),
+        origem: String(fd.get('origem') || ''),
+        data: new Date().toISOString(),
+      };
+
+      if (!endpoint) {
+        estado.textContent = 'a captação ainda não está ligada a um serviço de envio — em breve.';
+        return;
+      }
+
+      const btn = form.querySelector('button[type="submit"]');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'enviando…';
+      }
+      try {
+        if (chave) registro.chave = chave;
+        const resp = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(registro),
+        });
+        if (resp.ok) {
+          estado.textContent = 'registado: e-mail e consentimento guardados na pré-lista.';
+          form.reset();
+        } else {
+          estado.textContent = 'não foi possível registar agora — tente de novo em instantes.';
+        }
+      } catch {
+        estado.textContent = 'falha de rede — tente de novo.';
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'entrar na pré-lista';
+        }
+      }
+    });
+  };
+  initPreLista();
+  document.addEventListener('astro:page-load', initPreLista);
+</script>

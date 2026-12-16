@@ -107,7 +107,7 @@ const urlImagem = new URL(image || `${base}og-aurora.png`, Astro.site).href;
       <a href={`${base}edicoes/`} aria-current={Astro.url.pathname.startsWith(`${base}edicoes/`) ? 'page' : undefined}>edições</a>
       <a href={`${base}contato/`} aria-current={Astro.url.pathname === `${base}contato/` ? 'page' : undefined}>contato</a>
     </nav>
-    <a class="quiet" href={site.substack} target="_blank" rel="noopener noreferrer">assine</a>
+    <a class="quiet" href={`${base}assine/`}>assine</a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="navpanel" aria-label="abrir menu">
       <i></i><i></i><i></i>
     </button>
@@ -334,21 +334,6 @@ const urlImagem = new URL(image || `${base}og-aurora.png`, Astro.site).href;
 
     // deep links: #assinar anchor scrolls natively; no ledger details remain
 
-    // sample form: no backend — honest states, result announced, value kept (F1)
-    const initForm = () => {
-      const form = document.getElementById('subscribe-form');
-      if (!form || form.dataset.ready === '1') return;
-      form.dataset.ready = '1';
-      const note = document.getElementById('form-note');
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        note.textContent = 'registado: a assinatura abre quando o canal estrear — este formulário é de amostra.';
-      });
-      form.querySelector('input').addEventListener('invalid', () => {
-        note.textContent = 'informe um e-mail válido — o endereço é o que chega ao canal (amostra).';
-      }, true);
-    };
-
     // barra de navegação: guarda ao descer a página, volta ao subir (comentário 4)
     const initPill = () => {
       const pill = document.getElementById('pill');
@@ -413,11 +398,10 @@ const urlImagem = new URL(image || `${base}og-aurora.png`, Astro.site).href;
 
     initChrome();
     initHoje();
-    initForm();
     initPill();
     initMarqueeIdle();
     initMarqueeFill();
-    document.addEventListener('astro:page-load', () => { initChrome(); initHoje(); initForm(); initPill(); initMarqueeIdle(); initMarqueeFill(); });
+    document.addEventListener('astro:page-load', () => { initChrome(); initHoje(); initPill(); initMarqueeIdle(); initMarqueeFill(); });
 
     // emblema: o sol segue o cursor como um olho (tilt 3D suave; reduced motion desliga).
     // listener de documento (sobrevive a view transitions) re-consultando #sun a cada evento.

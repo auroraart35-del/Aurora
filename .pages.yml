@@ -60,11 +60,6 @@ content:
     format: json
     fields:
       - { name: nome, label: Nome do coletivo, type: string, required: true }
-      - name: substack
-        label: URL do Substack
-        type: string
-        required: true
-        description: 'Usado nos botões de assinatura do site.'
       - name: email
         label: E-mail de contato
         type: string

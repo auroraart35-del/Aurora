@@ -1,8 +1,8 @@
 /**
  * Canonicalizador de prosa — orgão aurora
  *
- * Uma única folha de estilo para todos os artigos. Recebe HTML bruto (feed do
- * Substack, HTML colado por redator, ou HTML vindo de markdown) e devolve a
+ * Uma única folha de estilo para todos os artigos. Recebe HTML bruto (colado
+ * por redator, ou vindo de markdown) e devolve a
  * mesma estrutura canônica, com classes de gancho estáveis. A tipografia fica
  * em gazeta.css; o redator escreve só as tags básicas.
  *
@@ -73,7 +73,7 @@ function espaciar(n) {
 }
 
 /**
- * Notas de rodapé — Substack e markdown na mesma forma canônica:
+ * Notas de rodapé — âncoras e markdown na mesma forma canônica:
  *   section[data-footnotes] > ol > li[id=fn-N]   (nota)
  *   sup > a[data-footnote-ref][href=#fn-N]       (marcador no texto)
  *   a[data-footnote-backref][href=#fnref-N]      (volta, dentro da nota)
@@ -87,7 +87,7 @@ function tituloNotas(bloco) {
   h.name = "h2";
   h.attribs.class = "prosa-notas-titulo";
   h.children = [new Text("Notas")];
-  // O rótulo do Substack vem depois da lista de notas; a régua lateral e o
+  // O rótulo vem depois da lista de notas; a régua lateral e o
   // telemóvel lêem "notas" ANTES das notas — o título é sempre o primeiro
   // filho da seção (comentário: "this should be on top").
   desanexar(h);
@@ -251,7 +251,7 @@ function marcarFigura(fig, img) {
   const { w, h } = intrinsecos(img);
   if (w && h) img.attribs.style = `aspect-ratio: ${w} / ${h}`;
   // legenda escrita como alt (markdown do CMS: ![legenda](/uploads/arquivo.jpg))
-  // vira figcaption; o Substack já traz a legenda no parágrafo seguinte
+  // vira figcaption; textos importados podem já trazer a legenda no parágrafo seguinte
   const temLegenda = (fig.children || []).some((c) => tag(c) && c.name === "figcaption");
   const alt = (img.attribs.alt || "").trim();
   if (!temLegenda && alt) novoElemento("figcaption", {}, fig).children = [new Text(alt)];

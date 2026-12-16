@@ -62,7 +62,7 @@
           collected.push({ ref, num, html: clone.innerHTML.trim() });
         });
       } else {
-        // Suporte a notas do Substack (<a href="#footnote-N"> + <a href="#footnote-anchor-N">)
+        // Suporte a notas com âncoras (#footnote-N + #footnote-anchor-N)
         const refs = [...prose.querySelectorAll('a[href^="#footnote-"]')].filter(
           (a) => !a.getAttribute('href')?.startsWith('#footnote-anchor-')
         );

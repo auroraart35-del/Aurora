@@ -13,7 +13,6 @@
  */
 import AustroBoros from "./AustroBoros.astro";
 import LeitorTools from "./LeitorTools.astro";
-import { site } from "../data/site.js";
 import { slugifyEdicao } from "../data/ensaios.js";
 
 interface Vizinha {
@@ -77,7 +76,7 @@ const edicaoHref = edicao ? `${base}edicoes/${slugifyEdicao(edicao)}/` : null;
 
   <p class="leitor-fecho">
     publicada antes do sol · lida em voz alta na ata ·
-    <a href={site.substack} rel="noopener noreferrer" target="_blank">assinar a lista ↗</a>
+    <a href={`${base}assine/`}>assinar a lista →</a>
   </p>
 </article>
 
