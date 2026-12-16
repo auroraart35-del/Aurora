@@ -126,8 +126,9 @@
     var visivel = true;
     var timerId = null;
 
-    function isLeve() { return document.documentElement.getAttribute('data-leve') === '1'; }
-    function podeRodar() { return visivel && !document.hidden && !isLeve(); }
+    function podeRodar() {
+      return visivel && !document.hidden;
+    }
 
     function desenhar() {
       var agora = Date.now();
@@ -191,8 +192,6 @@
       desenhar();
     });
 
-    if (isLeve()) { inicio = Date.now() - 16000; pausadoEm = null; desenhar(); }
-    window.addEventListener('aurora:leve-change', function () { if (isLeve()) { inicio = Date.now() - 16000; pausadoEm = null; } atualizarEstado(); });
     atualizarEstado();
   }
 

@@ -8,7 +8,6 @@
   #anel span { position: absolute; left: 22px; top: 18px; padding: 2px 8px; background: var(--band); color: var(--paper); font: 11px monospace; letter-spacing: .08em; white-space: nowrap; }
   #anel span:empty { display: none; }
   @media (prefers-reduced-motion: reduce) { #anel i { transition: none; } }
-  :root[data-leve="1"] #anel { display: none !important; }
 </style>
 
 <script>
@@ -43,7 +42,7 @@
     };
     document.addEventListener('pointermove', (e) => {
       const el = anel();
-      if (!el || e.pointerType !== 'mouse' || document.documentElement.getAttribute('data-leve') === '1') return;
+      if (!el || e.pointerType !== 'mouse') return;
       if (!el.classList.contains('visivel')) { ax = e.clientX; ay = e.clientY; }
       x = e.clientX;
       y = e.clientY;
