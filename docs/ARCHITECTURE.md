@@ -70,7 +70,7 @@ graph TD
 
 
 
-**Content collections — `src/content/ensaios/` (10 `.md`, two of them migrated from the retired Substack import).** YAML frontmatter validated by the Zod schema in `src/content.config.ts` (19 lines: `titulo`, `resumo`, `autor` opcional (o leitor cai em `site.nome` quando vazio), `data` coerced to date, `edicao`, `dossie`, `tag`, `destaque`), loaded by the `glob` loader.
+**Content collections — `src/content/ensaios/` (9 `.md`, two of them migrated from the retired Substack import).** YAML frontmatter validated by the Zod schema in `src/content.config.ts` (19 lines: `titulo`, `resumo`, `autor` opcional (o leitor cai em `site.nome` quando vazio), `data` coerced to date, `edicao`, `dossie`, `tag`, `destaque`), loaded by the `glob` loader.
 
 
 
@@ -213,7 +213,7 @@ Aurora/
 
 │   ├── data/                 # the build-time backend: 11 JSON stores + site.js + ensaios.js
 
-│   ├── content/ensaios/      # 10 markdown articles (YAML frontmatter), CMS-edited in place
+│   ├── content/ensaios/      # 9 markdown articles (YAML frontmatter), CMS-edited in place
 
 │   ├── content.config.ts     # Zod schema for the ensaios collection
 

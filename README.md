@@ -101,8 +101,8 @@ Regras fixas do projeto: os filtros SVG de textura de jornal (`#print-fx`) são 
 ├── scripts/                      # 4 scripts Node (arquivar-indicacoes · bake-media · optimize-images · md-img-lazy)
 ├── src/
 │   ├── content.config.ts         # schema Zod da coleção ensaios
-│   ├── content/ensaios/          # 10 ensaios em markdown (frontmatter YAML)
-│   ├── data/                     # 12 JSON stores + site.js (ponto de troca) + ensaios.js (catálogo)
+│   ├── content/ensaios/          # 9 ensaios em markdown (frontmatter YAML)
+│   ├── data/                     # 11 JSON stores + site.js (ponto de troca) + ensaios.js (catálogo)
 │   ├── layouts/Gazeta.astro      # layout único: nav, rádio, marquee, rodapé, tema, transitions
 │   ├── components/               # LeitorTools · Amanhecer · Anos2000 · Cursor · AustroBoros
 │   ├── pages/                    # rotas .astro + rss.xml.js (index, publicacoes, ensaios, edicoes, acervo, contato, assine, 404)

@@ -224,7 +224,7 @@ The content stores are plain JSON files written by the CMS. Nothing machine-chec
 
 - **placeholder pairs stay in agreement.** `edicoes_lista.json` is `[]` while `edicoes.json` carries the "Ainda não há edições da revista." notice. `indicacoes.json` is week `001` with 5 items while `indicacoes_acervo.json` is `[]` (the Monday archiver has not rolled a week yet). Publishing real editions or rolling real weeks means updating each pair together, not one file alone.
 
-- publication dates are never in the future: the 10 ensaios frontmatter dates
+- publication dates are never in the future: the ensaios frontmatter dates
 
 - `indicacoes.json` → `itens[].capa` files exist, and the `muertos.json` portraits exist under `public/uploads/muertos/`
 
