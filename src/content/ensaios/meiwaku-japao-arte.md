@@ -3,7 +3,7 @@ titulo: >-
   Do silêncio ao choque: Japão e a expressão política na arte sob a luz do
   'meiwaku'.
 autor: Aurora Coletivo - Hoshi e Kazuya
-data: 2026-05-16
+data: 2026-12-16
 tag: ensaio
 destaque: false
 resumo: >-
