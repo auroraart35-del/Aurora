@@ -5,2480 +5,2163 @@ data: 2026-12-20
 tag: Lista
 destaque: false
 resumo: >-
-  Episode 1
-
-  -------
+  ### Episode 1
 
 
-  Episode 2
+  - No direct book citations.
 
 
-  • The Last Byzantine Renaissance by Steven Runciman [History]
+  ### Episode 2
 
 
-  Episode 3
+  - The Last Byzantine Renaissance by Steven Runciman [History]
 
 
-  • The Ordeal of Civility by John Murray Cuddihy [Sociology]
+  ### Episode 3
 
 
-  • No Offense by John Murray Cuddihy [Sociology]
+  - The Ordeal of Civility by John Murray Cuddihy [Sociology]
+
+  - No Offense by John Murray Cuddihy [Sociology]
+
+  - Indo-European Origins by John Day [History]
 
 
-  • Indo-European Origins by John Day [History]
+  ### Episode 4
 
 
-  Episode 4
-
-  -------
+  - No direct book citations.
 
 
-  Episode 5
-
-  -------
+  ### Episode 5
 
 
-  Episode 6
+  - No direct book citations.
 
 
-  • The White Rajahs: A History of Sarawak from 1841 to 1946 by Steven Runciman
+  ### Episode 6
+
+
+  - The White Rajahs: A History of Sarawak from 1841 to 1946 by Steven Runciman
   [History]
 
+  - Alexiad by Anna Comnena [History]
 
-  • Alexiad by Anna Comnena [History]
+  - Heartiste: On Game by Roissy [Culture]
 
 
-  • Heartiste: On Game by Roissy [Culture]
+  ### Episode 7
 
 
-  Episode 7
+  - The Greeks and Greek Civilization by Jacob Burckhardt [History]
 
+  - The Bell Curve by Charles Murray [Sociology]
 
-  • The Greeks and Greek Civilization by Jacob Burckhardt [History]
 
+  ### Episode 8
 
-  • The Bell Curve by Charles Murray [Sociology]
 
+  - Anabasis by Xenophon [History]
 
-  Episode 8
+  - The Western Way of War by Victor Davis Hanson [Military History]
 
+  - The Wars of The Ancient Greeks by Victor Davis Hanson [Military History]
 
-  • Anabasis by Xenophon [History]
 
+  ### Episode 9
 
-  • The Western Way of War by Victor Davis Hanson [Military History]
 
+  - Notes from Underground by Fyodor Dostoevsky [Fiction]
 
-  • The Wars of The Ancient Greeks by Victor Davis Hanson [Military History]
+  - The Double by Fyodor Dostoevsky [Fiction]
 
 
-  Episode 9
+  ### Episode 10
 
 
-  • Notes from Underground by Fyodor Dostoevsky [Fiction]
+  - The Radetzky March by Joseph Roth [Fiction]
 
+  - The Confusions of Young Törless by Robert Musil [Fiction]
 
-  • The Double by Fyodor Dostoevsky [Fiction]
+  - The Man Without Qualities by Robert Musil [Fiction]
 
+  - The Good Soldier Švejk by Jaroslav Hašek [Fiction]
 
-  Episode 10
 
+  ### Episode 11
 
-  • The Radetzky March by Joseph Roth [Fiction]
 
+  - Chaos and Night by Henry de Montherlant [Fiction]
 
-  • The Confusions of Young Törless by Robert Musil [Fiction]
+  - Eros: The Myth of Ancient Greek Sexuality by Bruce Thornton [History]
 
 
-  • The Man Without Qualities by Robert Musil [Fiction]
+  ### Episode 12
 
 
-  • The Good Soldier Švejk by Jaroslav Hašek [Fiction]
+  - No direct book citations.
 
 
-  Episode 11
+  ### Episode 13
 
 
-  • Chaos and Night by Henry de Montherlant [Fiction]
+  - Journey to the End of the Night by Louis-Ferdinand Céline [Fiction]
 
+  - Death on Credit by Louis-Ferdinand Céline [Fiction]
 
-  • Eros: The Myth of Ancient Greek Sexuality by Bruce Thornton [History]
+  - Storm of Steel by Ernst Jünger [Military History]
 
+  - Spring Snow by Yukio Mishima [Fiction]
 
-  Episode 12
+  - The Sailor Who Fell from Grace With the Sea by Yukio Mishima [Fiction]
 
-  -------
+  - Confessions of a Mask by Yukio Mishima [Fiction]
 
+  - Forbidden Colors by Yukio Mishima [Fiction]
 
-  Episode 13
+  - The Sound of Waves by Yukio Mishima [Fiction]
 
+  - The Outlaws by Ernst von Salomon [Fiction]
 
-  • Journey to the End of the Night by Louis-Ferdinand Céline [Fiction]
+  - Runaway Horses by Yukio Mishima [Fiction]
 
+  - The Politics by Aristotle [Philosophy]
 
-  • Death on Credit by Louis-Ferdinand Céline [Fiction]
+  - Churchill, Hitler, and the Unnecessary War by Pat Buchanan [History]
 
+  - Eumeswil by Ernst Jünger [Fiction]
 
-  • Storm of Steel by Ernst Jünger [Military History]
+  - On the Marble Cliffs by Ernst Jünger [Fiction]
 
+  - The Dwarf by Pär Lagerkvist [Fiction]
 
-  • Spring Snow by Yukio Mishima [Fiction]
 
+  ### Episode 14
 
-  • The Sailor Who Fell from Grace With the Sea by Yukio Mishima [Fiction]
 
+  - No direct book citations.
 
-  • Confessions of a Mask by Yukio Mishima [Fiction]
 
+  ### Episode 15
 
-  • Forbidden Colors by Yukio Mishima [Fiction]
 
+  - The Painted Word by Tom Wolfe [Art Criticism]
 
-  • The Sound of Waves by Yukio Mishima [Fiction]
+  - Bel-Ami by Guy de Maupassant [Fiction]
 
+  - My Life by Benvenuto Cellini [Biography]
 
-  • The Outlaws by Ernst von Salomon [Fiction]
+  - Artful Partners by Bernard Berenson [Art History]
 
 
-  • Runaway Horses by Yukio Mishima [Fiction]
+  ### Episode 16
 
 
-  • The Politics by Aristotle [Philosophy]
+  - The European Civil War by Ernst Nolte [History]
 
+  - The Jewish Century by Yuri Slezkine [History]
 
-  • Churchill, Hitler, and the Unnecessary War by Pat Buchanan [History]
+  - Nostromo by Joseph Conrad [Fiction]
 
+  - Demons by Fyodor Dostoevsky [Fiction]
 
-  • Eumeswil by Ernst Jünger [Fiction]
 
+  ### Episode 17
 
-  • On the Marble Cliffs by Ernst Jünger [Fiction]
 
+  - Grand Strategy of the Byzantine Empire by Edward Luttwak [Military History]
 
-  • The Dwarf by Pär Lagerkvist [Fiction]
+  - The Sicilian Vespers by Steven Runciman [History]
 
 
-  Episode 14
+  ### Episode 18
 
-  -------
 
+  - The Hungry Brain by Stephan Guyenet [Science]
 
-  Episode 15
+  - The Crisis of Parliamentary Democracy by Carl Schmitt [Political Theory]
 
 
-  • The Painted Word by Tom Wolfe [Art Criticism]
+  ### Episode 19
 
 
-  • Bel-Ami by Guy de Maupassant [Fiction]
+  - The Medieval Manichee by Steven Runciman [History]
 
+  - Two Nations in Your Womb by Israel Yuval [History]
 
-  • My Life by Benvenuto Cellini [Biography]
 
+  ### Episode 20
 
-  • Artful Partners by Bernard Berenson [Art History]
 
+  - No direct book citations.
 
-  Episode 16
 
+  ### Episode 21
 
-  • The European Civil War by Ernst Nolte [History]
 
+  - The Coming of the Greeks by Robert Drews [History]
 
-  • The Jewish Century by Yuri Slezkine [History]
 
+  ### Episode 22
 
-  • Nostromo by Joseph Conrad [Fiction]
 
+  - A History of Venice by John Julius Norwich [History]
 
-  • Demons by Fyodor Dostoevsky [Fiction]
 
+  ### Episode 23
 
-  Episode 17
 
+  - No direct book citations.
 
-  • Grand Strategy of the Byzantine Empire by Edward Luttwak [Military History]
 
+  ### Episode 24
 
-  • The Sicilian Vespers by Steven Runciman [History]
 
-
-  Episode 18
-
-
-  • The Hungry Brain by Stephan Guyenet [Science]
-
-
-  • The Crisis of Parliamentary Democracy by Carl Schmitt [Political Theory]
-
-
-  Episode 19
-
-
-  • The Medieval Manichee by Steven Runciman [History]
-
-
-  • Two Nations in Your Womb by Israel Yuval [History]
-
-
-  Episode 20
-
-  -------
-
-
-  Episode 21
-
-
-  • The Coming of the Greeks by Robert Drews [History]
-
-
-  Episode 22
-
-
-  • A History of Venice by John Julius Norwich [History]
-
-
-  Episode 23
-
-  -------
-
-
-  Episode 24
-
-
-  • Profiles in Corruption: Abuse of Power by America's Progressive Elite by
+  - Profiles in Corruption: Abuse of Power by America's Progressive Elite by
   Peter Schweizer [Politics]
 
+  - The Seychelles Affair by Mike Hoare [Military History]
 
-  • The Seychelles Affair by Mike Hoare [Military History]
+  - Suicide of The West by James Burnham [Political Theory]
 
+  - War Dog: Fighting Other People's Wars by Al Venter [Military History]
 
-  • Suicide of The West by James Burnham [Political Theory]
+  - Congo Warriors by Mike Hoare [Military History]
 
 
-  • War Dog: Fighting Other People's Wars by Al Venter [Military History]
+  ### Episode 25
 
 
-  • Congo Warriors by Mike Hoare [Military History]
+  - America Alone by Mark Steyn [Politics]
 
+  - The Quiet American by Graham Greene [Fiction]
 
-  Episode 25
 
+  ### Episode 26
 
-  • America Alone by Mark Steyn [Politics]
 
+  - Godfather of The Kremlin by Paul Klebnikov [Biography]
 
-  • The Quiet American by Graham Greene [Fiction]
 
+  ### Episode 27
 
-  Episode 26
 
+  - No direct book citations.
 
-  • Godfather of The Kremlin by Paul Klebnikov [Biography]
 
+  ### Episode 28
 
-  Episode 27
 
-  -------
+  - The Unheavenly City by Edward Banfield [Sociology]
 
+  - Oblomov by Ivan Goncharov [Fiction]
 
-  Episode 28
+  - Immigration Economics by George Borjas [Economics]
 
 
-  • The Unheavenly City by Edward Banfield [Sociology]
+  ### Episode 29
 
 
-  • Oblomov by Ivan Goncharov [Fiction]
+  - The Ethnic Phenomenon by Pierre van den Berghe [Sociology]
 
 
-  • Immigration Economics by George Borjas [Economics]
+  ### Episode 30
 
 
-  Episode 29
+  - History of the Peloponnesian War by Thucydides [History]
 
 
-  • The Ethnic Phenomenon by Pierre van den Berghe [Sociology]
+  ### Episode 31
 
 
-  Episode 30
+  - Life of Timoleon by Plutarch [Biography]
 
 
-  • History of the Peloponnesian War by Thucydides [History]
+  ### Episode 32
 
 
-  Episode 31
+  - Erik Jan Hanussen: Hitler's Jewish Clairvoyant by Mel Gordon [Biography]
 
+  - An Accursed Race by Elizabeth Gaskell [Fiction]
 
-  • Life of Timoleon by Plutarch [Biography]
+  - The Last Days of the Cathars by Mike Hoare [History]
 
 
-  Episode 32
+  ### Episode 33
 
 
-  • Erik Jan Hanussen: Hitler's Jewish Clairvoyant by Mel Gordon [Biography]
+  - The Questionnaire by Ernst von Salomon [Biography]
 
 
-  • An Accursed Race by Elizabeth Gaskell [Fiction]
+  ### Episode 34
 
 
-  • The Last Days of the Cathars by Mike Hoare [History]
+  - Discourse on the Origin of Inequality by Jean-Jacques Rousseau [Philosophy]
 
+  - The Fabrication of Aboriginal History by Keith Windschuttle [History]
 
-  Episode 33
+  - On Aggression by Konrad Lorenz [Science]
 
 
-  • The Questionnaire by Ernst von Salomon [Biography]
+  ### Episode 35
 
 
-  Episode 34
+  - The Golden Bough by James Frazer [Anthropology]
 
 
-  • Discourse on the Origin of Inequality by Jean-Jacques Rousseau [Philosophy]
+  ### Episode 36
 
 
-  • The Fabrication of Aboriginal History by Keith Windschuttle [History]
+  - The Red and the Black by Stendhal [Fiction]
 
+  - A Hero of Our Time by Mikhail Lermontov [Fiction]
 
-  • On Aggression by Konrad Lorenz [Science]
 
+  ### Episode 37
 
-  Episode 35
 
+  - The Histories by Herodotus [History]
 
-  • The Golden Bough by James Frazer [Anthropology]
+  - Theogony by Hesiod [Mythology]
 
 
-  Episode 36
+  ### Episode 38
 
 
-  • The Red and the Black by Stendhal [Fiction]
+  - From Major Jordan's Diaries by George Racey Jordan [History]
 
+  - The Man Who Killed Kennedy: The Case Against LBJ by Roger Stone [Politics]
 
-  • A Hero of Our Time by Mikhail Lermontov [Fiction]
 
+  ### Episode 39
 
-  Episode 37
 
+  - Egypt Since Cromer by Lord Lloyd [History]
 
-  • The Histories by Herodotus [History]
+  - The Rise and Fall of the Elites by Vilfredo Pareto [Sociology]
 
+  - The Ruling Class by Gaetano Mosca [Political Theory]
 
-  • Theogony by Hesiod [Mythology]
 
+  ### Episode 40
 
-  Episode 38
 
+  - A History of the Crusades by Steven Runciman [History]
 
-  • From Major Jordan's Diaries by George Racey Jordan [History]
 
+  ### Episode 41
 
-  • The Man Who Killed Kennedy: The Case Against LBJ by Roger Stone [Politics]
 
+  - Coup d'Etat: A Practical Handbook by Edward Luttwak [Political Theory]
 
-  Episode 39
+  - The Thirteenth Tribe by Arthur Koestler [History]
 
 
-  • Egypt Since Cromer by Lord Lloyd [History]
+  ### Episode 42
 
 
-  • The Rise and Fall of the Elites by Vilfredo Pareto [Sociology]
+  - No direct book citations.
 
 
-  • The Ruling Class by Gaetano Mosca [Political Theory]
+  ### Episode 43
 
 
-  Episode 40
+  - No direct book citations.
 
 
-  • A History of the Crusades by Steven Runciman [History]
+  ### Episode 44
 
 
-  Episode 41
+  - Wolfszeit um Thule by Wilhelm Landig [Fiction]
 
-
-  • Coup d'Etat: A Practical Handbook by Edward Luttwak [Political Theory]
-
-
-  • The Thirteenth Tribe by Arthur Koestler [History]
-
-
-  Episode 42
-
-  -------
-
-
-  Episode 43
-
-  -------
-
-
-  Episode 44
-
-
-  • Wolfszeit um Thule by Wilhelm Landig [Fiction]
-
-
-  • Barlaam and Josaphat: A Christian Tale of the Buddha by Gui de Cambrai
+  - Barlaam and Josaphat: A Christian Tale of the Buddha by Gui de Cambrai
   [Literature]
 
-
-  • The Shadow of the Dalai Lama by Victor and Victoria Trimondi [History]
-
-
-  Episode 45
-
-  -------
+  - The Shadow of the Dalai Lama by Victor and Victoria Trimondi [History]
 
 
-  Episode 46
+  ### Episode 45
 
 
-  • A History of the American People by Paul Johnson [History]
+  - No direct book citations.
 
 
-  Episode 47
+  ### Episode 46
 
 
-  • The Comedians by Graham Greene [Fiction]
+  - A History of the American People by Paul Johnson [History]
 
 
-  • Passage of Darkness by Wade Davis [History]
+  ### Episode 47
 
 
-  • South Africa's Brave New World by R. W. Johnson [Politics]
+  - The Comedians by Graham Greene [Fiction]
+
+  - Passage of Darkness by Wade Davis [History]
+
+  - South Africa's Brave New World by R. W. Johnson [Politics]
+
+  - The Great Game by Peter Hopkirk [History]
 
 
-  • The Great Game by Peter Hopkirk [History]
+  ### Episode 48
 
 
-  Episode 48
-
-  -------
+  - No direct book citations.
 
 
-  Episode 49
+  ### Episode 49
 
 
-  • After the Banquet by Yukio Mishima [Fiction]
+  - After the Banquet by Yukio Mishima [Fiction]
 
 
-  Episode 50
+  ### Episode 50
 
 
-  • Fragments by Heraclitus [Philosophy]
+  - Fragments by Heraclitus [Philosophy]
 
 
-  Episode 51
+  ### Episode 51
 
 
-  • The Israel Lobby by John Mearsheimer [Geopolitics]
+  - The Israel Lobby by John Mearsheimer [Geopolitics]
+
+  - The Glass Bees by Ernst Jünger [Fiction]
 
 
-  • The Glass Bees by Ernst Jünger [Fiction]
+  ### Episode 52
 
 
-  Episode 52
-
-
-  • America's Half-Blood Prince: Barack Obama's Story of Race and Inheritance by
+  - America's Half-Blood Prince: Barack Obama's Story of Race and Inheritance by
   Steve Sailer [Biography]
 
-
-  • America's Inadvertent Empire by William Odom and Robert Dujarric
+  - America's Inadvertent Empire by William Odom and Robert Dujarric
   [Geopolitics]
 
 
-  Episode 53
-
-  -------
+  ### Episode 53
 
 
-  Episode 54
+  - No direct book citations.
 
 
-  • Invisible Cities by Italo Calvino [Fiction]
+  ### Episode 54
 
 
-  • Njal's Saga by Unknown [Literature]
+  - Invisible Cities by Italo Calvino [Fiction]
+
+  - Njal's Saga by Unknown [Literature]
 
 
-  Episode 55
+  ### Episode 55
 
 
-  • Rienzi, The Last of the Roman Tribunes by Edward Bulwer Lytton [Fiction]
+  - Rienzi, The Last of the Roman Tribunes by Edward Bulwer Lytton [Fiction]
+
+  - The Life of Cola di Rienzo by John Wright [Biography]
+
+  - The Decline and Fall of the Roman Empire by Edward Gibbon [History]
 
 
-  • The Life of Cola di Rienzo by John Wright [Biography]
+  ### Episode 56
 
 
-  • The Decline and Fall of the Roman Empire by Edward Gibbon [History]
+  - No direct book citations.
 
 
-  Episode 56
-
-  -------
+  ### Episode 57
 
 
-  Episode 57
-
-  -------
+  - No direct book citations.
 
 
-  Episode 58
-
-  -------
+  ### Episode 58
 
 
-  Episode 59
+  - No direct book citations.
 
 
-  • Discourses on Livy by Niccolò Machiavelli [Political Theory]
+  ### Episode 59
 
 
-  Episode 60
+  - Discourses on Livy by Niccolò Machiavelli [Political Theory]
 
 
-  • The Satyricon by Petronius [Fiction]
+  ### Episode 60
 
 
-  Episode 61
+  - The Satyricon by Petronius [Fiction]
 
 
-  • Dumping Iron by P. D. Mangan [Health]
+  ### Episode 61
 
 
-  Episode 62
+  - Dumping Iron by P. D. Mangan [Health]
 
 
-  • The Normans in the South by John Julius Norwich [History]
+  ### Episode 62
 
 
-  • The Kingdom in the Sun by John Julius Norwich [History]
+  - The Normans in the South by John Julius Norwich [History]
+
+  - The Kingdom in the Sun by John Julius Norwich [History]
 
 
-  Episode 63
+  ### Episode 63
 
 
-  • St Petersburg Dialogues by Joseph de Maistre [Philosophy]
+  - St Petersburg Dialogues by Joseph de Maistre [Philosophy]
+
+  - On Pain by Ernst Jünger [Philosophy]
+
+  - The Worker: Dominion and Form by Ernst Jünger [Philosophy]
 
 
-  • On Pain by Ernst Jünger [Philosophy]
+  ### Episode 64
 
 
-  • The Worker: Dominion and Form by Ernst Jünger [Philosophy]
+  - No direct book citations.
 
 
-  Episode 64
-
-  -------
+  ### Episode 65
 
 
-  Episode 65
-
-
-  • The 10,000 Year Explosion by George Cochran and Henry Harpending
+  - The 10,000 Year Explosion by George Cochran and Henry Harpending
   [Anthropology]
 
 
-  Episode 66
+  ### Episode 66
 
 
-  • Occidentalism: The West in the Eyes of Its Enemies by Ian Buruma [Cultural
+  - Occidentalism: The West in the Eyes of Its Enemies by Ian Buruma [Cultural
   Studies]
 
 
-  Episode 67
+  ### Episode 67
 
 
-  • The Republic by Plato [Philosophy]
+  - The Republic by Plato [Philosophy]
+
+  - Nutrition and Physical Degeneration by Weston A. Price [Health]
+
+  - The Brothers Karamazov by Fyodor Dostoevsky [Fiction]
 
 
-  • Nutrition and Physical Degeneration by Weston A. Price [Health]
+  ### Episode 68
 
 
-  • The Brothers Karamazov by Fyodor Dostoevsky [Fiction]
+  - Parallel Lives by Plutarch [Biography]
+
+  - The Kennan Diaries by George F. Kennan [Biography]
 
 
-  Episode 68
+  ### Episode 69
 
 
-  • Parallel Lives by Plutarch [Biography]
+  - My Life as an Explorer by Sven Hedin [Travel]
+
+  - From Pole to Pole by Sven Hedin [Travel]
+
+  - The Road to Oxiana by Robert Byron [Travel]
 
 
-  • The Kennan Diaries by George F. Kennan [Biography]
+  ### Episode 70
 
 
-  Episode 69
+  - The Road to Serfdom by Friedrich Hayek [Economics]
 
 
-  • My Life as an Explorer by Sven Hedin [Travel]
+  ### Episode 71
 
 
-  • From Pole to Pole by Sven Hedin [Travel]
+  - Sun and Steel by Yukio Mishima [Essays]
+
+  - The Closing of the American Mind by Allan Bloom [Education]
+
+  - Don Quixote by Miguel de Cervantes [Fiction]
 
 
-  • The Road to Oxiana by Robert Byron [Travel]
+  ### Episode 72
 
 
-  Episode 70
+  - The Pussy by Delicious Tacos [Essays]
+
+  - Finally Some Good News by Delicious Tacos [Essays]
+
+  - Savage Spear of the Unicorn by Delicious Tacos [Essays]
+
+  - The Ice Cream Man and Other Stories by Sam Pink [Fiction]
 
 
-  • The Road to Serfdom by Friedrich Hayek [Economics]
+  ### Episode 73
 
 
-  Episode 71
+  - The Inequality of the Human Races by Arthur de Gobineau [Anthropology]
+
+  - A History of France by John Julius Norwich [History]
+
+  - Germania by Tacitus [History]
+
+  - Democracy in America by Alexis de Tocqueville [Political Theory]
 
 
-  • Sun and Steel by Yukio Mishima [Essays]
+  ### Episode 74
 
 
-  • The Closing of the American Mind by Allan Bloom [Education]
+  - A Disease in the Public Mind by Thomas Fleming [History]
 
-
-  • Don Quixote by Miguel de Cervantes [Fiction]
-
-
-  Episode 72
-
-
-  • The Pussy by Delicious Tacos [Essays]
-
-
-  • Finally Some Good News by Delicious Tacos [Essays]
-
-
-  • Savage Spear of the Unicorn by Delicious Tacos [Essays]
-
-
-  • The Ice Cream Man and Other Stories by Sam Pink [Fiction]
-
-
-  Episode 73
-
-
-  • The Inequality of the Human Races by Arthur de Gobineau [Anthropology]
-
-
-  • A History of France by John Julius Norwich [History]
-
-
-  • Germania by Tacitus [History]
-
-
-  • Democracy in America by Alexis de Tocqueville [Political Theory]
-
-
-  Episode 74
-
-
-  • A Disease in the Public Mind by Thomas Fleming [History]
-
-
-  • The Rising Sun: The Decline and Fall of the Japanese Empire, 1936-1945 by
+  - The Rising Sun: The Decline and Fall of the Japanese Empire, 1936-1945 by
   John Toland [History]
 
-
-  • Deadly Dialectics | Sex, Violence, and Nihilism in the World of Yukio
+  - Deadly Dialectics | Sex, Violence, and Nihilism in the World of Yukio
   Mishima by Roy Starrs [Literary Criticism]
 
+  - Patriotism by Yukio Mishima [Fiction]
 
-  • Patriotism by Yukio Mishima [Fiction]
+  - The Life and Death of Yukio Mishima by Henry Scott-Stokes [Biography]
 
+  - Adolf Hitler: The Definitive Biography by John Toland [Biography]
 
-  • The Life and Death of Yukio Mishima by Henry Scott-Stokes [Biography]
+  - A Troublesome Inheritance by Nicholas Wade [Genetics]
 
 
-  • Adolf Hitler: The Definitive Biography by John Toland [Biography]
+  ### Episode 75
 
 
-  • A Troublesome Inheritance by Nicholas Wade [Genetics]
+  - The Sotadic Zone by Richard Burton [Travel]
 
+  - Foucault's Virginity by Simon Goldhill [History]
 
-  Episode 75
 
+  ### Episode 76
 
-  • The Sotadic Zone by Richard Burton [Travel]
 
+  - On Power by Bertrand de Jouvenel [Political Theory]
 
-  • Foucault's Virginity by Simon Goldhill [History]
+  - The Managerial Revolution by James Burnham [Political Theory]
 
+  - The Myth of Heterosexual AIDS by Michael Fumento [Health]
 
-  Episode 76
 
+  ### Episode 77
 
-  • On Power by Bertrand de Jouvenel [Political Theory]
 
+  - Lord Jim by Joseph Conrad [Fiction]
 
-  • The Managerial Revolution by James Burnham [Political Theory]
+  - Sexual Personae by Camille Paglia [Literary Criticism]
 
+  - In Search of Lost Time by Marcel Proust [Fiction]
 
-  • The Myth of Heterosexual AIDS by Michael Fumento [Health]
 
+  ### Episode 78
 
-  Episode 77
 
+  - No direct book citations.
 
-  • Lord Jim by Joseph Conrad [Fiction]
 
+  ### Episode 79
 
-  • Sexual Personae by Camille Paglia [Literary Criticism]
 
+  - No direct book citations.
 
-  • In Search of Lost Time by Marcel Proust [Fiction]
 
+  ### Episode 80
 
-  Episode 78
 
-  -------
+  - Breakfast With The Dirt Cult by Samuel Finlay [Essays]
 
+  - The Power and The Glory by Graham Greene [Fiction]
 
-  Episode 79
+  - Mine Were of Trouble by Peter Kemp [Memoir]
 
-  -------
 
+  ### Episode 81
 
-  Episode 80
 
+  - Frederick the Second: Wonder of the World by Ernst Kantorowicz [Biography]
 
-  • Breakfast With The Dirt Cult by Samuel Finlay [Essays]
 
+  ### Episode 82
 
-  • The Power and The Glory by Graham Greene [Fiction]
 
+  - No direct book citations.
 
-  • Mine Were of Trouble by Peter Kemp [Memoir]
 
+  ### Episode 83
 
-  Episode 81
 
+  - The Twelve Caesars by Suetonius [Biography]
 
-  • Frederick the Second: Wonder of the World by Ernst Kantorowicz [Biography]
+  - Back to Blood by Tom Wolfe [Fiction]
 
 
-  Episode 82
+  ### Episode 84
 
-  -------
 
+  - No direct book citations.
 
-  Episode 83
 
+  ### Episode 85
 
-  • The Twelve Caesars by Suetonius [Biography]
 
+  - On War by Carl von Clausewitz [Military Theory]
 
-  • Back to Blood by Tom Wolfe [Fiction]
+  - Counterinsurgency Warfare by David Galula [Military Theory]
 
+  - On Guerrilla Warfare by Mao Zedong [Military Theory]
 
-  Episode 84
+  - The Art of War by Mao Zedong [Military Theory]
 
-  -------
 
+  ### Episode 86
 
-  Episode 85
 
-
-  • On War by Carl von Clausewitz [Military Theory]
-
-
-  • Counterinsurgency Warfare by David Galula [Military Theory]
-
-
-  • On Guerrilla Warfare by Mao Zedong [Military Theory]
-
-
-  • The Art of War by Mao Zedong [Military Theory]
-
-
-  Episode 86
-
-
-  • Taken Into Custody: The War Against Fathers, Marriage, and the Family by
+  - Taken Into Custody: The War Against Fathers, Marriage, and the Family by
   Stephen Baskerville [Sociology]
 
 
-  Episode 87
+  ### Episode 87
 
 
-  • Jack Kerouac and the Decline of the West by Semmelweis [Essays]
+  - Jack Kerouac and the Decline of the West by Semmelweis [Essays]
+
+  - Gates of Fire by Stephen Pressfield [Fiction]
+
+  - The Profession by Stephen Pressfield [Fiction]
+
+  - Dune by Frank Herbert [Fiction]
 
 
-  • Gates of Fire by Stephen Pressfield [Fiction]
+  ### Episode 88
 
 
-  • The Profession by Stephen Pressfield [Fiction]
+  - No direct book citations.
 
 
-  • Dune by Frank Herbert [Fiction]
+  ### Episode 89
 
 
-  Episode 88
+  - Background to Betrayal by Hilaire du Berrier [History]
 
-  -------
+  - Stalin's War by Sean McMeekin [History]
 
-
-  Episode 89
-
-
-  • Background to Betrayal by Hilaire du Berrier [History]
+  - Shanghai Conspiracy by Charles A. Willoughby [History]
 
 
-  • Stalin's War by Sean McMeekin [History]
+  ### Episode 90
 
 
-  • Shanghai Conspiracy by Charles A. Willoughby [History]
+  - No direct book citations.
 
 
-  Episode 90
-
-  -------
+  ### Episode 91
 
 
-  Episode 91
+  - Steelstorm by Thomas777 [Fiction]
 
 
-  • Steelstorm by Thomas777 [Fiction]
+  ### Episode 92
 
 
-  Episode 92
+  - Why Race Matters by Michael Levin [Sociology]
 
 
-  • Why Race Matters by Michael Levin [Sociology]
+  ### Episode 93
 
 
-  Episode 93
-
-
-  • Reflections on the Imitation of Greek Works in Painting and Sculpture by
+  - Reflections on the Imitation of Greek Works in Painting and Sculpture by
   Johann Joachim Winckelmann [Art Theory]
 
-
-  • Cosmogonic Reflections by Ludwig Klages [Philosophy]
-
-
-  Episode 94
-
-  -------
+  - Cosmogonic Reflections by Ludwig Klages [Philosophy]
 
 
-  Episode 95
+  ### Episode 94
 
 
-  • The Master and Margarita by Mikhail Bulgakov [Fiction]
+  - No direct book citations.
 
 
-  • The Lives and Opinions of Eminent Philosophers by Diogenes Laertius
+  ### Episode 95
+
+
+  - The Master and Margarita by Mikhail Bulgakov [Fiction]
+
+  - The Lives and Opinions of Eminent Philosophers by Diogenes Laertius
   [Biography]
 
 
-  Episode 96
+  ### Episode 96
 
 
-  • The End of the Bronze Age by Robert Drews [History]
+  - The End of the Bronze Age by Robert Drews [History]
+
+  - Oceanic Migration by Charles and F. M. Pearce [Anthropology]
+
+  - The Boy in the River by Richard Hoskins [History]
+
+  - Passovers of Blood by Ariel Toaff [History]
 
 
-  • Oceanic Migration by Charles and F. M. Pearce [Anthropology]
+  ### Episode 97
 
 
-  • The Boy in the River by Richard Hoskins [History]
+  - No direct book citations.
 
 
-  • Passovers of Blood by Ariel Toaff [History]
+  ### Episode 98
 
 
-  Episode 97
-
-  -------
-
-
-  Episode 98
-
-
-  • Lives of the Most Excellent Painters, Sculptors, and Architects by Giorgio
+  - Lives of the Most Excellent Painters, Sculptors, and Architects by Giorgio
   Vasari [Art History]
 
 
-  Episode 99
+  ### Episode 99
 
 
-  • Satires by Juvenal [Poetry]
+  - Satires by Juvenal [Poetry]
+
+  - Agricola by Tacitus [Biography]
 
 
-  • Agricola by Tacitus [Biography]
+  ### Episode 100
 
 
-  Episode 100
-
-  -------
+  - No direct book citations.
 
 
-  Episode 101
-
-  -------
+  ### Episode 101
 
 
-  Episode 102
-
-  -------
+  - No direct book citations.
 
 
-  Episode 103
+  ### Episode 102
 
 
-  • The Shock of History by Dominique Venner [History]
+  - No direct book citations.
 
 
-  Episode 104
+  ### Episode 103
 
 
-  • Dark Shamans: Kanaima and the Poetics of Violent Death by Neil Whitehead
+  - The Shock of History by Dominique Venner [History]
+
+
+  ### Episode 104
+
+
+  - Dark Shamans: Kanaima and the Poetics of Violent Death by Neil Whitehead
   [Anthropology]
 
 
-  Episode 105
-
-  -------
+  ### Episode 105
 
 
-  Episode 106
+  - No direct book citations.
 
 
-  • Fighting Power by Martin van Creveld [Military History]
+  ### Episode 106
 
 
-  • 4th Generation Warfare by William S. Lind [Military Theory]
+  - Fighting Power by Martin van Creveld [Military History]
+
+  - 4th Generation Warfare by William S. Lind [Military Theory]
 
 
-  Episode 107
+  ### Episode 107
 
 
-  • An Experiment With Time by J. W. Dunne [Philosophy]
+  - An Experiment With Time by J. W. Dunne [Philosophy]
+
+  - The Woman in the Dunes by Kobo Abe [Fiction]
 
 
-  • The Woman in the Dunes by Kobo Abe [Fiction]
+  ### Episode 108
 
 
-  Episode 108
-
-
-  • The Greatest Experiment Ever Performed on Women: Exploding the Estrogen Myth
+  - The Greatest Experiment Ever Performed on Women: Exploding the Estrogen Myth
   by Barbara Seaman [Health]
 
+  - Three Lives of Golden Age Bodybuilders by Raw Egg Nationalist [Biography]
 
-  • Three Lives of Golden Age Bodybuilders by Raw Egg Nationalist [Biography]
+  - Raw Egg Nationalism in Theory and Practice by Raw Egg Nationalist [Essays]
 
-
-  • Raw Egg Nationalism in Theory and Practice by Raw Egg Nationalist [Essays]
-
-
-  • The Eggs Benedict Option by Raw Egg Nationalist [Essays]
+  - The Eggs Benedict Option by Raw Egg Nationalist [Essays]
 
 
-  Episode 109
+  ### Episode 109
 
 
-  • The Art of Love by Ovid [Poetry]
+  - The Art of Love by Ovid [Poetry]
 
+  - Ancient Greek: A New Approach by Carl A. P. Ruck [Language]
 
-  • Ancient Greek: A New Approach by Carl A. P. Ruck [Language]
-
-
-  • Ibn Fadlan's Journey to Russia: A Tenth-Century Traveler from Baghad to the
+  - Ibn Fadlan's Journey to Russia: A Tenth-Century Traveler from Baghad to the
   Volga River by Ahmad ibn Fadlan [Travel]
 
 
-  Episode 110
+  ### Episode 110
 
 
-  • Italian Journey by Johann von Goethe [Travel]
+  - Italian Journey by Johann von Goethe [Travel]
 
 
-  Episode 111
+  ### Episode 111
 
 
-  • Memorabilia by Xenophon [Philosophy]
+  - Memorabilia by Xenophon [Philosophy]
 
 
-  Episode 112
+  ### Episode 112
 
 
-  • The Nomos of the Earth by Carl Schmitt [Political Theory]
+  - The Nomos of the Earth by Carl Schmitt [Political Theory]
+
+  - Clash of Civilizations by Sam Huntington [Geopolitics]
 
 
-  • Clash of Civilizations by Sam Huntington [Geopolitics]
+  ### Episode 113
 
 
-  Episode 113
+  - An Outcast of the Islands by Joseph Conrad [Fiction]
 
 
-  • An Outcast of the Islands by Joseph Conrad [Fiction]
+  ### Episode 114
 
 
-  Episode 114
+  - Divine Comedy by Dante [Poetry]
+
+  - The Song of Roland by Turold [Poetry]
 
 
-  • Divine Comedy by Dante [Poetry]
+  ### Episode 115
 
 
-  • The Song of Roland by Turold [Poetry]
+  - No direct book citations.
 
 
-  Episode 115
-
-  -------
+  ### Episode 116
 
 
-  Episode 116
-
-  -------
+  - No direct book citations.
 
 
-  Episode 117
+  ### Episode 117
 
 
-  • The Age of Em by Robin Hanson [Futurism]
+  - The Age of Em by Robin Hanson [Futurism]
+
+  - They Had No Deepness of Earth by Zero HP Lovecraft [Fiction]
+
+  - That Hideous Strength by C. S. Lewis [Fiction]
+
+  - Blood Meridian by Cormac McCarthy [Fiction]
+
+  - 1001 Arabian Nights by Richard Burton [Literature]
+
+  - The Crowd: A Study of the Popular Mind by Gustave Le Bon [Psychology]
+
+  - Neuromancer by William Gibson [Fiction]
 
 
-  • They Had No Deepness of Earth by Zero HP Lovecraft [Fiction]
+  ### Episode 118
 
 
-  • That Hideous Strength by C. S. Lewis [Fiction]
+  - No direct book citations.
 
 
-  • Blood Meridian by Cormac McCarthy [Fiction]
+  ### Episode 119
 
 
-  • 1001 Arabian Nights by Richard Burton [Literature]
+  - No direct book citations.
 
 
-  • The Crowd: A Study of the Popular Mind by Gustave Le Bon [Psychology]
+  ### Episode 120
 
 
-  • Neuromancer by William Gibson [Fiction]
-
-
-  Episode 118
-
-  -------
-
-
-  Episode 119
-
-  -------
-
-
-  Episode 120
-
-
-  • Sexual Utopia in Power: The Feminist Revolt Against Civilization by F.
+  - Sexual Utopia in Power: The Feminist Revolt Against Civilization by F.
   Rodger Devlin [Sociology]
 
 
-  Episode 121
-
-  -------
+  ### Episode 121
 
 
-  Episode 122
-
-  -------
+  - No direct book citations.
 
 
-  Episode 123
+  ### Episode 122
 
 
-  • Discourses Book 1 by Niccolò Machiavelli [Political Theory]
+  - No direct book citations.
 
 
-  • Republic by Plato [Philosophy]
+  ### Episode 123
 
 
-  • A History of Venice by John Julius Norwich [History]
+  - Discourses Book 1 by Niccolò Machiavelli [Political Theory]
 
+  - Republic by Plato [Philosophy]
 
-  • The Social Contract or Principles of Political Right. Book II Chapter VII
+  - A History of Venice by John Julius Norwich [History]
+
+  - The Social Contract or Principles of Political Right. Book II Chapter VII
   The Legislator by Jean-Jacques Rousseau [Political Theory]
 
 
-  Episode 124
+  ### Episode 124
 
 
-  • The World as Will and Representation by Arthur Schopenhauer [Philosophy]
+  - The World as Will and Representation by Arthur Schopenhauer [Philosophy]
+
+  - The Satyricon by Petronius [Fiction]
+
+  - The Populist Delusion by Neema Parvini [Political Theory]
+
+  - Politics by Aristotle [Philosophy]
+
+  - Twilight of the Idols by Friedrich Nietzsche [Philosophy]
 
 
-  • The Satyricon by Petronius [Fiction]
+  ### Episode 125
 
 
-  • The Populist Delusion by Neema Parvini [Political Theory]
+  - Parerga and Paralipomena by Arthur Schopenhauer [Philosophy]
 
 
-  • Politics by Aristotle [Philosophy]
+  ### Episode 126
 
 
-  • Twilight of the Idols by Friedrich Nietzsche [Philosophy]
-
-
-  Episode 125
-
-
-  • Parerga and Paralipomena by Arthur Schopenhauer [Philosophy]
-
-
-  Episode 126
-
-
-  • The 10,000 Year Explosion by Gregory Cochran and Henry Harpending
+  - The 10,000 Year Explosion by Gregory Cochran and Henry Harpending
   [Anthropology]
 
+  - Parallel Lives by Plutarch [Biography]
 
-  • Parallel Lives by Plutarch [Biography]
+  - Daybreak/Dawn of the Day by Friedrich Nietzsche [Philosophy]
 
+  - How to Kill a Dragon by Calvert Watkins [Linguistics]
 
-  • Daybreak/Dawn of the Day by Friedrich Nietzsche [Philosophy]
+  - History of Greek Culture by Jacob Burckhardt [History]
 
-
-  • How to Kill a Dragon by Calvert Watkins [Linguistics]
-
-
-  • History of Greek Culture by Jacob Burckhardt [History]
+  - Lives of the Eminent Philosophers by Diogenes Laërtius [Biography]
 
 
-  • Lives of the Eminent Philosophers by Diogenes Laërtius [Biography]
+  ### Episode 127
 
 
-  Episode 127
+  - On the Genealogy of Morals by Friedrich Nietzsche [Philosophy]
+
+  - Twilight of the Idols by Friedrich Nietzsche [Philosophy]
+
+  - Beyond Good and Evil by Friedrich Nietzsche [Philosophy]
+
+  - Thus Spoke Zarathustra by Friedrich Nietzsche [Philosophy]
+
+  - Antichrist by Friedrich Nietzsche [Philosophy]
+
+  - Histories Book Five by Tacitus [History]
+
+  - The Man Without Qualities by Robert Musil [Fiction]
+
+  - The Betrothed by Alessandro Manzoni [Fiction]
 
 
-  • On the Genealogy of Morals by Friedrich Nietzsche [Philosophy]
+  ### Episode 128
 
 
-  • Twilight of the Idols by Friedrich Nietzsche [Philosophy]
+  - The Red and the Black by Stendhal [Fiction]
+
+  - Bel-Ami by Guy de Maupassant [Fiction]
+
+  - A Disenchantment of the World by Marcel Gauchet [Philosophy]
+
+  - The World as Will and Representation by Arthur Schopenhauer [Philosophy]
 
 
-  • Beyond Good and Evil by Friedrich Nietzsche [Philosophy]
+  ### Episode 129
 
 
-  • Thus Spoke Zarathustra by Friedrich Nietzsche [Philosophy]
+  - No direct book citations.
 
 
-  • Antichrist by Friedrich Nietzsche [Philosophy]
+  ### Episode 130
 
 
-  • Histories Book Five by Tacitus [History]
-
-
-  • The Man Without Qualities by Robert Musil [Fiction]
-
-
-  • The Betrothed by Alessandro Manzoni [Fiction]
-
-
-  Episode 128
-
-
-  • The Red and the Black by Stendhal [Fiction]
-
-
-  • Bel-Ami by Guy de Maupassant [Fiction]
-
-
-  • A Disenchantment of the World by Marcel Gauchet [Philosophy]
-
-
-  • The World as Will and Representation by Arthur Schopenhauer [Philosophy]
-
-
-  Episode 129
-
-  -------
-
-
-  Episode 130
-
-
-  • OSS the secret history of America's first CIA by Richard Harris Smith
+  - OSS the secret history of America's first CIA by Richard Harris Smith
   [History]
 
 
-  Episode 131
+  ### Episode 131
 
 
-  • Master and Margarita by Mikhail Bulgakov [Fiction]
+  - Master and Margarita by Mikhail Bulgakov [Fiction]
 
+  - Darkness at Noon by Arthur Koestler [Fiction]
 
-  • Darkness at Noon by Arthur Koestler [Fiction]
 
+  ### Episode 132
 
-  Episode 132
 
+  - Season of the Sun/Season of Violence by Shintaro Ishihara [Fiction]
 
-  • Season of the Sun/Season of Violence by Shintaro Ishihara [Fiction]
+  - Histories Book Three by Herodotus [History]
 
+  - Politics Book Five by Aristotle [Philosophy]
 
-  • Histories Book Three by Herodotus [History]
+  - The Inequality of Human Races by Arthur de Gobineau [Anthropology]
 
 
-  • Politics Book Five by Aristotle [Philosophy]
+  ### Episode 133
 
 
-  • The Inequality of Human Races by Arthur de Gobineau [Anthropology]
+  - On War by Carl von Clausewitz [Military Theory]
 
+  - The Charterhouse of Parma by Stendhal [Fiction]
 
-  Episode 133
 
+  ### Episode 134
 
-  • On War by Carl von Clausewitz [Military Theory]
 
+  - The Iliad by Homer [Poetry]
 
-  • The Charterhouse of Parma by Stendhal [Fiction]
+  - The Mighty Dead: Why Homer Matters by Adam Nicolson [Literary Criticism]
 
+  - Breakfast with the Dirt Cult by Samuel Finlay [Essays]
 
-  Episode 134
 
+  ### Episode 135
 
-  • The Iliad by Homer [Poetry]
 
+  - The Comedians by Graham Greene [Fiction]
 
-  • The Mighty Dead: Why Homer Matters by Adam Nicolson [Literary Criticism]
+  - A Handbook for Dissidents by Dominique Venner [Essays]
 
+  - Paideia by Werner Jaeger [Education]
 
-  • Breakfast with the Dirt Cult by Samuel Finlay [Essays]
+  - Meditations on the Peaks by Julius Evola [Philosophy]
 
+  - Orientalism by Edward W. Said [Cultural Studies]
 
-  Episode 135
 
+  ### Episode 136
 
-  • The Comedians by Graham Greene [Fiction]
 
+  - The Concept of the Political by Carl Schmitt [Political Theory]
 
-  • A Handbook for Dissidents by Dominique Venner [Essays]
+  - A Crisis of Parliamentary Democracy by Carl Schmitt [Political Theory]
 
+  - Principles of Parliamentarism by Carl Schmitt [Political Theory]
 
-  • Paideia by Werner Jaeger [Education]
+  - Liberty or Equality by Eric von Kuehnelt-Leddihn [Political Theory]
 
+  - The Revolt of the Masses by Ortega y Gasset [Sociology]
 
-  • Meditations on the Peaks by Julius Evola [Philosophy]
+  - Human All Too Human by Friedrich Nietzsche [Philosophy]
 
+  - Political Theology by Carl Schmitt [Political Theory]
 
-  • Orientalism by Edward W. Said [Cultural Studies]
 
+  ### Episode 137
 
-  Episode 136
 
+  - No direct book citations.
 
-  • The Concept of the Political by Carl Schmitt [Political Theory]
 
+  ### Episode 138
 
-  • A Crisis of Parliamentary Democracy by Carl Schmitt [Political Theory]
 
+  - Deipnosophistae by Athenaeus [Literature]
 
-  • Principles of Parliamentarism by Carl Schmitt [Political Theory]
+  - Chimpout by Sleep Deprivation [Essays]
 
 
-  • Liberty or Equality by Eric von Kuehnelt-Leddihn [Political Theory]
+  ### Episode 139
 
 
-  • The Revolt of the Masses by Ortega y Gasset [Sociology]
+  - The French Intifada by Andrew Hussey [History]
 
 
-  • Human All Too Human by Friedrich Nietzsche [Philosophy]
+  ### Episode 140
 
 
-  • Political Theology by Carl Schmitt [Political Theory]
-
-
-  Episode 137
-
-  -------
-
-
-  Episode 138
-
-
-  • Deipnosophistae by Athenaeus [Literature]
-
-
-  • Chimpout by Sleep Deprivation [Essays]
-
-
-  Episode 139
-
-
-  • The French Intifada by Andrew Hussey [History]
-
-
-  Episode 140
-
-
-  • Life at the Bottom: The Worldview That Makes the Underclass by Theodore
+  - Life at the Bottom: The Worldview That Makes the Underclass by Theodore
   Dalrymple [Sociology]
 
+  - The Classic Slum by Robert Roberts [History]
 
-  • The Classic Slum by Robert Roberts [History]
 
+  ### Episode 141
 
-  Episode 141
 
+  - Spring Snow by Yukio Mishima [Fiction]
 
-  • Spring Snow by Yukio Mishima [Fiction]
+  - The Sound of Waves by Yukio Mishima [Fiction]
 
+  - The Greeks and Greek Civilization by Jacob Burckhardt [History]
 
-  • The Sound of Waves by Yukio Mishima [Fiction]
+  - After the Banquet by Yukio Mishima [Fiction]
 
+  - The Civilization of the Renaissance in Italy by Jacob Burckhardt [History]
 
-  • The Greeks and Greek Civilization by Jacob Burckhardt [History]
 
+  ### Episode 142
 
-  • After the Banquet by Yukio Mishima [Fiction]
 
+  - Odin The One Eyed God by Chris Kershaw [Mythology]
 
-  • The Civilization of the Renaissance in Italy by Jacob Burckhardt [History]
 
+  ### Episode 143
 
-  Episode 142
 
+  - History of Political Philosophy by Leo Strauss [Political Theory]
 
-  • Odin The One Eyed God by Chris Kershaw [Mythology]
 
+  ### Episode 144
 
-  Episode 143
 
+  - When Smuts Goes by Arthur M. Keppel-Jones [Fiction]
 
-  • History of Political Philosophy by Leo Strauss [Political Theory]
+  - How Long Will South Africa Survive by R. W. Johnson [Politics]
 
+  - Kill the Boer by Ernst Roets [Politics]
 
-  Episode 144
+  - The Afrikaners: Biography of a People by Hermann Giliomee [History]
 
+  - Commando by Deneys Reitz [Memoir]
 
-  • When Smuts Goes by Arthur M. Keppel-Jones [Fiction]
+  - Ethnic Cleansing in the USSR: 1937-1949 by J. Otto Pohl [History]
 
+  - Nostromo by Joseph Conrad [Fiction]
 
-  • How Long Will South Africa Survive by R. W. Johnson [Politics]
 
+  ### Episode 145
 
-  • Kill the Boer by Ernst Roets [Politics]
 
+  - No direct book citations.
 
-  • The Afrikaners: Biography of a People by Hermann Giliomee [History]
 
+  ### Episode 146
 
-  • Commando by Deneys Reitz [Memoir]
 
+  - The Leopard by Giuseppe Tomasi di Lampedusa [Fiction]
 
-  • Ethnic Cleansing in the USSR: 1937-1949 by J. Otto Pohl [History]
 
+  ### Episode 147
 
-  • Nostromo by Joseph Conrad [Fiction]
 
+  - The Confusions of Young Törless by Robert Musil [Fiction]
 
-  Episode 145
+  - Vereinigungen by Robert Musil [Fiction]
 
-  -------
+  - In the Dark Places of Wisdom by Peter Kingsley [Philosophy]
 
 
-  Episode 146
+  ### Episode 148
 
 
-  • The Leopard by Giuseppe Tomasi di Lampedusa [Fiction]
+  - The Coming of the Greeks by Robert Drews [History]
 
+  - The Origin of the Aryans by Isaac Taylor [Anthropology]
 
-  Episode 147
 
+  ### Episode 149
 
-  • The Confusions of Young Törless by Robert Musil [Fiction]
 
+  - Against the Galileans by Julian the Apostate [Philosophy]
 
-  • Vereinigungen by Robert Musil [Fiction]
-
-
-  • In the Dark Places of Wisdom by Peter Kingsley [Philosophy]
-
-
-  Episode 148
-
-
-  • The Coming of the Greeks by Robert Drews [History]
-
-
-  • The Origin of the Aryans by Isaac Taylor [Anthropology]
-
-
-  Episode 149
-
-
-  • Against the Galileans by Julian the Apostate [Philosophy]
-
-
-  • The Medieval Manichee: A Study of the Christian Dualist Heresy by Steven
+  - The Medieval Manichee: A Study of the Christian Dualist Heresy by Steven
   Runciman [History]
 
+  - Julian by Gore Vidal [Fiction]
 
-  • Julian by Gore Vidal [Fiction]
-
-
-  • Ancients and Moderns; essays on the tradition of political philosophy in
+  - Ancients and Moderns; essays on the tradition of political philosophy in
   honor of Leo Strauss by Joseph Cropsey, Leo Strauss [Political Theory]
 
+  - Season of the Sun by Shintaro Ishihara [Fiction]
 
-  • Season of the Sun by Shintaro Ishihara [Fiction]
+  - Forbidden Colors by Yukio Mishima [Fiction]
 
 
-  • Forbidden Colors by Yukio Mishima [Fiction]
+  ### Episode 150
 
 
-  Episode 150
+  - The Birth of Tragedy by Friedrich Nietzsche [Philosophy]
 
+  - Daybreak by Friedrich Nietzsche [Philosophy]
 
-  • The Birth of Tragedy by Friedrich Nietzsche [Philosophy]
+  - Glittering Images by Camille Paglia [Art Criticism]
 
 
-  • Daybreak by Friedrich Nietzsche [Philosophy]
+  ### Episode 151
 
 
-  • Glittering Images by Camille Paglia [Art Criticism]
+  - Spring Snow by Yukio Mishima [Fiction]
 
+  - Sentimental Education by Gustave Flaubert [Fiction]
 
-  Episode 151
+  - On the Genealogy of Morals by Friedrich Nietzsche [Philosophy]
 
+  - The Elementary Particles by Michel Houellebecq [Fiction]
 
-  • Spring Snow by Yukio Mishima [Fiction]
+  - Crime and Punishment by Fyodor Dostoevsky [Fiction]
 
+  - The Red and the Black by Stendhal [Fiction]
 
-  • Sentimental Education by Gustave Flaubert [Fiction]
 
+  ### Episode 152
 
-  • On the Genealogy of Morals by Friedrich Nietzsche [Philosophy]
 
+  - Lives of the Artists by Giorgio Vasari [Art History]
 
-  • The Elementary Particles by Michel Houellebecq [Fiction]
+  - Parallel Lives by Plutarch [Biography]
 
+  - Lives of the Philosophers by Diogenes Laertius [Biography]
 
-  • Crime and Punishment by Fyodor Dostoevsky [Fiction]
+  - The Last Byzantine Renaissance by Steven Runciman [History]
 
+  - The Sicilian Vespers by Steven Runciman [History]
 
-  • The Red and the Black by Stendhal [Fiction]
+  - Politics by Aristotle [Philosophy]
 
+  - The Republic by Plato [Philosophy]
 
-  Episode 152
+  - Laws by Plato [Philosophy]
 
+  - Frederick the Second: 1194–1250 by Ernst Kantorowicz [Biography]
 
-  • Lives of the Artists by Giorgio Vasari [Art History]
 
+  ### Episode 153
 
-  • Parallel Lives by Plutarch [Biography]
 
+  - Parallel Lives by Plutarch [Biography]
 
-  • Lives of the Philosophers by Diogenes Laertius [Biography]
+  - Morgante by Luigi Pulci [Poetry]
 
+  - The Civilization of the Renaissance in Italy by Jacob Burckhardt [History]
 
-  • The Last Byzantine Renaissance by Steven Runciman [History]
 
+  ### Episode 154
 
-  • The Sicilian Vespers by Steven Runciman [History]
 
+  - The Greeks and Greek Civilization by Jacob Burckhardt [History]
 
-  • Politics by Aristotle [Philosophy]
+  - The Civilization of the Renaissance in Italy by Jacob Burckhardt [History]
 
+  - The Dwarf by Pär Lagerkvist [Fiction]
 
-  • The Republic by Plato [Philosophy]
 
+  ### Episode 155
 
-  • Laws by Plato [Philosophy]
 
+  - The Civilization of the Renaissance in Italy by Jacob Burckhardt [History]
 
-  • Frederick the Second: 1194–1250 by Ernst Kantorowicz [Biography]
 
+  ### Episode 156
 
-  Episode 153
 
-
-  • Parallel Lives by Plutarch [Biography]
-
-
-  • Morgante by Luigi Pulci [Poetry]
-
-
-  • The Civilization of the Renaissance in Italy by Jacob Burckhardt [History]
-
-
-  Episode 154
-
-
-  • The Greeks and Greek Civilization by Jacob Burckhardt [History]
-
-
-  • The Civilization of the Renaissance in Italy by Jacob Burckhardt [History]
-
-
-  • The Dwarf by Pär Lagerkvist [Fiction]
-
-
-  Episode 155
-
-
-  • The Civilization of the Renaissance in Italy by Jacob Burckhardt [History]
-
-
-  Episode 156
-
-
-  • Militarism and the Indo-Europeanization of Temperate Europe by Robert Drews
+  - Militarism and the Indo-Europeanization of Temperate Europe by Robert Drews
   [History]
 
-
-  • Iliad / Odyssey by Homer [Poetry]
-
-
-  Episode 157
+  - Iliad / Odyssey by Homer [Poetry]
 
 
-  • Background to Betrayal by Hilaire du Berrier [History]
+  ### Episode 157
 
 
-  • Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
+  - Background to Betrayal by Hilaire du Berrier [History]
+
+  - Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
+
+  - The Shield of Achilles by Homer [Poetry]
 
 
-  • The Shield of Achilles by Homer [Poetry]
+  ### Episode 158
 
 
-  Episode 158
-
-  -------
+  - No direct book citations.
 
 
-  Episode 159
+  ### Episode 159
 
 
-  • Noticing by Steve Sailer [Essays]
+  - Noticing by Steve Sailer [Essays]
+
+  - A Theory of Justice by John Rawls [Political Theory]
+
+  - The Ethnic Phenomenon by Pierre van den Berghe [Sociology]
 
 
-  • A Theory of Justice by John Rawls [Political Theory]
+  ### Episode 160
 
 
-  • The Ethnic Phenomenon by Pierre van den Berghe [Sociology]
+  - Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
 
+  - Militarism and the Indo-Europeanizing of Europe by Robert Drews [History]
 
-  Episode 160
-
-
-  • Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
-
-
-  • Militarism and the Indo-Europeanizing of Europe by Robert Drews [History]
-
-
-  • Schliemann's Shaft Grave and the European Northeast by Sylvia Penner
+  - Schliemann's Shaft Grave and the European Northeast by Sylvia Penner
   [Archaeology]
 
 
-  Episode 161
+  ### Episode 161
 
 
-  • Manhood / Masculinity book by Josh Hawley [Essays]
+  - Manhood / Masculinity book by Josh Hawley [Essays]
+
+  - Genesis / The Bible by Traditional / Multiple Authors [Religion]
 
 
-  • Genesis / The Bible by Traditional / Multiple Authors [Religion]
+  ### Episode 162
 
 
-  Episode 162
-
-
-  • Leo Strauss and the Politics of Exile / A Critique of Leo Strauss by Paul
+  - Leo Strauss and the Politics of Exile / A Critique of Leo Strauss by Paul
   Gottfried [Political Theory]
 
+  - Liberalism Ancient and Modern by Leo Strauss [Political Theory]
 
-  • Liberalism Ancient and Modern by Leo Strauss [Political Theory]
+  - Natural Right and History by Leo Strauss [Political Theory]
 
+  - The Closing of the American Mind by Allan Bloom [Education]
 
-  • Natural Right and History by Leo Strauss [Political Theory]
+  - Beyond Good and Evil by Friedrich Nietzsche [Philosophy]
 
+  - Twilight of the Idols by Friedrich Nietzsche [Philosophy]
 
-  • The Closing of the American Mind by Allan Bloom [Education]
+  - Meaning in History by Karl Löwith [Philosophy]
 
+  - Commentaries on the Gallic War by Julius Caesar [History]
 
-  • Beyond Good and Evil by Friedrich Nietzsche [Philosophy]
-
-
-  • Twilight of the Idols by Friedrich Nietzsche [Philosophy]
-
-
-  • Meaning in History by Karl Löwith [Philosophy]
+  - Aeneid by Virgil [Poetry]
 
 
-  • Commentaries on the Gallic War by Julius Caesar [History]
+  ### Episode 163
 
 
-  • Aeneid by Virgil [Poetry]
+  - The Red and the Black by Stendhal [Fiction]
+
+  - The Charterhouse of Parma by Stendhal [Fiction]
+
+  - Bel-Ami by Guy de Maupassant [Fiction]
+
+  - Gil Blas by Alain-René Lesage [Fiction]
+
+  - War and Peace by Leo Tolstoy [Fiction]
+
+  - Play It as It Lays by Joan Didion [Fiction]
+
+  - Democracy in America by Alexis de Tocqueville [Political Theory]
+
+  - Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
 
 
-  Episode 163
+  ### Episode 164
 
 
-  • The Red and the Black by Stendhal [Fiction]
+  - A Man in Full by Tom Wolfe [Fiction]
+
+  - Rechts / Conservative Politics book by AfD MP [Politics]
 
 
-  • The Charterhouse of Parma by Stendhal [Fiction]
+  ### Episode 165
 
 
-  • Bel-Ami by Guy de Maupassant [Fiction]
+  - No direct book citations.
 
 
-  • Gil Blas by Alain-René Lesage [Fiction]
+  ### Episode 166
 
 
-  • War and Peace by Leo Tolstoy [Fiction]
+  - The Map and the Territory by Michel Houellebecq [Fiction]
+
+  - Fascism in Its Era / The Three Phases of Fascism by Ernst Nolte [History]
 
 
-  • Play It as It Lays by Joan Didion [Fiction]
+  ### Episode 167
 
 
-  • Democracy in America by Alexis de Tocqueville [Political Theory]
+  - Origins of the Right in France by René Rémond [History]
 
+  - Memoirs of Hope / War Memoirs by Charles de Gaulle [Memoir]
 
-  • Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
+  - Background to Betrayal by Hilaire du Berrier [History]
 
+  - Caius Julius Caesar by Georg Brandes [Biography]
 
-  Episode 164
-
-
-  • A Man in Full by Tom Wolfe [Fiction]
-
-
-  • Rechts / Conservative Politics book by AfD MP [Politics]
-
-
-  Episode 165
-
-  -------
-
-
-  Episode 166
-
-
-  • The Map and the Territory by Michel Houellebecq [Fiction]
-
-
-  • Fascism in Its Era / The Three Phases of Fascism by Ernst Nolte [History]
-
-
-  Episode 167
-
-
-  • Origins of the Right in France by René Rémond [History]
-
-
-  • Memoirs of Hope / War Memoirs by Charles de Gaulle [Memoir]
-
-
-  • Background to Betrayal by Hilaire du Berrier [History]
-
-
-  • Caius Julius Caesar by Georg Brandes [Biography]
-
-
-  • Campaigns of Egypt and Syria / Memoirs of Napoleon by Napoleon Bonaparte
+  - Campaigns of Egypt and Syria / Memoirs of Napoleon by Napoleon Bonaparte
   [Memoir]
 
+  - The Campaigns of Napoleon by David Chandler [Military History]
 
-  • The Campaigns of Napoleon by David Chandler [Military History]
+  - The Red and the Black by Stendhal [Fiction]
 
+  - The Charterhouse of Parma by Stendhal [Fiction]
 
-  • The Red and the Black by Stendhal [Fiction]
+  - Bel-Ami by Guy de Maupassant [Fiction]
 
+  - Les Pléiades by Arthur de Gobineau [Fiction]
 
-  • The Charterhouse of Parma by Stendhal [Fiction]
-
-
-  • Bel-Ami by Guy de Maupassant [Fiction]
-
-
-  • Les Pléiades by Arthur de Gobineau [Fiction]
+  - Journey to the End of the Night by Louis-Ferdinand Céline [Fiction]
 
 
-  • Journey to the End of the Night by Louis-Ferdinand Céline [Fiction]
+  ### Episode 168
 
 
-  Episode 168
+  - Parallel Lives by Plutarch [Biography]
+
+  - The Jugurthine War by Sallust [History]
+
+  - Frederick the Second: 1194–1250 by Ernst Kantorowicz [Biography]
 
 
-  • Parallel Lives by Plutarch [Biography]
+  ### Episode 169
 
 
-  • The Jugurthine War by Sallust [History]
+  - No direct book citations.
 
 
-  • Frederick the Second: 1194–1250 by Ernst Kantorowicz [Biography]
+  ### Episode 170
 
 
-  Episode 169
+  - Parallel Lives by Plutarch [Biography]
 
-  -------
+  - Lives and Opinions of Eminent Philosophers by Diogenes Laertius [Biography]
 
-
-  Episode 170
-
-
-  • Parallel Lives by Plutarch [Biography]
-
-
-  • Lives and Opinions of Eminent Philosophers by Diogenes Laertius [Biography]
-
-
-  • On Great Generals of Foreign Nations: Alcibiades by Cornelius Nepos
+  - On Great Generals of Foreign Nations: Alcibiades by Cornelius Nepos
   [Biography]
 
+  - Alcibiades I & II by Plato [Philosophy]
 
-  • Alcibiades I & II by Plato [Philosophy]
+  - Symposium by Plato [Philosophy]
 
+  - Gorgias by Plato [Philosophy]
 
-  • Symposium by Plato [Philosophy]
+  - Memorabilia by Xenophon [Philosophy]
 
+  - Coriolanus by William Shakespeare [Drama]
 
-  • Gorgias by Plato [Philosophy]
+  - Timon of Athens by William Shakespeare [Drama]
 
+  - Studies in Platonic Political Philosophy by Leo Strauss [Philosophy]
 
-  • Memorabilia by Xenophon [Philosophy]
+  - Beyond Good and Evil by Friedrich Nietzsche [Philosophy]
 
 
-  • Coriolanus by William Shakespeare [Drama]
+  ### Episode 171
 
 
-  • Timon of Athens by William Shakespeare [Drama]
+  - La Russie en 1839 by Marquis de Custine [Travel]
 
+  - Dune by Frank Herbert [Fiction]
 
-  • Studies in Platonic Political Philosophy by Leo Strauss [Philosophy]
+  - Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
 
 
-  • Beyond Good and Evil by Friedrich Nietzsche [Philosophy]
+  ### Episode 172
 
 
-  Episode 171
+  - No direct book citations.
 
 
-  • La Russie en 1839 by Marquis de Custine [Travel]
+  ### Episode 173
 
 
-  • Dune by Frank Herbert [Fiction]
+  - Storm of Steel by Ernst Jünger [Military History]
 
+  - On the Marble Cliffs by Ernst Jünger [Fiction]
 
-  • Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
+  - The Glass Bees by Ernst Jünger [Fiction]
 
+  - Journey to the End of the Night by Louis-Ferdinand Céline [Fiction]
 
-  Episode 172
+  - Death on Credit by Louis-Ferdinand Céline [Fiction]
 
-  -------
+  - The Outlaws by Ernst von Salomon [Fiction]
 
+  - All Quiet on the Western Front by Erich Maria Remarque [Fiction]
 
-  Episode 173
+  - Heart of Darkness by Joseph Conrad [Fiction]
 
+  - The Ordeal of Civility by John Murray Cuddihy [Sociology]
 
-  • Storm of Steel by Ernst Jünger [Military History]
+  - Orientalism by Edward Said [Cultural Studies]
 
+  - Lives of the Philosophers by Diogenes Laertius [Biography]
 
-  • On the Marble Cliffs by Ernst Jünger [Fiction]
+  - Successions of Philosophers by Sotion [Biography]
 
 
-  • The Glass Bees by Ernst Jünger [Fiction]
+  ### Episode 174
 
 
-  • Journey to the End of the Night by Louis-Ferdinand Céline [Fiction]
+  - Parallel Lives by Plutarch [Biography]
 
+  - Histories by Herodotus [History]
 
-  • Death on Credit by Louis-Ferdinand Céline [Fiction]
+  - De Viris Illustribus / Phocion by Cornelius Nepos [Biography]
 
+  - Iliad / Odyssey by Homer [Poetry]
 
-  • The Outlaws by Ernst von Salomon [Fiction]
 
+  ### Episode 175
 
-  • All Quiet on the Western Front by Erich Maria Remarque [Fiction]
 
+  - The White Pill by Michael Malice [Politics]
 
-  • Heart of Darkness by Joseph Conrad [Fiction]
+  - The Map and the Territory by Michel Houellebecq [Fiction]
 
 
-  • The Ordeal of Civility by John Murray Cuddihy [Sociology]
+  ### Episode 176
 
 
-  • Orientalism by Edward Said [Cultural Studies]
+  - Parallel Lives by Plutarch [Biography]
 
+  - Agesilaus / Hellenica by Xenophon [History]
 
-  • Lives of the Philosophers by Diogenes Laertius [Biography]
+  - Histories by Herodotus [History]
 
+  - Politics by Aristotle [Philosophy]
 
-  • Successions of Philosophers by Sotion [Biography]
+  - The Republic by Plato [Philosophy]
 
+  - Deipnosophistae by Athenaeus [Literature]
 
-  Episode 174
+  - The Red and the Black by Stendhal [Fiction]
 
-
-  • Parallel Lives by Plutarch [Biography]
-
-
-  • Histories by Herodotus [History]
-
-
-  • De Viris Illustribus / Phocion by Cornelius Nepos [Biography]
-
-
-  • Iliad / Odyssey by Homer [Poetry]
-
-
-  Episode 175
-
-
-  • The White Pill by Michael Malice [Politics]
-
-
-  • The Map and the Territory by Michel Houellebecq [Fiction]
-
-
-  Episode 176
-
-
-  • Parallel Lives by Plutarch [Biography]
-
-
-  • Agesilaus / Hellenica by Xenophon [History]
-
-
-  • Histories by Herodotus [History]
-
-
-  • Politics by Aristotle [Philosophy]
-
-
-  • The Republic by Plato [Philosophy]
-
-
-  • Deipnosophistae by Athenaeus [Literature]
-
-
-  • The Red and the Black by Stendhal [Fiction]
-
-
-  • Berserks: A History of Indo-European Mad Warriors by Michael Speidel
+  - Berserks: A History of Indo-European Mad Warriors by Michael Speidel
   [Military History]
 
-
-  • Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
-
-
-  Episode 177
+  - Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
 
 
-  • The Bible by Traditional / Multiple Authors [Religion]
+  ### Episode 177
 
 
-  Episode 178
+  - The Bible by Traditional / Multiple Authors [Religion]
 
 
-  • Essays by Michel de Montaigne [Essays]
+  ### Episode 178
 
 
-  • Discourses on Livy by Niccolò Machiavelli [Political Theory]
+  - Essays by Michel de Montaigne [Essays]
 
+  - Discourses on Livy by Niccolò Machiavelli [Political Theory]
 
-  • The Tempest by William Shakespeare [Drama]
+  - The Tempest by William Shakespeare [Drama]
 
-
-  • Maxims / Characters / Dialogues of the Dead by La Rochefoucauld, La Bruyère,
+  - Maxims / Characters / Dialogues of the Dead by La Rochefoucauld, La Bruyère,
   Fontenelle, Vauvenargues, Chamfort, Lichtenberg, Pascal [Philosophy]
 
-
-  • Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
-
-
-  Episode 179
+  - Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
 
 
-  • From Under the Rubble by Aleksandr Solzhenitsyn et al. [Essays]
+  ### Episode 179
 
 
-  • Politics by Aristotle [Philosophy]
+  - From Under the Rubble by Aleksandr Solzhenitsyn et al. [Essays]
+
+  - Politics by Aristotle [Philosophy]
+
+  - The Jefferson Bible by Thomas Jefferson [Religion]
+
+  - The Lord of the Rings by J. R. R. Tolkien [Fiction]
 
 
-  • The Jefferson Bible by Thomas Jefferson [Religion]
+  ### Episode 180
 
 
-  • The Lord of the Rings by J. R. R. Tolkien [Fiction]
+  - Essays by Michel de Montaigne [Essays]
 
+  - Secretum Secretorum by Pseudo-Aristotle [Philosophy]
 
-  Episode 180
+  - The Tempest by William Shakespeare [Drama]
 
+  - Politics by Aristotle [Philosophy]
 
-  • Essays by Michel de Montaigne [Essays]
+  - The Republic by Plato [Philosophy]
 
+  - Odyssey by Homer [Poetry]
 
-  • Secretum Secretorum by Pseudo-Aristotle [Philosophy]
+  - Parallel Lives by Plutarch [Biography]
 
+  - Germania by Tacitus [History]
 
-  • The Tempest by William Shakespeare [Drama]
+  - Histories by Herodotus [History]
 
-
-  • Politics by Aristotle [Philosophy]
-
-
-  • The Republic by Plato [Philosophy]
-
-
-  • Odyssey by Homer [Poetry]
-
-
-  • Parallel Lives by Plutarch [Biography]
-
-
-  • Germania by Tacitus [History]
-
-
-  • Histories by Herodotus [History]
-
-
-  • Characters / Maxims / Essays by Theophrastus, Montaigne, La Rochefoucauld,
+  - Characters / Maxims / Essays by Theophrastus, Montaigne, La Rochefoucauld,
   La Bruyère, Helvétius, Chamfort, Addison, Shaftesbury, Shenstone, Lichtenberg
   [Philosophy]
 
-
-  • The Red and the Black / Sentimental Education / Bel-Ami by Stendhal, Gustave
+  - The Red and the Black / Sentimental Education / Bel-Ami by Stendhal, Gustave
   Flaubert, Guy de Maupassant [Fiction]
 
 
-  Episode 181
-
-  -------
+  ### Episode 181
 
 
-  Episode 182
+  - No direct book citations.
 
 
-  • The Painted Word by Tom Wolfe [Art Criticism]
+  ### Episode 182
 
 
-  • Forbidden Colors by Yukio Mishima [Fiction]
+  - The Painted Word by Tom Wolfe [Art Criticism]
+
+  - Forbidden Colors by Yukio Mishima [Fiction]
+
+  - Season of the Sun by Shintaro Ishihara [Fiction]
+
+  - The Ordeal of Civility by John Murray Cuddihy [Sociology]
 
 
-  • Season of the Sun by Shintaro Ishihara [Fiction]
+  ### Episode 183
 
 
-  • The Ordeal of Civility by John Murray Cuddihy [Sociology]
+  - Militarism and the Indo-Europeanizing of Europe by Robert Drews [History]
 
 
-  Episode 183
+  ### Episode 184
 
 
-  • Militarism and the Indo-Europeanizing of Europe by Robert Drews [History]
+  - The Birth of Tragedy by Friedrich Nietzsche [Philosophy]
 
+  - The Gay Science by Friedrich Nietzsche [Philosophy]
 
-  Episode 184
-
-
-  • The Birth of Tragedy by Friedrich Nietzsche [Philosophy]
-
-
-  • The Gay Science by Friedrich Nietzsche [Philosophy]
-
-
-  • Militarism and the Indo-Europeanization of Temperate Europe by Robert Drews
+  - Militarism and the Indo-Europeanization of Temperate Europe by Robert Drews
   [History]
 
+  - The Coming of the Greeks by Robert Drews [History]
 
-  • The Coming of the Greeks by Robert Drews [History]
 
+  ### Episode 185
 
-  Episode 185
 
+  - The Gay Science by Friedrich Nietzsche [Philosophy]
 
-  • The Gay Science by Friedrich Nietzsche [Philosophy]
 
+  ### Episode 186
 
-  Episode 186
 
+  - Of Human Bondage by W. Somerset Maugham [Fiction]
 
-  • Of Human Bondage by W. Somerset Maugham [Fiction]
+  - Rain by W. Somerset Maugham [Fiction]
 
+  - Mackintosh by W. Somerset Maugham [Fiction]
 
-  • Rain by W. Somerset Maugham [Fiction]
+  - The Pool by W. Somerset Maugham [Fiction]
 
+  - Red by W. Somerset Maugham [Fiction]
 
-  • Mackintosh by W. Somerset Maugham [Fiction]
+  - The Fall of Edward Barnard by W. Somerset Maugham [Fiction]
 
+  - Lord Jim by Joseph Conrad [Fiction]
 
-  • The Pool by W. Somerset Maugham [Fiction]
+  - An Outcast of the Islands by Joseph Conrad [Fiction]
 
+  - Nostromo by Joseph Conrad [Fiction]
 
-  • Red by W. Somerset Maugham [Fiction]
+  - The City and the Pillar by Gore Vidal [Fiction]
 
+  - Peasants by Anton Chekhov [Fiction]
 
-  • The Fall of Edward Barnard by W. Somerset Maugham [Fiction]
 
+  ### Episode 187
 
-  • Lord Jim by Joseph Conrad [Fiction]
 
+  - Cry Havoc by Simon Mann [Memoir]
 
-  • An Outcast of the Islands by Joseph Conrad [Fiction]
+  - The Count of Monte Cristo by Alexandre Dumas [Fiction]
 
+  - Gangs and Counter-Gangs by Frank Kitson [Military History]
 
-  • Nostromo by Joseph Conrad [Fiction]
 
+  ### Episode 188
 
-  • The City and the Pillar by Gore Vidal [Fiction]
 
+  - On the Use and Abuse of History for Life by Friedrich Nietzsche [Philosophy]
 
-  • Peasants by Anton Chekhov [Fiction]
+  - Parallel Lives by Plutarch [Biography]
 
 
-  Episode 187
+  ### Episode 189
 
 
-  • Cry Havoc by Simon Mann [Memoir]
+  - History of the Papacy by John Julius Norwich [History]
 
+  - The Fabrication of Aboriginal History by Keith Windschuttle [History]
 
-  • The Count of Monte Cristo by Alexandre Dumas [Fiction]
+  - The Other Side of the Frontier by Henry Reynolds [History]
 
+  - The Republic by Plato [Philosophy]
 
-  • Gangs and Counter-Gangs by Frank Kitson [Military History]
+  - Discourses on Livy by Niccolò Machiavelli [Political Theory]
 
 
-  Episode 188
+  ### Episode 190
 
 
-  • On the Use and Abuse of History for Life by Friedrich Nietzsche [Philosophy]
+  - Parallel Lives (Life of Dion) by Plutarch [Biography]
 
+  - Seventh Letter by Plato [Philosophy]
 
-  • Parallel Lives by Plutarch [Biography]
+  - Discourses on Livy by Niccolò Machiavelli [Political Theory]
 
+  - Deipnosophistae by Athenaeus [Literature]
 
-  Episode 189
+  - The Greeks and Greek Civilization by Jacob Burckhardt [History]
 
 
-  • History of the Papacy by John Julius Norwich [History]
+  ### Episode 191
 
 
-  • The Fabrication of Aboriginal History by Keith Windschuttle [History]
+  - Blood Meridian by Cormac McCarthy [Fiction]
 
+  - Fragments by Heraclitus [Philosophy]
 
-  • The Other Side of the Frontier by Henry Reynolds [History]
 
+  ### Episode 192
 
-  • The Republic by Plato [Philosophy]
 
+  - No direct book citations.
 
-  • Discourses on Livy by Niccolò Machiavelli [Political Theory]
 
+  ### Episode 193
 
-  Episode 190
 
+  - Some Call It Empire by Angelo Codevilla [Geopolitics]
 
-  • Parallel Lives (Life of Dion) by Plutarch [Biography]
+  - America's Inadvertent Empire by William Odom [Geopolitics]
 
 
-  • Seventh Letter by Plato [Philosophy]
+  ### Episode 194
 
 
-  • Discourses on Livy by Niccolò Machiavelli [Political Theory]
+  - Open Borders for Foreign Women by Scott Locklin [Essays]
 
 
-  • Deipnosophistae by Athenaeus [Literature]
+  ### Episode 195
 
 
-  • The Greeks and Greek Civilization by Jacob Burckhardt [History]
+  - The Secret Agent by Joseph Conrad [Fiction]
 
+  - Fragments by Theognis [Poetry]
 
-  Episode 191
+  - On the Use and Abuse of History for Life by Friedrich Nietzsche [Philosophy]
 
+  - The Master and Margarita by Mikhail Bulgakov [Fiction]
 
-  • Blood Meridian by Cormac McCarthy [Fiction]
+  - Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
 
 
-  • Fragments by Heraclitus [Philosophy]
+  ### Episode 196
 
 
-  Episode 192
+  - The Master and Margarita by Mikhail Bulgakov [Fiction]
 
-  -------
 
+  ### Episode 197
 
-  Episode 193
 
+  - Parallel Lives (Life of Aemilius Paulus) by Plutarch [Biography]
 
-  • Some Call It Empire by Angelo Codevilla [Geopolitics]
 
+  ### Episode 198
 
-  • America's Inadvertent Empire by William Odom [Geopolitics]
 
+  - Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
 
-  Episode 194
+  - The Lord of the Rings by J. R. R. Tolkien [Fiction]
 
 
-  • Open Borders for Foreign Women by Scott Locklin [Essays]
+  ### Episode 199
 
 
-  Episode 195
+  - The Painted Word by Tom Wolfe [Art Criticism]
 
 
-  • The Secret Agent by Joseph Conrad [Fiction]
+  ### Episode 200
 
 
-  • Fragments by Theognis [Poetry]
+  - Tai-Pan by James Clavell [Fiction]
 
+  - Noble House by James Clavell [Fiction]
 
-  • On the Use and Abuse of History for Life by Friedrich Nietzsche [Philosophy]
+  - Shogun by James Clavell [Fiction]
 
+  - Atlas Shrugged by Ayn Rand [Fiction]
 
-  • The Master and Margarita by Mikhail Bulgakov [Fiction]
 
+  ### Episode 201
 
-  • Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
 
+  - No direct book citations.
 
-  Episode 196
 
+  ### Episode 202
 
-  • The Master and Margarita by Mikhail Bulgakov [Fiction]
 
+  - No direct book citations.
 
-  Episode 197
 
+  ### Episode 203
 
-  • Parallel Lives (Life of Aemilius Paulus) by Plutarch [Biography]
 
-
-  Episode 198
-
-
-  • Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
-
-
-  • The Lord of the Rings by J. R. R. Tolkien [Fiction]
-
-
-  Episode 199
-
-
-  • The Painted Word by Tom Wolfe [Art Criticism]
-
-
-  Episode 200
-
-
-  • Tai-Pan by James Clavell [Fiction]
-
-
-  • Noble House by James Clavell [Fiction]
-
-
-  • Shogun by James Clavell [Fiction]
-
-
-  • Atlas Shrugged by Ayn Rand [Fiction]
-
-
-  Episode 201
-
-  -------
-
-
-  Episode 202
-
-  -------
-
-
-  Episode 203
-
-
-  • Constitution of the Lacedaemonians / Constitution of Sparta by Xenophon
+  - Constitution of the Lacedaemonians / Constitution of Sparta by Xenophon
   [Political Theory]
 
+  - Sentimental Education by Gustave Flaubert [Fiction]
 
-  • Sentimental Education by Gustave Flaubert [Fiction]
+  - The Secret Agent by Joseph Conrad [Fiction]
 
-
-  • The Secret Agent by Joseph Conrad [Fiction]
-
-
-  • The Moon and Sixpence by W. Somerset Maugham [Fiction]
+  - The Moon and Sixpence by W. Somerset Maugham [Fiction]
 
 
-  Episode 204
+  ### Episode 204
 
 
-  • The World as Will and Representation, Vol. 2 by Arthur Schopenhauer
+  - The World as Will and Representation, Vol. 2 by Arthur Schopenhauer
   [Philosophy]
 
+  - Sexual Utopia in Power by F. Roger Devlin [Sociology]
 
-  • Sexual Utopia in Power by F. Roger Devlin [Sociology]
 
+  ### Episode 205
 
-  Episode 205
 
+  - Nostromo by Joseph Conrad [Fiction]
 
-  • Nostromo by Joseph Conrad [Fiction]
 
+  ### Episode 206
 
-  Episode 206
 
+  - The Elementary Particles by Michel Houellebecq [Fiction]
 
-  • The Elementary Particles by Michel Houellebecq [Fiction]
+  - The Map and the Territory by Michel Houellebecq [Fiction]
 
+  - Extension du domaine de la lutte by Michel Houellebecq [Fiction]
 
-  • The Map and the Territory by Michel Houellebecq [Fiction]
+  - Submission by Michel Houellebecq [Fiction]
 
+  - The Red and the Black by Stendhal [Fiction]
 
-  • Extension du domaine de la lutte by Michel Houellebecq [Fiction]
+  - Sentimental Education by Gustave Flaubert [Fiction]
 
+  - A Moveable Feast by Ernest Hemingway [Memoir]
 
-  • Submission by Michel Houellebecq [Fiction]
+  - The Painted Word by Tom Wolfe [Art Criticism]
 
+  - The Gay Science by Friedrich Nietzsche [Philosophy]
 
-  • The Red and the Black by Stendhal [Fiction]
 
+  ### Episode 207
 
-  • Sentimental Education by Gustave Flaubert [Fiction]
 
+  - Works and Days by Hesiod [Poetry]
 
-  • A Moveable Feast by Ernest Hemingway [Memoir]
+  - Politics by Aristotle [Philosophy]
 
+  - Oeconomicus by Xenophon [Economics]
 
-  • The Painted Word by Tom Wolfe [Art Criticism]
+  - The Way of the World by David Gelernter [Essays]
 
 
-  • The Gay Science by Friedrich Nietzsche [Philosophy]
+  ### Episode 208
 
 
-  Episode 207
+  - The Pagan Threat by Lucas Miles [Religion]
 
+  - Two Nations in Your Womb by Israel Yuval [History]
 
-  • Works and Days by Hesiod [Poetry]
 
+  ### Episode 209
 
-  • Politics by Aristotle [Philosophy]
 
+  - Untimely Meditations by Friedrich Nietzsche [Philosophy]
 
-  • Oeconomicus by Xenophon [Economics]
 
+  ### Episode 210
 
-  • The Way of the World by David Gelernter [Essays]
 
+  - No direct book citations.
 
-  Episode 208
 
+  ### Episode 211
 
-  • The Pagan Threat by Lucas Miles [Religion]
 
+  - The Greeks and Greek Civilization by Jacob Burckhardt [History]
 
-  • Two Nations in Your Womb by Israel Yuval [History]
+  - Germania by Tacitus [History]
 
+  - Peace by Aristophanes [Drama]
 
-  Episode 209
+  - The Clouds by Aristophanes [Drama]
 
+  - Symposium by Xenophon [Philosophy]
 
-  • Untimely Meditations by Friedrich Nietzsche [Philosophy]
 
+  ### Episode 212
 
-  Episode 210
 
-  -------
+  - The Dawn by Friedrich Nietzsche [Philosophy]
 
 
-  Episode 211
+  ### Episode 213
 
 
-  • The Greeks and Greek Civilization by Jacob Burckhardt [History]
+  - The Oligarchs by David Hoffman [History]
 
 
-  • Germania by Tacitus [History]
+  ### Episode 214
 
 
-  • Peace by Aristophanes [Drama]
+  - The Oligarchs by David Hoffman [History]
 
+  - Casino Moscow by Matthew Brzezinski [History]
 
-  • The Clouds by Aristophanes [Drama]
+  - Godfather of the Kremlin by Paul Klebnikov [Biography]
 
 
-  • Symposium by Xenophon [Philosophy]
+  ### Episode 215
 
 
-  Episode 212
+  - No direct book citations.
 
 
-  • The Dawn by Friedrich Nietzsche [Philosophy]
+  ### Episode 216
 
 
-  Episode 213
+  - The Oligarchs by David Hoffman [History]
 
+  - Godfather of the Kremlin by Paul Klebnikov [Biography]
 
-  • The Oligarchs by David Hoffman [History]
 
+  ### Episode 217
 
-  Episode 214
 
+  - Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
 
-  • The Oligarchs by David Hoffman [History]
 
+  ### Episode 218
 
-  • Casino Moscow by Matthew Brzezinski [History]
 
+  - No direct book citations.
 
-  • Godfather of the Kremlin by Paul Klebnikov [Biography]
 
+  ### Episode 219
 
-  Episode 215
 
-  -------
-
-
-  Episode 216
-
-
-  • The Oligarchs by David Hoffman [History]
-
-
-  • Godfather of the Kremlin by Paul Klebnikov [Biography]
-
-
-  Episode 217
-
-
-  • Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
-
-
-  Episode 218
-
-  -------
-
-
-  Episode 219
-
-
-  • Aphrodite's Island: The European Discovery of Tahiti by Anne Salmond
+  - Aphrodite's Island: The European Discovery of Tahiti by Anne Salmond
   [History]
 
+  - The Boundless Sea by David Abulafia [History]
 
-  • The Boundless Sea by David Abulafia [History]
+  - Tristes Tropiques by Claude Lévi-Strauss [Anthropology]
 
-
-  • Tristes Tropiques by Claude Lévi-Strauss [Anthropology]
-
-
-  • Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
+  - Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
 
 
-  Episode 220
+  ### Episode 220
 
 
-  • Parallel Lives by Plutarch [Biography]
+  - Parallel Lives by Plutarch [Biography]
+
+  - The Coming of the Greeks by Robert Drews [History]
+
+  - Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
+
+  - Romeo and Juliet by William Shakespeare [Drama]
 
 
-  • The Coming of the Greeks by Robert Drews [History]
+  ### Episode 221
 
 
-  • Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
+  - Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
+
+  - Homer's Contest by Friedrich Nietzsche [Philosophy]
+
+  - Iliad by Homer [Poetry]
+
+  - Odyssey by Homer [Poetry]
 
 
-  • Romeo and Juliet by William Shakespeare [Drama]
+  ### Episode 222
 
 
-  Episode 221
-
-
-  • Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
-
-
-  • Homer's Contest by Friedrich Nietzsche [Philosophy]
-
-
-  • Iliad by Homer [Poetry]
-
-
-  • Odyssey by Homer [Poetry]
-
-
-  Episode 222
-
-
-  • Europe's Tragedy: A History of the Thirty Years War by Peter H. Wilson
+  - Europe's Tragedy: A History of the Thirty Years War by Peter H. Wilson
   [History]
 
+  - The Mirror of Simple Souls by Marguerite Porete [Mysticism]
 
-  • The Mirror of Simple Souls by Marguerite Porete [Mysticism]
+  - The Medieval Manichee by Steven Runciman [History]
 
-
-  • The Medieval Manichee by Steven Runciman [History]
-
-
-  • The Good Soldier Švejk by Jaroslav Hašek [Fiction]
+  - The Good Soldier Švejk by Jaroslav Hašek [Fiction]
 
 
-  Episode 223
+  ### Episode 223
 
 
-  • Maxims by François de La Rochefoucauld [Philosophy]
+  - Maxims by François de La Rochefoucauld [Philosophy]
 
 
-  Episode 224
-
-  -------
+  ### Episode 224
 
 
-  Episode 225
+  - No direct book citations.
 
 
-  • The Art of War by Sun Tzu [Military Theory]
+  ### Episode 225
 
 
-  Episode 226
+  - The Art of War by Sun Tzu [Military Theory]
 
 
-  • Tristes Tropiques by Claude Lévi-Strauss [Anthropology]
+  ### Episode 226
 
 
-  • The Ordeal of Civility by John Murray Cuddihy [Sociology]
+  - Tristes Tropiques by Claude Lévi-Strauss [Anthropology]
+
+  - The Ordeal of Civility by John Murray Cuddihy [Sociology]
+
+  - Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
 
 
-  • Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
+  ### Episode 227
 
 
-  Episode 227
-
-  -------
+  - No direct book citations.
 
 
-  Episode 228
+  ### Episode 228
 
 
-  • Tristes Tropiques by Claude Lévi-Strauss [Anthropology]
+  - Tristes Tropiques by Claude Lévi-Strauss [Anthropology]
+
+  - Grundrisse by Karl Marx [Economics]
+
+  - Alice in Wonderland by Lewis Carroll [Fiction]
+
+  - The Ordeal of Civility by John Murray Cuddihy [Sociology]
+
+  - Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
 
 
-  • Grundrisse by Karl Marx [Economics]
+  ### Episode 229
 
 
-  • Alice in Wonderland by Lewis Carroll [Fiction]
+  - Pinocchio by Carlo Collodi [Fiction]
+
+  - Iliad by Homer [Poetry]
+
+  - Hiero by Xenophon [Philosophy]
+
+  - Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
 
 
-  • The Ordeal of Civility by John Murray Cuddihy [Sociology]
+  ### Episode 230
 
 
-  • Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
-
-
-  Episode 229
-
-
-  • Pinocchio by Carlo Collodi [Fiction]
-
-
-  • Iliad by Homer [Poetry]
-
-
-  • Hiero by Xenophon [Philosophy]
-
-
-  • Bronze Age Mindset by Bronze Age Pervert [EXHORTATION]
-
-
-  Episode 230
-
-  -------
+  - No direct book citations.
 
 
 
-  Note: Episodes omitted from this list (or marked with -------) do not contain
-  any direct book citations.
+  *Note: Episodes omitted from this list (or marked with "No direct book
+  citations.") do not contain any direct book citations.*
 ---
