@@ -98,6 +98,13 @@ img { display: block; max-width: 100%; }
   padding: 0 0 2.5rem;
   position: relative;
 }
+/* dono, comentário 3: o respiro no fim da página é do rodapé (margin-bottom),
+   nunca do main — os 50px da base inflavam o vão entre o último bloco do
+   conteúdo (ASSINE) e a pilha do rodapé (rádio/y2k/fileira/foot): 75px contra
+   o ritmo de 25px da pilha, em toda página com ≥1100px. Regra global (a cópia
+   dentro do @media ≤1099.98px saiu): main não tem padding inferior; o vão até
+   o rádio é o margin-top dele (1.25rem = 25px), igual ao resto da pilha. */
+main.layer-wrap { padding-bottom: 0; }
 /* side inset only BELOW the sheet width: at >=980px the content boxes sit flush
    at the sheet edge (950px) — the same column #radio-box/.y2k/.foot already use
    (owner compared ASSINE, inset by this padding, with the radio window, flush:
@@ -530,9 +537,6 @@ body.page-leitura { padding-top: 4.25rem; }
   /* no painel largo a moldura das vizinhas bate no prumo das outras caixas
      (main tem respiro próprio de 0.75rem, as caixas do rodapé não) — a regra
      definitiva está no bloco "prumo do chrome" no fim da folha */
-  /* o respiro no fim da página é do rodapé (margin-bottom), não do main:
-     ele não pode inflar o vão entre o artigo e as caixas abaixo dele */
-  main.layer-wrap { padding-bottom: 0; }
   /* a barra fixa de navegação pousa na borda da folha, não na borda da tela */
   .pill { padding-inline: clamp(1rem, calc((100vw - var(--medida-leitor) - 3rem) / 2 + 1.5rem), 12rem); }
   .leitor h1, .leitor-resumo { max-width: none; }
