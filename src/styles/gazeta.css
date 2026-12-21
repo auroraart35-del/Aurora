@@ -242,8 +242,11 @@ body.page-leitura { padding-top: 4.25rem; }
 
 /* ---------- stamp wordmarks ---------- */
 /* vertical 1.25rem = o ritmo de 20px dos blocos ao redor (radio/y2k/footer);
-   dono: espaçamento da fileira social não pode ficar fora do compasso */
-.stamp-row { display: grid; grid-template-columns: 1fr 1fr 1fr; margin: 1.25rem -1px; }
+   dono: espaçamento da fileira social não pode ficar fora do compasso.
+   margin horizontal 0 (era -1px): dono pediu que as bordas da fileira BATESSEM
+   na borda da coluna — o -1px fazia a caixa saltar 1px para fora de cada lado,
+   fora do alinhamento de radio/y2k/foot. */
+.stamp-row { display: grid; grid-template-columns: 1fr 1fr 1fr; margin: 1.25rem 0; }
 .stamp-row .cell { display: flex; align-items: center; justify-content: center; min-height: 5.25rem; padding: 0.625rem; }
 .stamp {
   font-weight: 400;
@@ -255,7 +258,10 @@ body.page-leitura { padding-top: 4.25rem; }
 .stamp-shadow { text-shadow: 2px 2px 0 rgba(32, 0, 105, 0.35); }
 
 /* ---------- social stamp-row (home) ---------- */
-.stamp-row.social { grid-template-columns: repeat(2, 4.5rem); justify-content: center; }
+/* dono: as bordas das células batem na borda da coluna (onde ficam as bordas de
+   radio/y2k/foot) em vez de um cajadinho centralizado — células 1fr 1fr preenchem
+   a fileira inteira, com o divisor no meio e as bordas externas na borda da folha. */
+.stamp-row.social { grid-template-columns: 1fr 1fr; }
 .social .social-cell { color: var(--ink); background: var(--celula); min-height: 4.5rem; text-decoration: none; }
 .social .social-cell svg { display: block; }
 .social .social-cell:first-child svg { width: 2.5rem; height: 2.5rem; }
