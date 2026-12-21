@@ -14,7 +14,12 @@ const capa = (c) => c.startsWith('http') ? c : base + c.replace(/^\//, '');
 const mortos = mortosData.map((m) => ({ ...m, img: capa(m.img) }));
 // textos = coleção ensaios (CMS): mesmo catálogo que alimentam índice e leitor
 const catalogo = await getCatalogoEnsaios(base);
-const destaque = catalogo[0] ?? null;
+// dono, comentário 5: o destaque da semana é o artigo marcado `destaque: true`
+// no CMS. O campo já existia no schema, mas o catálogo nem o carregava — o lead
+// era sempre o mais novo pela data, então marcar nada mudava. Com marcação usa o
+// flag (mais novo entre os marcados); sem nenhuma marcação, cai no mais novo
+// (comportamento anterior).
+const destaque = catalogo.find((c) => c.destaque) ?? catalogo[0] ?? null;
 const picks = indicacoes.itens ?? [];
 const dl = datelines.find((d) => d.pagina === 'inicio') || { texto1: 'aurora ·', texto2: 'leia o nosso manifesto' };
 const manifestoParagrafos = sobreData.manifesto.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);

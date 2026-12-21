@@ -41,6 +41,7 @@ export async function getCatalogoEnsaios(base = basePadrao) {
       autor: entry.data.autor || site.nome,
       edicao,
       tag: entry.data.tag || 'ensaio',
+      destaque: Boolean(entry.data.destaque),
       data: fmtPt(pubDate),
       pubDate,
       url: `${base}ensaios/${entry.id}/`,
