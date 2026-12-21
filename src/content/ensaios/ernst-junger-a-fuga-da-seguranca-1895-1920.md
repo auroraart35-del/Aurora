@@ -3,7 +3,7 @@ titulo: Ernst Jünger, A Fuga da Segurança (1895–1920)
 autor: Aurora Coletivo - Dracō
 data: 2026-12-17
 tag: texto biográfico - Ernst Jünger
-destaque: false
+destaque: true
 resumo: Parte 1 de uma série de textos sobre a biografia de Ernst Jünger.
 notas: >-
   Jünger sobre a experiência dele com LSD: "Ich finde LSD **schon** **gut**."
