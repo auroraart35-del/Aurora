@@ -3,7 +3,7 @@ titulo: China, Schmitt e a liturgia da punição
 autor: Aurora Coletivo - Higéia
 data: 2026-12-16
 tag: ensaio
-destaque: false
+destaque: true
 resumo: Lei como desejo, punição como instrumento, exceção como válvula de segurança.
 ---
 <img src="/uploads/china-0.jpg" alt="Capa" loading="lazy" decoding="async" width="500" height="280" />
