@@ -109,8 +109,9 @@ import Amanhecer from '../components/Amanhecer.astro';
     <a class="go" href={`${base}assine/`}>entrar na pré-lista →</a>
   </section>
 
-  <!-- dono, comentário 1: a fileira social fica exatamente antes do rodapé -->
-  <div class="stamp-row social rise">
+  <!-- dono, comentário: a fileira social fica exatamente antes do rodapé —
+       vai no slot 'antes-do-rodape' do layout (depois do y2k, antes do footer) -->
+  <div class="stamp-row social rise" slot="antes-do-rodape">
     <a class="cell social-cell" href={`${base}assine/`} aria-label="pré-lista do aurora — guarde o seu e-mail">
       <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"></path></svg>
     </a>

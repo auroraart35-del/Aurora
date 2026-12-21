@@ -151,6 +151,11 @@ const urlImagem = new URL(image || `${base}og-aurora.png`, Astro.site).href;
 <Anos2000 />
 <Cursor />
 
+<!-- último conteúdo antes do rodapé (dono: a fileira social da home pousa aqui;
+     o wrapper .layer-wrap dá a geometria da folha; padding-bottom 0 para o
+     respiro ficar nos margins do conteúdo; vazio = altura zero nas outras páginas) -->
+<div class="layer-wrap" style="padding-bottom: 0"><slot name="antes-do-rodape" /></div>
+
 <footer class="foot layer-wrap">
     <span>{site.rodape} — {site.email}</span>
     <span class="fine">{site.rodape_fino} · {year} · <a href={`${base}rss.xml`}>rss</a></span>

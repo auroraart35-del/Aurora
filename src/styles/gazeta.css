@@ -241,7 +241,9 @@ body.page-leitura { padding-top: 4.25rem; }
 .welcome p { font-size: 0.8125rem; line-height: 1.8; max-width: 60ch; margin: 0 auto; text-wrap: pretty; font-weight: 400; }
 
 /* ---------- stamp wordmarks ---------- */
-.stamp-row { display: grid; grid-template-columns: 1fr 1fr 1fr; margin: 1rem -1px; }
+/* vertical 1.25rem = o ritmo de 20px dos blocos ao redor (radio/y2k/footer);
+   dono: espaçamento da fileira social não pode ficar fora do compasso */
+.stamp-row { display: grid; grid-template-columns: 1fr 1fr 1fr; margin: 1.25rem -1px; }
 .stamp-row .cell { display: flex; align-items: center; justify-content: center; min-height: 5.25rem; padding: 0.625rem; }
 .stamp {
   font-weight: 400;
