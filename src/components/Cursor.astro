@@ -1,10 +1,18 @@
-<div id="anel" transition:persist="anel" aria-hidden="true"><i></i><span></span></div>
+<div id="anel" transition:persist="anel" aria-hidden="true"><i></i><div class="meio"><i></i></div><span></span></div>
 
 <style is:global>
   #anel { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; opacity: 0; }
   #anel.visivel { opacity: 1; }
   #anel i { position: absolute; width: 30px; height: 30px; margin: -15px; box-sizing: border-box; border: 1.5px solid var(--ink); border-radius: 50%; outline: 1px solid var(--paper); transition: width .18s, height .18s, margin .18s, background-color .18s; }
   #anel.ativo i { width: 40px; height: 40px; margin: -20px; border-color: var(--sol); background: rgb(255 183 3 / .3); outline: 3px dashed var(--sol); outline-offset: 3px; }
+  /* dono: interseção branca (A ∩ B) — quando o anel âmbar (--sol) pousa sobre uma superfície
+     do MESMO amarelo, a parte do anel que cruza essa superfície vira branca. .meio é uma cópia
+     do anel toda branca, recortada (overflow:hidden) ao rect da superfície amarela; o JS só a
+     liga quando o background computado do alvo (ou de um ancestor) é igual a --sol. Fora do
+     rect a cópia fica recortada e o anel âmbar continua como era. */
+  #anel .meio { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: hidden; display: none; }
+  #anel .meio.on { display: block; }
+  #anel .meio i { position: absolute; width: 40px; height: 40px; margin: -20px; box-sizing: border-box; border: 1.5px solid #fff; border-radius: 50%; outline: 3px dashed #fff; outline-offset: 3px; background: rgb(255 255 255 / .3); }
   #anel span { position: absolute; left: 22px; top: 18px; padding: 2px 8px; background: var(--band); color: var(--paper); font: 11px monospace; letter-spacing: .08em; white-space: nowrap; }
   #anel span:empty { display: none; }
   @media (prefers-reduced-motion: reduce) { #anel i { transition: none; } }
@@ -17,6 +25,41 @@
     const rotulos = [['#radio-box', 'ouvir'], ['.pick[href]', 'abrir'], ['.feed a.row', 'ler'], ['.track a', 'abrir']];
     let x = 0, y = 0, ax = 0, ay = 0, quadro = 0;
     const anel = () => document.getElementById('anel');
+    const meioDe = (el: HTMLElement | null) => el?.querySelector<HTMLElement>('.meio') ?? null;
+
+    // dono (comentário): interseção branca — o anel é var(--sol); quando a superfície do item
+    // hover é o MESMO amarelo, a parte do anel que intersecta essa superfície vira branca.
+    // A cor é lida do token vivo (--sol) para continuar valendo se o token mudar.
+    const solRgb = (() => {
+      const m = getComputedStyle(document.documentElement).getPropertyValue('--sol').trim().match(/^#([0-9a-f]{6})$/i);
+      return m ? [parseInt(m[1].slice(0, 2), 16), parseInt(m[1].slice(2, 4), 16), parseInt(m[1].slice(4, 6), 16)] : [255, 183, 3];
+    })();
+    const mesmoAmarelo = (cor: string) => {
+      const nums = cor && cor.match(/[\d.]+/g);
+      if (!nums || nums.length < 3) return false;
+      if (nums.length === 4 && Number(nums[3]) < 0.95) return false; // translúcido ≠ o mesmo amarelo
+      const [r, g, b] = nums.map(Number);
+      return Math.abs(r - solRgb[0]) <= 4 && Math.abs(g - solRgb[1]) <= 4 && Math.abs(b - solRgb[2]) <= 4;
+    };
+
+    let alvoAmarelo: Element | null = null;
+    let rectMeio: DOMRect | null = null;
+    const posicionarEco = () => {
+      const i = meioDe(anel())?.querySelector<HTMLElement>('i');
+      if (i && rectMeio) i.style.translate = `${ax - rectMeio.left}px ${ay - rectMeio.top}px`;
+    };
+    const posicionarMeio = () => {
+      const meio = meioDe(anel());
+      if (!meio || !alvoAmarelo || !alvoAmarelo.isConnected) return;
+      const r = alvoAmarelo.getBoundingClientRect();
+      rectMeio = r;
+      meio.style.left = `${r.left}px`;
+      meio.style.top = `${r.top}px`;
+      meio.style.width = `${r.width}px`;
+      meio.style.height = `${r.height}px`;
+      posicionarEco();
+    };
+
     const mover = () => {
       const el = anel();
       const k = calmo.matches ? 1 : 0.22;
@@ -26,17 +69,33 @@
       const s = el?.querySelector('span');
       if (i) i.style.translate = `${ax}px ${ay}px`;
       if (s) s.style.translate = `${x}px ${y}px`;
+      if (alvoAmarelo) posicionarEco();
       quadro = Math.abs(x - ax) + Math.abs(y - ay) > 0.5 ? requestAnimationFrame(mover) : 0;
     };
     const atualizarAlvo = (alvo: Element | null) => {
       const el = anel();
       if (!el) return;
-      if (!alvo) {
+      const ativoEl = alvo ? alvo.closest('a[href], button, summary') : null;
+      if (!ativoEl) {
         el.querySelector('span')!.textContent = '';
         el.classList.remove('ativo');
+        alvoAmarelo = null;
+        rectMeio = null;
+        meioDe(el)?.classList.remove('on');
         return;
       }
-      el.classList.toggle('ativo', !!alvo.closest('a[href], button, summary'));
+      el.classList.add('ativo');
+      // a superfície amarela pode estar no próprio alvo ou num ancestor (célula, card, aba)
+      let amarelo: Element | null = null;
+      for (let no: Element | null = ativoEl; no && no !== document.body; no = no.parentElement) {
+        if (mesmoAmarelo(getComputedStyle(no).backgroundColor)) { amarelo = no; break; }
+      }
+      alvoAmarelo = amarelo;
+      const meio = meioDe(el);
+      if (meio) {
+        meio.classList.toggle('on', !!amarelo);
+        if (amarelo) posicionarMeio();
+      }
       const customLabel = alvo.closest('[data-cursor-label]')?.getAttribute('data-cursor-label');
       el.querySelector('span')!.textContent = customLabel ?? rotulos.find(([sel]) => alvo.closest(sel))?.[1] ?? '';
     };
@@ -54,5 +113,14 @@
       if (e.target instanceof Element) atualizarAlvo(e.target);
     });
     document.documentElement.addEventListener('pointerleave', () => anel()?.classList.remove('visivel'));
+    // mantém a interseção colada à superfície durante scroll/resize (o cursor pode ficar parado)
+    addEventListener('scroll', () => { if (alvoAmarelo) posicionarMeio(); }, { passive: true });
+    addEventListener('resize', () => { if (alvoAmarelo) posicionarMeio(); });
+    // view transitions trocam o body: limpa o estado para a cópia branca não sobrar na página nova
+    document.addEventListener('astro:before-swap', () => {
+      alvoAmarelo = null;
+      rectMeio = null;
+      meioDe(anel())?.classList.remove('on');
+    });
   }
 </script>
