@@ -1,41 +1,41 @@
 {
-  "semana": "001",
-  "data": "12.12.",
+  "semana": "002",
+  "data": "26.12.",
   "itens": [
     {
       "tipo": "álbum",
-      "titulo": "Hellfire",
-      "autor": "black midi",
-      "link": "https://open.spotify.com/intl-pt/album/68z6MWYYNmvTcru1QMcYId?si=Djbhoh1_ROSECUnKLWKLSQ",
-      "capa": "/uploads/imagem_2026-12-12_150137788.jpg"
+      "titulo": "Pink Moon",
+      "autor": "Nick Drake",
+      "link": "https://open.spotify.com/intl-pt/album/5mwOo1zikswhmfHvtqVSXg?si=ouf9CB9FSW2mfwnIYAkc7w",
+      "capa": "/uploads/imagem_2026-12-26_141853312.png"
     },
     {
       "tipo": "filme",
-      "titulo": "Solaris",
+      "titulo": "Stalker",
       "autor": "Andrei Tarkovski",
-      "link": "https://letterboxd.com/film/solaris/",
-      "capa": "/uploads/51528-solaris-0-600-0-900-crop.jpg"
+      "link": "https://letterboxd.com/film/stalker/",
+      "capa": "/uploads/51062-stalker-0-600-0-900-crop.jpg"
     },
     {
       "tipo": "série",
-      "titulo": "Serial Experiments Lain",
-      "autor": "Ryutaro Nakamura",
-      "link": "https://letterboxd.com/film/serial-experiments-lain/",
-      "capa": "/uploads/zub7RPjzswho7XZAB5Me3R2TA7o-0-150-0-225-crop.jpg"
+      "titulo": "Texhnolyze",
+      "autor": "Yasuyuki Ueda",
+      "link": "https://letterboxd.com/film/texhnolyze/",
+      "capa": "/uploads/MV5BNzc0NTY4ZWQtZTkyMC00ZDI5LWE3NjAtYmQ4NGM4NmUwZmMwXkEyXkFqcGc@._V1_.jpg"
     },
     {
       "tipo": "livro",
-      "titulo": "Viagem ao fim da noite",
-      "autor": "Louis-Ferdinand Céline",
-      "link": "https://www.amazon.com.br/dp/8535914552?lv=shuf&channelId=425&plpRedirect=mhFallback",
-      "capa": "/uploads/imagem_2026-12-12_150913468.png"
+      "titulo": "Avalovara",
+      "autor": "Osmar Lins",
+      "link": "https://www.amazon.com.br/dp/6598163641?lv=shuf&channelId=425&plpRedirect=mhFallback&th=1",
+      "capa": "/uploads/imagem_2026-12-26_142617196.png"
     },
     {
       "tipo": "jogo",
-      "titulo": "NieR: Automata",
-      "autor": "Yoko Taro",
-      "link": "https://store.steampowered.com/app/524220/NieRAutomata/",
-      "capa": "/uploads/imagem_2026-12-13_125821778.jpg"
+      "titulo": "Armored Core VI: Fires of Rubicon",
+      "autor": "Masaru Yamamura",
+      "link": "https://store.steampowered.com/app/1888160/ARMORED_CORE_VI_FIRES_OF_RUBICON/",
+      "capa": "/uploads/09d5b936da100fb0b96a2cdaa96a835e143b41b3e3ae0054.avif"
     }
   ]
 }
