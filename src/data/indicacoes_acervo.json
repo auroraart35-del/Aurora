@@ -1,1 +1,43 @@
-[]
+[
+  {
+    "semana": "001",
+    "data": "12.12.",
+    "itens": [
+      {
+        "tipo": "álbum",
+        "titulo": "Hellfire",
+        "autor": "black midi",
+        "link": "https://open.spotify.com/intl-pt/album/68z6MWYYNmvTcru1QMcYId?si=Djbhoh1_ROSECUnKLWKLSQ",
+        "capa": "/uploads/imagem_2026-12-12_150137788.jpg"
+      },
+      {
+        "tipo": "filme",
+        "titulo": "Solaris",
+        "autor": "Andrei Tarkovski",
+        "link": "https://letterboxd.com/film/solaris/",
+        "capa": "/uploads/51528-solaris-0-600-0-900-crop.jpg"
+      },
+      {
+        "tipo": "série",
+        "titulo": "Serial Experiments Lain",
+        "autor": "Ryutaro Nakamura",
+        "link": "https://letterboxd.com/film/serial-experiments-lain/",
+        "capa": "/uploads/zub7RPjzswho7XZAB5Me3R2TA7o-0-150-0-225-crop.jpg"
+      },
+      {
+        "tipo": "livro",
+        "titulo": "Viagem ao fim da noite",
+        "autor": "Louis-Ferdinand Céline",
+        "link": "https://www.amazon.com.br/dp/8535914552?lv=shuf&channelId=425&plpRedirect=mhFallback",
+        "capa": "/uploads/imagem_2026-12-12_150913468.png"
+      },
+      {
+        "tipo": "jogo",
+        "titulo": "NieR: Automata",
+        "autor": "Yoko Taro",
+        "link": "https://store.steampowered.com/app/524220/NieRAutomata/",
+        "capa": "/uploads/imagem_2026-12-13_125821778.jpg"
+      }
+    ]
+  }
+]
