@@ -1136,7 +1136,7 @@ p { margin: 0 0 1rem; }
 
 .leitor-prosa {
   max-width: var(--medida);
-  font: 400 17px/1.78 var(--prosa);
+  font: 400 18px/1.78 var(--prosa);
   color: var(--ink);
 }
 .leitor-prosa p { margin: 0 0 1.15rem; }
@@ -1333,6 +1333,7 @@ p { margin: 0 0 1rem; }
 .sidenote-body {
   font: 400 11.5px/1.6 var(--corpo);
   color: var(--ink-dim);
+  overflow-wrap: break-word;
 }
 .sidenote-body p { margin: 0 0 0.45rem; font-size: inherit; }
 .sidenote-body p:last-child { margin-bottom: 0; }
@@ -1532,6 +1533,11 @@ p { margin: 0 0 1rem; }
      leitura e centraliza — sem a faixa morta à direita que quebrava o prumo
      em tablet/celular */
   .page-leitura .folha { max-width: calc(var(--medida) + 2.5rem); }
+}
+@media (min-width: 1100px) {
+  /* desktop: medida de leitura maior — a prosa, o cabeçalho e a folha
+     acompanham (leitor em tamanho de leitor de desktop, não de celular) */
+  :root { --medida: 34rem; }
 }
 
 /* ---------- anel de cursor ---------- */
