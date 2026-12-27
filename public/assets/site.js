@@ -643,7 +643,7 @@
         var visiveis = 0;
         sem.querySelectorAll(".pick").forEach(function (p) {
           var okTipo = tipoAtivo === "todos" || (p.dataset.tipo || "") === tipoAtivo;
-          var okBusca = !q || (p.dataset.busca || "").includes(q);
+          var okBusca = !q || (p.dataset.busca || "").toLowerCase().includes(q);
           var mostra = okTipo && okBusca;
           p.style.display = mostra ? "" : "none";
           if (mostra) visiveis++;
