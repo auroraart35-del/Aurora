@@ -47,22 +47,24 @@ import Amanhecer from '../components/Amanhecer.astro';
     <button type="button" class="manif-jump" id="abrir-manifesto" aria-controls="manifesto">{dl.texto2}</button>
   </div>
 
+  <div class="band"><span>sobre nós</span></div>
   <section class="cell welcome rise">
-    <h1>Sobre nós</h1>
     <p>{sobreData.sobre}</p>
   </section>
 
   <div class="ledger feed rise" aria-label="destaque da semana">
     <a class="row card lead" href={destaque.url}>
       <span class="lead-fig"><img src={imgPress.src} alt="" width="1600" height="900" decoding="async" fetchpriority="high" /></span>
-      <span class="title">{destaque.titulo}</span>
-      <span class="sum">{destaque.resumo}</span>
-      <span class="meta">{destaque.data}</span>
+      <span class="lead-txt">
+        <span class="title">{destaque.titulo}</span>
+        <span class="sum">{destaque.resumo}</span>
+        <span class="meta">{destaque.data}</span>
+      </span>
     </a>
   </div>
 
   <details class="manif" id="manifesto">
-    <summary class="band"><span>manifesto</span><span class="n">ler o texto completo</span></summary>
+    <summary><span>manifesto</span><span class="n">ler o texto completo</span></summary>
     <div class="manif-body">
       {manifestoParagrafos.map((par) => <p>{par}</p>)}
     </div>
