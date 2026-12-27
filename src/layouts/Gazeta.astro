@@ -132,6 +132,7 @@ const urlImagem = new URL(image || `${base}og-aurora.png`, Astro.site).href;
   <div class="navpanel" id="navpanel" role="dialog" aria-modal="true" aria-label="menu">
     <button class="close-x" id="closepanel">fechar ✕</button>
     {nav.map(n => <a href={n.href} class="navlink" aria-current={Astro.url.pathname === n.href ? 'page' : undefined}>{n.label}</a>)}
+    <div class="painel-rodape">{site.email} · {site.rodape_fino}</div>
   </div>
 
   <main class="layer-wrap">
