@@ -953,6 +953,13 @@ p { margin: 0 0 1rem; }
   .radio-controles button { min-height: 40px; padding: 0.55rem 0.8rem; }
 }
 
+/* página de leitura: o rádio alinha à coluna .folha (mesmo comprimento das
+   seções .y2k/.pe abaixo dele), não à largura cheia */
+.page-leitura .radio { width: min(calc(var(--medida) + 2.5rem), 100% - 2.5rem); }
+@media (min-width: 1100px) {
+  .page-leitura .radio { width: min(calc(var(--medida) + var(--rail) + var(--gap-rail)), 100% - 2.5rem); }
+}
+
 /* ---------- y2k ---------- */
 .y2k {
   margin-top: 2.4rem;
