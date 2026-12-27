@@ -146,5 +146,8 @@ const current = (r) => (r.prefix ? Astro.url.pathname.startsWith(r.href) : Astro
   <div id="anel" aria-hidden="true"><i></i><span></span></div>
   <script is:inline set:html={`window.AURORA_RADIO = ${JSON.stringify(radioList)};`}></script>
   <script is:inline src={`${base}assets/site.js`}></script>
+  <script is:inline>
+  (function(){var c=document.querySelector(".cabeca");if(!c)return;var u=window.scrollY||0;window.addEventListener("scroll",function(){var y=window.scrollY||0;if(y>u+5){if(y>100)c.classList.add("retrai");}else if(y<u-5){c.classList.remove("retrai");}u=y;},{passive:true});})();
+  </script>
 </body>
 </html>

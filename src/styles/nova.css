@@ -170,6 +170,10 @@ p { margin: 0 0 1rem; }
   top: 0;
   z-index: 120;
   background: var(--paper);
+  transition: transform 0.28s ease;
+}
+.cabeca.retrai {
+  transform: translateY(-100%);
 }
 .cabeca-barra {
   min-height: 56px;
@@ -849,7 +853,6 @@ p { margin: 0 0 1rem; }
   border: 1px solid var(--hair-strong);
   margin-top: 2.2rem;
   background: var(--paper);
-  max-width: 45rem;
 }
 .radio-barra {
   display: flex;
