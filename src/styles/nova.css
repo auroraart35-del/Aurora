@@ -1537,7 +1537,7 @@ p { margin: 0 0 1rem; }
 @media (min-width: 1100px) {
   /* desktop: medida de leitura maior — a prosa, o cabeçalho e a folha
      acompanham (leitor em tamanho de leitor de desktop, não de celular) */
-  :root { --medida: 34rem; }
+  :root { --medida: 40rem; }
 }
 
 /* ---------- anel de cursor ---------- */
