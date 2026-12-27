@@ -1466,6 +1466,20 @@ p { margin: 0 0 1rem; }
 }
 .acervo-busca::placeholder { color: var(--ink-faint); }
 @media (max-width: 560px) { .acervo-busca { margin-left: 0; width: 100%; } }
+/* acervo: ritmo entre semanas arquivadas (o snapshot tinha acervo vazio) */
+.acervo-lista .picks { margin-top: 1.75rem; }
+.acervo-lista .picks:first-child { margin-top: 0; }
+/* edições: lista de cadernos (o snapshot tinha 0 edições — estilo mínimo coerente) */
+.edicoes-lista .edicao-bloco { margin: 0 0 2rem; }
+.edicao-bloco .edicao-cab {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  border-bottom: 1px solid var(--hair-strong); padding-bottom: 0.5rem; margin-bottom: 0.75rem;
+}
+.edicao-bloco .edicao-cab h2 { font: 700 1.1rem/1.2 var(--disp); margin: 0; }
+.edicao-bloco .edicao-cab h2 a { color: var(--ink); text-decoration: none; }
+.edicao-bloco .edicao-cab h2 a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--amber); text-decoration-thickness: 2px; }
+.edicao-bloco .edicao-desc { font: 400 13px/1.5 var(--corpo); color: var(--ink-dim); margin: 0.25rem 0 0; }
+.edicao-bloco .edicao-cont { font: 400 11px/1.4 var(--mono); color: var(--ink-faint); white-space: nowrap; }
 
 /* ---------- banda: botão de ordenação ---------- */
 .banda button.n {
