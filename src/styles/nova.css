@@ -1419,8 +1419,8 @@ p { margin: 0 0 1rem; }
   .leitor-nav a:last-child .meta { text-align: left; }
 }
 
-/* ---------- página de leitura: chrome estreito ---------- */
-.page-leitura .ticker-trilha { font-size: 10px; }
+/* ---------- página de leitura: sem ticker ---------- */
+.page-leitura .ticker { display: none; }
 
 /* ---------- strips fora da tela: pausa a animação (perf) ---------- */
 .ticker.fora .ticker-trilha, .marquee.fora .marquee-trilha { animation-play-state: paused; }
