@@ -61,7 +61,7 @@
   --hair-strong: rgba(32, 0, 105, 0.42);  /* hairline forte */
   --sol-nucleo: #ffd54a;                  /* nucleo do sol (logo, cursor ativo) */
   --noite: #0d0028;                       /* fundo do hero amanhecer */
-  --largura-folha: 64rem;                 /* largura da folha (sheet) — NAO e a --folha verde */
+  --largura-folha: 51.2rem;              /* folha = 1024px (snapshot .folha 64rem @16px root; engine root = 20px → 51.2rem) — NAO e a --folha verde */
   --rail: 12rem;                          /* regua de notas do leitor */
   --gap-rail: 3rem;                       /* gap entre medida e regua */
   --disp: "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode", sans-serif;
@@ -71,15 +71,16 @@
   color-scheme: light;
 }
 
-/* ---------- radical global reset (12px everywhere; scale from borders) ---------- */
+/* ---------- radical global reset (15px/400 base — aligned to the approved
+   preview: Arimo body, normal weight, hierarchy from --disp/size/color) ---------- */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   font-family: "Verdana", "Geneva", Tahoma, sans-serif;
   font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1.5;
+  font-weight: 400;
+  line-height: 1.6;
   color: var(--ink);
   letter-spacing: 0.01em;
 }
@@ -91,11 +92,12 @@
    comentário 4): força apresentação de texto no sítio inteiro, sempre que alguém
    adicionar um glifo assim. O U+FE0E no próprio caractere (prosa.js) é o fallback
    caractere a caractere para navegadores sem a property. */
-html { background: var(--canvas); font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-variant-emoji: text; }
+html { background: var(--canvas); font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-variant-emoji: text; overflow-x: clip; }
 body {
   background: var(--canvas);
   min-height: 100vh;
   padding-top: 6.125rem;
+  overflow-x: clip;
 }
 ::selection { background: var(--band); color: var(--paper); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -105,7 +107,7 @@ img { display: block; max-width: 100%; }
 
 /* ---------- sheet ---------- */
 .layer-wrap {
-  max-width: 47.5rem;
+  max-width: var(--largura-folha);
   margin: 0 auto;
   padding: 0 0 2.5rem;
   position: relative;
@@ -237,6 +239,9 @@ body.page-leitura { padding-top: 4.25rem; }
 .hero {
   position: relative;
   margin: 0.75rem 0 0;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
   border-top: 1px solid var(--hair-strong);
   border-bottom: 1px solid var(--hair-strong);
   background: var(--noite);
