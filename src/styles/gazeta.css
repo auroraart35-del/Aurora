@@ -42,19 +42,31 @@
   --paper: #fff8f7;         /* text on inverted fills */
   --ink-dim: rgba(32, 0, 105, 0.66);
   --hot: #200069;           /* borders, labels, flash */
-  --band: #200069;          /* fills, hover inversion, section bands */
+  --band: rgba(32, 0, 105, 0.92); /* fills, hover inversion, section bands (snapshot 92%) */
   --band-deep: #150048;
   --sol: #ffb703;           /* sun amber — highlight fills only (destaque, selected tab) */
   --coral: #ff6b4a;         /* hairline gradient mid-stop (model token) */
   --folha: #2fbf71;         /* protocol dot — live green (model token) */
   --dither-mid: #200069;
-  --focus: #200069;
+  --focus: #ffb703;         /* nova UI: amber focus (snapshot) — ambos os temas */
   --on-sol: #200069;        /* text/borders on amber fills — constant in both themes */
-  --celula: #fff;           /* social-cell stock: pure white by day, ground by night */
+  --celula: rgba(32, 0, 105, 0.035); /* social-cell stock: faint violet tint (snapshot) */
   --coluna-leitor: 52rem;   /* folha de leitura: coluna + régua de notas (1rem = 20px no papel) */
   --medida-leitor: 30rem;   /* a linha de texto: a mesma para cabeçalho, corpo, ações, saída, vizinhas */
   --regra: rgba(32, 0, 105, 0.3);      /* hairline leve: regras de notas, fecho, tabelas */
   --tinta-fraca: rgba(32, 0, 105, 0.62); /* metadado, resumo, assinatura, legendas fracas */
+  /* --- nova UI (snapshot 2026-12-27): tokens do design aprovado --- */
+  --ink-faint: rgba(32, 0, 105, 0.46);    /* ticker, meta fraca, hairline text */
+  --hair: rgba(32, 0, 105, 0.24);         /* hairline suave */
+  --hair-strong: rgba(32, 0, 105, 0.42);  /* hairline forte */
+  --sol-nucleo: #ffd54a;                  /* nucleo do sol (logo, cursor ativo) */
+  --noite: #0d0028;                       /* fundo do hero amanhecer */
+  --largura-folha: 64rem;                 /* largura da folha (sheet) — NAO e a --folha verde */
+  --rail: 12rem;                          /* regua de notas do leitor */
+  --gap-rail: 3rem;                       /* gap entre medida e regua */
+  --disp: "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode", sans-serif;
+  --corpo: "Arimo", "Verdana", Geneva, Tahoma, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --crest-turn: 0deg;
   color-scheme: light;
 }
@@ -959,10 +971,13 @@ svg circle[fill="#fff8f7"] { fill: var(--canvas); }
     --ink: #edebe7;           /* cream-bone ink (nocturnal brief) */
     --ink-dim: rgba(237, 235, 231, 0.66);
     --hot: #edebe7;           /* hairlines + labels, inverted */
-    --focus: #edebe7;
-    --celula: #120033;
+    --focus: #ffb703;
+    --celula: rgba(237, 235, 231, 0.05);
     --regra: rgba(237, 235, 231, 0.28);
     --tinta-fraca: rgba(237, 235, 231, 0.62);
+    --ink-faint: rgba(237, 235, 231, 0.5);
+    --hair: rgba(237, 235, 231, 0.2);
+    --hair-strong: rgba(237, 235, 231, 0.4);
     color-scheme: dark;
   }
 }
@@ -973,10 +988,13 @@ svg circle[fill="#fff8f7"] { fill: var(--canvas); }
   --ink: #edebe7;
   --ink-dim: rgba(237, 235, 231, 0.66);
   --hot: #edebe7;
-  --focus: #edebe7;
-  --celula: #120033;
+  --focus: #ffb703;
+  --celula: rgba(237, 235, 231, 0.05);
   --regra: rgba(237, 235, 231, 0.28);
   --tinta-fraca: rgba(237, 235, 231, 0.62);
+  --ink-faint: rgba(237, 235, 231, 0.5);
+  --hair: rgba(237, 235, 231, 0.2);
+  --hair-strong: rgba(237, 235, 231, 0.4);
   color-scheme: dark;
 }
 

@@ -73,7 +73,7 @@ Rule: **engine token names are canonical** (292 `var()` uses + reader contract r
 | night | **new** `--noite` | `#0d0028` | `#0d0028` | add (hero ground) |
 | focus | `--focus` | `#200069` → `#ffb703` | `#edebe7` → `#ffb703` | adopt snapshot (both themes) |
 | reading measure | `--medida-leitor` | `30rem` | — | unchanged (snapshot `--medida`) |
-| sheet | **new** `--folha` | `64rem` | — | add (`.layer-wrap` width) |
+| sheet | **new** `--largura-folha` | `64rem` | — | add (`.layer-wrap` width; engine `--folha` stays the green protocol dot — do not reuse) |
 | rail | **new** `--rail` / `--gap-rail` | `12rem` / `3rem` | — | add (reader geometry) |
 | fonts | **new** `--disp` / `--corpo` / `--mono` | Trebuchet stack / Arimo stack / ui-monospace stack | — | add; `--prosa` remaps to existing `--prosa-font` |
 | kept as-is | `--canvas-deep` `--band-deep` `--hot` `--dither-mid` `--on-sol` `--tinta-fraca` `--regra` `--crest-turn` `--coluna-leitor` `--prosa-*` | | | reader contract + existing rules reference them |
@@ -111,7 +111,7 @@ Rule: **engine token names are canonical** (292 `var()` uses + reader contract r
 
 **Interfaces:** Produces the token vocabulary consumed by tasks 4–11.
 
-- [ ] **Step 1: Add new tokens** per the locked table: `--ink-faint` `--hair` `--hair-strong` `--sol-nucleo` `--noite` `--folha` `--rail` `--gap-rail` `--disp` `--corpo` `--mono` in `:root`; dark counterparts in **both** dark blocks (keep them in sync).
+- [ ] **Step 1: Add new tokens** per the locked table: `--ink-faint` `--hair` `--hair-strong` `--sol-nucleo` `--noite` `--largura-folha` `--rail` `--gap-rail` `--disp` `--corpo` `--mono` in `:root`; dark counterparts in **both** dark blocks (keep them in sync).
 - [ ] **Step 2: Adopt design-changed values** under engine names: `--celula`, `--band` (light), `--focus` (both themes). Leave `--canvas` `--ink` `--ink-dim` `--sol` `--coral` `--folha`(green) `--medida-leitor` and all `--prosa-*` unchanged.
 - [ ] **Step 3: Remap snapshot rules later** — this task only defines tokens; no rule rewrites yet.
 - [ ] **Step 4: Audit defined-vs-used.** Run:
@@ -152,7 +152,7 @@ Rule: **engine token names are canonical** (292 `var()` uses + reader contract r
 **Interfaces:** Produces `section.hero` + `canvas#amanhecer` consumed by task 6 (home) and verified by task 12.
 
 - [ ] **Step 1: Markup.** `Amanhecer.astro` renders `<section class="hero">` containing `canvas#amanhecer` (240×96, same attrs/aria-label) + `<slot />` for overlay content.
-- [ ] **Step 2: Style.** Scoped `<style>` ← snapshot `.hero` rules (`site.css` lines 319–398): full-bleed via the `.bleed` technique, `border-top/bottom: 1px solid var(--hair-strong)`, `background: var(--noite)`, canvas `height: clamp(300px, 52vh, 520px); object-fit: cover; image-rendering: pixelated`, scanline + bottom-gradient `::after`, `.hero-conteudo` overlay (`max-width: var(--folha)`, bottom-anchored). Drop the old bordered-figure rules.
+- [ ] **Step 2: Style.** Scoped `<style>` ← snapshot `.hero` rules (`site.css` lines 319–398): full-bleed via the `.bleed` technique, `border-top/bottom: 1px solid var(--hair-strong)`, `background: var(--noite)`, canvas `height: clamp(300px, 52vh, 520px); object-fit: cover; image-rendering: pixelated`, scanline + bottom-gradient `::after`, `.hero-conteudo` overlay (`max-width: var(--largura-folha)`, bottom-anchored). Drop the old bordered-figure rules.
 - [ ] **Step 3: Script — unconditional loop.** Port the snapshot `initAmanhecer` loop semantics (`site.js` lines 438–522): wall-clock `quadro(img.data, (Date.now() - inicio) / 1000)`, `setInterval(desenhar, 110)` always on, click/tap restarts `inicio = Date.now()` (keep the touch-drag >10px guard), `prefers-reduced-motion` → `inicio = Date.now() - 16000; desenhar(); return;`. **Delete:** `podeRodar`, `pausadoEm`, `atualizarEstado`, `visibilitychange` listener, IntersectionObserver. Keep the `dataset.ativo` re-init guard + `astro:page-load`/`load` re-init.
 - [ ] **Step 4: Overlay content (home).** In `index.astro`, pass the hero overlay through the slot: `h1` brand, desc, CTAs ("ver arquivo →" → `publicacoes/`, "assine" → `assine/`), protocolo row with `[turno]`/`[publicação]`/`[bsb]` placeholders (dot spans `.verde`/`.coral`). Every string verbatim from existing site copy or a bracketed placeholder (copy rule).
 - [ ] **Step 5: Verify.** `npm run build`; `grep -q 'id="amanhecer"' dist/index.html`; `grep -c 'visibilitychange' dist/index.html` → the hero script must not contribute one (if other scripts still contain it, probe the hero block specifically). Browser: two screenshots ≥1s apart differ (loop running); click restarts the dawn; emulate `prefers-reduced-motion: reduce` → static midday frame.
@@ -225,7 +225,7 @@ Rule: **engine token names are canonical** (292 `var()` uses + reader contract r
 
 - [ ] **Step 1: Measure.** At 320/390/430 + 500/618/768 with two plumb lines (text blocks on the reading measure, chrome boxes on the sheet width): home, publicacoes, acervo, assine, contato, 404, one ensaio.
 - [ ] **Step 2: Fix cataloged defects.** Every `CSS/markup-work` row in `docs/nova-ui-defects.md` resolved or explicitly accepted.
-- [ ] **Step 3: Check the new sheet width.** `.layer-wrap` is now 64rem (`--folha`): re-check the ≤980px `#radio-box`/`.y2k`/`.foot` max-width rule (line ~927), the 552px chrome-escape gate, the pill guard, and the reading-page narrow chrome (snapshot 1417–1419) against the new width.
+- [ ] **Step 3: Check the new sheet width.** `.layer-wrap` is now 64rem (`--largura-folha`): re-check the ≤980px `#radio-box`/`.y2k`/`.foot` max-width rule (line ~927), the 552px chrome-escape gate, the pill guard, and the reading-page narrow chrome (snapshot 1417–1419) against the new width.
 - [ ] **Step 4: A11y/mobile invariants.** ≥44px tap targets; no numbering; `font-variant-emoji: text` computed on glyph elements; dateline wrap; marquee quiet; U+FE0E glyphs render as text.
 - [ ] **Step 5: Commit.** `git commit -m "fix(ui): passe mobile 320–768 (defeitos catalogados)"`.
 
