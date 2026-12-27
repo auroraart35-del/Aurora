@@ -27,7 +27,7 @@ const firstTrack =
   radioList.find((x) => x && typeof x.src === 'string' && x.src.trim() !== '' && (x.canal || 'genz') === 'genz') ||
   radioList.find((x) => x && typeof x.src === 'string' && x.src.trim() !== '');
 const faixaInicial = firstTrack ? `${firstTrack.faixa} — ${firstTrack.artista}` : 'nenhuma faixa disponível';
-const { title, desc, image, tipo = 'website' } = Astro.props;
+const { title, desc, image, tipo = 'website', bodyClass } = Astro.props;
 const urlPagina = new URL(Astro.url.pathname, Astro.site).href;
 const urlImagem = new URL(image || `${base}og-aurora.png`, Astro.site).href;
 const dataAtual = new Date().toLocaleDateString('pt-BR');
@@ -71,7 +71,7 @@ const current = (r) => (r.prefix ? Astro.url.pathname.startsWith(r.href) : Astro
   <link rel="alternate" type="application/rss+xml" title="Aurora Coletivo" href={`${base}rss.xml`} />
   <script is:inline>(function(){try{var t=localStorage.getItem('aurora_tema');if(t==='claro'||t==='escuro')document.documentElement.setAttribute('data-theme',t==='claro'?'light':'dark');}catch(e){}})();</script>
 </head>
-<body>
+<body class={bodyClass}>
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M8SSVM3Q"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>

@@ -3,63 +3,55 @@ import Gazeta from '../layouts/Gazeta.astro';
 import edicoesAviso from '../data/edicoes.json';
 import datelines from '../data/datelines.json';
 import { getEdicoes } from '../data/ensaios.js';
-
+import Logo from '../components/Logo.astro';
 import { base } from '../utils/base.js';
 const edicoes = await getEdicoes(base);
-const dl = datelines.find((d) => d.pagina === 'edicoes') || { texto1: 'edições · cadernos temáticos', texto2: 'arquivo editorial' };
-import AustroBoros from '../components/AustroBoros.astro';
+const dl = datelines.find((d) => d.pagina === 'edicoes') || { texto1: 'edições', texto2: 'arquivo editorial' };
 ---
 <Gazeta title="Edições — Aurora Coletivo" desc="Cadernos temáticos e edições organizadas do Aurora Coletivo.">
-  <h1 class="sr-only">Edições</h1>
-  <div class="dateline">
-    <span>{dl.texto1}</span>
-    <span>{dl.texto2}</span>
-  </div>
-
-  <AustroBoros />
-
-  <p style="margin:0 0 1.125rem">
-    <a class="leitor-back" href={base}>← voltar ao início</a>
-  </p>
-
-  <div class="band">
-    <span>edições</span>
-    <span class="n">{edicoes.length} {edicoes.length === 1 ? 'edição' : 'edições'}</span>
-  </div>
-
-  {edicoes.length === 0 ? (
-    <div class="cell cellpad" style="border-top:0">
-      <h2 style="font-size:1rem;margin:0 0 0.5rem">{edicoesAviso.titulo}</h2>
-      <p style="font-weight:400;margin:0">
-        {edicoesAviso.texto} Os textos individuais seguem disponíveis em <a href={`${base}publicacoes/`}>publicações</a>.
-      </p>
+  <div class="folha">
+    <div class="dateline">
+      <span>{dl.texto1}</span>
+      <span>{dl.texto2}</span>
     </div>
-  ) : (
-    <div class="edicoes-lista">
-      {edicoes.map((ed) => (
-        <section class="edicao-bloco" aria-label={`Edição ${ed.titulo}`}>
-          <div class="edicao-cab">
-            <div>
-              <h2><a href={`${base}edicoes/${ed.slug}/`}>{ed.titulo}</a></h2>
-              {ed.descricao && <p class="edicao-desc">{ed.descricao}</p>}
+    <div class="sun-row"><button class="sun" id="sun" type="button" aria-label="emblema: clique para girar" title="clique: uma volta"><Logo size={88} /></button></div>
+    <p style="margin:1rem 0 0"><a class="leitor-back" href={base}>← voltar ao início</a></p>
+    <div class="banda">
+      <span>edições</span>
+      <span class="n">{edicoes.length} {edicoes.length === 1 ? 'edição' : 'edições'}</span>
+    </div>
+    {edicoes.length === 0 ? (
+      <section class="celula" style="border-top:0">
+        <h2 style="font:700 1rem/1.3 var(--disp);margin:0 0 .5rem">{edicoesAviso.titulo}</h2>
+        <p style="margin:0">{edicoesAviso.texto} Os textos individuais seguem disponíveis em <a href={`${base}publicacoes/`} style="color:var(--ink)">publicações</a>.</p>
+      </section>
+    ) : (
+      <div class="edicoes-lista">
+        {edicoes.map((ed) => (
+          <section class="edicao-bloco" aria-label={`Edição ${ed.titulo}`}>
+            <div class="edicao-cab">
+              <div>
+                <h2><a href={`${base}edicoes/${ed.slug}/`}>{ed.titulo}</a></h2>
+                {ed.descricao && <p class="edicao-desc">{ed.descricao}</p>}
+              </div>
+              <span class="edicao-cont">
+                {ed.data ? `${ed.data} · ` : ''}{ed.itens.length} {ed.itens.length === 1 ? 'texto' : 'textos'}
+              </span>
             </div>
-            <span class="edicao-cont">
-              {ed.data ? `${ed.data} · ` : ''}{ed.itens.length} {ed.itens.length === 1 ? 'texto' : 'textos'}
-            </span>
-          </div>
-          {ed.itens.length > 0 && (
-            <nav class="ledger" aria-label={`Ensaios da edição ${ed.titulo}`}>
-              {ed.itens.map((item) => (
-                <a class="row" href={item.url} title={item.titulo}>
-                  <span class="title">{item.titulo}</span>
-                  <span class="date">{item.data}</span>
-                  <span class="autor">{item.autor}</span>
-                </a>
-              ))}
-            </nav>
-          )}
-        </section>
-      ))}
-    </div>
-  )}
+            {ed.itens.length > 0 && (
+              <nav class="ledger" aria-label={`Ensaios da edição ${ed.titulo}`}>
+                {ed.itens.map((item) => (
+                  <a class="row" href={item.url} title={item.titulo}>
+                    <span class="titulo">{item.titulo}</span>
+                    <span class="data">{item.data}</span>
+                    <span class="autor">{item.autor}</span>
+                  </a>
+                ))}
+              </nav>
+            )}
+          </section>
+        ))}
+      </div>
+    )}
+  </div>
 </Gazeta>
