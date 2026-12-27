@@ -851,9 +851,9 @@ p { margin: 0 0 1rem; }
 /* ---------- rádio ---------- */
 .radio {
   border: 1px solid var(--hair-strong);
-  margin-top: 2.2rem;
+  margin: 2.2rem auto 0;
   background: var(--paper);
-  max-width: calc(var(--folha) - 2.5rem);
+  width: min(calc(var(--folha) - 2.5rem), 100% - 2.5rem);
 }
 .radio-barra {
   display: flex;

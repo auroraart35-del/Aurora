@@ -102,7 +102,7 @@ const current = (r) => (r.prefix ? Astro.url.pathname.startsWith(r.href) : Astro
   <main id="conteudo">
     <slot />
   </main>
-  <section id="radio-box" class="radio folha" aria-label="Rádio Aurora">
+  <section id="radio-box" class="radio" aria-label="Rádio Aurora">
     <div class="radio-barra"><span>rádio aurora</span><span class="janela" aria-hidden="true">_ □ ×</span></div>
     <div class="radio-visor"><span id="radio-tempo">00:00 / 00:00</span><span class="radio-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong id="radio-now" class="radio-now">{faixaInicial}</strong></div>
     <div class="radio-prog" id="radio-prog-bar" role="slider" tabindex="0" aria-label="progresso da faixa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="00:00 de 00:00"><i id="radio-prog"></i></div>
