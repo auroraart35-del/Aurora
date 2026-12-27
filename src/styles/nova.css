@@ -319,7 +319,7 @@ p { margin: 0 0 1rem; }
 /* ---------- hero (amanhecer full-bleed) ---------- */
 .hero {
   position: relative;
-  margin: 0.75rem 0 0;
+  margin: 0;
   border-top: 1px solid var(--hair-strong);
   border-bottom: 1px solid var(--hair-strong);
   background: var(--noite);
@@ -849,6 +849,7 @@ p { margin: 0 0 1rem; }
   border: 1px solid var(--hair-strong);
   margin-top: 2.2rem;
   background: var(--paper);
+  max-width: 45rem;
 }
 .radio-barra {
   display: flex;
