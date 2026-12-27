@@ -26,12 +26,26 @@ const manifestoParagrafos = sobreData.manifesto.split(/\n\s*\n/).map((p) => p.tr
 import Amanhecer from '../components/Amanhecer.astro';
 ---
 <Gazeta title="Aurora Coletivo — revista digital anônima" desc="Coletivo anônimo e revista digital. Publicação semanal às 05:00. Arquivo aberto, consulta livre.">
+  <Amanhecer>
+    <div class="hero-conteudo">
+      <h1 class="hero-marca">aurora coletivo</h1>
+      <p class="hero-desc">Coletivo anônimo e revista digital. Publicação semanal às 05:00. Arquivo aberto, consulta livre.</p>
+      <div class="hero-acoes">
+        <a class="principal" href={`${base}publicacoes/`}>ver arquivo →</a>
+        <a href={`${base}assine/`}>assine</a>
+      </div>
+      <div class="hero-protocolo">
+        <span><span class="dot verde" aria-hidden="true"></span>[turno]</span>
+        <span><span class="dot coral" aria-hidden="true"></span>[publicação]</span>
+        <span>[bsb]</span>
+      </div>
+    </div>
+  </Amanhecer>
+
   <div class="dateline">
     <span id="hoje" data-prefixo={dl.texto1}>{dl.texto1} {hoje}</span>
     <button type="button" class="manif-jump" id="abrir-manifesto" aria-controls="manifesto">{dl.texto2}</button>
   </div>
-
-  <Amanhecer />
 
   <section class="cell welcome rise">
     <h1>Sobre nós</h1>
