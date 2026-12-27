@@ -1527,6 +1527,12 @@ p { margin: 0 0 1rem; }
 
 /* ---------- página de leitura: o chrome acompanha o prumo da folha ---------- */
 .page-leitura .folha { max-width: calc(var(--medida) + var(--rail) + var(--gap-rail)); }
+@media (max-width: 1099px) {
+  /* régua de sidenotes escondida (<1100px): a coluna encolhe à medida de
+     leitura e centraliza — sem a faixa morta à direita que quebrava o prumo
+     em tablet/celular */
+  .page-leitura .folha { max-width: calc(var(--medida) + 2.5rem); }
+}
 
 /* ---------- anel de cursor ---------- */
 #anel {
