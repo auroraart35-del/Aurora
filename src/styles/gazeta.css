@@ -318,9 +318,9 @@ body.page-leitura { padding-top: 4.25rem; }
 }
 /* a primeira banda depois da dateline respira menos (modelo: .banda-primeira) */
 .dateline + .band { margin-top: 1.4rem; }
-.sun-row { text-align: center; margin-bottom: 0.875rem; }
-.sun { display: inline-block; cursor: pointer; background: none; border: 0; padding: 0.25rem; transform: perspective(200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); will-change: transform; }
-.sun svg { width: 5.5rem; height: 5.5rem; transition: transform 0.8s cubic-bezier(0.15, 0.6, 0.2, 1); transform: rotate(var(--crest-turn)); }
+.sun-row { display: flex; justify-content: center; margin: 1.5rem 0 0.5rem; }
+.sun { cursor: pointer; background: none; border: 0; padding: 0; line-height: 0; transform: perspective(200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); will-change: transform; }
+.sun svg { display: block; transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); transform: rotate(var(--crest-turn)); }
 
 /* ---------- bordered cells ---------- */
 .cell { border: 1px solid var(--hair-strong); background: var(--canvas); }
@@ -425,10 +425,10 @@ body.page-leitura { padding-top: 4.25rem; }
 .band button.n { appearance: none; background: none; border: 0; padding: 0; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
 
 /* ---------- ledger + in-site reader ---------- */
-.ledger { border: 1px solid var(--hair-strong); border-top: 0; }
+.ledger { border: 1px solid var(--hair-strong); border-bottom: 0; }
 .ledger .row {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.375rem 1.25rem; align-items: baseline;
-  border-top: 1px solid var(--hair-strong); padding: 0.95rem 1.15rem; text-decoration: none;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0.4rem 1.25rem; align-items: baseline;
+  border-bottom: 1px solid var(--hair-strong); padding: 0.95rem 1.15rem; text-decoration: none;
   list-style: none; cursor: pointer; background: var(--canvas);
   transition: background 0.12s ease;
 }
@@ -441,13 +441,12 @@ body.page-leitura { padding-top: 4.25rem; }
 .ledger:not(.feed) .title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .ledger .date { font: 400 11px/1.4 var(--mono); letter-spacing: 0.04em; color: var(--ink-faint); white-space: nowrap; font-weight: 400; }
 .ledger .autor { font: 400 11px/1.4 var(--corpo); color: var(--ink-dim); white-space: nowrap; max-width: 22ch; overflow: hidden; text-overflow: ellipsis; font-weight: 400; }
-/* dono (agora): título numa linha inteira; abaixo, autor à esquerda e data à
-   direita — como no telemóvel. O layout antigo (autor | título | data) desalinhava
-   os títulos: a coluna do autor era automática e cada nome empurrava o título
-   para um lugar ("some titles is aligned, others no"). */
-.ledger .row .title { grid-column: 1 / -1; grid-row: 1; }
-.ledger .row .autor { grid-column: 1; grid-row: 2; }
-.ledger .row .date { grid-column: 2; grid-row: 2; text-align: right; }
+/* snapshot aprovado (2026-12-27): título | data | autor numa linha só — o título
+   em 1fr alinha todos à esquerda, data/autor à direita. Era 2-row (título cima,
+   autor/data baixo); a preview aprovada é uma linha só, então igualamos. */
+.ledger .row .title { grid-column: 1; grid-row: 1; }
+.ledger .row .date { grid-column: 2; grid-row: 1; }
+.ledger .row .autor { grid-column: 3; grid-row: 1; }
 .ledger .body { border-top: 1px dashed var(--hair-strong); background: var(--canvas); padding: 0.875rem 1.125rem 1.125rem; }
 .ledger .body p { font-weight: 400; max-width: 72ch; text-wrap: pretty; }
 .ledger .body .k { color: var(--ink-dim); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.625rem; margin-bottom: 0.5rem; }
@@ -867,7 +866,7 @@ body.page-leitura { padding-top: 4.25rem; }
 
 /* ---------- ledger feed (home: lead card + destaques list) ---------- */
 .ledger.feed { display: block; }
-.ledger.feed a.row {
+.ledger.feed a.row:not(.lead) {
   flex-direction: column; align-items: flex-start; gap: 0.3rem;
   padding: 0.95rem 1.15rem; display: flex;
 }
