@@ -73,8 +73,8 @@ Also noted: `edicoes_lista.json` is currently `[]`, so the snapshot skipping `ed
 
 ## 6. Action items (tick as they land)
 
-- [ ] 1. Sync `main` (pull latest — CMS/CI commits), cut branch `revisao/nova-ui`
-- [ ] 2. Audit preview (retolc.github.io): reproduce theme revert; test radio/filters/sort/rotator/panel/reader at 320–768 → defect catalog, each mapped to engine-fix vs CSS-work
+- [x] 1. Sync `main` (pull latest — CMS/CI commits), cut branch `revisao/nova-ui`
+- [x] 2. Audit preview (retolc.github.io): reproduce theme revert; test radio/filters/sort/rotator/panel/reader at 320–768 → defect catalog, each mapped to engine-fix vs CSS-work — **theme revert NOT reproduced** (snapshot head script applies saved theme on every full load); catalog at `docs/nova-ui-defects.md`: every gap is a snapshot re-implementation bug → engine-already-fixes; **no CSS/markup defects**
 - [ ] 3. Extract design spec from the approved sample (screenshots + `site.css` tokens) → token map into `gazeta.css`; audit `var()` defined-vs-used
 - [ ] 4. Re-skin layout chrome in `Gazeta.astro` — keep every script intact (GTM, theme head + after-swap, iOS guard, radio, rotator, panel, telemetria persist, retro-audio)
 - [ ] 5. Port Amanhecer unconditional-loop hero (drop pause gates; wall-clock frames; click restart; reduced-motion static frame)
@@ -109,6 +109,7 @@ Also noted: `edicoes_lista.json` is currently `[]`, so the snapshot skipping `ed
 
 - 2026-12-27: report created from full analysis of repo `main`, live site HTML, and preview `site.js`. Theme bug root-caused (§3.1). No code changed yet.
 - 2026-12-27: implementation plan written — `docs/superpowers/plans/2026-12-27-nova-ui-port.md` (16 tasks mapping §6 items 1–14; token map locked; hook inventory frozen; two-checkpoint preview cadence + full parity assumed per §8 recommendations). Awaiting go + §8 answers.
+- 2026-12-27: §8 answered (two checkpoints + full parity). Task 1 done (main synced 7→0, branch `revisao/nova-ui`, baseline build green, spec+plan committed). Task 2 audit done → `docs/nova-ui-defects.md`: **theme revert NOT reproduced** (head script applies saved theme on load, verified both directions across routes); **no horizontal overflow 320–768**; all gaps (acervo 0 items vs engine 5, assine honeypot/empty-state, reader sidenote rail, telemetria fill) are snapshot re-implementation bugs → **engine-already-fixes**; no CSS/markup defects to repair. Re-skin = design adoption, not defect repair.
 
 ## References
 
