@@ -103,12 +103,12 @@ const current = (r) => (r.prefix ? Astro.url.pathname.startsWith(r.href) : Astro
     <slot />
   </main>
   <section id="radio-box" class="radio" aria-label="Rádio Aurora">
-    <div class="radio-barra"><span>rádio aurora</span><span class="janela" aria-hidden="true">_ □ ×</span></div>
+    <div class="radio-barra"><span>{site.radio_titulo}</span><span class="janela" aria-hidden="true">_ □ ×</span></div>
     <div class="radio-visor"><span id="radio-tempo">00:00 / 00:00</span><span class="radio-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong id="radio-now" class="radio-now">{faixaInicial}</strong></div>
     <div class="radio-prog" id="radio-prog-bar" role="slider" tabindex="0" aria-label="progresso da faixa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="00:00 de 00:00"><i id="radio-prog"></i></div>
     <div class="radio-controles" role="group" aria-label="canal da rádio">
-      <button type="button" data-canal="genz" aria-pressed="true">gen z</button>
-      <button type="button" data-canal="millennials" aria-pressed="false">millennials</button>
+      <button type="button" data-canal="genz" aria-pressed="true">{site.canal_genz}</button>
+      <button type="button" data-canal="millennials" aria-pressed="false">{site.canal_millennials}</button>
       <span class="spacer"></span>
       <button id="radio-prev" type="button" aria-label="faixa anterior">|◀&#xFE0E;◀&#xFE0E;</button>
       <button id="radio-btn" class="radio-play" type="button" data-cursor-label="play" aria-pressed="false">▶&#xFE0E; play</button>
@@ -118,9 +118,9 @@ const current = (r) => (r.prefix ? Astro.url.pathname.startsWith(r.href) : Astro
     <audio id="radio-audio" preload="metadata"></audio>
   </section>
   <section class="y2k folha" aria-label="rodapé da casa">
-    <p class="y2k-visitas">você é o visitante nº <span id="contador" class="odometro">------</span></p>
+    <p class="y2k-visitas">{site.contador_texto} <span id="contador" class="odometro">------</span></p>
     <div class="y2k-botao"><img src={`${base}botao-aurora.svg`} width="88" height="31" alt="botão da Aurora"><button id="tema-toggle" class="y2k-tema" type="button">claro</button></div>
-    <ul class="y2k-selos"><li>última atualização: {dataAtual}</li><li>composto em tipografia livre</li></ul>
+    <ul class="y2k-selos"><li>{site.selo_atualizacao} {dataAtual}</li><li>{site.selo_tipografia}</li></ul>
   </section>
   <footer class="pe folha">
     <span class="pe-principal">{site.rodape} — <a href={`mailto:${site.email}`}>{site.email}</a></span>

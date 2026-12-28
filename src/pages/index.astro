@@ -3,6 +3,8 @@ import Gazeta from '../layouts/Gazeta.astro';
 import { site } from '../data/site.js';
 import { getCatalogoEnsaios } from '../data/ensaios.js';
 import indicacoes from '../data/indicacoes.json';
+import hero from '../data/hero.json';
+import chamada from '../data/chamada.json';
 import sobreData from '../data/sobre.json';
 import mortosData from '../data/muertos.json';
 import datelines from '../data/datelines.json';
@@ -24,20 +26,20 @@ const picks = indicacoes.itens ?? [];
 const dl = datelines.find((d) => d.pagina === 'inicio') || { texto1: 'aurora ·', texto2: 'leia o nosso manifesto' };
 const manifestoParagrafos = sobreData.manifesto.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 ---
-<Gazeta title="Aurora Coletivo — revista digital anônima" desc="Coletivo anônimo e revista digital. Publicação semanal às 05:00. Arquivo aberto, consulta livre.">
+<Gazeta title="Aurora Coletivo — revista digital anônima" desc={hero.desc}>
   <section class="hero" aria-label="a aurora nasce sobre o mar">
     <canvas id="amanhecer" width="240" height="96" role="img" aria-label="Animação em pixels: a aurora nasce sobre o mar e uma caravela atravessa o horizonte"></canvas>
     <div class="hero-conteudo">
-      <h1 class="hero-marca">aurora coletivo</h1>
-      <p class="hero-desc">Coletivo anônimo e revista digital. Publicação semanal às 05:00. Arquivo aberto, consulta livre.</p>
+      <h1 class="hero-marca">{site.nome}</h1>
+      <p class="hero-desc">{hero.desc}</p>
       <div class="hero-acoes">
-        <a class="principal" href={`${base}publicacoes/`}>ver arquivo →</a>
-        <a href={`${base}assine/`}>assine</a>
+        <a class="principal" href={`${base}publicacoes/`}>{hero.cta_arquivo}</a>
+        <a href={`${base}assine/`}>{hero.cta_assine}</a>
       </div>
       <div class="hero-protocolo">
-        <span><span class="dot verde" aria-hidden="true"></span>[turno]</span>
-        <span><span class="dot coral" aria-hidden="true"></span>[publicação]</span>
-        <span>[bsb]</span>
+        <span><span class="dot verde" aria-hidden="true"></span>{hero.chip1}</span>
+        <span><span class="dot coral" aria-hidden="true"></span>{hero.chip2}</span>
+        <span>{hero.chip3}</span>
       </div>
     </div>
   </section>
@@ -116,9 +118,9 @@ const manifestoParagrafos = sobreData.manifesto.split(/\n\s*\n/).map((p) => p.tr
     </div>
 
     <section class="assine-faixa" id="assinar">
-      <h2>Assine</h2>
-      <p>O Aurora vai abrir um canal de envio próprio. Entre na pré-lista — guardamos o seu e-mail e o consentimento que você autoriza.</p>
-      <a class="btn-ambra" href={`${base}assine/`}>entrar na pré-lista →</a>
+      <h2>{chamada.titulo}</h2>
+      <p>{chamada.texto}</p>
+      <a class="btn-ambra" href={`${base}assine/`}>{chamada.botao}</a>
     </section>
 
     <div class="social">
