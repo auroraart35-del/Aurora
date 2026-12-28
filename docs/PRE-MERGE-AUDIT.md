@@ -1,115 +1,87 @@
-# Pre-merge audit — Nova UI (`revisao/nova-ui`) → `main`
+# AGENT BRIEF — Launch the Aurora Nova UI (`revisao/nova-ui` → `main`)
 
-**Purpose:** feeds the agent that will confirm cleanliness, merge to `main`, and launch. Audited 2026-12-27 against `origin/main` (fork point `54b2652`). Companion to `docs/HANDOFF-NOVA-UI.md` (state + constraints) and `docs/NOVA-UI-PORT.md` (checklist + log).
+**You are the agent executing the launch.** The Nova UI port is complete on branch `revisao/nova-ui`, owner-approved, and fully audited. This brief is self-contained — everything you need to confirm it is clean, make the one open call, merge, and verify the live deploy is here. Deep dives if needed: `docs/HANDOFF-NOVA-UI.md` (state/constraints), `docs/NOVA-UI-PORT.md` (checklist/log), skill `aurora-reader-pipeline`.
 
-## Verdict
-
-**Clean to merge — no rebase needed, frozen layer intact, build green, hero/theme/content verified — with ONE architectural decision for the owner (ClientRouter removal) and a short dead-file cleanup list.** The live site (ligaurora.com.br) still serves the OLD UI until this branch merges to `main`; merging is the launch.
-
-- **Connected (Pages CMS):** ✅ — `.pages.yml`, all of `src/data/*` (incl. `radio.json`, `site.json`, `prelista.json`, `prosa.js`, `ensaios.js`), and `src/utils/base.js` are **byte-identical to main**. The CMS writes the same collections the branch pages read; the data contract did not move.
-- **Up to date:** ✅ — `origin/main` has **0 commits** the branch lacks (`git rev-list --count revisao/nova-ui..origin/main` = 0). The merge is a **fast-forward**; no rebase, no conflict surface. (Re-check after any CMS save before merging.)
-- **Clean:** ⚠️ — build is green and content is fixed, but there are **5 orphaned/dead files** to remove and **1 architecture decision** (§3.1) plus **1 known open finding** (§3.4).
+**Mission:** (1) re-verify the branch is clean and the frozen layer is intact; (2) surface the one owner decision (§3) — never merge past it silently; (3) merge to `main` → triggers Vercel + Pages mirror; (4) verify live with content markers + a CMS round-trip; (5) optional cleanup.
 
 ---
 
-## 1. What the branch built (28 commits, 23 files, +3865 / −1791)
+## 1. State (verified 2026-12-27 — re-check, do not trust)
 
-**New runtime (the port's engine):**
-- `public/assets/site.js` (**1001 lines, NEW**) — single unified chrome+reader engine: theme, radio player, Anos2000 rotator, nav panel, telemetria, marquee/ticker, **hero amanhecer loop**, sidenote rail, cursor, citation float. Replaces Gazeta.astro's inline scripts + `LeitorTools` + `retro-audio`.
-- `src/styles/nova.css` (**1600 lines, NEW**) — the ONLY stylesheet `Gazeta.astro` imports. 16px root (`--folha: 64rem` = 1024px).
-- `public/assets/fonts/arimo-latin.woff2` + `arimo-700-latin.woff2` (NEW) — body font subsets.
-- `public/assets/data.js` (NEW) — **ORPHANED**, see §3.2.
+- Branch `revisao/nova-ui`, tip **`f0aba25`**, pushed to `origin` = `auroraart35-del/Aurora`.
+- Fork point `54b2652` **is** the current `origin/main` tip. `git rev-list --count revisao/nova-ui..origin/main` = **0** → the merge is a **fast-forward: no rebase, no conflicts.** Re-run this check after any Pages CMS save (CMS commits land on `main`).
+- 28 commits · 23 files · +3865 / −1791. Build **green**: plain `npm run build` (18 pages) and mirror `--base /Aurora` (0 glued paths).
+- **The live site is still the OLD UI.** `ligaurora.com.br` builds from `main`. Merging this branch *is* the launch.
 
-**Layout & pages (re-skin):**
-- `src/layouts/Gazeta.astro` (**−1000 lines**) — chrome re-skin; all inline scripts extracted to `site.js`; **ClientRouter/ViewTransitions removed** (§3.1); keeps GTM (2 refs), theme head script (`aurora_tema`, line 72), inline `AURORA_RADIO` from `radio.json` (line 147), `site.js` load (line 148); imports `nova.css`; new `bodyClass` prop.
-- Pages re-skinned: `index.astro` (hero is an **inline `<canvas id="amanhecer">`**, line 29 — not the `Amanhecer.astro` component), `publicacoes`, `acervo`, `assine`, `contato`, `edicoes`, `404`.
-- Reader: `LeitorArtigo.astro` (added `.folha` wrapper, `Logo` emblema rotator, static `#citar-trecho` button; removed `LeitorTools`/`AustroBoros` imports — see §3.3), `ensaios/[...slug].astro` (+`bodyClass="page-leitura"`).
-- `Logo.astro` (+4) — emblema, used across pages + reader.
+## 2. What the port built (orientation)
 
-**Content & docs:**
-- `src/content/ensaios/ernst-junger-…md` — `[^11]` escape fix (see §2).
-- `docs/`: `HANDOFF-NOVA-UI.md`, `NOVA-UI-PORT.md`, `nova-ui-defects.md`, `superpowers/plans/…`.
+- **New engine:** `public/assets/site.js` (1001 lines) — theme, radio, rotator, nav panel, telemetria, ticker, hero loop, sidenote rail, cursor, citation float. Replaces Gazeta.astro's inline scripts + `LeitorTools` + `retro-audio`.
+- **New sheet:** `src/styles/nova.css` (1600 lines) — the ONLY imported stylesheet; 16px root (`--folha: 64rem` = 1024px).
+- **Layout:** `Gazeta.astro` re-skinned (−1000 lines); keeps GTM + theme head script; **ClientRouter/ViewTransitions removed** (§3).
+- **Pages** re-skinned (index/publicacoes/acervo/assine/contato/edicoes/404). The hero is an **inline `<canvas id="amanhecer">`** in `index.astro` (not the `Amanhecer.astro` component).
+- **Reader:** `LeitorArtigo.astro` (`.folha` wrapper, `Logo` emblema, cite button), `ensaios/[...slug].astro` (+`bodyClass="page-leitura"`).
+- **Content:** `[^11]` escape fixed (72 refs / 0 literal `[^`); redirect stubs restored.
 
----
+## 3. ⚠ DECISION REQUIRED before merge — ClientRouter removed (site is now MPA)
 
-## 2. Compatibility — verified CLEAN
+`main` ran Astro **ClientRouter + ViewTransitions** (SPA: instant swaps, `transition:persist`). The branch has **none of them** — every internal link is now a **full page load**.
 
-| Check | Result |
-|---|---|
-| Rebase needed? | **No** — `origin/main` 0 ahead of branch; fast-forward merge |
-| `.pages.yml` (CMS schema) | **unchanged** — CMS collections/fields identical |
-| `src/data/*` (radio.json, site.json, prelista.json, prosa.js, ensaios.js, indicacoes.json…) | **unchanged** — data contract intact |
-| `src/utils/base.js`, `astro.config.mjs`, `package.json`, `.github/`, `scripts/` | **unchanged** — base URL, build config, CI, scripts frozen |
-| `public/audio/`, `public/uploads/` | **unchanged** — media untouched |
-| Build (plain `npm run build`) | **green** — 18 pages |
-| Build (mirror `--base /Aurora`) | **green** — 0 glued paths, `/Aurora/`-prefixed assets |
-| Content `[^11]` leak | **fixed** — 72 footnote refs / 0 literal `[^`; swept all articles, no other escaped refs |
-| Redirect stubs `/publicacoes/<slug>/` | **restored** (commit `a4734f6`) — old-URL redirects intact |
-| Hero "moving and looping" (owner binding) | **satisfied** — `site.js:512` `setInterval(desenhar,110)` "sempre ligado, para sempre", wall-clock frames `(Date.now()-inicio)/1000`, reduced-motion static midday frame, click-restart; **no pause gate** on the hero |
-| Theme persistence | **works** — head script applies `aurora_tema` (claro/escuro) on every load; survives navigation (MPA) |
-| Radio playlist source | `src/data/radio.json` frozen; inlined into layout at build |
-| Cursor feature | inline (Gazeta.astro + site.js) — works; `Cursor.astro` component is dead |
+- **Impact:** radio audio does **NOT** continue across pages (the user hits play again on each page; canal/vol are remembered via localStorage); the telemetria ticker restarts per page; theme is fine (head script runs every load); the iOS WebKit view-transition blank-render bug **disappears** (a plus).
+- **Your move — ask the owner which they want, then proceed:**
+  - **(a) Accept MPA** — ship as-is; radio/ticker reset per page. (This is what the branch does today.)
+  - **(b) Restore SPA** — re-add `<ViewTransitions />` to `Gazeta.astro` AND add `astro:page-load` handlers to `site.js` so every chrome module re-initializes after each swap (site.js currently assumes a full load; without handlers the chrome breaks on navigation). Re-test the iOS path.
+- **Do not merge silently assuming one.** This is the only launch gate.
 
----
+## 4. Frozen layer — confirmed intact (re-verify before merge)
 
-## 3. Concerns & decisions (for the owner + executing agent)
+These are byte-identical to `main` (absent from the branch diff). Confirm:
 
-### 3.1 ⚠️⚠️ ClientRouter / ViewTransitions removed → site is now MPA (THE decision)
-`main`'s layout ran Astro **ClientRouter + ViewTransitions** (ClientRouter ×3, `astro:after-swap` ×3, `astro:page-load` ×6, `transition:persist` ×4). The branch has **zero of all of them**, and `site.js` has no page-load/after-swap handlers. Every internal link is now a **full page load** instead of an instant client-side swap.
+```
+git diff --stat origin/main..revisao/nova-ui -- .pages.yml src/data src/utils/base.js astro.config.mjs package.json .github scripts public/audio public/uploads
+```
 
-Consequences:
-- **Radio audio does NOT continue across page navigation.** The player is recreated on each full load; the user must hit play again on every page. (Canal/vol ARE remembered — localStorage.) On `main`, `transition:persist` kept the audio running across pages.
-- **Telemetria ticker restarts** its animation on every page load (was continuous via persist). Cosmetic.
-- **Theme is fine** (head script runs on every load — no swap to re-apply after).
-- **Plus:** the iPhone/iOS WebKit view-transition blank-render bug class (withastro #15727/#16058, the engine's iOS guard) **disappears entirely** — no view transitions, no bug.
+→ expect **empty**. That proves the Pages CMS connection, the data contract, base-URL handling, build config, CI, and media are untouched. (`.pages.yml` + `src/data/*` including `radio.json`/`site.json`/`prelista.json`/`prosa.js`/`ensaios.js` unchanged.)
 
-**Decision for the owner:**
-- **(a) Accept MPA** — simplest, most robust, kills the iOS bug; cost = radio/ticker reset per page. (This is what the branch does today; the owner reviewed the preview but the cross-page radio-continuity loss was likely never exercised.)
-- **(b) Restore SPA** — re-add `<ViewTransitions />` to `Gazeta.astro` AND add `astro:page-load` handlers to `site.js` so every chrome module re-initializes after each swap (site.js currently assumes a full load; without handlers the chrome would break on navigation). Real work + re-test of the iOS path.
+## 5. Dead files (optional cleanup — owner's call; none affect function)
 
-Do **not** merge silently assuming one — surface the choice. (Recommendation: confirm with the owner whether cross-page radio continuity matters to them before launch.)
+Nothing imports or loads these. Delete for a truly clean merge, then `npm run build` to confirm green:
 
-### 3.2 ⚠️ Orphaned / dead files (cleanup for "clean")
-Nothing imports or loads these — safe to delete (none affect function):
-- `src/components/Amanhecer.astro` — hero is now the inline canvas in `index.astro` + the `site.js` loop. The component's 105 changed lines are **wasted on a dead file**.
-- `src/components/LeitorTools.astro` — `site.js` took over the sidenote rail; only referenced in `prosa.js` **comments** (lines 18/80/81).
-- `src/components/Cursor.astro` — cursor is inline (Gazeta.astro + site.js); nobody imports the component.
-- `public/assets/data.js` — a duplicate `window.AURORA_RADIO` playlist; the real one is `src/data/radio.json` inlined by `Gazeta.astro:147`. **No src file references `data.js`.**
-- `src/styles/gazeta.css` — referenced only in **comments** (Amanhecer.astro:9, prosa.js:7); `nova.css` is the only imported sheet.
+- `src/components/Amanhecer.astro` — hero is now the inline canvas + site.js loop; the component's edits are wasted on a dead file.
+- `src/components/LeitorTools.astro` — site.js took over the sidenote rail; only referenced in `prosa.js` **comments**.
+- `src/components/Cursor.astro` — cursor is inline (Gazeta.astro + site.js).
+- `public/assets/data.js` — a duplicate `window.AURORA_RADIO`; the real playlist is `src/data/radio.json`, inlined by `Gazeta.astro:147`. No src file references `data.js`.
+- `src/styles/gazeta.css` — referenced only in **comments**; `nova.css` is the only imported sheet.
 
-Recommendation: delete all five (or keep `LeitorTools.astro` as the rail-contract reference — owner's call). Verify with a rebuild after deletion (build is green now; deleting unimported files cannot break it, but re-run to confirm).
+## 6. Merge + launch procedure
 
-### 3.3 ⚠️ `LeitorArtigo.astro` changed despite being scope-frozen
-§5 of the port doc listed `LeitorArtigo.astro` as out-of-scope/frozen, but it changed (17 lines). The diff is **presentation-only**: added the `.folha` wrapper, swapped `AustroBoros` → `Logo` emblema rotator, added the static `#citar-trecho` button, removed the dead `LeitorTools`/`AustroBoros` imports. **The prosa hooks are intact** (`#leitor-artigo` `[data-titulo]` `[data-autor]`, `.leitor-prosa`) — comments updated to say `site.js` reads them. Not incompatible; just be aware the "frozen" file moved. (Also: the file now lacks a trailing newline.)
+1. `gh auth switch --user auroraart35-del` (the default `Retolc` account gets 403 on this repo; switch back at the end).
+2. `git fetch origin`; re-confirm §1's "0 ahead". If a CMS commit landed meanwhile: `git pull --rebase origin main` into the branch + rebuild (never force-push over CMS commits).
+3. If the owner wants cleanup: delete the §5 files + `npm run build` (confirm green).
+4. Resolve the §3 decision with the owner.
+5. `git checkout main && git merge --ff-only revisao/nova-ui && git push origin main`.
+6. `gh run watch <id> --exit-status` (Vercel + `deploy.yml` Pages mirror, ~1 min). Then `gh auth switch --user Retolc`.
 
-### 3.4 ⚠️ Known open finding — sidenote alignment on dense articles
-From `HANDOFF-NOVA-UI.md`: on the densest ensaio (72 refs) the ported `site.js` rail renders **64 notes pushed UP** above their refs (maxDelta 7816px) — notes positioned against a collapsed layout (lazy figures unspaced) and never re-rendered. The live `LeitorTools.astro` engine aligns correctly (0 pushed-up, 538px). **Not owner-reported; not a merge blocker** (the owner approved the port as-is). Flag to the owner: post-merge, deep sidenotes on dense articles would render misaligned where today they align. Fix locus = `site.js` `renderSidenotes` timing (add a re-render after layout settles). Full repro in HANDOFF.
-
-### 3.5 ℹ️ Minor
-- `retolc.github.io` preview is **1 commit stale** (missing the `[^11]` fix + docs). It's a throwaway (§6-14 deletes it) — skip republishing.
-- `site.js:71` `idleIO` IntersectionObserver is an idle-throttle for a non-hero element; the hero is unaffected (unconditional `setInterval`). No action.
-
----
-
-## 4. Merge + launch procedure (executing agent — owner go + §3.1 decision required first)
-
-1. `gh auth switch --user auroraart35-del` (Retolc gets 403 on this repo; switch back to Retolc at the end).
-2. `git fetch origin` — re-confirm `git rev-list --count revisao/nova-ui..origin/main` is still **0**. If a Pages CMS commit landed meanwhile, `git pull --rebase origin main` into the branch first (never force-push over CMS commits) and re-run the build.
-3. Apply the §3.2 cleanup if the owner wants it (delete the 5 dead files) + `npm run build` to confirm green.
-4. Merge: `git checkout main && git merge --ff-only revisao/nova-ui` (fast-forward; if not ff, `git merge revisao/nova-ui`).
-5. `git push origin main` → triggers **Vercel** (ligaurora.com.br) + **deploy.yml** (Pages mirror, ~1 min). `gh run watch <id> --exit-status`.
-6. `gh auth switch --user Retolc`.
-7. Verify with **content markers, not status codes** (§5).
-8. §6-14 cleanup: delete `retolc.github.io` preview repo + `teste/novo-ui` branch; orphan repo `auroraart35-del/auroraart35-del.github.io` needs the owner (web UI only).
-
-## 5. Post-launch verification checklist (content markers)
+## 7. Post-launch verification — content markers, NOT status codes
 
 - [ ] `curl -s https://www.ligaurora.com.br/` contains nova.css markers + `<canvas id="amanhecer">` + `assets/site.js`; old gazeta.css chrome gone.
 - [ ] Hero canvas animates (loops) on the live home.
 - [ ] Theme toggle → reload + internal-link nav → stays (claro/escuro).
-- [ ] Radio loads a track (playlist inlined from radio.json); **note §3.1 behavior** (continuity across pages per the owner's decision).
-- [ ] Mirror: `https://auroraart35-del.github.io/Aurora/` assets resolve under `/Aurora/` (no glued `/Auroraacervo`-style paths).
+- [ ] Radio loads a track (playlist inlined from radio.json); continuity behavior per the §3 decision.
+- [ ] Mirror `https://auroraart35-del.github.io/Aurora/` → assets resolve under `/Aurora/` (no glued `/Auroraacervo`-style paths).
 - [ ] `rss.xml` parity: live feed `<link>` matches `dist/rss.xml`.
 - [ ] Old URLs `/publicacoes/<slug>/` still serve redirect stubs (not 404).
-- [ ] Reader: a dense ensaio's sidenotes — confirm whether §3.4 misalignment is acceptable live or queued for a fix.
-- [ ] **CMS round-trip:** one Pages CMS edit (e.g. a `destaque` flag or text) → page updates on the next deploy → proves the CMS connection is intact end-to-end.
+- [ ] **CMS round-trip:** one Pages CMS edit (e.g. a `destaque` flag or text) → page updates on the next deploy → proves the connection end-to-end.
+
+## 8. Known open items (non-blocking — flag to the owner)
+
+- **Sidenote alignment (dense articles):** the ported `site.js` rail misplaces ~64 notes on the 72-ref ensaio (maxDelta 7816px); the live `LeitorTools.astro` engine aligns (538px, 0 pushed-up). Not owner-reported; not a merge blocker. Fix locus: `site.js` `renderSidenotes` re-render timing (add a re-render after layout settles). Full repro in `docs/HANDOFF-NOVA-UI.md`.
+- **`retolc.github.io` preview** is 1 commit stale (missing the `[^11]` fix). It's a throwaway (§6-14 deletes it) — skip republishing.
+
+## 9. Binding constraints (from skill `aurora-reader-pipeline`)
+
+- Engine DATA layer is frozen (CMS wiring, `src/data/*`, `prosa.js`, GTM, `base.js`). `site.js` (chrome/reader) is editable, but diff against `main` before big changes.
+- Copy rule: never alter or invent visible strings; anything new goes in as a `[bracketed placeholder]`.
+- Articles are CMS-owned (Pages CMS writes `src/content/ensaios/*.md` on `main`).
+- `/publicacoes/<slug>/` stubs are intentional old-URL redirects — never delete.
+- The hero must loop unconditionally (no pause gates) — verified satisfied in `site.js` (`setInterval(desenhar,110)`, wall-clock frames).
+- Verify with `npm run build` + dist probes (`grep -o 'pat' | wc -l`, not `grep -c`) + browser geometry at narrow (≤768) AND wide (≥1280). Theme value = `aurora_tema` = `claro`/`escuro`.
