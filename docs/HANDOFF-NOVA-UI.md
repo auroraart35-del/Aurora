@@ -1,7 +1,7 @@
 # HANDOFF — Nova UI port (`revisao/nova-ui`)
 
 **For:** the next agent picking up the Aurora Nova UI port.
-**Date:** 2026-12-27 · **Branch:** `revisao/nova-ui` (pushed to `origin` = `auroraart35-del/Aurora` in this session) · **Live site:** still the OLD UI — `ligaurora.com.br` builds from `main`, which does **not** contain this branch.
+**Date:** 2026-12-27 · **Branch:** `revisao/nova-ui` (pushed to `origin` = `auroraart35-del/Aurora` in this session) · **Live site:** NOVA UI — merged to `main` + deployed 2026-12-28 (`59bf2f2`); Vercel + Pages mirror verified with content markers.
 
 **Read first:** `docs/PRE-MERGE-AUDIT.md` (**pre-merge report — what was built, compatibility findings, concerns; read this before merging**), `docs/NOVA-UI-PORT.md` (living checklist + implementation log), skill `aurora-reader-pipeline`, `docs/leitor.md` (writer contract), `docs/DEVELOPMENT.md` (CMS collections/pipelines).
 
@@ -10,23 +10,25 @@
 ## State
 
 - The owner reviewed the preview and said **ALL DONE** (2026-12-27). The work is functionally complete on the branch.
-- **NOT merged, NOT deployed.** Merging to `main` is the owner-gated step (§6-13 of the port doc). Do not merge without an explicit go.
+- **MERGED + DEPLOYED 2026-12-28.** Fast-forward `54b2652..59bf2f2` (main was 0 ahead — no rebase needed); deploy.yml success; live verified with content markers (site.js + #amanhecer present, announcer/gazeta gone, CSS hash == local dist, rss 12 links/0 loc, stubs serve, theme persists across MPA nav). Remaining: the owner's one CMS round-trip edit proves the write path end-to-end.
 - The branch was **local-only until this handoff**; it is now pushed. Push procedure (binding): `gh auth switch --user auroraart35-del` → push → `gh auth switch --user Retolc`. The default `Retolc` account gets 403 on the Aurora repo; the `auroraart35-del` fine-grained token pushes to Aurora but 403s on every other repo.
 - `dist/` = **plain build** (canonical). The mirror build (`--base /Aurora`) was verified separately (0 glued paths, prefixed assets) and then overwritten by the plain rebuild.
-- Preview `retolc.github.io` = last republished build, **1 commit stale** (missing the `[^11]` fix below). It is a throwaway surface (deleted in §6-14); skip republishing unless the owner asks.
+- Preview `retolc.github.io` = last republished build, superseded by the live site. KEPT 2026-12-28 pending the owner's delete decision (§6-14); skip republishing.
 
 ## Done (§6 items 1–12)
 
 Token map into the sheet, chrome re-skin, Amanhecer hero (unconditional loop), all pages re-skinned, reader re-skin, theme persistence, mobile pass (320–768), full function checklist, dual build verification, preview published + owner-reviewed. Evidence: port doc §6 (ticked) and §9 (dated log).
 
-## Pending (§6 items 13–14, owner-gated)
+## Done 2026-12-28 (§6 items 13–14)
 
-- **13 · Merge + deploy.** Rebase onto latest `main` first — Pages CMS commits land on `main` while you work (`git fetch`, inspect `HEAD..origin/main`, `git pull --rebase`, never force-push). Merge → triggers Vercel + Pages deploy. Verify live with **content markers, not status codes**: curl the live HTML and grep for the new design present / old chrome gone, `/Aurora/` mirror paths intact, `rss.xml` parity (`<link>` not `<loc>`), theme persistence live, redirect stubs serving.
-- **14 · Cleanup.** Delete the `retolc.github.io` preview repo and the `teste/novo-ui` branch; the orphan repo `auroraart35-del/auroraart35-del.github.io` can only be deleted by the owner via the web UI (the token can't); docs/skill touch-ups if anything changed.
+- **13 · Merge + deploy — DONE 2026-12-28.** `main` was 0 ahead → clean fast-forward `54b2652..59bf2f2`; pushed (`gh auth switch --user auroraart35-del` → push → switch back); deploy.yml run 52327216824 success; live verified with content markers (new chrome present / old gone, `/Aurora/` mirror intact, rss parity, theme persistence, stubs serving). Note for next time: Pages CMS commits can land on `main` mid-flight — re-fetch before pushing; never force-push.
+- **14 · Cleanup — partial 2026-12-28.** `teste/novo-ui` deleted (origin + local) ✓; `retolc.github.io` KEPT pending owner decision; orphan repo `auroraart35-del/auroraart35-del.github.io` still owner-only (web UI); docs touch-up done (HANDOFF + PORT + leitor.md + staleness banners on ARCHITECTURE/DEVELOPMENT/TESTING) + skill `aurora-reader-pipeline` updated.
 
 ---
 
-## OPEN finding — sidenote alignment regression (dense articles)
+## CLOSED finding — sidenote alignment regression (dense articles) — FIXED 2026-12-28 (`58337ee`)
+
+**RESOLUTION (2026-12-28, `58337ee`):** settle passes in `site.js` — `document.fonts.ready`, `window.load`, timer passes (400/1500/4000 ms — they fire even in a hidden tab, where rAF/ResizeObserver don't), image `load` capture on the prose, ResizeObserver on the prose. Verified on the Jünger ensaio (72 refs) @1400px: 72/72 notes matched, **0 pushed-up**, maxDelta 401 px (live-engine baseline 0 / 538 px; the buggy port was 64 / 7816 px). Same session: theme persists across MPA nav, hero animates, ticker `display:none` on reader pages, @390 no overflow + rail hidden + notes inline.
 
 **Not owner-reported.** The owner's review screenshots covered the article top, where notes 1–4 roughly align. Found by a geometry probe on the densest article (`ensaios/ernst-junger-a-fuga-da-seguranca-1895-1920`, now 72 refs):
 
