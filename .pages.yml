@@ -16,6 +16,43 @@ settings:
     merge: true
 
 content:
+  - name: hero
+    label: 'Capa (hero da home)'
+    type: file
+    path: src/data/hero.json
+    format: json
+    fields:
+      - name: desc
+        label: Texto da capa
+        type: text
+        required: true
+        description: 'Parágrafo sob o título na home; também vira a meta description da página.'
+      - name: cta_arquivo
+        label: 'Botão 1 (amarelo)'
+        type: string
+        required: true
+        description: 'Texto do botão que leva ao arquivo (ex.: ver arquivo →).'
+      - name: cta_assine
+        label: 'Botão 2 (contorno)'
+        type: string
+        required: true
+        description: 'Texto do botão que leva a /assine (ex.: assine).'
+      - name: chip1
+        label: 'Chip 1 (ponto verde)'
+        type: string
+        required: true
+        description: 'Texto do primeiro chip sob os botões (placeholder atual: [turno]).'
+      - name: chip2
+        label: 'Chip 2 (ponto coral)'
+        type: string
+        required: true
+        description: 'Texto do segundo chip (placeholder atual: [publicação]).'
+      - name: chip3
+        label: 'Chip 3 (sem ponto)'
+        type: string
+        required: true
+        description: 'Texto do terceiro chip (placeholder atual: [bsb]).'
+
   - name: indicacoes
     label: Indicações da semana
     type: file
@@ -86,6 +123,36 @@ content:
         label: Rodapé — texto secundário
         type: string
         description: 'Lado direito do rodapé; o ano entra automático no fim.'
+      - name: radio_titulo
+        label: 'Rádio — título do painel'
+        type: string
+        required: true
+        description: 'Texto na barra do player de rádio (ex.: rádio aurora).'
+      - name: canal_genz
+        label: 'Rádio — nome do canal 1'
+        type: string
+        required: true
+        description: 'Rótulo do primeiro botão de canal (o valor interno genz não muda).'
+      - name: canal_millennials
+        label: 'Rádio — nome do canal 2'
+        type: string
+        required: true
+        description: 'Rótulo do segundo botão de canal (o valor interno millennials não muda).'
+      - name: contador_texto
+        label: 'Contador de visitantes'
+        type: string
+        required: true
+        description: 'Texto antes do número no rodapé da casa (ex.: você é o visitante nº).'
+      - name: selo_atualizacao
+        label: 'Selo — última atualização'
+        type: string
+        required: true
+        description: 'Rótulo antes da data do dia no rodapé da casa.'
+      - name: selo_tipografia
+        label: 'Selo — tipografia'
+        type: string
+        required: true
+        description: 'Texto do segundo selo do rodapé da casa.'
 
   - name: prelista
     label: 'Pré-lista (/assine)'
@@ -122,6 +189,28 @@ content:
         type: string
         required: true
         description: 'O botão de enviar na pré-lista.'
+
+  - name: chamada
+    label: 'Chamada Assine (home)'
+    type: file
+    path: src/data/chamada.json
+    format: json
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+        description: 'O h2 da faixa Assine na home.'
+      - name: texto
+        label: Texto
+        type: text
+        required: true
+        description: 'Parágrafo da faixa Assine na home.'
+      - name: botao
+        label: Botão
+        type: string
+        required: true
+        description: 'Texto do botão que leva a /assine.'
 
   - name: sobre
     label: 'Sobre & manifesto'

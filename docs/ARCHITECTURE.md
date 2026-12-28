@@ -6,6 +6,8 @@
 
 **Project:** Aurora Coletivo (`aurora`, Astro 7.5) · **Date:** 2026-12-13
 
+> **2026-12-28 — Nova UI merge:** the engine changed underneath this doc. `src/styles/nova.css` is the only stylesheet (the old `gazeta.css` is deleted); chrome + reader JS lives in `public/assets/site.js`; the site is an MPA (ClientRouter/ViewTransitions removed); `LeitorTools.astro`, `Amanhecer.astro` and `Cursor.astro` were deleted. Component lists, line numbers and script-block references below are pre-merge history. Current state: `docs/NOVA-UI-PORT.md` + skill `aurora-reader-pipeline`.
+
 
 
 ## System overview

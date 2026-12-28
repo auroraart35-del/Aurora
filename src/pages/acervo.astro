@@ -3,7 +3,7 @@ import Gazeta from '../layouts/Gazeta.astro';
 import acervoData from '../data/indicacoes_acervo.json';
 import indicacoesAtual from '../data/indicacoes.json';
 import datelines from '../data/datelines.json';
-
+import Logo from '../components/Logo.astro';
 import { base } from '../utils/base.js';
 const capa = (c) => (!c ? '' : c.startsWith('http') ? c : base + c.replace(/^\//, ''));
 const semanas = [...(Array.isArray(acervoData) ? acervoData : [])].sort((a, b) =>
@@ -11,169 +11,62 @@ const semanas = [...(Array.isArray(acervoData) ? acervoData : [])].sort((a, b) =
 );
 const tipos = ['todos', 'livro', 'filme', 'série', 'álbum', 'jogo'];
 const dl = datelines.find((d) => d.pagina === 'acervo') || { texto1: 'acervo · indicações', texto2: 'arquivo semanal' };
-import AustroBoros from '../components/AustroBoros.astro';
 ---
 <Gazeta title="Acervo de Indicações — Aurora Coletivo" desc="Histórico semanal de indicações culturais do Aurora Coletivo.">
-  <h1 class="sr-only">Acervo de indicações</h1>
-  <div class="dateline">
-    <span>{dl.texto1}</span>
-    <span>{dl.texto2}</span>
-  </div>
-
-  <AustroBoros />
-
-  <p style="margin:0 0 1.125rem">
-    <a class="leitor-back" href={base}>← voltar ao início</a>
-  </p>
-
-  <div class="band">
-    <span>acervo de indicações</span>
-    <span class="n" id="acervo-cont">{semanas.length} {semanas.length === 1 ? 'semana arquivada' : 'semanas arquivadas'}</span>
-  </div>
-
-  <div class="acervo-filtros" id="acervo-filtros">
-    <div class="acervo-tipos" role="group" aria-label="filtrar por categoria">
-      {tipos.map((t, i) => (
-        <button
-          type="button"
-          class={`acervo-tipo${i === 0 ? ' ativo' : ''}`}
-          data-filtro={t}
-          aria-pressed={i === 0 ? 'true' : 'false'}
-        >
-          {t}
-        </button>
-      ))}
+  <div class="folha">
+    <div class="dateline">
+      <span>{dl.texto1}</span>
+      <span>{dl.texto2}</span>
     </div>
-    <label class="acervo-busca-wrap">
-      <span class="sr-only">Buscar no acervo</span>
-      <input
-        id="acervo-busca"
-        class="input acervo-busca"
-        type="search"
-        placeholder="buscar título, autor ou nota..."
-        autocomplete="off"
-      />
-    </label>
-  </div>
-
-  {semanas.length === 0 ? (
-    <div class="cell cellpad" style="border-top:0">
-      <p style="font-weight:400;margin:0">
-        Nenhuma semana arquivada ainda. A edição atual (semana nº {indicacoesAtual.semana} · {indicacoesAtual.data})
-        segue em cartaz na <a href={base}>página inicial</a> e entra no acervo assim que virar a semana.
-      </p>
+    <div class="sun-row"><button class="sun" id="sun" type="button" aria-label="emblema: clique para girar" title="clique: uma volta"><Logo size={88} /></button></div>
+    <p style="margin:1rem 0 0"><a class="leitor-back" href={base}>← voltar ao início</a></p>
+    <div class="banda">
+      <span>acervo de indicações</span>
+      <span class="n" id="acervo-cont">{semanas.length} {semanas.length === 1 ? 'semana arquivada' : 'semanas arquivadas'}</span>
     </div>
-  ) : (
-    <>
-      <div class="acervo-lista" id="acervo-lista">
-        {semanas.map((sem) => (
-          <section class="picks" data-semana={sem.semana} aria-label={`Indicações da semana ${sem.semana}`}>
-            <div class="picks-head">
-              <span>semana nº {sem.semana} · {sem.data}</span>
-            </div>
-            <div class="picks-grid">
-              {(sem.itens ?? []).map((p) => {
-                const buscaTexto = [p.titulo, p.autor, p.nota, p.tipo].filter(Boolean).join(' ');
-                return (
-                  <a
-                    class="pick"
-                    href={p.link || undefined}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-tipo={String(p.tipo ?? '').toLowerCase()}
-                    data-busca={buscaTexto}
-                  >
-                    <span class={`cover ${p.tipo === 'álbum' ? 'r-sq' : 'r-po'}`}>
-                      {p.capa
-                        ? <img src={capa(p.capa)} alt={`Capa de ${p.titulo}`} style="width:100%;height:100%;object-fit:cover" />
-                        : <span class="ph">{p.tipo}</span>}
-                    </span>
-                    <span class="pt">{p.titulo}</span>
-                    <span class="pa">{p.autor}</span>
-                    {p.nota && <span class="pn">{p.nota}</span>}
-                  </a>
-                );
-              })}
-            </div>
-          </section>
+    <div class="acervo-filtros" id="acervo-filtros">
+      <div class="acervo-tipos" role="group" aria-label="filtrar por categoria">
+        {tipos.map((t, i) => (
+          <button type="button" class={`acervo-tipo${i === 0 ? ' ativo' : ''}`} data-filtro={t} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>
         ))}
       </div>
-      <div class="cell cellpad" id="acervo-vazio" style="border-top:0" hidden>
-        <p style="font-weight:400;margin:0">Nenhuma indicação encontrada para este filtro.</p>
-      </div>
-    </>
-  )}
+      <label><span class="sr-only">Buscar no acervo</span><input id="acervo-busca" class="acervo-busca" type="search" placeholder="buscar título, autor ou nota..." autocomplete="off" /></label>
+    </div>
+    {semanas.length === 0 ? (
+      <section class="celula" style="border-top:0">
+        <p style="margin:0">
+          Nenhuma semana arquivada ainda. A edição atual (semana nº {indicacoesAtual.semana} · {indicacoesAtual.data})
+          segue em cartaz na <a href={base} style="color:var(--ink)">página inicial</a> e entra no acervo assim que virar a semana.
+        </p>
+      </section>
+    ) : (
+      <>
+        <div class="acervo-lista" id="acervo-lista">
+          {semanas.map((sem) => (
+            <section class="picks" data-semana={sem.semana} aria-label={`Indicações da semana ${sem.semana}`}>
+              <div class="indicacoes-cab"><span>semana nº {sem.semana} · {sem.data}</span></div>
+              <div class="indicacoes-grade">
+                {(sem.itens ?? []).map((p) => {
+                  const buscaTexto = [p.titulo, p.autor, p.nota, p.tipo].filter(Boolean).join(' ');
+                  return (
+                    <a class="pick" href={p.link || undefined} target="_blank" rel="noopener noreferrer" data-tipo={String(p.tipo ?? '').toLowerCase()} data-busca={buscaTexto}>
+                      <span class={`pick-capa${p.tipo === 'álbum' ? ' quadrada' : ''}`}>
+                        {p.capa
+                          ? <img src={capa(p.capa)} alt={`Capa de ${p.titulo}`} loading="lazy" decoding="async" />
+                          : <span class="ph">{p.tipo}</span>}
+                      </span>
+                      <span class="pick-tipo">{p.tipo}</span>
+                      <span class="pick-titulo">{p.titulo}</span>
+                      <span class="pick-autor">{p.autor}</span>
+                    </a>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
+        </div>
+        <section class="celula" id="acervo-vazio" style="border-top:0" hidden><p style="margin:0">Nenhuma indicação encontrada para este filtro.</p></section>
+      </>
+    )}
+  </div>
 </Gazeta>
-
-<script>
-  const normalizar = (s) =>
-    String(s || '')
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-      .trim();
-
-  const initAcervo = () => {
-    const bar = document.getElementById('acervo-filtros');
-    const lista = document.getElementById('acervo-lista');
-    const busca = document.getElementById('acervo-busca') as HTMLInputElement | null;
-    const vazio = document.getElementById('acervo-vazio');
-    const cont = document.getElementById('acervo-cont');
-    if (!bar || bar.dataset.ready === '1') return;
-    bar.dataset.ready = '1';
-
-    let tipoAtivo = 'todos';
-    const botoes = [...bar.querySelectorAll<HTMLButtonElement>('.acervo-tipo')];
-    const blocos = lista ? [...lista.querySelectorAll<HTMLElement>('.picks')] : [];
-    const totalSemanas = blocos.length;
-
-    const aplicarFiltro = () => {
-      const q = normalizar(busca?.value || '');
-      const tipoNorm = normalizar(tipoAtivo);
-      let semanasVisiveis = 0;
-
-      blocos.forEach((bloco) => {
-        const itens = [...bloco.querySelectorAll<HTMLElement>('.pick')];
-        let visiveis = 0;
-        itens.forEach((item) => {
-          const itemTipo = normalizar(item.dataset.tipo);
-          const itemBusca = normalizar(item.dataset.busca);
-          const bateTipo = tipoNorm === 'todos' || itemTipo === tipoNorm;
-          const bateBusca = !q || itemBusca.includes(q);
-          const mostrar = bateTipo && bateBusca;
-          item.hidden = !mostrar;
-          if (mostrar) visiveis += 1;
-        });
-        bloco.hidden = visiveis === 0;
-        if (visiveis > 0) semanasVisiveis += 1;
-      });
-
-      if (vazio && lista) {
-        vazio.hidden = semanasVisiveis > 0;
-      }
-      if (cont && totalSemanas > 0) {
-        cont.textContent =
-          tipoNorm === 'todos' && !q
-            ? `${totalSemanas} ${totalSemanas === 1 ? 'semana arquivada' : 'semanas arquivadas'}`
-            : `${semanasVisiveis} de ${totalSemanas} ${totalSemanas === 1 ? 'semana' : 'semanas'}`;
-      }
-    };
-
-    botoes.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        tipoAtivo = btn.dataset.filtro || 'todos';
-        botoes.forEach((b) => {
-          const ativo = b === btn;
-          b.classList.toggle('ativo', ativo);
-          b.setAttribute('aria-pressed', String(ativo));
-        });
-        aplicarFiltro();
-      });
-    });
-
-    busca?.addEventListener('input', aplicarFiltro);
-  };
-
-  initAcervo();
-  document.addEventListener('astro:page-load', initAcervo);
-</script>
