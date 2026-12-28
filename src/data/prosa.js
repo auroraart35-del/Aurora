@@ -4,7 +4,7 @@
  * Uma única folha de estilo para todos os artigos. Recebe HTML bruto (colado
  * por redator, ou vindo de markdown) e devolve a
  * mesma estrutura canônica, com classes de gancho estáveis. A tipografia fica
- * em gazeta.css; o redator escreve só as tags básicas.
+ * em nova.css; o redator escreve só as tags básicas.
  *
  * Contrato de conteúdo (docs/leitor.md):
  *   p, h2, h3, h4, ul/ol/li, blockquote, hr, figure+figcaption, a, strong, em, sup
@@ -15,7 +15,7 @@
  *
  * Intocáveis: a[href^="#footnote"], [id^="footnote"], [data-footnote-ref],
  * [data-footnote-backref], section[data-footnotes] — são os ganchos do
- * LeitorTools (notas na lateral + citação).
+ * site.js (notas na lateral + citação).
  */
 import { parseDocument } from "htmlparser2";
 import { Element, Text } from "domhandler";
@@ -77,8 +77,8 @@ function espaciar(n) {
  *   section[data-footnotes] > ol > li[id=fn-N]   (nota)
  *   sup > a[data-footnote-ref][href=#fn-N]       (marcador no texto)
  *   a[data-footnote-backref][href=#fnref-N]      (volta, dentro da nota)
- * É o contrato que o LeitorTools lê para subir as notas à régua lateral.
- * Âncoras soltas do feed não podem ficar onde estão: o LeitorTools esconde o
+ * É o contrato que o site.js lê para subir as notas à régua lateral.
+ * Âncoras soltas do feed não podem ficar onde estão: o site.js esconde o
  * pai de cada âncora, e um pai solto é o próprio texto do artigo.
  */
 function tituloNotas(bloco) {
