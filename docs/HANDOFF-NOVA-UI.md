@@ -3,7 +3,7 @@
 **For:** the next agent picking up the Aurora Nova UI port.
 **Date:** 2026-12-27 · **Branch:** `revisao/nova-ui` (pushed to `origin` = `auroraart35-del/Aurora` in this session) · **Live site:** still the OLD UI — `ligaurora.com.br` builds from `main`, which does **not** contain this branch.
 
-**Read first:** `docs/NOVA-UI-PORT.md` (living checklist + implementation log), skill `aurora-reader-pipeline`, `docs/leitor.md` (writer contract), `docs/DEVELOPMENT.md` (CMS collections/pipelines).
+**Read first:** `docs/PRE-MERGE-AUDIT.md` (**merge-readiness audit + launch procedure — read this before merging**), `docs/NOVA-UI-PORT.md` (living checklist + implementation log), skill `aurora-reader-pipeline`, `docs/leitor.md` (writer contract), `docs/DEVELOPMENT.md` (CMS collections/pipelines).
 
 ---
 
