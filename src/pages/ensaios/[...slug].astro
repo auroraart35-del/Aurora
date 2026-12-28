@@ -42,7 +42,7 @@ const html = normalizarProsa(renderizado);
 const imagem = atual.entry.body?.match(/<img[^>]*src="([^"]+)"/)?.[1];
 ---
 
-<Gazeta title={`${atual.titulo} — Aurora Coletivo`} desc={atual.resumo || atual.titulo} image={imagem} tipo="article" bodyClass="page-leitura">
+<Gazeta title={`${atual.titulo} — Aurora Coletivo`} desc={atual.resumo || atual.titulo} image={imagem} tipo="article">
   <LeitorArtigo
     titulo={atual.titulo}
     resumo={atual.resumo}

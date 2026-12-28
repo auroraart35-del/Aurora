@@ -4,24 +4,34 @@ import imgRio from '../assets/img/rio-night-duotone.png';
 import { site } from '../data/site.js';
 import contatoData from '../data/contato.json';
 import datelines from '../data/datelines.json';
-import Logo from '../components/Logo.astro';
 const dl = datelines.find((d) => d.pagina === 'contato') || { texto1: 'contato · canal único', texto2: 'funcionamos o dia todo' };
+import AustroBoros from '../components/AustroBoros.astro';
 ---
 <Gazeta title="Contato — Aurora Coletivo" desc="Canal único do Aurora Coletivo: e-mail. Funcionamos o dia todo.">
-  <div class="folha">
-    <div class="dateline">
-      <span>{dl.texto1}</span>
-      <span>{dl.texto2}</span>
-    </div>
-    <div class="sun-row"><button class="sun" id="sun" type="button" aria-label="emblema: clique para girar" title="clique: uma volta"><Logo size={88} /></button></div>
-    <section class="celula" style="margin-top:1.25rem">
-      <h1 style="font:700 1.4rem/1.2 var(--disp);margin:0 0 .9rem">Canal</h1>
-      <p class="sobre-txt">{contatoData.texto}</p>
-      <p style="margin:1.2rem 0 0"><a class="contato-email" href={`mailto:${site.email}`}>{site.email}</a></p>
-    </section>
-    <figure class="plate" aria-label="arte e futurismo" style="margin:1.625rem 0 0">
-      <img src={imgRio.src} alt="Composição figurativa noturna em tons escuros, tratada em violeta de uma cor" loading="lazy" decoding="async" width="1600" height="900" />
-      <div class="plate-scrim"><span class="plate-topo">arte · futurismo</span></div>
-    </figure>
+  <div class="dateline">
+    <span>{dl.texto1}</span>
+    <span>{dl.texto2}</span>
   </div>
+
+  <AustroBoros />
+
+  <section class="cell welcome rise">
+    <h1>Canal</h1>
+    <p>
+      {contatoData.texto}
+    </p>
+    <p style="margin-top:1.125rem">
+      <a href={`mailto:${site.email}`} style="font-size:1rem;letter-spacing:.02em">{site.email}</a>
+    </p>
+  </section>
+
+  <section class="plate rise" style="margin-top:1.625rem" aria-label="arte e futurismo">
+    <img class="hero-img" src={imgRio.src} alt="Composição figurativa noturna em tons escuros, tratada em violeta de uma cor" loading="lazy" decoding="async" width="1600" height="900" />
+    <div class="scrim">
+      <div class="top-row"><span class="top">arte · futurismo</span></div>
+      <div>
+        
+      </div>
+    </div>
+  </section>
 </Gazeta>

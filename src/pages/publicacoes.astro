@@ -6,41 +6,76 @@ import { getCatalogoEnsaios } from '../data/ensaios.js';
 import datelines from '../data/datelines.json';
 import edicoes from '../data/edicoes.json';
 import { base } from '../utils/base.js';
-import Logo from '../components/Logo.astro';
 const publicacoes = await getCatalogoEnsaios(base);
-const dl = datelines.find((d) => d.pagina === 'publicacoes') || { texto1: 'publicações · arquivo', texto2: 'órgão aurora' };
+const dl = datelines.find((d) => d.pagina === 'publicacoes') || { texto1: 'publicações · arquivo', texto2: 'órgão aurora', texto3: 'mande seu texto em:' };
+import AustroBoros from '../components/AustroBoros.astro';
 ---
 <Gazeta title="Publicações — Aurora Coletivo" desc="Arquivo público do Aurora Coletivo: leitura direta no sítio.">
-  <div class="folha">
-    <div class="dateline">
-      <span>{dl.texto1}</span>
-      <span>{dl.texto2}</span>
-      <span><a href={`mailto:${site.email}`}>{site.email}</a></span>
-    </div>
-    <div class="sun-row"><button class="sun" id="sun" type="button" aria-label="emblema: clique para girar" title="clique: uma volta"><Logo size={88} /></button></div>
-    <div class="banda"><span>edições</span><span class="n"><a href={`${base}edicoes/`}>ver arquivo →</a></span></div>
-    <section class="celula"><h3 style="font:700 1rem/1.3 var(--disp);margin:0 0 .5rem">{edicoes.titulo}</h3><p style="margin:0">{edicoes.texto}</p></section>
-    <section class="assine-faixa" id="assinar">
-      <h2>Assinar</h2>
-      <p>O Aurora vai abrir um canal de envio próprio. Entre na pré-lista — guardamos o seu e-mail e o consentimento que você autoriza.</p>
-      <a class="btn-ambra" href={`${base}assine/`}>entrar na pré-lista →</a>
-    </section>
-    <div class="banda" id="arquivo"><span>publicações</span><button class="n" id="ordenar" type="button" aria-pressed="false" aria-label="ordenar o arquivo por data de publicação">ordem ↓</button></div>
-    <nav class="ledger" aria-label="arquivo de publicações">
-      {publicacoes.map((p) => {
-        const full = `${p.titulo}${p.edicao ? ` · [${p.edicao}]` : ''}`;
-        return (
-          <a class="row" href={p.url} data-ordem={p.pubDate.getTime()}>
-            <span class="titulo">{full}</span>
-            <span class="data">{p.data}</span>
-            <span class="autor">{p.autor}</span>
-          </a>
-        );
-      })}
-    </nav>
-    <figure class="plate" aria-label="arte e futurismo" style="margin:0">
-      <img src={imgMetodo.src} alt="Composição mecânico-orgânica, tratada em violeta de uma cor" loading="lazy" decoding="async" width="1600" height="900" />
-      <div class="plate-scrim"><span class="plate-topo">arte · futurismo</span></div>
-    </figure>
+  <h1 class="sr-only">Publicações</h1>
+  <div class="dateline">
+    <span>{dl.texto1}</span>
+    <span>{dl.texto2}</span>
+    <span>{dl.texto3} {site.email}</span>
   </div>
+
+  <AustroBoros />
+
+  <div class="band"><span>edições</span><span class="n"><a href={`${base}edicoes/`}>ver arquivo →</a></span></div>
+  <div class="issues">
+    <div class="cell cellpad issue" style="grid-column:1/-1">
+      <h3 class="issue-t" style="margin:0 0 .5rem">{edicoes.titulo}</h3>
+      <p style="font-weight:400;margin:0">{edicoes.texto}</p>
+    </div>
+  </div>
+
+  <section class="subscribe rise" id="assinar">
+    <h2>Assinar</h2>
+    <p>O Aurora vai abrir um canal de envio próprio. Entre na pré-lista — guardamos o seu e-mail e o consentimento que você autoriza.</p>
+    <a class="go" href={`${base}assine/`}>entrar na pré-lista →</a>
+  </section>
+
+  <div class="band" id="arquivo"><span>publicações</span><button class="n" id="ordenar" type="button" aria-pressed="false" aria-label="ordenar o arquivo por data de publicação">ordem ↓</button></div>
+  <nav class="ledger rise" aria-label="arquivo de publicações">
+    {publicacoes.map((p) => {
+      const full = `${p.titulo}${p.edicao ? ` · [${p.edicao}]` : ''}`;
+      return (
+        <a class="row" href={p.url} title={full} data-ordem={p.pubDate.getTime()}>
+          <span class="title">{full}</span>
+          <span class="date">{p.data}</span>
+          <span class="autor">{p.autor}</span>
+        </a>
+      );
+    })}
+  </nav>
+
+  <section class="plate rise" style="margin-top:1.625rem" aria-label="arte e futurismo">
+    <img class="hero-img" src={imgMetodo.src} alt="Composição mecânico-orgânica, tratada em violeta de uma cor" loading="lazy" decoding="async" width="1600" height="900" />
+    <div class="scrim">
+      <div class="top-row"><span class="top">arte · futurismo</span></div>
+      <div>
+        
+      </div>
+    </div>
+  </section>
+  <script>
+    // ordenação do arquivo por data de publicação (dono, comentário 3): alterna
+    // recente→antigo e antigo→recente reordenando as linhas já renderizadas
+    const ordenar = document.getElementById('ordenar');
+    const arquivo = document.querySelector('.ledger');
+    let desc = true;
+    ordenar.addEventListener('click', () => {
+      desc = !desc;
+      const rows = [...arquivo.querySelectorAll('.row')];
+      rows.sort((a, b) => {
+        const da = Number(a.dataset.ordem);
+        const db = Number(b.dataset.ordem);
+        return desc ? db - da : da - db;
+      });
+      const frag = document.createDocumentFragment();
+      rows.forEach((r) => frag.appendChild(r));
+      arquivo.appendChild(frag);
+      ordenar.textContent = desc ? 'ordem ↓' : 'ordem ↑';
+      ordenar.setAttribute('aria-pressed', String(!desc));
+    });
+  </script>
 </Gazeta>

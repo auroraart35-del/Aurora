@@ -4,8 +4,6 @@
 
 # Testing
 
-> **2026-12-28 — Nova UI merge:** the engine changed underneath this doc. `src/styles/nova.css` is the only stylesheet (the old `gazeta.css` is deleted); chrome + reader JS lives in `public/assets/site.js`; the site is an MPA (ClientRouter/ViewTransitions removed); `LeitorTools.astro`, `Amanhecer.astro` and `Cursor.astro` were deleted. Component lists, line numbers and script-block references below are pre-merge history. Current state: `docs/NOVA-UI-PORT.md` + skill `aurora-reader-pipeline`.
-
 
 
 **This repository has no automated test suite.** No test runner, no test files, no `test` script, no lint/format/type-check config, no coverage tool. What guards the site is a stack of narrower gates: `npm run build` (Astro compiles all 15 `.astro` files and enforces the content schema), the Pages CMS field types, hand-verified coherence conventions over the JSON data stores, three GitHub Actions workflows, live-site crawls after deploys, and field QA on real phones. Those checks are the contract; this document describes them.

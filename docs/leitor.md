@@ -2,7 +2,7 @@
 
 Regras de escrita para quem publica texto na Aurora. Um texto, uma folha:
 o site tem **uma** página de artigo (`src/components/LeitorArtigo.astro`) e
-**uma** folha de estilo (bloco `.leitor*` em `src/styles/nova.css`). Não
+**uma** folha de estilo (bloco `.leitor*` em `src/styles/gazeta.css`). Não
 existe modelo por artigo, cor por artigo, fonte por artigo. O que o redator
 escreve é texto; o site cuida do resto.
 
