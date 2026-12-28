@@ -847,6 +847,17 @@
     window.addEventListener("resize", schedule);
     prose.addEventListener("load", function (e) { if (e.target instanceof HTMLImageElement) schedule(); }, true);
     if (mq.addEventListener) mq.addEventListener("change", schedule);
+    // o layout assenta depois da primeira pintura (troca das fontes web Arimo,
+    // imagens tardias) — e rAF/ResizeObserver não correm em aba oculta, então
+    // além do agendamento por quadros também renderiza direto em passes de
+    // temporizador (que disparam em qualquer contexto). Idempotente: a mesma
+    // matemática, só que medindo o layout já assentado.
+    var assentar = function () { renderSidenotes(); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(assentar);
+    if (document.readyState === "complete") assentar();
+    else window.addEventListener("load", assentar, { once: true });
+    [400, 1500, 4000].forEach(function (ms) { setTimeout(assentar, ms); });
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(schedule).observe(prose);
     renderSidenotes();
 
     // ---- citação ----
