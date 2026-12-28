@@ -276,11 +276,16 @@
     }
 
     aud.addEventListener("play", function () { renderPlayBtn(true); });
-    aud.addEventListener("playing", function () { box.classList.add("tocando"); renderPlayBtn(true); });
+    aud.addEventListener("playing", function () { resumePendente = false; anunciarPlay(); box.classList.add("tocando"); renderPlayBtn(true); });
     ["pause", "emptied"].forEach(function (e) {
       aud.addEventListener(e, function () {
         box.classList.remove("tocando");
-        if (aud.paused && !aud.ended) { on = false; renderPlayBtn(false); }
+        if (aud.paused && !aud.ended) {
+          on = false;
+          resumePendente = false;
+          renderPlayBtn(false);
+          sessionStorage.removeItem("aurora_radio_pos");
+        }
       });
     });
     aud.addEventListener("timeupdate", function () {
@@ -345,15 +350,77 @@
       aud.addEventListener("error", function () { if (on && playList.length > 1) avancar(1, true); });
     }
 
+    var ID_FILA = Math.random().toString(36).slice(2);
+    var meuPlayTs = 0;
+    var cdlCanal = null;
+    try { cdlCanal = new BroadcastChannel("aurora-radio"); } catch (e) {}
+    var cederFila = function (ts, idRemoto) {
+      if (!(ts > meuPlayTs || (ts === meuPlayTs && idRemoto > ID_FILA))) return;
+      meuPlayTs = 0;
+      resumePendente = false;
+      if (!aud.paused) aud.pause();
+      on = false;
+      renderPlayBtn(false);
+      box.classList.remove("tocando");
+      sessionStorage.removeItem("aurora_radio_pos");
+    };
+    if (cdlCanal) {
+      cdlCanal.addEventListener("message", function (ev) {
+        var d = ev.data || {};
+        if (d && d.type === "play" && d.id !== ID_FILA) cederFila(d.ts || 0, d.id || "");
+      });
+    } else {
+      window.addEventListener("storage", function (ev) {
+        if (ev.key !== "aurora_radio_play_ts" || !ev.newValue) return;
+        var partes = String(ev.newValue).split(":");
+        cederFila(parseInt(partes[0], 10) || 0, partes[1] || "");
+      });
+    }
+    var anunciarPlay = function () {
+      meuPlayTs = Date.now();
+      if (cdlCanal) { try { cdlCanal.postMessage({ type: "play", id: ID_FILA, ts: meuPlayTs }); } catch (e) {} }
+      else { try { localStorage.setItem("aurora_radio_play_ts", meuPlayTs + ":" + ID_FILA); } catch (e) {} }
+    };
+
+    var resumePendente = false;
+    var aoTocarRetomar = function () {
+      if (!resumePendente) return;
+      resumePendente = false;
+      document.removeEventListener("pointerdown", aoTocarRetomar, true);
+      document.removeEventListener("keydown", aoTocarRetomar, true);
+      if (aud.paused) { on = true; playAudio(); }
+    };
+
     var sync = function (forcePlay) {
       if (!loadedOnce) {
         var restoreT = 0;
+        var retomar = false;
         try {
           var saved = JSON.parse(sessionStorage.getItem("aurora_radio_pos") || "null");
           var curItem = playList[qState.order[qState.pos]];
-          if (saved && curItem && saved.src === curItem.src && saved.t > 0) restoreT = saved.t;
+          if (saved && curItem && saved.src === curItem.src && saved.t > 0) { restoreT = saved.t; retomar = true; }
         } catch (e) {}
-        loadCurrentFromQueue(on || !!forcePlay, restoreT);
+        var autoRetomar = retomar && document.visibilityState === "visible";
+        loadCurrentFromQueue(on || autoRetomar || !!forcePlay, restoreT);
+        if (retomar) {
+          resumePendente = true;
+          var tentarAuto = function () {
+            if (!resumePendente || !aud.paused) return;
+            if (document.visibilityState !== "visible") return;
+            on = true;
+            playAudio();
+          };
+          if (document.visibilityState === "visible") setTimeout(tentarAuto, 250);
+          document.addEventListener("visibilitychange", function () {
+            if (document.visibilityState === "visible") tentarAuto();
+          });
+          setTimeout(function () {
+            if (resumePendente && aud.paused) {
+              document.addEventListener("pointerdown", aoTocarRetomar, true);
+              document.addEventListener("keydown", aoTocarRetomar, true);
+            }
+          }, 800);
+        }
       } else if (on || forcePlay) playAudio();
       renderPlayBtn(on);
     };
