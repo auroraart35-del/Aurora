@@ -82,7 +82,7 @@ node scripts/md-img-lazy.mjs         # lazy + intrinsic dimensions for markdown 
 - 2-space indentation in `.astro`, `.mjs`, `.json`, `.css`.
 - Single quotes in JavaScript; double quotes for HTML attributes.
 - Semicolons on every statement; trailing commas in multi-line object/array literals.
-- Compact CSS one-liners are normal (`src/styles/gazeta.css` is a single 767-line sheet with `/* ---------- section ---------- */` banners).
+- The single stylesheet is `src/styles/nova.css` — `Gazeta.astro` imports only it (the old `gazeta.css` was deleted in the 2026-12-28 merge).
 
 ### Naming
 
@@ -90,18 +90,18 @@ node scripts/md-img-lazy.mjs         # lazy + intrinsic dimensions for markdown 
 | :--- | :--- | :--- |
 | Pages | lowercase Portuguese route slugs | `src/pages/acervo.astro`, `contato.astro`, `publicacoes.astro` |
 | Dynamic routes | bracket files | `edicoes/[slug].astro`, `ensaios/[...slug].astro` |
-| Layout | the one layout, PascalCase | `src/layouts/Gazeta.astro` (925 lines) — every page wraps in it |
-| Components | PascalCase, small and single-purpose | `LeitorTools.astro`, `Amanhecer.astro`, `Anos2000.astro`, `Cursor.astro`, `AustroBoros.astro` |
+| Layout | the one layout, PascalCase | `src/layouts/Gazeta.astro` — every page wraps in it |
+| Components | PascalCase, small and single-purpose | `LeitorArtigo.astro`, `Logo.astro`, `Anos2000.astro`, `AustroBoros.astro` (the chrome/reader components `LeitorTools`, `Amanhecer`, `Cursor` were deleted in the merge — their logic lives in `public/assets/site.js`) |
 | RSS endpoint | `<name>.xml.js` | `src/pages/rss.xml.js` |
 | Data stores | Portuguese nouns in `src/data/*.json` | `indicacoes.json`, `faixa.json`, `edicoes_lista.json` |
 | Scripts | `.mjs`, Portuguese verb names | `scripts/arquivar-indicacoes.mjs`, `scripts/bake-media.mjs` |
 | Functions | camelCase, Portuguese verbs where semantic | `slugifyEdicao()`, `getCatalogoEnsaios()`, `getEdicoes()`, `criarFilaAleatoria()` |
-| Client features | `initX()` closures | `initChrome()`, `initRadio()`, `initRot()`, `initForm()` in `Gazeta.astro` |
+| Client features | `initX()` closures | `initRadio()`, `initLeitor()`, `initRotator()`, `initAmanhecer()` in `public/assets/site.js` |
 | Constants | UPPER_SNAKE at module top | `Q` (`optimize-images.mjs`), `MEDIA`, `BLOCO` (`prosa.js`) |
 | Browser keys | `aurora_`-prefixed | `aurora_tema`, `aurora_radio_canal`, `aurora_sessao_inicio` |
 | CSS classes | kebab-case, semantic | `leitor-prosa`, `stamp-row`, `navpanel`, `amp-barra` |
 
-JSON keys are Portuguese (`titulo`, `autor`, `semana`, `pagina`, `rodape_fino`), user-facing copy is pt-BR, and `data-*` attributes carry Portuguese names (`data-titulo`, `data-canal`, `data-prefixo`). Comments follow the same split: Portuguese for content/data intent (`src/data/site.js`, `src/data/prosa.js`), English for layout/style engineering notes (`Gazeta.astro`, `gazeta.css`). Write comments that record **why** and who decided, with issue references — not mechanics.
+JSON keys are Portuguese (`titulo`, `autor`, `semana`, `pagina`, `rodape_fino`), user-facing copy is pt-BR, and `data-*` attributes carry Portuguese names (`data-titulo`, `data-canal`, `data-prefixo`). Comments follow the same split: Portuguese for content/data intent (`src/data/site.js`, `src/data/prosa.js`), English for layout/style engineering notes (`Gazeta.astro`, `nova.css`). Write comments that record **why** and who decided, with issue references — not mechanics.
 
 ### Imports
 
@@ -131,18 +131,18 @@ External anchors always carry `target="_blank" rel="noopener noreferrer"`; inter
 
 ### Astro idioms
 
-- **`is:inline` for anything that must run before the router module.** Four inline script blocks sit in the layout — theme bootstrap (`src/layouts/Gazeta.astro:52`), the WebKit view-transition guard (`:69`), the radio/session blocks (`:460`, `:817`) — plus `src/pages/index.astro:143` and `src/components/Amanhecer.astro:30`; the layout also loads one bundled module, `src/scripts/retro-audio.js` (`:923`, retro SFX via Web Audio). A script in the `<head>` that must precede the router is `is:inline`, full stop.
-- **`<ClientRouter fallback="swap" />`** (`src/layouts/Gazeta.astro:77`) — load-bearing for iOS WebKit. Never drop the `fallback`.
+- **`is:inline` for anything that must run before the page paints.** The theme bootstrap sits inline in the layout head and re-applies `aurora_tema` on EVERY full load — the site is an MPA since the 2026-12-28 merge, so every navigation is a fresh document. Client JS lives in `public/assets/site.js` (one file the layout loads); `src/scripts/retro-audio.js` is orphaned (zero references — deletion candidate).
+- **The site is an MPA** — `<ClientRouter>` and the WebKit view-transition guard were removed in the 2026-12-28 merge (the iOS bug class went with them). There are no `astro:page-load`/swap events; every init runs once per document.
 - **`set:html` only for canonicalized bodies:** `const html = normalizarProsa(p.html);` then `<Fragment set:html={html} />` inside `src/components/LeitorArtigo.astro`. The string is markdown (or canonical HTML) run through the canonicalizer in `src/data/prosa.js`. Never `set:html` an untrusted string.
 - **Images:** static-import the asset and render `<img>` with intrinsic `width`/`height` plus `loading="lazy" decoding="async"` (`src/pages/publicacoes.astro:53`); heroes stay eager and get `fetchpriority="high"` (`src/pages/index.astro:49`). The `<Image />` component of `astro:assets` is **not** used anywhere — keep the explicit-attributes pattern.
 - **Data degrade, never throw:** `indicacoes.itens ?? []` (`src/pages/index.astro:20`), `p.link || undefined`, `Array.isArray(x) ? … : 0` counters. Frontmatter code must survive empty or partial stores; scripts fail soft the same way (see Pipelines).
-- **Client JS is vanilla**, inside `<script>` blocks in `.astro` files — no client framework, no separate JS modules. Guard every DOM lookup (`if (!panel || !burger) return;`), make init idempotent with `dataset.ready`-style sentinels, and re-bind on `document.addEventListener('astro:page-load', initX)` — never assume a fresh document.
+- **Client JS is vanilla** in `public/assets/site.js` (a single module the layout loads) — no client framework, no inline script blocks per feature. Guard every DOM lookup (`if (!panel || !burger) return;`) and keep init idempotent with `dataset.ready`-style sentinels; an MPA reload hands you a fresh document every time, so no page-load re-binding is needed.
 - Respect `prefers-reduced-motion` before any interval/spin/cursor effect, and keep ARIA state in sync (`aria-expanded`, `aria-pressed`, `aria-current`, `aria-valuetext`). Auto-rotating content pauses on hover/focus (WCAG 2.2.2).
-- Chrome that must survive view transitions uses `transition:persist` (`#telemetria`, `#radio-box`, `#anel`); audio state is saved/restored on `astro:before-swap` / `astro:after-swap`.
+- **Radio across reloads (MPA):** the player is `site.js` `initRadio`. Page changes are full loads that kill `<audio>`, so queue + position persist in sessionStorage (`aurora_radio_q_<canal>`, `aurora_radio_pos`) and resume on load — only for a VISIBLE tab (hidden/restored tabs never autoplay), with a one-shot pointer/keydown resume when the autoplay policy blocks; an explicit pause clears the saved position. A BroadcastChannel (`aurora-radio`, localStorage `aurora_radio_play_ts` fallback) keeps exactly ONE tab playing site-wide: every playback start is announced and older tabs yield.
 
 ### Styles and theme
 
-All color/spacing goes through CSS custom properties in `src/styles/gazeta.css` — the light set on `:root` (`--canvas`, `--ink`, `--band`, `--sol`, …) and the dark set duplicated in **two blocks that must stay in sync**: the auto block `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { … } }` and the forced block `:root[data-theme="dark"] { … }` (`gazeta.css:657-679`). Add any new token to **both**. No raw hex outside the token blocks (accepted exception: inline emblem SVG literals in `Gazeta.astro` and `AustroBoros.astro`).
+All color/spacing goes through CSS custom properties in `src/styles/nova.css` (16px root; sheet `--folha: 64rem` = 1024px, reader measure `--medida` 30rem, 40rem on desktop). Light/dark palettes key off `prefers-color-scheme` plus the forced `data-theme` attribute (keep both paths in sync). Add any new token there (accepted exception: inline emblem SVG literals in `Gazeta.astro` and `AustroBoros.astro`).
 
 Theme state is exactly one attribute (`data-theme`: absent = auto, `light` = forced day, `dark` = forced night) plus the localStorage key `aurora_tema` (`claro`/`escuro`), written by the toggle and read by the no-flash bootstrap script in the head.
 
@@ -150,7 +150,7 @@ Theme state is exactly one attribute (`data-theme`: absent = auto, `light` = for
 
 ### JSON stores and Pages CMS
 
-Structured content lives in `src/data/*.json` (11 stores). `.pages.yml` configures the git-based **Pages CMS** editor: **11 collections** — 10 file collections that write JSON straight into `src/data/` (`site` → `site.json`, `sobre`, `contato`, `indicacoes`, `mortos` → `muertos.json`, `datelines`, `edicoes`, `faixa`, `edicoes_lista`, `radio`) and 1 markdown collection (`ensaios` → `src/content/ensaios/`). Media target: `public/uploads` → served at `/uploads`. One editor action button ("Zerar contador de visitantes") triggers `zerar-contador.yml` with a confirmation dialog.
+Structured content lives in `src/data/*.json` (14 stores: 13 CMS-editable + the machine-written `indicacoes_acervo.json`). `.pages.yml` configures the git-based **Pages CMS** editor: **14 collections** — 13 file collections that write JSON straight into `src/data/` (`site`, `sobre`, `contato`, `indicacoes`, `mortos` → `muertos.json`, `datelines`, `edicoes`, `faixa`, `edicoes_lista`, `radio`, `prelista`, `hero`, `chamada`) and 1 markdown collection (`ensaios` → `src/content/ensaios/`). Media target: `public/uploads` → served at `/uploads`. The 2026-12-28 owner round added `hero` (home hero: `desc`, both CTAs, 3 chips — the hero title renders `site.nome`, lowercased by CSS), `chamada` (the home Assine strip — distinct copy from `prelista`) and 6 `site` fields for the house texts (`radio_titulo`, `canal_genz`, `canal_millennials`, `contador_texto`, `selo_atualizacao`, `selo_tipografia`). One editor action button ("Zerar contador de visitantes") triggers `zerar-contador.yml` with a confirmation dialog.
 
 Field types in use: `string`, `text`, `select`, `image`, `date`, `boolean`, `rich-text`, `object` with `list: true`. `.pages.yml` is also the human-readable spec of each store's shape — when you add a field to a JSON store, add it to `.pages.yml` in the same commit.
 
@@ -183,9 +183,9 @@ Writer-facing rules (footnotes, captions, headings, no inline styling) live in `
 
 ### One leaf for every text
 
-Every article renders through **one** component, `src/components/LeitorArtigo.astro`, and **one** stylesheet block (`.leitor*` in `src/styles/gazeta.css`). There is one route (`src/pages/ensaios/[...slug].astro`) and nothing else: no per-article template, no per-article class, no per-article CSS. Adding a text means adding data, never code.
+Every article renders through **one** component, `src/components/LeitorArtigo.astro`, and **one** stylesheet block (`.leitor*` in `src/styles/nova.css`). There is one route (`src/pages/ensaios/[...slug].astro`) and nothing else: no per-article template, no per-article class, no per-article CSS. Adding a text means adding data, never code.
 
-All prose converges at the canonicalizer `src/data/prosa.js` (`normalizarProsa`), which rewrites whatever arrives into the hook classes the sheet styles: paragraphs stay plain `<p>` (styled by `.leitor-prosa p`), plus `prosa-titulo` (+`-h2/-h3/-h4`), `prosa-citacao` (+`--abertura`, `--autor`), `prosa-lista`, `prosa-divisor`, `prosa-codigo`, `prosa-tabela`, `prosa-figa` (+`--cheia/--media/--micada` by intrinsic width), `prosa-legenda`, `prosa-figa-link`, and the footnote contract `section[data-footnotes] > ol > li#user-content-fn-N` with `sup > a[data-footnote-ref]` / `a[data-footnote-backref]`. `src/components/LeitorTools.astro` reads that footnote contract to lift notes into the sidenote rail (≥1100 px) and hides the source footnote block — the canonicalizer, not the writer, guarantees the shape, so `LeitorTools` never hides the prose.
+All prose converges at the canonicalizer `src/data/prosa.js` (`normalizarProsa`), which rewrites whatever arrives into the hook classes the sheet styles: paragraphs stay plain `<p>` (styled by `.leitor-prosa p`), plus `prosa-titulo` (+`-h2/-h3/-h4`), `prosa-citacao` (+`--abertura`, `--autor`), `prosa-lista`, `prosa-divisor`, `prosa-codigo`, `prosa-tabela`, `prosa-figa` (+`--cheia/--media/--micada` by intrinsic width), `prosa-legenda`, `prosa-figa-link`, and the footnote contract `section[data-footnotes] > ol > li#user-content-fn-N` with `sup > a[data-footnote-ref]` / `a[data-footnote-backref]`. `public/assets/site.js` (`initLeitor`) reads that footnote contract to lift notes into the sidenote rail (≥1100 px) and hides the source footnote block — the canonicalizer, not the writer, guarantees the shape, so the rail hides notes, never the article.
 
 Rules that fall out of this:
 - Markdown footnotes `[^1]` are the writer syntax; satteri emits the canonical shape. `^[1]` renders literally — it is not a footnote.
@@ -262,7 +262,7 @@ Things already broken once, in the order a newcomer meets them:
 1. **Pages CMS has no `markdown` field type.** Declaring `type: markdown` (e.g. for the ensaios body) makes the editor **drop the whole config — every collection disappears**, not just that field. The ensaios body is `type: rich-text` (`.pages.yml:249`, fixed in `e7b2ce0`, issue `#3`). When editing `.pages.yml`, stick to the types listed above.
 2. **Head script ordering in the layout.** The theme bootstrap (`src/layouts/Gazeta.astro:52`) and the WebKit `startViewTransition` guard (`:69`) must stay `is:inline` **before** `<ClientRouter fallback="swap" />` (`:77`). iOS WebKit's `startViewTransition` swaps the DOM without compositing stylesheets (withastro/astro#15727, #16058) — the guard neutralizes the API so Apple-WebKit browsers take the plain swap path. A module script there (no `is:inline`) runs too late: blank/partial paint on phones. Never remove the `fallback="swap"`.
 3. **No sheet texture.** The baked grain overlay was removed on owner request 2026-12-16 (it read as "smoke" on every page) — the sheet is flat canvas on all devices, so there is nothing to exclude on touch. If a texture effect is ever reintroduced, apply it to small elements (stamps), not to `<main>`.
-4. **Browser-storage keys are unversioned.** `aurora_tema`, `aurora_radio_canal`, `aurora_radio_vol`, `aurora_dev` (localStorage) and `aurora_sessao_inicio`, `aurora_radio_q_<canal>`, `aurora_radio_pos`, `aurora_radio_state`, `aurora_visita` (sessionStorage) have no schema, no version prefix and no migration code (only `aurora_radio_pos` is ever removed). Change what a key *stores* and returning visitors' state breaks silently — add a migration, or introduce a new key name.
+4. **Browser-storage keys are unversioned.** `aurora_tema`, `aurora_radio_canal`, `aurora_radio_vol`, `aurora_radio_play_ts`, `aurora_dev` (localStorage) and `aurora_sessao_inicio`, `aurora_radio_q_<canal>`, `aurora_radio_pos`, `aurora_visita` (sessionStorage) have no schema, no version prefix and no migration code (`aurora_radio_pos` is cleared on pause, canal switch, track advance and cross-tab yield; `aurora_radio_state` is a dead pre-merge key nobody reads). Change what a key *stores* and returning visitors' state breaks silently — add a migration, or introduce a new key name.
 5. **`base` is `/` everywhere.** Build with no env vars; dev, preview, Vercel and the Pages mirror all serve at the root. Old instructions about `ASTRO_BASE=/Aurora/` are obsolete. Links still must derive from `import.meta.env.BASE_URL` so nothing hardcodes a root.
 6. **`sharp` is undeclared** (see Images above) — the two payload scripts depend on a transitive dependency.
 7. **CRLF churn on Windows** — see Local setup. Whole-file rewrites pollute every diff.
@@ -278,4 +278,4 @@ Things already broken once, in the order a newcomer meets them:
 - [Deployment](DEPLOYMENT.md) — hosts and the CI pipeline
 - [Testing](TESTING.md) — the build gate and manual verification
 
-*Atualizado em 2026-12-13 (HEAD `37ffb1b`).*
+*Atualizado em 2026-12-28 — pós-merge: MPA, `nova.css`, `public/assets/site.js`, CMS com 14 coleções + ação zerar-contador, rádio com resume entre páginas + single-stream entre abas.*

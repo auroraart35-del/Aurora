@@ -1,7 +1,7 @@
 # HANDOFF — Nova UI port (`revisao/nova-ui`)
 
 **For:** the next agent picking up the Aurora Nova UI port.
-**Date:** 2026-12-27 · **Branch:** `revisao/nova-ui` (pushed to `origin` = `auroraart35-del/Aurora` in this session) · **Live site:** NOVA UI — merged to `main` + deployed 2026-12-28 (`59bf2f2`); Vercel + Pages mirror verified with content markers.
+**Date:** 2026-12-27, updated 2026-12-28 (post-merge owner round) · **Branches:** `main` = published (merge `48d895d` of `teste/nova-ui-local`); `revisao/nova-ui` fully merged — deletable · **Live site:** NOVA UI re-published 2026-12-28 after the owner's local test (the premature publish was rolled back with `9aa1413`); Vercel + Pages mirror verified with content markers.
 
 **Read first:** `docs/PRE-MERGE-AUDIT.md` (**pre-merge report — what was built, compatibility findings, concerns; read this before merging**), `docs/NOVA-UI-PORT.md` (living checklist + implementation log), skill `aurora-reader-pipeline`, `docs/leitor.md` (writer contract), `docs/DEVELOPMENT.md` (CMS collections/pipelines).
 
@@ -10,7 +10,7 @@
 ## State
 
 - The owner reviewed the preview and said **ALL DONE** (2026-12-27). The work is functionally complete on the branch.
-- **MERGED + DEPLOYED 2026-12-28.** Fast-forward `54b2652..59bf2f2` (main was 0 ahead — no rebase needed); deploy.yml success; live verified with content markers (site.js + #amanhecer present, announcer/gazeta gone, CSS hash == local dist, rss 12 links/0 loc, stubs serve, theme persists across MPA nav). Remaining: the owner's one CMS round-trip edit proves the write path end-to-end.
+- **RE-PUBLISHED 2026-12-28 after the owner's local test.** The first publish went out ahead of that test → rolled back (`9aa1413`, tree = pre-merge `54b2652`; old UI verified back live). The owner then tested locally and flagged two things: home texts not editable in the CMS → wired the `hero` + `chamada` collections and 6 `site` fields (`0b230fd`, copy verbatim); radio stopping on page change — plus '20 radios on my phone' from tab-restore → `site.js` resume gated by visibility + one-shot interaction resume + BroadcastChannel single-stream + pause clears pos (`8e5c8c2`). Owner approved publish → merge to `main` (tree = `8e5c8c2`) → deploy + live verification. Remaining: the owner's CMS round-trip edit (the new collections appear in Pages CMS after this push) proves the write path end-to-end.
 - The branch was **local-only until this handoff**; it is now pushed. Push procedure (binding): `gh auth switch --user auroraart35-del` → push → `gh auth switch --user Retolc`. The default `Retolc` account gets 403 on the Aurora repo; the `auroraart35-del` fine-grained token pushes to Aurora but 403s on every other repo.
 - `dist/` = **plain build** (canonical). The mirror build (`--base /Aurora`) was verified separately (0 glued paths, prefixed assets) and then overwritten by the plain rebuild.
 - Preview `retolc.github.io` = last republished build, superseded by the live site. KEPT 2026-12-28 pending the owner's delete decision (§6-14); skip republishing.
@@ -21,10 +21,17 @@ Token map into the sheet, chrome re-skin, Amanhecer hero (unconditional loop), a
 
 ## Done 2026-12-28 (§6 items 13–14)
 
-- **13 · Merge + deploy — DONE 2026-12-28.** `main` was 0 ahead → clean fast-forward `54b2652..59bf2f2`; pushed (`gh auth switch --user auroraart35-del` → push → switch back); deploy.yml run 52327216824 success; live verified with content markers (new chrome present / old gone, `/Aurora/` mirror intact, rss parity, theme persistence, stubs serving). Note for next time: Pages CMS commits can land on `main` mid-flight — re-fetch before pushing; never force-push.
+- **13 · Merge + deploy — DONE 2026-12-28.** `main` was 0 ahead → clean fast-forward `54b2652..59bf2f2`; pushed (`gh auth switch --user auroraart35-del` → push → switch back); deploy.yml run 52327216824 success; live verified with content markers (new chrome present / old gone, `/Aurora/` mirror intact, rss parity, theme persistence, stubs serving). Note for next time: Pages CMS commits can land on `main` mid-flight — re-fetch before pushing; never force-push. (Confirmed the hard way 2026-12-28: the premature publish was rolled back with `9aa1413` and re-published as merge `48d895d` — push to main IS the production publish; owner approval first, always.)
 - **14 · Cleanup — partial 2026-12-28.** `teste/novo-ui` deleted (origin + local) ✓; `retolc.github.io` KEPT pending owner decision; orphan repo `auroraart35-del/auroraart35-del.github.io` still owner-only (web UI); docs touch-up done (HANDOFF + PORT + leitor.md + staleness banners on ARCHITECTURE/DEVELOPMENT/TESTING) + skill `aurora-reader-pipeline` updated.
 
 ---
+
+## Owner round 2026-12-28 (post-merge)
+
+- **Publish gate incident:** pushed to main ahead of the owner's local test → live published → rolled back same day (`9aa1413`, revert commit, tree = pre-merge; never force-push). Binding rule: push to main IS the production publish — explicit owner approval first.
+- **CMS wiring (owner comment round):** `hero` collection (capa: desc, CTAs, chips; the title renders `site.nome`, lowercased by CSS — editing it also changes the RSS title), `chamada` collection (faixa Assine da home — NOT `prelista.json`, different copy), 6 `site` fields (radio title, canal labels, counter label, 2 selos). Indicações names, radio tracks and the /assine texts were already CMS-driven and confirmed.
+- **Radio:** resume across MPA reloads (visibility-gated, one-shot interaction resume for blocked autoplay) + single-stream across tabs (BroadcastChannel `aurora-radio`) — full behavior in skill `aurora-reader-pipeline`.
+- **Orphan spotted:** `src/scripts/retro-audio.js` has zero references (`site.js` replaced it) — deletion candidate for the next cleanup.
 
 ## CLOSED finding — sidenote alignment regression (dense articles) — FIXED 2026-12-28 (`58337ee`)
 
@@ -53,7 +60,7 @@ Token map into the sheet, chrome re-skin, Amanhecer hero (unconditional loop), a
 - **Engine DATA layer frozen:** CMS wiring, `src/data/*`, reader canonicalizer (`src/data/prosa.js`), GTM, `src/utils/base.js`. Chrome/reader JS on the branch = `public/assets/site.js` (a ported reconstruction) — editable, but diff against `main`'s inline scripts before big changes.
 - **Copy rule:** never alter or invent visible strings; anything genuinely new goes in as a `[bracketed placeholder]` the owner replaces.
 - **Articles are CMS-owned.** Pages CMS writes `src/content/ensaios/*.md` on `main`. A repo `.md` edit is canonical until the next CMS save of that field.
-- `gazeta.css` is **dead legacy** on the branch; `nova.css` is the only stylesheet `Gazeta.astro` imports. Check the layout's import before grepping any style rule.
+- `gazeta.css` was **deleted** in the 2026-12-28 merge; `nova.css` is the only stylesheet `Gazeta.astro` imports. Check the layout's import before grepping any style rule.
 - Preserve owner-set chrome behaviors: sticky `.cabeca` auto-hides on scroll-down / reveals on scroll-up (`.retrai`); the ticker must **never** retract and must **not** render on reader pages (`.page-leitura .ticker{display:none}`).
 - Root font flipped with the port: pre-port engine ran 20px root; `nova.css` runs **16px root** (`--folha: 64rem` = 1024px). On the ported sheet, reference px map 1:1 into rem.
 - **Verification that works here:** `npm run build` + dist probes (`grep -o 'pat' | wc -l`, not `grep -c`; flatten newlines for cross-tag greps); browser geometry probes at **both** narrow (≤768) and wide (≥1280); theme value is `aurora_tema` = `claro`/`escuro` (Portuguese) — the head script guard rejects `light`/`dark`. Editing a processing module needs both `.astro/data-store.json` caches removed before rebuild; editing a content `.md` does not.

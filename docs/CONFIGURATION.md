@@ -1,7 +1,7 @@
 <!-- generated-by: gsd-doc-writer -->
 # Configuration
 
-**Project:** Aurora · **Date:** 2026-12-13
+**Project:** Aurora · **Date:** 2026-12-13, updated 2026-12-28 (post-merge state)
 
 Aurora is a pure static Astro site (`astro ^7.5.0`, default `output: 'static'`) with a deliberately tiny configuration surface: the build reads **zero** custom environment variables, there are **no `.env` files**, and all content configuration lives in repo files — `src/data/*.json` (edited through the Pages CMS git editor), `src/content/ensaios/*.md`, and the merge module `src/data/site.js`. The former `ASTRO_BASE` / `ASTRO_SITE` env wiring no longer exists: `astro.config.mjs` hardcodes the canonical site URL and `base` is Astro's default `/`. Deployment runs on two hosts from one build: Vercel (primary, `https://www.ligaurora.com.br`) and a GitHub Pages mirror driven by GitHub Actions.
 
@@ -27,7 +27,7 @@ Details:
 | `astro.config.mjs` | Entire Astro config: `site: 'https://www.ligaurora.com.br'` — that is all. No `base` (Astro default `/`), no integrations, no sitemap, no PWA, no `vite:` overrides, no `image:` service override (Astro 7's built-in image service applies). The canonical URL is consumed at build by `src/pages/rss.xml.js` (`context.site`). |
 | `tsconfig.json` | Extends `astro/tsconfigs/strict`; includes `.astro/types.d.ts` + `**/*`, excludes `dist`. The only `.ts` file in the repo is `src/content.config.ts`; `astro check` is not wired into scripts or CI. |
 | `package.json` | `private: true`, `type: "module"`, scripts `dev` / `build` / `preview` / `astro`, `engines.node: ">=22.23.4"`, and the four declared deps (`astro`, `@astrojs/rss`, `fast-xml-parser`, `sanitize-html`). See Dependencies below. |
-| `.pages.yml` | Pages CMS config (279 lines): media target + 10 collections (the old counter-reset action block was dropped by the CMS's first save). See Pages CMS below. |
+| `.pages.yml` | Pages CMS config: media target + the `zerar-contador` action + 14 collections (13 file + ensaios). See Pages CMS below. |
 | `src/content.config.ts` | Astro content-layer schema for the `ensaios` collection (zod). See Ensaios schema below. |
 | `public/CNAME` | `www.ligaurora.com.br` — copied into `dist/` and read by GitHub Pages to bind the custom domain on the mirror. |
 | `.gitignore` | `dist/`, `.astro/`, `node_modules/`, `npm-debug.log*`/`yarn-*`/`pnpm-*`, `.env`, `.env.production`, `.DS_Store`, `.idea/`, `shots/`, `.impeccable/hook.cache.json`, `.wrangler/`, `audios_temp/`, `scripts/*.ps1`, `scripts/*.cjs`, plus a few auxiliary-tool working-scratch caches. |
@@ -53,13 +53,16 @@ Notes:
 Git-based editor config; the CMS itself is hosted externally and authenticates via GitHub OAuth (no admin route, token, or login code exists in `src/pages/`). <!-- VERIFY: the Pages CMS hosted editor is configured to point at this repository and reads .pages.yml -->
 
 - **Media:** `input: public/uploads` → `output: /uploads` (uploads land in git under `public/uploads/` and are served from `/uploads`).
-- **Action button:** none since `8f17601` — the Pages CMS editor rewrites the whole file on save and dropped the un-modeled `actions:` block. `zerar-contador.yml` is now dispatched manually (`gh workflow run zerar-contador.yml` or the Actions UI). Seed JSON files with exactly the fielded keys: anything not modeled in `.pages.yml` is deleted on the owner's first save.
-- **10 collections** — 9 `type: file` collections in `format: json`, plus 1 `type: collection`:
+- **Action button:** `zerar-contador` — the root `actions:` block was dropped by the Pages CMS editor on its first save (the editor rewrites the whole file and strips un-modeled root blocks) and was restored from git history. It dispatches `zerar-contador.yml` with a confirmation dialog. Seed JSON files with exactly the fielded keys: anything not modeled in `.pages.yml` is deleted on the owner's first save.
+- **14 collections** — 13 `type: file` collections in `format: json`, plus 1 `type: collection`:
 
 | Collection | Target | Notable fields (type) |
 | :--- | :--- | :--- |
 | `indicacoes` | `src/data/indicacoes.json` | `semana` (string), `data` (string), `itens` (object, `list: true`: `tipo` select álbum/filme/série/livro/jogo, `titulo`, `autor`, `link`, `capa` image) |
-| `site` | `src/data/site.json` | `nome`, `email`, `x`, `rodape`, `rodape_fino` (strings) |
+| `hero` | `src/data/hero.json` | `desc` (text), `cta_arquivo`, `cta_assine`, `chip1`–`chip3` (strings) — home hero; the title renders `site.nome` |
+| `prelista` | `src/data/prelista.json` | `titulo`, `intro`, `placeholder`, `consentimento_texto`, `consentimento_versao`, `botao` |
+| `chamada` | `src/data/chamada.json` | `titulo`, `texto`, `botao` — the home Assine strip (distinct copy from `prelista`) |
+| `site` | `src/data/site.json` | `nome`, `email`, `x`, `rodape`, `rodape_fino` + house texts `radio_titulo`, `canal_genz`, `canal_millennials`, `contador_texto`, `selo_atualizacao`, `selo_tipografia` (strings) |
 | `sobre` | `src/data/sobre.json` | `sobre`, `manifesto` (text) |
 | `mortos` | `src/data/muertos.json` | list: `name`, `years`, `line` (text), `url`, `img` (image) |
 | `contato` | `src/data/contato.json` | `texto` (text) |
@@ -70,11 +73,11 @@ Git-based editor config; the CMS itself is hosted externally and authenticates v
 | `ensaios` | `src/content/ensaios` (`format: yaml-frontmatter`, `filename: '{primary}.md'`) | `titulo`, `autor` (default `Aurora Coletivo`), `data` (date), `edicao`, `tag`, `resumo` (text), `body` (**rich-text**) |
 
 - **Field-type rule:** Pages CMS has **no `markdown` field type**. The ensaios body is configured as `type: rich-text`; a `type: markdown` entry is invalid and the editor drops the field. Field types actually in use here: `string`, `text`, `select`, `image`, `object` (`list: true`), `date`, `rich-text`.
-- **Data files not managed by the CMS:** `src/data/indicacoes_acervo.json` (generated by CI weekly), `src/data/radio.json` (edited by hand — 144 tracks: 121 R2 URLs, 23 `/audio/` files, channel field `canal` with values `genz`/`millennials`).
+- **Data files not managed by the CMS:** `src/data/indicacoes_acervo.json` (generated by CI weekly). `radio.json` IS CMS-managed (collection `radio`; 144 tracks: 121 R2 URLs, 23 `/audio/` files, channel field `canal` with values `genz`/`millennials`).
 
 ## Ensaios schema (`src/content.config.ts`)
 
-`glob` loader over `**/*.md` with base `./src/content/ensaios` (10 files present). Zod schema — superset of the Pages CMS form:
+`glob` loader over `**/*.md` with base `./src/content/ensaios` (grows via the CMS). Zod schema — superset of the Pages CMS form:
 
 ```ts
 titulo: z.string(),            // required
@@ -96,7 +99,7 @@ Three workflows, no lint/test/type-check steps in any of them:
 
 | Workflow | Triggers | Permissions | What it does |
 | :--- | :--- | :--- | :--- |
-| `deploy.yml` — *Deploy to GitHub Pages* | push to `main`; `workflow_dispatch` | `contents: write`, `pages: write`, `id-token: write`; concurrency group `pages`, `cancel-in-progress: false` | checkout → setup-node (Node **22**) → `npm ci` → `npm run build` (no env overrides) → `upload-pages-artifact@v3` (`path: dist`) → `deploy` job `actions/deploy-pages@v4` against the `github-pages` environment. The 6-hour Substack re-poll cron, the importer step and its bot commit were removed on 2026-12-16. |
+| `deploy.yml` — *Deploy to GitHub Pages* | push to `main`; `workflow_dispatch` | `contents: write`, `pages: write`, `id-token: write`; concurrency group `pages`, `cancel-in-progress: false` | checkout → setup-node (Node **22**) → `npm ci` → `npm run build` (the Pages job passes `--base` from `steps.pages.outputs.base_path` for the mirror) → `upload-pages-artifact@v3` (`path: dist`) → `deploy` job `actions/deploy-pages@v4` against the `github-pages` environment. The 6-hour Substack re-poll cron, the importer step and its bot commit were removed on 2026-12-16. |
 | `arquivar-indicacoes.yml` — *Arquivar indicações da semana* | `cron: '0 8 * * 1'` (Mondays 08:00 UTC / 05:00 BRT); push filtered to `src/data/indicacoes.json`; `workflow_dispatch` | `contents: write` | checkout with `fetch-depth: 0` (the script reads file history via `git show`) → `node scripts/arquivar-indicacoes.mjs` → bot commit of `src/data/indicacoes_acervo.json` (with `git pull --rebase` before push). |
 | `zerar-contador.yml` — *Zerar contador de visitantes* | `workflow_dispatch` only (fired by the Pages CMS action button; accepts an unused `payload` input) | `contents: read` | POST `reset/ligaurora.com.br/visitantes2` to Abacus with `Bearer $ABACUS_TOKEN` (from secret `ABACUS_ADMIN_KEY`), echo of key **length** only, fail with `::error::` unless HTTP 200 and value `0`; independent verification via a second `get` call. |
 
@@ -108,15 +111,16 @@ There is no server-side state; user/session settings are browser storage keys:
 
 | Key | Store | Values | Purpose |
 | :--- | :--- | :--- | :--- |
-| `aurora_tema` | localStorage | `'claro'` \| `'escuro'` | Manual theme toggle (footer). Absent key = follow OS (`prefers-color-scheme`); set on first toggle (`src/layouts/Gazeta.astro:44,268,280`). |
-| `aurora_radio_canal` | localStorage | `'genz'` \| `'millennials'` (default `'genz'`; invalid values reset to `'genz'`) | Radio channel selection (`src/layouts/Gazeta.astro:471,768`). |
-| `aurora_radio_vol` | localStorage | one of `1, 0.6, 0.25, 0` (default `1`) | Radio volume step (`src/layouts/Gazeta.astro:549,575`). |
+| `aurora_tema` | localStorage | `'claro'` \| `'escuro'` | Manual theme toggle (footer). Absent key = follow OS (`prefers-color-scheme`); set on first toggle (`public/assets/site.js`; the layout head script re-applies it on every full load). |
+| `aurora_radio_canal` | localStorage | `'genz'` \| `'millennials'` (default `'genz'`; invalid values reset to `'genz'`) | Radio channel selection (`public/assets/site.js` `initRadio`). |
+| `aurora_radio_vol` | localStorage | one of `1, 0.6, 0.25, 0` (default `1`) | Radio volume step (`public/assets/site.js` `initRadio`). |
 | `aurora_dev` | localStorage | `'1'` (set once by visiting any page with `?dev=1`) | Marks this browser as dev: it only reads the visitor counter, never hits it (`src/components/Anos2000.astro:23,27`). |
 | `aurora_visita` | sessionStorage | `'1'` | One counter hit per browser session, only on hostnames ending `ligaurora.com.br` (`src/components/Anos2000.astro:28-32`). |
-| `aurora_radio_pos` | sessionStorage | JSON `{ src, t }` | Resume position (track + time) of the radio across in-site navigation. |
-| `aurora_radio_state` | sessionStorage | JSON | Radio play state snapshot (`src/layouts/Gazeta.astro:819,830`). |
-| `aurora_radio_q_<canal>` | sessionStorage | JSON | Per-channel queue state; `<canal>` is dynamic (`genz`/`millennials`) (`src/layouts/Gazeta.astro:521,541`). |
-| `aurora_sessao_inicio` | sessionStorage | numeric string | Session start timestamp (`src/layouts/Gazeta.astro:884-887`). |
+| `aurora_radio_pos` | sessionStorage | JSON `{ src, t }` | Resume position (track + time) of the radio across MPA reloads; written while playing, cleared on pause, canal switch, track advance and cross-tab yield. |
+| `aurora_radio_play_ts` | localStorage | `"<ts>:<tab-id>"` | Single-stream radio: every playback start stamps it; other tabs yield to a newer start (BroadcastChannel `aurora-radio` is the primary signal, this key is the fallback). |
+| `aurora_radio_state` | sessionStorage | JSON | Dead legacy pre-merge key (`Gazeta.astro`); nothing in `site.js` reads or writes it. |
+| `aurora_radio_q_<canal>` | sessionStorage | JSON | Per-channel queue state; `<canal>` is dynamic (`genz`/`millennials`) (`public/assets/site.js` `initRadio`). |
+| `aurora_sessao_inicio` | sessionStorage | numeric string | Session start timestamp (footer session clock). |
 
 ## Image pipeline tunables (run by hand, not in CI)
 
@@ -145,9 +149,9 @@ There is no server-side state; user/session settings are browser storage keys:
 | Astro `base` | `/` | Astro built-in (`astro.config.mjs` sets no `base`); all internal links derive from `import.meta.env.BASE_URL` (15+ call sites) |
 | Canonical site URL | `https://www.ligaurora.com.br` | `astro.config.mjs:5` (hardcoded, no env) |
 | Articles | ensaios collection (CMS-edited) | `src/content/ensaios/*.md` → `getCatalogoEnsaios()`; the Substack feed import was removed on 2026-12-16 |
-| Theme | OS `prefers-color-scheme` until the user toggles | absence of `aurora_tema` (`Gazeta.astro:44,268`) |
-| Radio channel | `'genz'` | `Gazeta.astro:471` fallback |
-| Radio volume | `1` | `vols = [1, 0.6, 0.25, 0]`, `Gazeta.astro:548` |
+| Theme | OS `prefers-color-scheme` until the user toggles | absence of `aurora_tema` (head script + `site.js`) |
+| Radio channel | `'genz'` | `site.js` `initRadio` fallback |
+| Radio volume | `1` | `vols = [1, 0.6, 0.25, 0]` in `site.js` |
 | Node in CI | `22` (`node-version: 22`) | `deploy.yml:26`, `arquivar-indicacoes.yml:24` |
 | Local dev port | `4321` | Astro default; nothing pins a port |
 | Image quality / cap | JPEG quality `84`, 400 KB per-file rule, flatten bg `#fff8f7` | `scripts/optimize-images.mjs:8,15,18` |
